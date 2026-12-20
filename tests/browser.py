@@ -10,7 +10,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 SITE = Path(__file__).resolve().parents[1]/'docs'
-PAGES = ('index','questions','atlas','windows','august','records','calendar','field','library','review','fairness','disclosure','hotel','community','read','read-en')
+PAGES = ('index','questions','six','atlas','windows','august','records','calendar','field','library','review','fairness','disclosure','hotel','community','read','read-en')
 
 
 def need(value, reason):
@@ -357,6 +357,54 @@ def interactions(page, name, tmp):
                 need(loc(f'#post-grid input[value={next_month}]:checked').count()==1, 'Follow-up changed')
                 click('#post-send')
                 need(loc('#post-proof table').count()==0 and '2' in text('#post-fee'),'Second stamp failed')
+    elif name=='six':
+        need(loc('#columns button').count()==10 and loc('#marks button').count()==848,'Ten-column inputs')
+        need(loc('#marks [data-n="7"]').count()==166 and loc('#marks [data-n="9"]').count()==106,'Complete census')
+        click('#suggest')
+        click('#send')
+        need('0 / 3' in text('#columns button:nth-child(5)'),'Reply to E')
+        click('#suggest')
+        need(loc('#stamps i.paid').count()==6,'All six stamps')
+        click('#send')
+        need(loc('#paired tr.flipped').count()==4 and loc('#paired tr.known').count()==12,'Adjacent witnesses')
+        case=json.loads(download('#save','six.json'))
+        need(case['first']=={'E':[0,3]} and case['stamps_used']==6 and
+             case['minimum_total_for_first_answers']==7 and
+             [a['passes'] for a in case['ledgers']]==[True,False],'Exported witness')
+        replay=loc('#share').get_attribute('href')
+        page.goto(replay)
+        need(loc('#result').is_visible() and loc('#paired tr.flipped').count()==4,'Reload postal answer')
+        click('#edit')
+        click('#restart')
+        click('#send')
+        click('#send')
+        need(loc('#paired tr.known').count()==0,'Two blank letters')
+        click('#edit')
+        click('#restart')
+        for i in range(6):
+            loc('#columns button').nth(i).click()
+        click('#send')
+        need(loc('#columns button:enabled').count()==0,'No stamps left')
+        click('#send')
+        need(loc('#paired tr.known').count()==12,'Six stamps in first letter')
+        for i,n in enumerate((5,5,5,5,5,3)):
+            loc('#book').select_option(str(i))
+            need('E' in text('#next'),'Gate')
+            for _ in range(n):
+                click('#next')
+            need(loc('#route-list .read').count()==n and loc('#route-list .next').count()==0,'Sequential route')
+            click('#back')
+            need(loc('#route-list .next').count()==1,'Replay a decision')
+        click('#random')
+        click('#openbook summary')
+        need(loc('#fulltable tbody tr').count()==10,'An entire ledger')
+        loc('#marks button').first.click()
+        page.keyboard.press('ArrowRight')
+        need(loc('#marks button').nth(1).get_attribute('aria-pressed')=='true','Keyboard letter')
+        click('#next-mark')
+        need('003' in text('#serial'),'Next list')
+        click('#try')
+        need(loc('#columns [data-state=revealed]').count()==1,'Try the selected first letter')
     elif name=='field':
         for mode,n in [('rail',5),('land',12),('city',12),('all',29)]:
             click(f'[data-cat={mode}]')

@@ -1,0 +1,941 @@
+% All figures are drawn in TikZ, so EPS conversion is unnecessary.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,booktabs}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scaled=.92]{helvet}
+\usepackage{microtype}
+\usepackage[hmargin=24mm,top=24mm,bottom=24mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,needspace,tikz}
+\definecolor{ink}{HTML}{183447}
+\definecolor{teal}{HTML}{006D68}
+\definecolor{ochre}{HTML}{98460F}
+\definecolor{mist}{HTML}{E7F3F1}
+\definecolor{rulegray}{HTML}{ADBECA}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={When two batches cost two extra queries},
+ pdfauthor={What Follows? project},
+ pdfsubject={Peak sums and the minimum dimension for full fixed-list savings. AI-assisted working draft.},
+ pdfkeywords={deterministic query complexity, certificates, adaptive queries, peak sums, contingency tables},
+ pdflang={en}}
+\urlstyle{same}
+\newcommand{\version}{0.1}
+\newcommand{\issued}{20 Dec 2026}
+\newcommand{\project}{What Follows? project}
+\newcommand{\licence}{\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Two batches of peak queries}
+\fancyhead[R]{\sffamily\small\color{teal}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyfoot[L]{\sffamily\small\color{ink}\project\quad/\quad\issued\quad/\quad v\version}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{teal}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{\textcolor{teal}{\thesubsection}}{.6em}{}
+\titlespacing*{\section}{0pt}{1.8ex plus .5ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .5ex}{.6ex}
+\newtheoremstyle{paper}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\lead}[1]{\par\medskip\noindent{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\colhead}[1]{\textsf{\textbf{\color{ink}#1}}}
+\newcommand{\cod}[1]{{\small\texttt{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\Cmax}{C_{\max}}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\linespread{1.055}
+\newcommand{\baseurl}{https://github.com/VelVet8418/what-follows}
+\newcommand{\snap}{5a8b027a34ca889b9f685763e90bda9b1f27b476}
+\newcommand{\source}[2]{\href{\baseurl/blob/\snap/tourism/adaptivity/#1}{#2}}
+\newcommand{\src}[2]{\source{#1}{\cod{#2}}}
+
+\begin{document}
+\thispagestyle{opening}
+\pdfbookmark[0]{When two batches cost two extra queries}{opening}
+\begingroup\raggedright
+{\sffamily\small\bfseries\color{teal}RESEARCH SUPPLEMENT\quad/\quad VERSION \version\par}
+\vspace{8pt}
+{\fontsize{24}{27}\selectfont\bfseries\color{ink}When two batches cost two extra queries\par}
+\vspace{3pt}
+{\fontsize{14}{17}\selectfont\color{ink}Peak sums and the minimum dimension for full fixed-list savings\par}
+\vspace{10pt}
+{\sffamily\bfseries\project\quad\normalfont\sffamily\issued\quad/\quad\licence\par}
+{\small AI-assisted working draft for independent review. No claim of priority. Not peer reviewed.\par}
+\vspace{7pt}{\color{teal}\hrule height .8pt}\vspace{10pt}
+\endgroup
+\noindent\colhead{Abstract}\enspace
+A query reveals one column of a two-row integer table with known margins.
+Does each row meet a threshold on the sum of its three largest entries?
+A deterministic decision tree can save at most two queries over a plan
+with one follow-up list. The maximum is two at every size from ten columns
+onwards. We give a direct proof of the ten-column example, extend the
+construction to equal ranks $r\ge3$ with loss $r-1$, and explain the
+Lean result supplying the upper bound at rank three. A separate question
+concerns a list fixed entirely in advance. For ranks $h,k\ge2$ the full
+saving of $\max(h,k)$ first occurs at $h+k+1$ columns.
+
+\section{A choice that comes too late}
+Suppose the first reply sometimes sends you to a pair of columns
+whose sum determines which of two further pairs to inspect.
+One question followed by two and then two more costs five. If you
+can send only one follow-up list, you could include both final pairs
+and pay seven. Can you manage with six by choosing a better first list?
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\colhead{Three synthetic tables} & \colhead{Columns} & \colhead{Tree} &
+\colhead{Two batches} & \colhead{Fixed} & \colhead{Prefix}\\
+\midrule
+Two decisions in sequence & 10 & 5 & 7 & 7 & 7\\
+One last column to choose & 7 & 3 & 3 & 6 & 6\\
+A costly capacity order & 6 & 2 & 2 & 2 & 5\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+Both rows use three entries in each example. In the first, one follow-up
+earns nothing over a fixed list. In the second it earns all three queries
+a tree can save. The third shows why the order used for a prefix matters.
+
+\lead{Relation to the earlier paper.}
+Section~17 of \cite{queries} asked how large the two-batch loss could be
+at rank three. This supplement gives the answer and sharpens the size
+guarantee for fixed lists. The constructions are proved here. Two
+long arguments, for the rank-three upper bound and the necessity of
+$h+k+1$ columns, enter as named Lean theorems. Section~\ref{sec:sources}
+identifies the source revision and the limits of these checks.
+
+\newpage
+\section{Which questions may depend on replies?}\label{sec:model}
+For $[m]=\{1,\ldots,m\}$ put $z(I)=\sum_{i\in I}z_i$. Known capacities
+$c_i$ are positive integers. Fix $0<R<c([m])$ integral and allow
+\emph{every} pair of rows
+\[
+ x\in\Z^m,\qquad 0\le x_i\le c_i,\qquad x([m])=R,\qquad y=c-x .
+\]
+For $2\le h,k<m$ and integer thresholds $U,V$ the decision is
+\begin{equation}\label{eq:vote}
+ f(x)=[T_h(x)\ge U]\land[T_k(y)\ge V],
+ \qquad T_s(z)=\max_{|I|=s} z(I).
+\end{equation}
+The sets attaining the maxima may differ. A tie passes. In the earlier
+paper and in Lean the tests are strict, with caps $u=U-1$ and $v=V-1$.
+Knowing $x_i$ determines the entire column.
+
+\lead{Cost.}
+Every query costs one, including a repeat. We can remove repeats by
+remembering replies. All strategies are deterministic and must be correct
+on every feasible input. Each cost below minimizes the worst-case number
+of queries over its own class of strategies.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+\colhead{Cost} & \colhead{When the questions are chosen}\\
+\midrule
+$D$ & Choose the next column after all preceding replies.\\
+$B_2$ & Fix a first list. Choose the entire second list from the first replies.\\
+$F$ & Fix a single list before seeing any replies.\\
+$P$ & Take a prefix in a fixed nonincreasing capacity order, ties arbitrary.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+Either batch may be empty. A certificate for $x$ is a set of columns
+whose values on $x$ force $f(x)$ among all completions. Denote the
+largest minimum certificate size by $\Cmax$. Each tree path certifies
+the decision, and observing all but one column determines the last.
+\[
+ \Cmax\le D\le B_2\le F\le P\le m-1 .
+\]
+
+\begin{lemma}[Unit transfers]\label{lem:move}
+A list suffices if and only if it meets every pair of columns supporting
+a feasible transfer of one unit of $x$ that changes the decision. The
+same test applies after restricting to any first replies.
+\end{lemma}
+\begin{proof}
+An unobserved changing pair gives indistinguishable inputs. Conversely,
+take two inputs agreeing on the list and on any previous replies.
+Move one unit from an entry above its target to one below its target,
+always among hidden positions. This preserves feasibility and reduces
+the total surplus by one. If the inputs give opposite decisions, some
+move on this path must change the decision.
+\end{proof}
+
+\noindent
+In particular the final list after a given first reply must cover the
+changing pairs of \emph{all} compatible inputs at once. This quantifier
+accounts for both extra queries in the first example.
+
+\newpage
+\section{Ten columns and thirteen ways to pass}\label{sec:ten}
+Use $h=k=3$, $R=U=11$ and $V=15$. Divide the ten synthetic columns
+into five blocks. The single column $g$ will be asked first.
+
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=.32cm,font=\sffamily\small]
+\foreach \i/\v/\col in {1/6/ink,2/6/ink,3/5/teal,4/5/teal,5/3/ochre,6/2/ink,7/2/ink,8/1/teal,9/1/teal,10/1/teal}{
+  \fill[\col!12] (\i-.41,0) rectangle (\i+.41,\v);
+  \draw[\col,line width=1.1pt] (\i-.41,\v)--(\i+.41,\v);
+  \node[text=\col,above=1pt] at (\i,\v) {\bfseries\v};
+  \node[text=ink,below=2pt] at (\i,0) {\i};
+}
+\draw[rulegray] (.5,0)--(10.5,0);
+\foreach \i/\j/\nam/\col in {1/2/B/ink,3/4/A/teal,5/5/g/ochre,6/7/O/ink,8/10/L/teal}{
+  \draw[\col,line width=.7pt] (\i-.41,-1.95)--(\j+.41,-1.95);
+  \node[below=1pt,text=\col] at ({(\i+\j)/2},-1.95) {$\boldsymbol{\nam}$};
+}
+\end{tikzpicture}
+
+{\small\colhead{Figure 1.} Capacities above the line, column numbers and blocks below.}
+\end{center}
+
+\noindent
+Write $C=A\cup B\cup\{g\}$. Its capacity is $25$, exactly one short of
+$U+V$. A first-row witness is a triple reaching $11$. It must carry
+\emph{all} the first-row mass. If there were fewer than three positive
+entries, their union with a second-row witnessing triple would occupy
+at most five columns. Their combined contribution is at most the
+capacity of this union, even on common columns. The same argument
+rules out overlap when there are three positives. Hence success forces
+exactly three positives and a disjoint second witness.
+
+At most one positive in $C$ would give at most $6+2+2=10$.
+Three in $C$ would leave at most $6+6+2=14$ for the second witness.
+Exactly two lie in $C$. If their capacities sum to $s$, then
+\[
+ s+2\ge11,\qquad 25-s\ge15.
+\]
+Thus they are the pair $A$ of total capacity $10$, or $g$ together
+with one member of $B$ of combined capacity $9$.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}cllr@{}}
+\toprule
+\colhead{Type} & \colhead{Positive entries in $C$} &
+\colhead{One further entry} & \colhead{Rows}\\
+\midrule
+I & $5,5$ on $A$ & $1$ in $O\cup L$ & 5\\
+II & $4,5$ in either order on $A$ & $2$ in $O$ & 4\\
+III & $6$ in $B$ and $3$ at $g$ & $2$ in $O$ & 4\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+All other entries of $x$ are zero. The three unused columns of $C$
+witness the second threshold in every listed row. This proves both
+directions of the classification.
+
+\lead{Try a move.}
+For $x=(0,0,5,5,0,0,0,1,0,0)$ the second peak is $6+6+3=15$.
+Move the unit from column~8 to column~2. The first peak stays at $11$,
+but the second falls to $6+5+3=14$. Even after seeing $5,5$ on $A$
+and zero at $g$, we must still decide where that unit may lie.
+\newpage
+\section{Why the tree needs five queries}\label{sec:tree}
+The first reply separates type III from the other two types.
+When $g$ is zero, one further choice depends on the sum on $A$.
+Figure~2 gives the whole procedure. In the figure a block name in a
+query means to read all its columns.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,
+ ask/.style={fill=mist,text=ink,inner sep=5pt,align=center},
+ edge/.style={->,draw=teal,thick},
+ test/.style={text=ink,align=center,inner sep=3pt},
+ note/.style={fill=white,text=ochre,font=\small,inner sep=2pt}]
+\node[ask] (g) at (0,0) {Ask $g$};
+\node[ask] (bo) at (-4.75,-1.25) {Ask $B$ and $O$};
+\node[ask] (a) at (2.2,-1.25) {Ask $A$};
+\node[ask] (b) at (-.85,-2.65) {Ask $B$};
+\node[ask] (o) at (2.25,-2.65) {Ask $O$};
+\node[ask] (n) at (5.4,-2.65) {Reject};
+\draw[edge] (g) -| node[note,pos=.28] {$x_g>0$} (bo);
+\draw[edge] (g) -| node[note,pos=.26] {$x_g=0$} (a);
+\draw[edge] (a) -| node[note,pos=.31] {$x(A)=10$} (b);
+\draw[edge] (a.south) -- node[note] {$x(A)=9$} (o.north);
+\draw[edge] (a) -| node[note,pos=.33] {other} (n);
+\node[test,below=5pt] at (bo.south) {Require $x_g=3$,\\$6,0$ on $B$ in either\\order and a $2$ in $O$.};
+\node[test,below=5pt] at (b.south) {Require two\\zeros on $B$.};
+\node[test,below=5pt] at (o.south) {Require a\\$2$ in $O$.};
+\end{tikzpicture}
+
+{\small\colhead{Figure 2.} A tree with at most three batches and worst-case depth five.}
+\end{center}
+
+\noindent
+If $x_g=0$ and $x(A)=10$, a single unit remains. Two zeros on $B$
+place it in $O\cup L$. If $x(A)=9$, seeing a $2$ in $O$ accounts for
+both remaining units. On the positive branch the required entries
+already sum to $11$. The classification proves correctness. In particular,
+the fixed prefix through column~7 suffices, since no path uses $L$.
+
+\begin{lemma}[A required query]\label{lem:required}
+On a passing row, a certificate with at most six columns contains every
+position with $x_i\ge2$.
+\end{lemma}
+\begin{proof}
+At least four columns remain hidden. Only three are positive, so one
+hidden entry is zero. If another hidden entry is at least two, a unit
+can move from it to that zero. This preserves the replies but produces
+four positives, which fail the first threshold.
+\end{proof}
+
+\lead{An adversary.}
+Give $3$ at $g$ and zeros on $A\cup L$. In each of $B$ and $O$,
+answer zero on the first distinct query. On the second give $6$ in
+$B$ or $2$ in $O$. Remember all replies. Every history extends to
+type~III by placing any missing positive at a free position in its
+block. When a block is still untouched, either position can be used.
+
+Suppose a tree always stops within four queries. Follow the stated replies
+to a leaf and choose such an extension. The leaf certifies this passing
+row. Lemma~\ref{lem:required} forces the tree to have read $g$ and
+both members of each block, since it sees the positive member last.
+These five distinct queries contradict the depth limit. Thus $D=5$.
+
+\lead{What hindsight buys.}
+On any type~III row, the three positive positions are required by
+Lemma~\ref{lem:required} and suffice since their sum is $11$.
+Every other table has a certificate of size at most three. If there
+are at most three positives, reveal them all. Otherwise reveal any
+three positives. Their sum is below $11$, so every completion has
+at least four positives. Thus $\Cmax=3$. The adversary charges
+two additional questions for finding the positives.
+
+\newpage
+\section{Why a single follow-up needs seven}\label{sec:batch}
+\begin{proposition}\label{prop:ten}
+For the ten columns of Section~\ref{sec:ten},
+$D=5$ and $B_2=F=P=7$.
+\end{proposition}
+\begin{proof}
+It remains to rule out cost six with two batches. Let $I$ be the first
+list, viewed as a set. After its replies, let $Q$ be the union of both
+lists. It contains $I$ and must be the same for all tables with those
+first replies. Assume $|Q|\le6$ on every feasible branch.
+
+\lead{Both columns of $A$ asked first.}
+Use type~III. Place the $6$ at any member of $B\setminus I$.
+If this difference is empty, fix one member of $B$ instead. Place
+the $2$ in $O$ by the same rule. All allowed placements agree on $I$.
+For every as yet unobserved member of $B$ or $O$ one such placement
+makes it positive. Lemma~\ref{lem:required} forces $Q$ to include
+every one of them as well as $g$. Together with $A$ and the members
+already asked, this requires all seven columns of $C\cup O$.
+
+\lead{A member of $A$ left out.}
+If $I$ already contains $O\cup L$, any type~I row also requires $A$,
+for a total of at least seven. Otherwise give $5$ at each queried
+member of $A$ and zero everywhere else in $I$. There is a passing
+completion for each $j\in(O\cup L)\setminus I$.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\colhead{Position} & \colhead{Completion on $A$} & \colhead{Outside $A$}\\
+\midrule
+$j\in O$ & Lower an unasked $5$ to $4$. & Put $2$ at $j$, zero elsewhere.\\
+$j\in L$ & Leave both entries at $5$. & Put $1$ at $j$, zero elsewhere.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+There is at least one completion, so $Q$ contains $A$.
+For each $j\in O\setminus I$ its completion forces $j$ as well.
+Hence $Q$ contains $A\cup O$, leaving at most two slots for other
+positions. One of the three unit columns, say $\ell$, lies outside $Q$.
+
+Now use the type~I completion with the remaining unit at $\ell$.
+If any member of $B\cup\{g\}$ were missing from $Q$, the unit
+could move there unseen. That would put all three positives in $C$,
+which fails. Consequently $Q$ must also contain $B\cup\{g\}$.
+Again the cost is at least seven, a contradiction.
+\end{proof}
+
+\lead{What makes six impossible?}
+First answers on $A$ can settle whether to read $B$ or $O$, but on
+type~III those answers were unnecessary. Omitting even one member of
+$A$ keeps a deficit possible. Then the same follow-up must find a
+possible $2$ in $O$ and exclude a misplaced unit in $B\cup\{g\}$.
+
+\lead{Try asking just $g$ first.}
+A reply of $1$ or $2$ immediately rules out every passing type.
+A reply of $3$ requires both $B$ and $O$. Each member could be
+the positive one, so Lemma~\ref{lem:required} rules out any shorter
+follow-up. A reply of zero is precisely the hard branch of the second
+case above. It requires six further queries, achieved by reading
+$A$, $B$ and $O$ together.
+
+\newpage
+\section{Equal ranks beyond three}\label{sec:equal}
+The argument scales by letting one member of a larger block remain
+empty. Fix integers $r\ge3$, $q\ge r-1$ and $t\ge r$. Use equal ranks
+$h=k=r$ and put
+\[
+ S=(r-1)(r+2),\qquad R=U=S+1,\qquad V=(r-1)(r+3)+3.
+\]
+\begin{center}
+\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+\colhead{Block} & $B$ & $A$ & $\{g\}$ & $O$ & $L$\\
+\midrule
+Number of columns & $r-1$ & $r-1$ & 1 & $q$ & $t$\\
+Capacity of each column & $r+3$ & $r+2$ & 3 & 2 & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\begin{theorem}[A family with two-batch loss $r-1$]\label{thm:family}
+These instances have $D=q+r$ and $B_2=F=P=q+2r-1$.
+At each $m\ge4r-2$ one may take $t=r$ and $q=m-3r+1$.
+\end{theorem}
+
+\subsection{Only three types survive}
+Write $C=A\cup B\cup\{g\}$. Its $2r-1$ columns are the largest
+and have total $U+V-1$. As in Section~\ref{sec:ten}, the support
+$X$ of a passing $x$ has size exactly $r$ and a second witness is
+disjoint from it. Write $Z=X\cap C$. With $|Z|\le r-2$ the support
+has capacity at most $(r-2)(r+3)+4=U-1$. With $|Z|=r$ a disjoint
+witness has capacity at most $(r-1)(r+3)+2=V-1$. Thus $|Z|=r-1$.
+
+The largest $r$ capacities outside $X$ are precisely those of
+$C\setminus Z$. As the remaining positive is at most two, we obtain
+\[
+ S-1=U-2\le c(Z)\le c(C)-V=S .
+\]
+If $g\notin Z$, then $c(Z)=S+|Z\cap B|$, forcing $Z=A$.
+If $g\in Z$, then $c(Z)=S-(r-1)+|Z\cap B|$, forcing
+$|Z\cap B|=r-2$. The following list is exact. In each row the unused
+columns of $C$ supply a second witness. Unspecified entries are zero.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}cllr@{}}
+\toprule
+\colhead{Type} & \colhead{Inside $C$} & \colhead{Outside $C$} & \colhead{Count}\\
+\midrule
+I & Fill $A$. & $1$ in $O\cup L$ & $q+t$\\
+II & Fill $A$ except for one unit at one member. & $2$ in $O$ & $(r-1)q$\\
+III & Fill $g$ and all but one member of $B$. & $2$ in $O$ & $(r-1)q$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+There are $(2r-1)q+t$ passing rows. The width of $B$ increases the
+number of ways to omit a column without changing the required total.
+
+\newpage
+\section{The cost at every size in the family}\label{sec:cost}
+\begin{proof}[Proof of Theorem~\ref{thm:family}]
+Let $f=q+2r-1$. Any certificate of size below $f$ hides at least
+$t+1\ge r+1$ columns. On a passing input it must include every value
+of at least two. Otherwise one unit could move to a hidden zero,
+leaving $r+1$ positives as in Lemma~\ref{lem:required}.
+
+\lead{Sequential queries.}
+Read $g$ first. If positive, read $B\cup O$ and test for type~III.
+Otherwise read $A$. For sum $S$, check that $B$ is zero. For sum
+$S-1$, check for a $2$ in $O$. Reject every other sum. By the
+classification, these tests are exact. The longest path costs
+\[
+ 1+(r-1)+\max(q,r-1)=q+r .
+\]
+All queried columns belong to the first $f$, so $P\le f$ as well.
+
+Against any shorter tree answer according to type~III. Give zero on
+the first distinct query in $B$ and fill every other member of $B$.
+Give the $2$ in $O$ to the last member queried there. Fill $g$ and
+answer zero elsewhere. Before $B$ is touched, any member can receive
+the zero and at least one will be full, since $r\ge3$. After its first
+query every remaining member will be full. Every transcript extends to
+type~III, with a positive still hidden in each unfinished block.
+The certificate condition forces all of $B$, $O$ and $g$, giving
+$D=q+r$.
+
+\lead{Two batches.}
+Assume cost below $f$ and use $I,Q$ as in Section~\ref{sec:batch}.
+When $A\subseteq I$, choose type~III. If at least two members of $B$
+are unasked, vary the empty member among them. Otherwise fix the
+empty member in $B\cap I$, a nonempty set since $|B|\ge2$.
+Vary the $2$ among unasked members of $O$, fixing its place if
+none remain. The first replies coincide. Every unasked member of
+$B\cup O$ can be full on one such completion. Hence $Q$ contains
+$C\cup O$, of size $f$.
+
+If $A\not\subseteq I$ but $O\cup L\subseteq I$, type~I forces $A$
+too, costing $q+t+r-1\ge f$. Otherwise fill $I\cap A$ and give zero
+on $I\setminus A$. Each unasked member of $O$ allows type~II with
+a unit missing in $A\setminus I$. Each unasked member of $L$ allows
+type~I. At least one exists. Together they force $A\cup O$ into $Q$.
+At most $r-1$ other columns fit, so some $\ell\in L$ is unasked.
+A type~I unit there could move unseen to any unasked member of
+$B\cup\{g\}$, putting all $r$ positives in $C$. Hence all these
+members are required. This again forces $f$ queries.
+
+Thus $f\le B_2\le F\le P\le f$. Finally $m=2r-1+q+t$, and the
+stated values of $q,t$ meet their lower limits when $m\ge4r-2$.
+\end{proof}
+
+\lead{A first check at rank four.}
+Take $r=4$, $q=3$ and $t=4$. Then $R=U=19$ and $V=24$.
+Type~III fills two of the three capacity-seven columns, the gate
+and one capacity-two column. The second witness uses the remaining
+seven and all three sixes, worth $25$. To locate the positive entries
+in the worst case takes $1+3+3=7$ queries. With two batches the
+three sixes also count, giving ten.
+\newpage
+\section{The matching upper bound at rank three}\label{sec:upper}
+The family gives $B_2-D=2$ for every $m\ge10$ at $r=3$.
+For the converse we use the following two results of the project
+\cite{proofs}. They are stated here on the domain of Section~\ref{sec:model}.
+
+\begin{lemma}[Prefix bound, imported]\label{lem:prefix}
+For $p=\max(h,k)$, every fixed nonincreasing capacity order has
+$P\le D+p$.
+\end{lemma}
+
+\begin{lemma}[Rank-three boundary, imported]\label{lem:boundary}
+Suppose $h=k=3$, a tree costs at most $d$, and $P\ge6$ with
+$d+3\le P$. In the given order put $E=[P-1]$. Then $D=d=P-3$.
+There is a single $b\in[5]$ such that, after asking $E\setminus\{b\}$,
+on each first reply either column $b$ alone or column $P$ alone
+suffices to decide the entire reply class.
+\end{lemma}
+
+\noindent
+The Lean declarations are \src{general/RankBound.lean}{rank\_optima}
+and \src{batches/triple/TriBound.lean}{three\_peak\_boundary}.
+The strategy is given by
+\src{batches/triple/TriPlan.lean}{ThreePeakBoundaryPlan.strategy}.
+The crucial order of choices is that $b$ precedes the first replies.
+Given them, test whether $b$ separates all opposite completions.
+Ask $b$ if so, and $P$ otherwise. Lemma~\ref{lem:move} gives a
+finite test. The query bound needs no running-time estimate.
+
+\begin{theorem}[Sharp rank-three loss]\label{thm:upper}
+At $h=k=3$ we have $D\le B_2\le D+2$. For every $m\ge10$ the
+maximum of $B_2-D$ over instances with $m$ columns is two.
+\end{theorem}
+\begin{proof}
+A tree of depth at most two fits in two batches. If $P\le D+2$,
+ask that prefix. Otherwise $D\ge3$ and $P\ge D+3\ge6$.
+Apply Lemma~\ref{lem:boundary} with $d=D$. The first batch has
+$P-2=D+1$ columns. One more query gives the upper bound.
+For $q=m-8$ and $t=3$, Theorem~\ref{thm:family} gives $D=m-5$
+and $B_2=m-3$, attaining it.
+\end{proof}
+
+\lead{Where the first five enter.}
+In the formal argument a changing transfer hidden from $E$ must
+use $P$. Naming a failing row first, the proof normalizes the transfer
+and finds a common witnessing triple for the other row among the
+first five columns. A row naming with no such configuration imposes
+no restriction. The two triples, one for each naming, intersect since
+$3+3>5$. The shared column can be omitted. The
+\source{batches/triple/FORMAL.md}{formal proof guide} identifies
+the steps that locate the common witness and justify this choice.
+
+\lead{How the choice works.}
+Fix the replies on $E\setminus\{b\}$. If restoring $b$ is insufficient,
+two opposite completions agree on all of $E$. Along the path in
+Lemma~\ref{lem:move} some change uses $P$ and a later position.
+The key \source{batches/triple/TriChoiceEdge.lean}{branch argument}
+in Lean shows that then $P$ separates \emph{every} pair of opposite
+completions on this first reply, even pairs that differ at $b$.
+Seeing a single transfer would by itself only force one of its two
+endpoints.
+
+The ten-column example has $P-D=2$, so the exceptional prefix
+case of Lemma~\ref{lem:boundary} never arises there. The next
+construction gives a small example where it does.
+
+\newpage
+\section{When one follow-up recovers everything}\label{sec:compact}
+Write $a=\min(h,k)$ and $p=\max(h,k)$. In this section the first
+row has rank $a$. If necessary exchange the rows, their totals and
+their thresholds. This preserves every query and certificate cost.
+
+\begin{theorem}[Full savings from $h+k+1$ columns]\label{thm:compact}
+At every $m\ge a+p+1$ there are tables with positive margins and
+\[
+ \Cmax=D=B_2=a,\qquad F=P=a+p .
+\]
+\end{theorem}
+\noindent
+We give a direct proof using the construction of
+\src{batches/compact/CompactMatch.lean}{compact\_matching}.
+Set $H=p+3$, $N=2H-1$ and $s=m-a-p$. Use fresh block names as
+follows. The middle capacities are all distinct.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+\colhead{Block} & $A$ & $W$ & $\{b_0\}$ & $L$\\
+\midrule
+Number of columns & $a-1$ & $p$ & 1 & $s$\\
+Capacities & $N$ each & $H,H-1,\ldots,4$ & 2 & 1 each\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+Put $R=U=(a-1)N+1$, $V=c(W)-1$. Every feasible row $x$
+has at least $a$ positives. To pass its own test it must have exactly
+$a$, including all of $A$. Indeed, omitting one member of $A$ would
+leave capacity at most $(a-2)N+H+(H-1)=R-1$ on $a$ positions.
+
+\subsection{A two-batch decision rule}
+Ask $A$ and reject if a reply is zero. Write
+\[
+ d_i=N-x_i\quad(i\in A),\qquad T=R-x(A)=1+\sum_{i\in A}d_i .
+\]
+Exactly one outside column must hold all $T$ units. For $T=1$ this
+is automatic and $y(W)\ge V$. Accept. For $T=2$ ask $b_0$ and
+accept precisely if full. For $4\le T\le H$ require some $d_i=T-1$,
+then ask the unique $w\in W$ of capacity $T$ and require $x_w=T$.
+Reject in all other cases.
+
+\lead{Why the middle column must be full.}
+For $T\ge2$ the sole outside positive can be at $b_0$ only if $T=2$,
+which leaves $W$ intact. Suppose instead it is at $w\in W$, with
+capacity $b\ge T$. Then $y(W)=c(W)-T<V$. Consider a candidate
+$p$-set $Y$ replacing $j\ge1$ members of $W$. The new positions
+contribute at most $(T-1)+(j+1)=T+j$ in total. All deficits on
+$A$ sum to $T-1$, and outside $A\cup W$ only one column can
+contribute more than one.
+
+\newpage
+\section{The price of fixing the last column}\label{sec:compactcost}
+If $w$ stays in $Y$, each omitted column costs at least four. If
+$w$ leaves, the other $j-1$ omissions each cost at least four. Thus
+\[
+ y(Y)\le
+ \begin{cases}
+ c(W)-T-4j+(T+j)=c(W)-3j & w\in Y,\\
+ c(W)-b-4(j-1)+(T+j)\le c(W)+4-3j & w\notin Y.
+ \end{cases}
+\]
+Only $j=1$ with $w$ removed can work. The replacement must
+contribute at least $b-1\ge3$, hence must be in $A$. Since
+$d_i\le T-1\le b-1$, success requires $T=b$ and $d_i=T-1$ for
+some $i$. These conditions also suffice by replacing $w$ by $i$.
+This validates the rule, including the exclusion of a middle column
+when $T=2$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:compact}]
+The rule uses at most $a$ queries in two batches.
+For $w\in W\cup\{b_0\}$ and $i\in A$, fill $w$ and all of $A$
+except for a deficit $c_w-1$ at $i$. Leave all other entries zero.
+Call this row $z(w,i)$. It passes by the rule. Each of its $a$ positive
+entries is at least two, since $N-(H-1)=H$. At least $p+s\ge a+1$
+entries are zero. Fewer than $a$ observations leave a hidden positive
+and a hidden zero. A unit transfer between them gives $a+1$ positives.
+Consequently $a\le\Cmax\le D\le B_2\le a$.
+
+The first $a+p$ columns suffice. To show that every shorter list
+fails, we exhibit a changing transfer for any pair with at least one
+endpoint outside $L$.
+
+\lead{Two positions outside $A$.}
+One of them, say $w$, lies in $W\cup\{b_0\}$. Use $z(w,i)$ for
+any $i\in A$ and move a unit from $w$ to the other position.
+This creates an extra positive.
+
+\lead{One position in $A$.}
+Select $w\in W\cup\{b_0\}$ different from the outside endpoint.
+In $z(w,i)$ the given member of $A$ can send a unit to that empty
+endpoint, again creating an extra positive.
+
+\lead{Two positions in $A$.}
+Take $w\in W$ and place the deficit at the first position of the
+pair. Move one unit from the second to the first. The two deficits
+are now $c_w-2$ and $1$, both positive. No deficit equals $c_w-1$,
+so the new row fails.
+
+A sufficient list can therefore hide only positions of $L$, or at
+most one position altogether. Since $s\ge1$, it costs at least
+$m-s=a+p$. This gives $F=P=a+p$ for every tie order.
+\end{proof}
+
+\lead{Counting the passing rows.}
+If the residual total is one, the unit can be at any of the
+$p+1+s$ outside positions. Otherwise choose one of $p+1$ columns
+of capacity at least two outside $A$, fill it, and choose one of
+$a-1$ positions in $A$ for the entire deficit. The resulting count
+is $a(p+1)+s$. In particular the seven-column example with
+$a=p=3$ has thirteen passing rows, just as the ten-column example
+does. Yet their two-batch optima differ by four.
+\newpage
+\section{Why the dimension matters}\label{sec:dimension}
+\begin{theorem}[Minimum dimension]\label{thm:min}
+For $2\le h,k<m$, an instance with $F-D=p=\max(h,k)$ exists
+if and only if $m\ge h+k+1$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:prefix} bounds the saving by $p$.
+Theorem~\ref{thm:compact} attains it for all the indicated sizes.
+For necessity we use the project theorem
+\src{batches/dimension/formal/DimMain.lean}{dimension\_gap}.
+For positive capacities, both ranks at least two, any natural first-row
+total and any integer caps, it gives
+\[
+ m\le h+k\quad\Longrightarrow\quad F\le D+\max(h,k)-1 .
+\]
+It applies with caps $U-1,V-1$ and rules out equality below the
+stated dimension. The combined equivalence is also checked in
+\src{batches/dimension/formal/DimMain.lean}{full\_saving\_iff}.
+\end{proof}
+
+\lead{The obstruction behind necessity.}
+If equality held at $m\le a+p$, we would have $F=P=D+p$.
+Writing $l=m-P$, we get $l\ge1$ and $D+l\le a$. The first
+$P-1$ columns miss a changing transfer by Lemma~\ref{lem:move}.
+One endpoint must be $P$. The formal proof constructs replies
+leaving opposite completions or contradicts fixed-list minimality.
+The latter hypothesis matters when the first-row test reduces to
+a bound on its support. The \source{batches/dimension/formal/FORMAL.md}{dimension proof guide}
+separates the cases where one or both rows fail at the transfer.
+
+\subsection{Six columns where the prefix still loses three}
+Take $h=k=3$, $c=(5,5,5,2,2,1)$, $R=U=5$ and $V=14$.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\colhead{Column} & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+Capacities & 5 & 5 & 5 & 2 & 2 & 1\\
+Optimal fixed list & & & & 4 & 5 & \\
+Shortest prefix & 1 & 2 & 3 & 4 & 5 & \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+For $y$ to pass, it must use the first three positions. This requires
+$x_1+x_2+x_3\le1$. Thus the decision says exactly that columns
+4 and 5 are both full in $x$. Indeed a deficit in that pair forces
+a unit in position~6 and one in the first three, leaving at least four
+positives if the second test passes. Conversely, two full columns
+leave just one unit and both tests pass.
+
+On $(0,0,0,2,2,1)$ one query leaves an unobserved full member of
+the pair and an unobserved zero among the first three. A move between
+them proves $D=F=2$. On $(1,0,0,2,2,0)$ move a unit from the last
+capacity-two column to the unit column. The prefix of four cannot
+tell. Thus $P=5=D+3$ even though $F-D=0$.
+
+\noindent
+The minimum dimension in Theorem~\ref{thm:min} concerns $F-D$.
+Theorem~\ref{thm:upper} gives a sufficient size for two-batch loss
+two and leaves its first occurrence unspecified.
+
+\newpage
+\section{Trying the boundary rule by hand}\label{sec:try}
+For $a=p=3$ and $s=1$ the compact construction gives
+\[
+ c=(11,11,6,5,4,2,1),\qquad R=U=23,\qquad V=14 .
+\]
+Here $D=B_2=3$ and $F=P=6$. Lemma~\ref{lem:boundary} applies
+with $d=3$. Its general guarantee permits five questions. The direct
+rule of Section~\ref{sec:compact} achieves three for this instance.
+
+\lead{Try omitting column 3.}
+Ask columns $1,2,4,5$ in that order. After these replies the only
+unknown positions are $3,6,7$. The first two replies determine $T$.
+If the compact rule needs column~4 or~5, it is already known.
+Otherwise it either stops or needs exactly column~3 or~6.
+The following two replies require different choices between them.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+\colhead{First replies} & $T$ & \colhead{Passing triple} &
+\colhead{Failing triple} & \colhead{Ask}\\
+\midrule
+$(6,11,0,0)$ & 6 & $(6,0,0)$ & $(5,0,1)$ & 3\\
+$(10,11,0,0)$ & 2 & $(0,2,0)$ & $(0,1,1)$ & 6\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+Triples list $(x_3,x_6,x_7)$. On the first line, column~6 has the
+same value in the two completions. Column~3 alone decides by testing
+whether it is full. On the second, column~3 is the same and column~6
+alone decides. Each failed completion splits the residual amount,
+giving four positives. The choice of what to omit also matters.
+Omitting column~1 or~2 from the first five would require six queries
+in the worst case, as the finite calculation below confirms.
+
+\subsection{A second way to verify the numerical claims}
+The accompanying \cod{check\_sharp.py} generates every feasible row
+in the small instances, labels it directly by~\eqref{eq:vote}, and
+compares projections. It uses no transfer characterization or project
+solver. For any set $Q$ let $H(Q)$ be the passing rows sharing their
+projection on $Q$ with a failing row. Then $Q$ suffices exactly when
+$H(Q)=\varnothing$.
+
+For a first list $I$, group the passing rows by their replies on $I$.
+Let $\mathcal G_I$ be the resulting collection of nonempty groups.
+A branch without a passing row can reject immediately. On every
+instance below the exact worst total for this first list is
+\[
+ b(I)=\max_{G\in\mathcal G_I}
+       \min_{Q\supseteq I\,:\,G\cap H(Q)=\varnothing}|Q| .
+\]
+The order of maximum and minimum lets the second list depend on the
+first replies while keeping it fixed within each group.
+
+\newpage
+\section{Finite checks and their limits}\label{sec:finite}
+The two-batch optimum is $\min_I b(I)$. For a tree, a state consists
+of the columns $I$ already asked and a group $G$ of passing rows
+matching the replies. Write $G_{iz}=\{x\in G\mid x_i=z\}$. If
+$G\cap H(I)$ is empty the remaining cost is zero. Otherwise it is
+\[
+ d(I,G)=1+\min_{i\notin I}\ \max_{z\,:\,G_{iz}\ne\varnothing}
+                 d(I\cup\{i\},G_{iz}).
+\]
+An answer with no passing completion needs no further query and cannot
+increase the maximum. For each certificate the program instead finds
+the smallest projection on which no row of opposite label agrees.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrrrrrr@{}}
+\toprule
+\colhead{Example} & $(h,k)$ & \colhead{Feasible} & \colhead{Pass} &
+$\Cmax$ & $D$ & $B_2$ & $F$ & $P$\\
+\midrule
+Ten columns & $(3,3)$ & 24,452 & 13 & 3 & 5 & 7 & 7 & 7\\
+Six-column prefix & $(3,3)$ & 156 & 4 & 2 & 2 & 2 & 2 & 5\\
+Compact, $s=1$ & $(2,2)$ & 174 & 7 & 2 & 2 & 2 & 4 & 4\\
+Compact, $s=1$ & $(2,3)$ & 1,084 & 9 & 2 & 2 & 2 & 5 & 5\\
+Exchanged rows & $(3,2)$ & 1,084 & 9 & 2 & 2 & 2 & 5 & 5\\
+Compact, $s=1$ & $(3,3)$ & 10,640 & 13 & 3 & 3 & 3 & 6 & 6\\
+Compact, $s=2$ & $(3,3)$ & 21,982 & 14 & 3 & 3 & 3 & 6 & 6\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+For the ten columns, Figure~2 uses three queries on 8,670 rows and
+five on 15,782. The Lean tree also reads $O$ before rejecting an
+impossible sum on $A$. Both have worst cost five. Among all $1,024$
+first sets, $b(I)$ is seven for 167 sets, eight for 671, nine for 185
+and ten for one. All 848 sets of size at most six therefore fail to
+reach cost six. Starting with $g$ alone, the optimal total costs for
+replies $0$ and $3$ are seven and five. Replies $1$ and $2$ reject
+immediately.
+
+\lead{Larger supports.}
+For $q=r-1$ and $t=r$, count all rows by the coefficient of $z^R$
+in $\prod_i(1+z+\cdots+z^{c_i})$. Enumerate those with at most $r$
+positives, exactly the rows meeting the first threshold, then evaluate
+both peaks. The passing rows agree with the three types of
+Section~\ref{sec:equal}. This checks the classification only.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$r$ & $m$ & \colhead{Feasible} & \colhead{First threshold met} & \colhead{Pass}\\
+\midrule
+3 & 10 & 24,452 & 244 & 13\\
+4 & 14 & 10,222,809 & 3,349 & 25\\
+5 & 18 & 7,256,505,126 & 50,706 & 41\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\newpage
+\linespread{1}\selectfont
+\section{Proof sources and related work}\label{sec:sources}
+\lead{Formal scope.}
+The linked sources use Lean~4.37.1. The names below are relative
+to \cod{Transfers}. Source links point to the revision in
+\cite{proofs}. The public declarations use \cod{voteN} with strict
+caps. In particular, the ten-column comparison uses $10,14$.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+\colhead{Statement} & \colhead{Lean declaration}\\
+\midrule
+Proposition~\ref{prop:ten} & \src{batches/triple/lower/GapExact.lean}{Gap.ten\_columns}\\
+Theorem~\ref{thm:family} & \src{batches/triple/lower/GapExact.lean}{Gap.equal\_rank\_gap}, \src{batches/triple/lower/GapExact.lean}{Gap.every\_dimension}\\
+Rank-three upper bound & \src{batches/triple/TriBound.lean}{three\_peak\_two\_batch\_gap}\\
+Theorem~\ref{thm:upper} at $m\ge10$ & \src{batches/triple/lower/GapSharp.lean}{Gap.sharp\_three}\\
+Theorem~\ref{thm:compact} & \src{batches/compact/CompactMatch.lean}{compact\_matching}\\
+Theorem~\ref{thm:min} & \src{batches/dimension/formal/DimMain.lean}{dimension\_gap}, \src{batches/dimension/formal/DimMain.lean}{full\_saving\_iff}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+Lean checks implications under the specified definitions. The prose,
+drawings, example transcripts and independent Python counts are
+separate. For $r>3$, Theorem~\ref{thm:family} supplies a lower bound
+on the maximum loss. No matching general upper bound is claimed here.
+
+\lead{Prior work.}
+Lift a column of capacity $c_i$ to a block of $c_i$ bits on the
+weight-$R$ Boolean slice. Swapping unequal bits between blocks
+moves one unit. The symmetry and covering arguments of Filmus and
+Ihringer \cite{slice} thus give the fixed-list criterion in grouped
+form. Filmus \cite{cross} also gives a cross-pair obstruction for
+determining sets. Here a single query purchases a whole block sum.
+
+Mei\ss ner \cite{meissner} studies selection with a limited number
+of batches of exact probes. Her benchmark is a minimum sufficient
+set for the realized input. The present comparison is between two
+worst-case strategies with a common sum constraint. The targeted
+reading in \cite{proofs} leaves priority unsettled.
+
+\lead{Credits.}
+All examples are synthetic. AI assistance was used in mathematical
+development, proof review, drafting, code and typesetting. The text
+and diagrams are credited to What Follows? contributors under \licence.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}
+\bibitem{queries}
+What Follows? project.
+\href{\baseurl/blob/\snap/docs/assets/adaptive-questions.pdf}{How many questions can adaptivity save?}
+Working paper v0.2, \issued, especially \S\S2, 17.
+
+\bibitem{proofs}
+What Follows? contributors.
+\href{\baseurl/tree/\snap/tourism/adaptivity}{Peak-query proofs} and
+\href{\baseurl/blob/\snap/evidence/queries/NEIGHBORS.md}{comparison with prior work}.
+Revision \href{\baseurl/tree/\snap}{\texttt{5a8b027a34ca}}, \issued.
+
+\bibitem{slice}
+Y.~Filmus and F.~Ihringer. Boolean constant degree functions on the slice are juntas.
+\doi{10.1016/j.disc.2019.111614}. \href{https://arxiv.org/abs/1801.06338v2}{Preprint, \S2 and Lemmas 3.2--3.3}.
+
+\bibitem{cross}
+Y.~Filmus. Junta threshold for low degree Boolean functions on the slice.
+\doi{10.37236/11115}. \href{https://arxiv.org/abs/2203.04760v2}{Preprint, Lemma 2.2}.
+
+\bibitem{meissner}
+J.~Mei\ss ner. \emph{Uncertainty exploration}. Doctoral dissertation,
+TU Berlin, 2018, \S\S4.3.1, 4.5.2. \doi{10.14279/depositonce-7327}.
+\end{thebibliography}
+\end{document}

@@ -18,6 +18,8 @@
 
 [下一站，蒂罗尔](https://velvet8418.github.io/what-follows/calendar.html)　从一月拨到七月。一年覆盖的月份变了，最旺两月住宿占比的变化从上升 0.5923 个百分点变成下降 1.3400 个百分点。共 891 组比较有完整三年记录。按起始年对齐，任取两月时，只有 153 组的总体和两个客源组方向在十二种起始月下始终不变。[口径与复算](tourism/calendar/)
 
+[夜间邮局 · 六枚邮票够吗？](https://velvet8418.github.io/what-follows/six.html)　两组各取最旺三月。一本十列的虚构账，逐次问五次总能判准。分成两封信，六枚邮票却怎么也不够。选一封信，程序会给你两张回信一样、结论相反的账。试对换一夜，看看哪一个门槛变了。
+
 [八月，只有一个](https://velvet8418.github.io/what-follows/august.html)　比利时卢森堡省，只看真实的七月记录就能排除两组都升。单看每一组，它又都可能升。两边的需求加起来，八月还少 **236,051** 夜。换成任何账本都必须判断正确，问满十次还能有两张表只差一次对换，答案却相反。[核验这段推理](tourism/portfolio/ADAPTIVE.md)
 
 [1,136 盏灯，1,136 次比较](https://velvet8418.github.io/what-follows/records.html)　1,004 个否定答案中，有 81 个必须合看两组才能给出最短证据。试试选择不同的月份，下载真实回答和相容的假想账本。[核对样本和年份](tourism/portfolio/review/REVIEW.md)
@@ -25,6 +27,8 @@
 [芝加哥的清晨](https://velvet8418.github.io/what-follows/hotel.html)　窗户亮着，酒店就一定在营业吗？读过照片，再读希尔顿财报。每扇窗代表一种可能的费用对账方式。把附注放回去，540 扇窗只剩 27 扇。[原文位置、假设与检验](disclosure/hotel/)
 
 [看原表与反例](https://velvet8418.github.io/what-follows/read.html) · [换九种指标](https://velvet8418.github.io/what-follows/atlas.html) · [四地 49 张实景](https://velvet8418.github.io/what-follows/#fieldshot) · [照片来源和许可](docs/photos/) · [检索文献](https://velvet8418.github.io/what-follows/library.html) · [逐条对照 12 个命题与原文](evidence/claims/)
+
+[七月挑战](https://github.com/VelVet8418/what-follows/discussions/8)　把你选的月份连同链接发到讨论区。能不能用三句话，让一位只看到这些数字的读者信服？
 
 欢迎拿一条更早的文献、一份不同的公开报表、一段独立程序或一个能推翻结论的例子来。提交不要求论文或学术身份。请注明来源、假设和复现步骤。
 
@@ -71,6 +75,7 @@ Try the [two-letter experiment](https://velvet8418.github.io/what-follows/questi
 
 ## Working notes for independent review
 
+* [When two batches cost two extra queries](docs/assets/sharp-queries.pdf) · [TeX, decision trees and projection checks](notes/sharp/) · [Play the ten-column example](https://velvet8418.github.io/what-follows/six.html?lang=en)
 * [How many questions can adaptivity save?](docs/assets/adaptive-questions.pdf) · [LaTeX, examples and independent checks](notes/queries/)
 * [What do aggregate peaks force locally?](docs/assets/aggregate-peaks.pdf) · [LaTeX, examples and discrete checks](notes/peak/)
 * [Universal EFX drafts with agent-specific rank scores](docs/assets/fair-drafts.pdf) · [LaTeX](notes/draft/drafts.tex) · [proof map](fairness/FORMAL.md)

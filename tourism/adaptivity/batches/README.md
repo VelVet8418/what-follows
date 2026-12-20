@@ -14,6 +14,8 @@ A data provider will answer two lists of questions. Any number of months may be 
 
 The one-question result above concerns two peaks per row. With three in each row, the [formal upper bound](triple/FORMAL.md) gives at most two extra questions. [A ten-column example](gap/GAP_TWO.md) needs both. The [broader proof map](../README.md) also covers compact fixed-list examples and constructions for different peak lengths. Earlier working drafts in [extensions](extensions/) preserve what was open at their revision dates.
 
+[Write two letters with six stamps](https://velvet8418.github.io/what-follows/six.html?lang=en) · [Read the research supplement](../../../notes/sharp/) · [Written upper bound at arbitrary ranks](higher/) · [Thirteen columns, ranks 3 and 4](ordered/FORMAL.md)
+
 ## What changed
 
 The [original challenge](../CHALLENGE.md) and the first version of the [adaptive questions paper](../../../notes/queries/) asked whether the largest loss was one or two. The proof draft in this directory narrows that interval to one. These are project arguments, with no claim of priority. The proofs assume the stated mathematical model. The results do not estimate the benefit of changing a real reporting procedure.

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Will six stamps do? · What Follows?">六枚邮票，够吗？ · 推得出吗？ What Follows?</title>
+<meta name="theme-color" content="#081931"><meta name="description" content="六枚邮票，够吗？ · Will six stamps do?. What Follows? 开放管理科学研究计划。">
+<link rel="icon" href="mark.svg"><script src="init.js"></script>
+<link rel="stylesheet" href="common.css"><link rel="stylesheet" href="six.css">
+<script defer src="common.js"></script><script defer src="ten.js"></script><script defer src="six.js"></script>
+</head>
+<body><a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
+<header id="masthead"></header>
+<main id="main">
+<section class="intro wrap">
+ <div class="opening">
+  <p class="number" data-en="THE NIGHT MAIL　 /　 Nº 03">夜间邮局　 /　 Nº 03</p>
+  <h1><span class="zh">六枚邮票，<br>够吗？</span><span class="en">Will six<br>stamps do?</span></h1>
+  <p class="lede" data-en="The keeper of a ten-month ledger will answer just two letters. You can ask about several months in each. Every month costs a stamp.">店主有本十个月的账，只肯回两封信。一封能问好几个月。每问一个月，贴一枚邮票。</p>
+  <a class="goldbtn" href="#counter" data-en="Write a letter ↓">写第一封信 ↓</a>
+  <p class="fine" data-en="A fictional ledger and original illustration">虚构账本 · 原创插画</p>
+ </div>
+ <a href="#counter" class="envelope" aria-label="带六枚邮票的信封，开始选月" data-en-label="An envelope bearing six stamps. Choose the months.">
+  <img src="assets/letters-six.svg" width="900" height="768" alt="" fetchpriority="high">
+ </a>
+</section>
+<section id="counter">
+ <div class="wrap">
+  <div class="headnote">
+   <div><p class="number" data-en="01　/　TWO LETTERS">01　/　两封信</p>
+   <h2 data-en="What will you ask first?">第一封，问哪些月？</h2></div>
+   <p class="lede" data-en="Guests from home stayed 11 nights in total, those from abroad 21. Did the three busiest months for each group account for at least 11 and 15 nights respectively? You must get this right for every possible split.">本国客人共住了 11 夜，境外客人住了 21 夜。两组各取最忙的三个月，加起来能否分别达到 11 夜、15 夜？无论账本怎样分配，都要判断准确。</p>
+  </div>
+  <div class="desk">
+   <div class="letterhead"><h3 id="stage"></h3><div class="budget"><div id="stamps" aria-hidden="true"></div><span id="spent"></span></div></div>
+   <p id="prompt"></p>
+   <div id="columns" role="group" aria-label="选月份" data-en-label="Choose months"></div>
+   <div class="keyline"><span data-en="Top number · monthly total">上方数字 · 当月合计</span><span data-en="Lower pair · home / abroad">下方两数 · 本国 / 境外</span></div>
+   <div class="mailrow">
+    <button id="send" class="redbtn"></button>
+    <button id="suggest" class="naked"></button>
+    <button id="restart" class="naked" data-en="Start over">重新开始</button>
+   </div>
+   <div id="status" role="status" aria-live="polite" aria-atomic="true"></div>
+   <div id="result" hidden>
+    <div class="edge"><h3 data-en="One night in the wrong place.">只隔一次对换。</h3><p id="move"></p></div>
+    <div class="twotables" id="paired"></div>
+    <p id="why"></p>
+    <div class="mailrow">
+     <button id="edit" class="redbtn" data-en="Rewrite the second letter">改写第二封信</button>
+     <a id="share" href="#counter" data-en="Link to this reply ↗">这次回信的链接 ↗</a>
+     <button id="save" class="naked" data-en="Save the two ledgers · JSON ↓">保存这两本账 · JSON ↓</button>
+    </div>
+   </div>
+  </div>
+  <p class="fine rule" data-en="All nonnegative integer splits with these totals are possible. Replies are exact. We pick a possible first reply that makes the shortest sufficient follow-up as long as possible. The shopkeeper never needs to see your second letter to choose that reply.">只要满足合计，所有非负整数分配都允许。店主如实回答。程序会从可能的首封回信里选一份，让你下一封至少要问的月数尽量多。选这份回信时，程序还没见过你的第二封信。</p>
+ </div>
+</section>
+<section class="wrap route" id="route">
+ <div class="headnote">
+  <div><p class="number" data-en="02　/　A CONVERSATION">02　/　当面问</p><h2 data-en="Now ask one at a time.">如果当面问呢？</h2></div>
+  <p class="lede" data-en="The owner lets you ask the next question as soon as you hear an answer. Begin with E. Choose a sealed ledger and follow the questions.">换成当面问，听到回答就能改主意。从 E 月开始。挑一本封好的账，顺着回答往下问。</p>
+ </div>
+ <div class="conversation">
+  <div class="bookline"><label for="book" data-en="Which ledger?">选一本账</label><select id="book"></select><button id="random" data-en="Draw another">随机换一本</button></div>
+  <ol id="route-list"></ol>
+  <p id="reason" role="status"></p>
+  <div class="actionrow"><button id="next" class="goldbtn"></button><button id="back" class="ghostbtn" data-en="Undo">退一步</button></div>
+  <details id="openbook"><summary data-en="Break the seal · read the whole ledger">拆封，查看完整账本</summary><div id="fulltable"></div></details>
+ </div>
+ <div class="headnote bottom">
+   <h3 data-en="The third reply is worth a change of plan.">第三次听到答案，<br>你还能改一次主意。</h3>
+   <p data-en="If E is positive, ask A, B, F and G. If E is zero, ask C and D. A sum of ten sends you to A and B, a sum of nine to F and G. Any other sum rules out a pass. This strategy takes at most five questions.">E 有本国客人，就去查 A、B、F、G。E 没有，就先问 C、D。两数加起来是十，再查 A、B。加起来是九，改查 F、G。其他合计直接判否。这套办法最多只问五个月。</p>
+ </div>
+</section>
+<section id="counting">
+ <div class="wrap">
+  <p class="number" data-en="03　/　THE ENTIRE MAILBAG">03　/　拆开整个邮袋</p>
+  <h2 data-en="What about a different letter?">换一封信，会赢吗？</h2>
+  <p class="lede" data-en="Each square below is a possible first list of at most six months, including the empty list. Choose one to play out its hardest reply.">把第一封信能问的所有组合排出来，最多六个月，连空信也算。每格是一种写法。点一个格子，重放最难的一次回信。</p>
+  <div class="wall">
+   <div id="marks" role="group" aria-label="848 种首封信，用方向键移动" data-en-label="848 first letters. Use arrow keys."></div>
+   <div class="sample">
+    <div><div class="paging"><button id="previous-mark" aria-label="上一封" data-en-label="Previous list">←</button><p id="serial"></p><button id="next-mark" aria-label="下一封" data-en-label="Next list">→</button></div><h3 id="selection"></h3><p id="cost"></p></div>
+    <button id="try" class="goldbtn" data-en="Try this letter ↑">试这封信 ↑</button>
+   </div>
+  </div>
+  <div class="key" id="distribution"></div>
+  <p class="answer" data-en="All 848 need at least seven stamps in the worst case. Seven also suffice. Ask A through G and leave H, I and J hidden. No passing ledger can then share those seven answers with a failing one.">这 848 种写法，最坏都得花至少七枚邮票。七枚也真的够。只看 A 到 G，藏起 H、I、J，就再也找不到一对回答一样、结论相反的账本。</p>
+  <details>
+   <summary data-en="How can seven months settle it?">为什么只看前七个月就够了？</summary>
+   <p data-en="The two thresholds add to 26. The five biggest monthly totals add to 25. So any two qualifying triples must be disjoint. The home threshold is all 11 nights. A pass requires exactly three positive home entries. Exactly two are in A through E. One peak month outside those five can hold at most two nights.">两个门槛加起来是 26，最大的五个月合计只有 25。能达标的两组三个月必定互不重叠。本国组的门槛就是全部 11 夜，所以达标时恰有三个月住过本国客人。其中恰有两个月落在 A 到 E，外面的一个月至多容纳两夜。</p>
+   <p data-en="With fewer than two of the first five, the most home guests could have is 6 + 2 + 2. With three of the first five, foreign guests could use at most 6 + 6 + 2 on the remaining months. The two chosen capacities in A through E must add to nine or ten. Only CD, AE or BE can do that.">如果前五个月只占一个，本国组最多 6 + 2 + 2 夜。如果占三个，境外组在余下各月最多凑出 6 + 6 + 2 夜。所以选中的两个大月份，容量和只能是 9 或 10。只可能是 CD、AE 或 BE。</p>
+   <p data-en="CD can hold 5 and 5, with one night anywhere from F to J. Or it holds 4 and 5 in either order with two nights in F or G. AE or BE must hold 6 and 3, with two nights in F or G. That makes 5 + 4 + 4 = 13 passing ledgers. The first seven answers distinguish these cases even without the location of a final single night.">CD 可以各住 5 夜，剩下一夜落在 F 到 J。也可以一个月 4 夜、另一个 5 夜，剩下两夜一起落在 F 或 G。AE 或 BE 则必须住 6 夜和 3 夜，余下两夜同样一起落在 F 或 G。总共 5 + 4 + 4，只有 13 本达标。看前七个月就能分清这几种情况，最后一夜落在哪个小月份无关紧要。</p>
+  </details>
+  <details>
+   <summary data-en="How does the program test every reply?">程序怎样检验所有回信？</summary>
+   <p data-en="There are 24,452 feasible ledgers. Begin at any passing ledger. Move one home night to a different month and one foreign night back, within capacities. If the result fails, a list must inspect at least one of those two months to distinguish them.">共有 24,452 本可行账。从达标表出发，把一夜本国住宿挪到别月，同时把一夜境外住宿换回来，不超过各月容量。只要这次对换让判断翻转，清单就得查这两月中的至少一个。</p>
+   <p data-en="Any two completions with identical disclosed entries can be joined by these unit exchanges among undisclosed months. If their answers disagree there is a first exchange where the answer flips. For each first reply the solver finds a shortest follow-up covering every such pair. Replies compatible only with failing tables cost nothing more. An independent test compares all passing rows to all failing rows.">两张表若已知格子一样，就能只在未知月份里这样一夜一夜地互换，从一张走到另一张。如果结论不同，路上一定有一步会翻转。对每个首封回答，程序找出能碰到所有翻转对的最短补问清单。只与不达标表相容的回答无须再问。另一套检验直接比较所有达标表与不达标表。</p>
+  </details>
+  <details>
+   <summary data-en="Is five also necessary in conversation?">当面问也一定需要五问吗？</summary>
+   <p data-en="In the worst case, yes. Consider the four passing ledgers with E = 3, one of A and B equal to 6, and one of F and G equal to 2. Answer zero at the first month asked in each pair. Both positive entries are left until the last choice. A correct decision must see all three positive entries, including E. Otherwise a hidden positive can give a night to a hidden zero, creating four positive months.">最坏情况下，是的。考虑四本达标账，E 为 3，AB 里一个为 6，FG 里一个为 2。两对里都让先问到的月份为零。三个正数都得亲眼看到，包括 E。否则只要还有一个正数和一个零藏着，就能挪一夜变成四个月有本国客人，结论翻转。于是 AB 和 FG 都要问全，再加 E，一共五问。</p>
+  </details>
+  <p class="scope" data-en="The general theorem applies to two rows and the three largest entries in each. With known totals, positive integer capacities, exact replies and every nonnegative integer completion allowed, limiting deterministic strategies to two batches costs at most two extra questions. That maximum is attained at every size from ten columns on.">一般定理适用于两行、每行取最大的三项。已知合计，列容量为正整数，允许所有相容的非负整数表，回答准确。在确定性策略中，两批相对逐次提问至多多花两问。从十列起，每个规模都有例子达到上界。</p>
+  <div class="actionrow">
+   <a class="goldbtn" href="https://github.com/VelVet8418/what-follows/discussions/7" data-en="Discuss smaller examples ↗">一起找更小的例子 ↗</a>
+   <a href="assets/sharp-queries.pdf" data-en="Read the supplement · 14 pages">读英文补篇 · 14 页</a>
+   <a href="questions.html#batches" data-en="The other four ledgers →">回到四本小账 →</a>
+   <a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/adaptivity/batches/triple/lower/FORMAL.md" data-en="Lean proof ↗">Lean 证明 ↗</a>
+   <a href="https://github.com/VelVet8418/what-follows/blob/main/tests/ten.js" data-en="Independent test ↗">独立检验 ↗</a>
+  </div>
+ </div>
+</section>
+<noscript><p class="wrap"><a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/adaptivity/batches/gap/GAP_TWO.md">纸笔推导 · Read the proof</a></p></noscript>
+</main><footer id="credits"></footer></body></html>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="768" viewBox="0 0 900 768" fill="none">
+ <defs>
+  <linearGradient id="ground" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffefc9"/><stop offset="1" stop-color="#e9d3aa"/></linearGradient>
+  <linearGradient id="front" x1=".3" y1="0" x2=".9" y2="1"><stop stop-color="#fff5d9"/><stop offset="1" stop-color="#eeddbb"/></linearGradient>
+  <pattern id="trim" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+   <path fill="#f9edd2" d="M0 0h80v80H0Z"/><path d="M0 0h26v80H0Z" fill="#b84132"/><path d="M40 0h26v80H40Z" fill="#1c4862"/>
+  </pattern>
+  <pattern id="lines" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 1h7" stroke="#1c4862" opacity=".4"/></pattern>
+  <pattern id="perf" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="4.4" fill="#fff3d7"/></pattern>
+  <pattern id="engrave" width="3.8" height="3.8" patternUnits="userSpaceOnUse"><path d="M0 0h4" stroke="#ffe6b4" stroke-width=".65"/></pattern>
+  <filter id="fiber" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3" seed="72" stitchTiles="stitch"/></filter>
+  <g id="stamp">
+   <path d="M0 0h148v176H0Z" fill="#0d2433" opacity=".24" transform="translate(1 3)"/>
+   <path d="M-4-4h156v184H-4Z" fill="url(#perf)"/><path fill="#fff3d7" d="M0 0h148v176H0Z"/>
+   <path fill="currentColor" d="M6 6h136v164H6Z"/>
+   <path d="M11 11h126v154H11ZM17 17h114v119H17Z" stroke="#ffedc7" stroke-width="1.6"/>
+   <path d="M17 17h114v119H17Z" fill="url(#engrave)"/>
+   <circle cx="92" cy="47" r="23" fill="#ffe8b2"/>
+   <path d="M18 101 60 61 77 75 96 58 130 90v42H18Z" fill="currentColor" stroke="#ffe8b2" stroke-width="1.5"/>
+   <path d="m25 98 35-37 14 13 22-16-10 17 7-3-22 21 3-11-20-10Z" fill="#ffe8b2" opacity=".73"/>
+   <g fill="#ffe9bb"><path d="M27 118V95h23v23Zm26 0V89h19v29Zm21 0V72h13v46Zm15 0V94h16v24Zm19 0V99h12v19Z"/>
+   <path d="m25 94 12-11 13 11Zm27-6 10-12 11 12Zm20-17 8-26 9 26Zm16 22 7-9 11 9Zm18 5 9-7 7 7Z"/>
+   <path d="M18 121q30-7 58 2t54-2v14H18Z" opacity=".76"/></g>
+   <path d="M19 125q39-2 69 5t40-2M32 100v5m7-5v5m5-5v5m13-9v6m9-6v6m14-17v9m0 10v14m16-18v6m18-3v5" stroke="currentColor" stroke-width="3"/>
+   <circle cx="80.5" cy="78" r="3.6" fill="currentColor"/>
+   <text x="25" y="159" font-family="Georgia,serif" font-size="19" fill="#ffe8b2">1</text>
+   <text x="49" y="158" font-family="Georgia,serif" font-size="14" letter-spacing="2" fill="#ffe8b2">POSTE</text>
+   <path d="M24 41h18m-9-9v18m-5-14 10 10m0-10L28 46M113 73l10 5m-2-5-7 5" stroke="#fff0ce"/>
+  </g>
+ </defs>
+ <g transform="rotate(11 450 400)">
+  <rect x="145" y="86" width="590" height="508" fill="url(#ground)"/>
+  <rect x="162" y="104" width="556" height="472" stroke="#a9906f" stroke-width="2"/>
+  <path fill="url(#lines)" d="M199 189h494v305H199Z"/>
+  <g stroke="#20435b" stroke-width="2"><path d="M199 165h490M223 133h37m-18-18v37"/><circle cx="242" cy="133" r="13"/></g>
+  <text x="687" y="146" text-anchor="end" font-family="Georgia,serif" fill="#213f52" font-size="26" letter-spacing="3">A　B　C　D　E　F　G　H　I　J</text>
+ </g>
+ <g transform="rotate(-9 430 420)">
+  <path d="M82 188h733v463H82Z" fill="url(#trim)"/>
+  <path d="M96 202h705v435H96Z" fill="url(#front)" stroke="#c5a582"/>
+  <path d="M96 202 450 452 801 202" stroke="#cab594" stroke-width="2"/>
+  <path d="m96 637 292-235m413 235L510 402" stroke="#dcc8a6" stroke-width="2"/>
+  <path d="M98 202 449 470 800 202" stroke="#ddcbb0" stroke-width="2" opacity=".8"/>
+  <g transform="translate(225 235) rotate(2 225 180)">
+   <use href="#stamp" color="#225471"/>
+   <use href="#stamp" x="154" color="#b35132"/>
+   <use href="#stamp" x="308" color="#1e5e5d"/>
+   <use href="#stamp" y="183" color="#1e5e5d"/>
+   <use href="#stamp" x="154" y="183" color="#225471"/>
+   <use href="#stamp" x="308" y="183" color="#b35132"/>
+  </g>
+  <path d="M719 283v287" stroke="#b39c76"/>
+  <text transform="translate(752 555) rotate(-90)" fill="#173c51" font-family="Georgia,serif" font-size="17" letter-spacing="4">WHAT FOLLOWS?</text>
+  <path d="M126 229h70v80h-70Z" stroke="#173c51" stroke-width="2"/>
+  <text x="131" y="294" font-family="Georgia,serif" fill="#173c51" font-weight="bold" font-size="68">R</text>
+  <path d="M126 324h70v12h-70Z" fill="#b13d2c"/>
+  <path d="M135 528v76m7-76v76m5-76v76m17-76v76m9-76v76m11-76v76" stroke="#635944" stroke-width="2"/>
+  <path d="M154 528v76m24-76v76" stroke="#635944" stroke-width="5"/>
+  <path filter="url(#fiber)" opacity=".21" d="M82 188h733v463H82Z"/>
+ </g>
+ <g transform="rotate(13 650 380)" stroke="#102c39" opacity=".8">
+  <circle cx="645" cy="342" r="111" stroke-width="6"/><circle cx="645" cy="342" r="100" stroke-width="2"/>
+  <path d="M541 315h209m-209 56h209" stroke-width="4"/>
+  <g fill="#102c39" stroke="none" font-family="Georgia,serif" text-anchor="middle">
+    <text x="645" y="294" font-size="29" letter-spacing="5">DÉPART</text>
+    <text x="645" y="355" font-size="34" font-weight="bold">06 / 02</text>
+    <text x="645" y="410" font-size="23" letter-spacing="3">ENVOI</text>
+  </g>
+  <path id="wave" d="M282 303q41-21 82 0t82 0t77 0" stroke-width="4"/>
+  <use href="#wave" y="17"/><use href="#wave" y="34"/><use href="#wave" y="51"/><use href="#wave" y="68"/>
+ </g>
+</svg>

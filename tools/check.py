@@ -28,7 +28,8 @@ ADAPT = ROOT/'tourism/adaptivity'
 for listing in ['general/MODULES.txt', 'batches/formal/MODULES.txt', 'batches/formal/MODULES_SHARP.txt',
                 'batches/compact/MODULES.txt', 'batches/compact/small/MODULES.txt',
                 'batches/triple/MODULES.txt', 'batches/triple/lower/MODULES.txt',
-                'batches/dimension/formal/MODULES.txt']:
+                'batches/dimension/formal/MODULES.txt', 'batches/dimension/prefix/MODULES.txt',
+                'batches/ordered/MODULES.txt']:
     for module in (ADAPT/listing).read_text(encoding='utf8').splitlines():
         rel = 'tourism/adaptivity/'+module
         if rel not in FORMAL['proofs']:
@@ -165,6 +166,11 @@ def questions(full):
         python(ext,'check_depth_two.py',show=True)
         python(batches+'/gap','check_equal.py',show=True)
         python(batches+'/gap','check_unequal.py',show=True)
+        python('notes/sharp','check_sharp.py',show=True)
+        python(batches+'/exact','check_exact.py',show=True)
+        python(batches+'/exact','review_exact.py',show=True)
+        python(batches+'/higher_review','check_long.py',show=True)
+        python(batches+'/short_review','check_short.py',show=True)
         python(batches+'/dimension','check_dimension.py',show=True)
         for args in ((7,5,6), (8,4,6), (8,4,7), ('examples',)):
             python(ext,'check_rank_three.py',*map(str,args),show=True)
