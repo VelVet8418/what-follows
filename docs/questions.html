@@ -7,6 +7,7 @@
 <link rel="icon" href="mark.svg"><script src="init.js"></script>
 <link rel="stylesheet" href="common.css"><link rel="stylesheet" href="questions.css">
 <script defer src="common.js"></script><script defer src="questions.js"></script>
+<link rel="stylesheet" href="letters.css"><script defer src="letters.js"></script>
 </head>
 <body><a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
 <header id="masthead"></header>
@@ -57,12 +58,79 @@
   <div class="actionrow"><a class="ghostbtn" href="assets/adaptive-questions.pdf" data-en="Working paper · PDF">完整研究稿 PDF</a><a href="https://github.com/VelVet8418/what-follows/tree/main/tourism/adaptivity/general" data-en="General proof ↗">一般情形 ↗</a><a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/adaptivity/SHARPNESS.md" data-en="Read the Lean proof map">核对 Lean 证明</a><a href="https://github.com/VelVet8418/what-follows/tree/main/tourism/adaptivity" data-en="General argument and code ↗">通用证明和计算程序 ↗</a></div>
  </div></div>
 </section>
-<section class="wrap next" id="batches">
- <h2 data-en="The innkeeper answers twice.">店主只肯回两封信。</h2>
- <p class="lede" data-en="Each letter can ask about several months. You still pay for every month. In the seven-month example send A first. The reply tells you whether to ask about B and C or D and E, or to stop. Two letters keep the three-question guarantee.">一封信里能问好几个月，每个月单独计费。先问 A，再根据回信问 B、C，或 D、E，或直接收手。上面这个例子，寄两封信仍然能保证三问之内判准。</p>
- <p data-en="Now try five monthly totals of 4, 3, 3, 2 and 1. The home row totals 5. Do the two best months reach 5 in the home row and 6 abroad? Asking one month at a time takes at most three. With only two letters, even the best plan can cost four.">换成五个月，合计分别是 4、3、3、2、1。本国组总计 5 夜。两组各自最旺的两个月，本国组能凑到 5 夜，境外组能凑到 6 夜吗？随答随问最坏三次。只寄两封信，最优策略最坏也需要四次。</p>
- <p data-en="Can the limit ever cost two more months? Our proof draft says the penalty is at most one in this two-row, two-peak model. We invite a check of the reply timing.">会不会多花两次？项目的证明稿给出的答案是，这个两组、各取最旺两月的模型里，最多多花一次。最值得复核的一步，是每次回信能否只用当时已经知道的信息。</p>
- <div class="actionrow"><a class="ghostbtn" href="https://github.com/VelVet8418/what-follows/tree/main/tourism/adaptivity/batches" data-en="Check the proposed bound">复核一问上界</a><a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/adaptivity/CHALLENGE.md" data-en="Read the question and proof ↗">读完整问题与推导 ↗</a><a href="https://github.com/VelVet8418/what-follows/discussions/7" data-en="Join the discussion ↗">参与讨论 ↗</a><a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/adaptivity/FRONTIER_METHODS.md" data-en="Run the solver ↗">复算每一种问法 ↗</a></div>
+<section class="wrap next" id="batches" aria-labelledby="post-title">
+ <h2 id="post-title" data-en="The innkeeper answers twice.">店主只肯回两封信。</h2>
+ <p class="lede" data-en="“The mail train comes twice before we close. Ask about as many months as you like in each letter. I charge one stamp per month.” Can you settle the question with just three stamps, whatever comes back?">“歇业前，邮车只来两趟。一封信里能问好几个月，每问一个月，贴一枚邮票。”只用三枚邮票，无论店主怎么回信，你都能判准吗？</p>
+ <div id="post-office" hidden>
+  <div class="post-line">
+   <label><span data-en="Fictional ledger">虚构账本</span>
+    <select id="post-case">
+     <option value="five" data-en="5 months · best 2">五个月 · 取最旺两月</option>
+     <option value="seven" data-en="7 months · best 2">七个月 · 取最旺两月</option>
+     <option value="three" data-en="5 months · best 3">五个月 · 取最旺三月</option>
+    </select>
+   </label>
+   <button type="button" id="post-reset" data-en="Start over">重新写信</button>
+  </div>
+  <div id="post-paper">
+   <div class="post-address">
+    <svg viewBox="0 0 265 113" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+     <g transform="rotate(-6 68 56)">
+      <path d="M8 9H131V102H8Z" fill="#fbfaf0" stroke="#dceae7" stroke-width="5" stroke-dasharray="0.15 6"/>
+      <path fill="#175660" d="M14 15H125V96H14Z"/>
+      <path fill="#86c7be" d="M17 18H122V93H17Z"/>
+      <circle cx="89" cy="36" r="13" fill="#f6bf67"/>
+      <path d="M18 29H52m-20 4h10m60 4h19M68 41h31" stroke="#fcf4d9" stroke-width="1.5"/>
+      <path d="M17 52L42 37L53 46L66 32L91 55L113 43L122 49V79H17Z" fill="#457f83"/>
+      <path d="M23 49L42 37L48 42L43 41L37 46L39 42ZM48 52L66 32L84 49L69 40L70 45L65 40L56 50L58 44Z" fill="#faf8e6"/>
+      <path d="M17 55Q37 53 58 68L122 52V93H17Z" fill="#175660"/>
+      <path d="M18 78L121 70V93H18Z" fill="#8ac6bf"/>
+      <path d="M34 78l28 1m-41 4h54m10-6h33m-74 9l55-2m-78 5h41m31 1h17" stroke="#f9f1d2" stroke-width="1.6"/>
+      <path d="M42 74V58L55 46L68 57H94V71Z" fill="#fbf4dc" stroke="#175660" stroke-width="2"/>
+      <path d="M35 60L54 42L84 42L101 58H69L54 47L40 60ZM77 44V37H82V44M68 56V72" fill="#ad4636" stroke="#175660" stroke-width="2"/>
+      <path d="M51 73V64H58V73M49 61V57H52V61M58 61V57H61V61M73 68V62H77V68M81 68V62H85V68M89 68V62H92V68M54 55V52H57V55" fill="#175660"/>
+      <path d="M19 75L28 48L35 74M93 73L102 42L111 74M103 72L115 34L122 72" fill="#10434b"/>
+     </g>
+     <g stroke="#9f362b" opacity=".9" transform="translate(19,0) rotate(8 143 60)">
+      <circle cx="145" cy="60" r="37" stroke-width="2.7"/><circle cx="145" cy="60" r="32"/>
+      <path d="M115 48H175M115 72H175M133 39H157M133 81H157M182 46q13 6 27 0t29 0M183 54q13 6 27 0t29 0M183 62q13 6 27 0t29 0M182 70q13 6 27 0t29 0" stroke-width="2"/>
+      <text id="post-mark" x="145" y="68" font-size="23" font-weight="600" text-anchor="middle" fill="#9f362b" stroke="none">1 / 2</text>
+     </g>
+    </svg>
+    <p id="post-totals"></p>
+    <p id="post-goal"></p>
+   </div>
+   <div class="post-write">
+    <h3 id="post-step" tabindex="-1"></h3>
+    <p id="post-instruction"></p>
+    <div id="post-choices"></div>
+    <div id="post-grid" role="group" aria-labelledby="post-step" aria-describedby="post-instruction"></div>
+    <div class="post-line">
+     <span id="post-fee" role="status" aria-atomic="true"></span>
+     <button type="button" id="post-fill" hidden data-en="Use a shortest list">填入最短补问</button>
+     <button type="button" id="post-skip" data-en="Skip first letter">跳过第一封</button>
+     <button type="button" id="post-send"></button>
+    </div>
+   </div>
+  </div>
+  <div id="post-result" tabindex="-1" aria-live="polite" aria-atomic="true"></div>
+  <div id="post-proof"></div>
+  <details id="post-check">
+   <summary data-en="What does this first letter cost in the worst case?">这封首信最坏要花多少枚邮票？</summary>
+   <p id="post-worst"></p>
+   <p id="post-best"></p>
+   <p data-en="Your browser tries every first list, including the empty one. For each possible reply it finds a shortest final list that separates every yes table from every no table still in play. The hardest reply needs the longest such list. Ties favor more surviving tables, then smaller home counts in month order.">浏览器试遍所有首封清单，包括空清单。对每种可能的回信，找一份最短的补问清单，让剩下的任意一张达标表和任意一张不达标表都能区分开。需要补问最多的回信最难。并列时先保留更多的表，再按月份顺序优先选本国组夜数较小的回答。</p>
+  </details>
+ </div>
+ <p data-en="In the seven-month ledger, ask A first. If the home count is zero, ask B and C. If it is four, ask D and E. Otherwise stop. Three stamps suffice. In the five-month ledger with two peak months, even the best pair of letters can cost four stamps. Asking one month at a time takes at most three.">七个月的账本，先问 A。本国组为 0 就补问 B、C，为 4 就补问 D、E，其他回答都能直接收手。三枚邮票够了。换成五个月、各取最旺两月，最好的两封信也可能花掉四枚邮票。要是能随答随问，三枚就够。</p>
+ <p data-en="For two groups, each using its own two busiest months, allow every nonnegative integer table with the given totals and reveal a whole month per question. Two letters cost at most one extra question in the worst case. Up to four months there is no loss. At every size from five on, some instance costs one extra question. Lean checks the bound and its sharpness. The browser checks these examples by enumeration. The paper gives a separate efficient algorithm.">两组各取最旺两月，允许所有符合合计的非负整数表，每问一次看一整列。在这个模型里，限制为两封信，最坏代价至多增加一问。四个月以内没有损失，从五个月起，每个规模都有恰好多花一问的例子。Lean 已核验这个上界和它的锐性。这里用枚举复算小例子，高效算法另见论文。</p>
+ <p data-en="What if each group picks three months? The third ledger costs one extra stamp. Can the penalty reach two or three? Bring a ledger, a tighter bound or an earlier reference.">如果两组各取最旺三月呢？第三本账也要多花一枚邮票。有没有例子会多花两枚，甚至三枚？欢迎带来一张表、更紧的上界或一篇前人的文献。</p>
+ <div class="actionrow">
+  <a class="ghostbtn" href="https://github.com/VelVet8418/what-follows/tree/main/tourism/adaptivity/batches/formal" data-en="Check the Lean proofs">核对 Lean 证明</a>
+  <a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/adaptivity/batches/formal/SHARP.md" data-en="Why the bound is sharp ↗">为什么恰好差一问 ↗</a>
+  <a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/adaptivity/FRONTIER_METHODS.md" data-en="Run the solver ↗">复算每一种问法 ↗</a>
+  <a href="https://github.com/VelVet8418/what-follows/discussions/7" data-en="Join the discussion ↗">参与讨论 ↗</a>
+ </div>
 </section>
 <section class="wrap next"><h2 data-en="What if there are three groups?">如果有三组呢？</h2>
  <p class="lede" data-en="Keep the price of one question at one column. How much can you save by waiting for the answers? Bring the smallest example you can check.">仍然一次翻开一整列。先看答案再提问，最多能省几问？带来你能核验的最小例子。</p>

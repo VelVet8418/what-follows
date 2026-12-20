@@ -5,7 +5,7 @@ const tasks=[
  title:t('换成跨年旺季，谁会消失？','What if peak season crosses New Year?'),
  brief:t('年内相邻两月的三例反转，和“任取两月”的五例没有重合。冬季目的地的一段旺季，可能被 12 月 31 日截断了。','None of the three reversals with consecutive months occur in the original five. A winter season can be split at 31 December.'),
  goal:t('找一个冬季目的地，按同一组完整数据重算自然年和 7 月至次年 6 月。列出月份、分母与结论，即使没有变化。','For one winter destination compare calendar years with July–June years on complete data. Report the months, denominators and any change, including none.'),
- links:['atlas.html?rule=adjacent2&pair=DEC0-2024',GH+'/tree/main/tourism/sensitivity']
+ links:['calendar.html','https://velvet8418.github.io/what-follows/calendar.html',GH+'/tree/main/tourism/calendar',GH+'/tree/main/tourism/sensitivity']
  },
  {
  id:'Q01',link:GH+'/issues/2',label:t('数学与形式化','Mathematics'),tag:'proof',
@@ -31,9 +31,9 @@ const tasks=[
  {
  id:'L01',link:GH+'/issues/5',label:t('文献复核','Literature'),tag:'evidence',
  title:t('一个词，牵错了哪篇论文？','Which title slipped through?'),
- brief:t('英文单词 confirms 里藏着 firm，恰好骗过了企业分部关键词规则。固定样本里还有哪些这样的问题？','The word “confirms” contains “firm”. That was enough to trigger part of a reporting rule. Which other matches deserve a second look?'),
+ brief:t('题名里出现了一个熟悉的词。它说的真是我们研究的事吗？你会先读到一叠没有标记的题名卡。','A familiar word can mean something different in another field. You will start with a stack of unmarked title cards.'),
  goal:t('从固定样本挑一个方向。先独立判断 25 条题名，再对照初判。用具体编号指出分歧和可能的漏收。','Choose a track and judge its 25 sampled titles before reading our labels. Cite specific IDs, disagreements and likely omissions.'),
- links:['library.html?search=W1975110985#index',GH+'/tree/main/evidence/audit']
+ links:['review.html','https://velvet8418.github.io/what-follows/review.html',GH+'/tree/main/evidence/audit']
  }
 ];
 const addr=new URL(location.href);
@@ -48,6 +48,7 @@ function pick(job,update=false){
   $('#brief').textContent=job.brief;
   $('#target').textContent=job.goal;
   $('#work').href=taskUrl(job);
+  $('#materials').textContent=job.id==='L01'?t('开始盲核 25 条','Review 25 titles'):t('打开材料','Open the materials');
   const demo=new URL(job.links[0],location.href);if(en)demo.searchParams.set('lang','en');$('#materials').href=demo.href;
   $$('[data-ticket]').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
   addr.searchParams.set('task',job.id);addr.hash='choose';

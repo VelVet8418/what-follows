@@ -14,6 +14,7 @@ from tourism.one_cell import audit
 from tourism.series import scan, read, series
 from tourism.sensitivity.check import MEASURES, changes
 from rank_drafts import classify
+from evidence.audit.compare import edition
 
 OUT = ROOT/'docs'/'assets'
 
@@ -97,11 +98,15 @@ def main(check):
         if not (ROOT/'docs/photos'/row['file']).is_file() or not row['url'].startswith('https://'):
             raise ValueError(row['file'])
     emit(OUT/'photos.js', 'PHOTOS', catalog, check)
+    tirol = json.loads((ROOT/'docs/photos/tirol/catalog.json').read_bytes())
+    emit(OUT/'tirol.js', 'TIROL', tirol, check)
     archive = {k:json.loads((ROOT/'evidence'/(k+'.json')).read_bytes()) for k in ('review','summary','works')}
     watch = {'W7242395652':'The source record was removed. Do not use the indexed OA flag as evidence of access.'}
     archive['warnings'] = watch
-    with (ROOT/'evidence/audit/decisions.csv').open(encoding='utf8',newline='') as f:
-        archive['sample'] = {r['id']:r['label'] for r in csv.DictReader(f)}
+    cards, key = edition()
+    emit(OUT/'titles.js', 'TITLES', cards, check)
+    emit(OUT/'readings.js', 'READINGS', key, check)
+    archive['sample'] = {i: row['label'] for i, row in key['labels'].items()}
     for item in ('claims','references'):
         archive[item] = json.loads((ROOT/'evidence/claims'/(item+'.json')).read_bytes())
     emit(OUT/'papers.js', 'LIBRARY', archive, check)

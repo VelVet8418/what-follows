@@ -10,7 +10,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 SITE = Path(__file__).resolve().parents[1]/'docs'
-PAGES = ('index','questions','atlas','windows','field','library','fairness','disclosure','community','read','read-en')
+PAGES = ('index','questions','atlas','windows','calendar','field','library','review','fairness','disclosure','community','read','read-en')
 
 
 def need(value, reason):
@@ -152,6 +152,44 @@ def interactions(page, name, tmp):
         need(text('#proved')!='0' and loc('#pair').input_value()=='local','Synthetic data')
         click('#shortest')
         need(json.loads(download('#save','local.json'))['certified'],'Local evidence')
+    elif name=='calendar':
+        need(loc('#cohort option').count()==891 and '+0.5923' in text('#difference'),'Three-year coverage')
+        click('#season')
+        page.wait_for_function('document.querySelector("#summer").getAttribute("aria-hidden")==="false"')
+        click('#crossing a[href="#dial"]')
+        need('−1.3400' in text('#difference') and '38,735,651' in text('#pair'),'July comparison')
+        need('345' in text('#scope') and '153' in text('#stable'),'Cohort result')
+        result=json.loads(download('#save','calendar.json'))
+        need(len(result['monthly'])==36 and len(result['comparisons'])==12 and
+             result['comparisons'][6]['series'][0]['second']['peak_months']==['2024-08','2025-02'],
+             'Winter dates')
+        loc('#bezel').press('ArrowRight')
+        need(loc('#bezel').get_attribute('aria-valuenow')=='8','Rotate right')
+        loc('#bezel').press('Home')
+        need('+0.5923' in text('#difference'),'January')
+        click('#saarland')
+        need('−0.0433' in text('#difference') and '219' in text('#stable'),'Saarland, same end years')
+        click('[data-row="1"]')
+        need('+0.3843' in text('#difference'),'Domestic change')
+        click('[data-peak="adjacent2"]')
+        need('−0.6486' in text('#difference') and '175' in text('#stable'),'Consecutive pair')
+        click('[data-set-month="6"]')
+        need('−0.3257' in text('#difference') and 'month=7' in loc('#permalink').get_attribute('href'),
+             'Shifted adjacent')
+        loc('#cohort').select_option('FRF1-2023')
+        click('[data-align=start]')
+        click('[data-peak=top2]')
+        click('#bars button')
+        click('#survey details summary')
+        need(loc('#try button').count()==2,'Aligned reversals')
+        click('#try button')
+        need(loc('#observed tr').count()==37,'Source table')
+        for i in range(4):
+            click(f'[data-spread="{i}"]')
+            need(loc('#photos figure').count()==2 and loc('#photos .credit a').count()==4,'Photo spread')
+            need(page.evaluate('''async()=>{const images=[...document.querySelectorAll('#photos img')];
+                for(const im of images){im.loading='eager';await im.decode()}
+                return images.every(im=>im.naturalWidth===1920)}'''),'Full images')
     elif name=='questions':
         need('334' in text('#state'),'Enumeration')
         click('#hint')
@@ -186,6 +224,25 @@ def interactions(page, name, tmp):
         for i in range(4):
             click('#witness')
         need(page.evaluate("fixedOrders[0].length===5 && opt.d===3 && tableaux.length===334"), 'Exhaustive query costs')
+        click('#post-grid [value=B]')
+        click('#post-send')
+        need(loc('#post-first option').count()==4 and '4' in text('#post-result'),'Five months, first reply')
+        click('#post-grid [value=A]')
+        click('#post-send')
+        need(loc('#post-proof table').count()==2,'Missing two-letter witnesses')
+        click('#post-send')
+        click('#post-fill')
+        click('#post-send')
+        need(loc('#post-proof table').count()==0 and '4' in text('#post-fee'),'Shortest follow-up failed')
+        loc('#post-case').select_option('seven')
+        click('#post-grid [value=A]')
+        click('#post-send')
+        need('3' in text('#post-result') and loc('#post-first option').count()==5,'Seven months, first A')
+        loc('#post-first').select_option(label='A=1')
+        need(loc('#post-send').is_hidden(),'No second letter needed after A=1')
+        loc('#post-case').select_option('three')
+        click('#post-check summary')
+        need('48' in text('#post-best') and '26' in text('#post-best'),'Three-month peaks')
     elif name=='field':
         for mode,n in [('rail',5),('land',12),('city',12),('all',29)]:
             click(f'[data-cat={mode}]')
@@ -232,6 +289,63 @@ def interactions(page, name, tmp):
         need(len(data['records'])==1 and data['records'][0]['id']=='W7242395652','Literature download')
         loc('#search').fill('zzzzzzzzzzzzzzzzzzzzz')
         need(loc('#save').is_disabled(),'Empty result')
+    elif name=='review':
+        def blind():
+            return page.evaluate('''() => !window.READINGS && !window.LIBRARY &&
+                !document.querySelector('script[src*="readings"]') &&
+                !JSON.stringify(window.TITLES).includes('"label":')''')
+        def restore(obj):
+            loc('#file').set_input_files(dict(name='progress.json',mimeType='application/json',
+                                               buffer=json.dumps(obj).encode('utf8')))
+        need(blind() and loc('#indexing button').count()==25,'Unmarked cards')
+        click('[data-topic=method]')
+        click('[data-topic=fairness]')
+        click('[data-topic=disclosure]')
+        click('#marks label:first-of-type')
+        loc('#why').fill('First short note.')
+        click('#next')
+        click('#marks label:nth-of-type(2)')
+        loc('#why').fill('A possible second meaning.')
+        answers=json.loads(download('#save','review.json'))
+        need(answers['track']=='disclosure' and answers['rows'][1]['label']=='unclear' and
+             not answers['revealed'] and not loc('#reveal').is_visible(), 'Saved one track')
+        click('[data-topic=tourism]')
+        need(not loc('#why').input_value(), 'Track separation')
+        restore({**answers,'snapshot':'obsolete'})
+        page.wait_for_function('document.querySelector("#message").textContent.length>0')
+        need(not loc('#confirm').is_visible(), 'Reject obsolete worksheet')
+        restore(answers)
+        click('#cancel')
+        need('tourism' in page.url,'Cancel restore')
+        restore(answers)
+        click('#yes')
+        need(loc('#why').input_value()=='A possible second meaning.', 'Restore note')
+        click('#empty')
+        need('03 / 25' in text('#leaf'),'Skip answered cards')
+        for i,row in enumerate(answers['rows']):
+            row.update(label='direct',note=f'Example note {i}')
+        answers['rows'][-1]['note']=''
+        restore(answers)
+        click('#yes')
+        click('#empty')
+        need(blind() and '25 / 25' in text('#leaf') and not loc('#reveal').is_visible(), 'Wait for reasons')
+        loc('#why').fill('Example note 24')
+        need(blind(),'Labels loaded before deliberate reveal')
+        click('#reveal')
+        loc('#result').wait_for()
+        need(loc('#different button').count()==5, f'Disagreement count {text("#summary")}')
+        need(loc('#marks input').first.is_disabled() and not loc('#why').is_editable(), 'Lock readings')
+        click('#different button')
+        need(bool(text('#after b')),'Read initial reason')
+        data=json.loads(download('#save-diff','comparison.json'))
+        need(len(data['comparison'])==25 and data['comparison'][12]['project']=='mismatch','Full comparison')
+        review=json.loads(download('#save','frozen.json'))
+        need(review['revealed'] and review['rows'][-1]['note']=='Example note 24','Locked review')
+        page.reload()
+        loc('#result').wait_for()
+        click('#reset')
+        click('#yes')
+        need(not loc('#result').is_visible() and not loc('#why').input_value(),'Clear topic')
     elif name=='fairness':
         need(loc('#outcome.fails').count()==1 and loc('#words-list button').count()==24,'Borda')
         click('.presets [data-word=ABCCBA]')

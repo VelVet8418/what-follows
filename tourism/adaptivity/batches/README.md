@@ -2,7 +2,11 @@
 
 A data provider will answer two lists of questions. Any number of months may be requested in each list. The second list may depend on the first reply. The provider charges by month. How much can the two-list limit cost?
 
-**The proposed answer is one column in the worst case.** For two rows, two peak months in each, known margins, all compatible nonnegative integer tables, positive column and row totals, at least three columns and exact whole-column replies, the [proof manuscript](BATCH_PROOF.md) gives $D\le B_2\le D+1$. Here $D$ is the optimum deterministic sequential cost and $B_2$ the optimum deterministic two-list cost. Both are worst-case numbers of columns. An [infinite family](../CHALLENGE.md#an-infinite-family-where-the-second-batch-is-insufficient) attains the upper bound.
+**The largest possible loss is one column from five columns onward, and zero for smaller tables.** For two rows, two peak months in each, known margins, all compatible nonnegative integer tables, positive column and row totals, at least three columns and exact whole-column replies, the [proof manuscript](BATCH_PROOF.md) gives $D\le B_2\le D+1$. Here $D$ is the optimum deterministic sequential cost and $B_2$ the optimum deterministic two-list cost. Both are worst-case numbers of columns. An [infinite family](../CHALLENGE.md#an-infinite-family-where-the-second-batch-is-insufficient) attains the upper bound.
+
+[Try the two letters](https://velvet8418.github.io/what-follows/questions.html?lang=en#batches) · [Lean proof of the upper bound](formal/FORMAL.md) · [Sharpness at every dimension](formal/SHARP.md) · [Choose the two lists without computing D when P ≥ 5](BATCH_PLAN.md) · [Extend the algorithm to every prefix](ONE_REPLY.md) · [Working paper](../../../notes/queries/).
+
+在这个模型里，四列以内分两批不增加成本。从五列起，每种规模都能找到一个例子，让两批策略刚好多问一列。Lean 已核验通用上界与达到上界的例族。构造策略的运行时间见单独的纸笔推导和程序测试。
 
 这份证明稿研究的是两组住宿、每组取最旺两个月。给定行列合计，容许所有相容非负整数表。每问一整列收费一次，回信必须完全准确。相对于每次收到答案再选下一问，只准分两批提交，最优方案的最坏成本最多多一问。有无穷多个例子刚好多一问。
 

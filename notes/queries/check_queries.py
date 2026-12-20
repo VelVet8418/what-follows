@@ -118,6 +118,128 @@ def saarland():
     print("Saarland worst-case transcripts", cases)
 
 
+def seven_followup(rows):
+    """Check both possible omissions, including how to detect the branch."""
+    # Section 16. Search normal configurations directly, using only public data.
+    c, r, p = (4,3,3,2,2,1,1), 6, 5
+    earlier = set(range(p - 1))
+    candidates = set()
+    for total in (r, sum(c)-r):
+        for a in earlier:
+            low = max(1, 5 - c[a])
+            t = min(c[p - 1] - 1, 5 // 2)
+            if t < low:
+                continue
+            for b1, b2 in combinations(sorted(earlier - {a}), 2):
+                j, k = total - 6, c[b1] + c[b2] - 6
+                h = sum(min(t, value) for value in c[p:])
+                if k >= 0 and 0 <= j <= (p-4)*t + h - 1 + min(k, 2*t):
+                    candidates.add((total, a, b1, b2, t, j, k, h))
+    check(candidates == {(6, 0, 1, 2, 1, 0, 0, 2)}, candidates)
+    for b in (1, 2):
+        other = 3 - b
+        first = (0, other, 3)
+        changes = set()
+        graph = defaultdict(set)
+        groups = defaultdict(list)
+        remaining = tuple(i for i in range(7) if i not in first)
+        for x, label in rows.items():
+            key = tuple(x[i] for i in first)
+            groups[key].append(x)
+            for i, j in combinations(remaining, 2):
+                z = list(x)
+                z[i] += 1
+                z[j] -= 1
+                if tuple(z) in rows and rows[tuple(z)] != label:
+                    graph[key].add((i,j))
+            for ell in (5, 6):
+                z = list(x)
+                z[4] += 1
+                z[ell] -= 1
+                if tuple(z) in rows and rows[tuple(z)] != label:
+                    changes.add(key)
+        check(changes == {(4, 0, 0)}, b, changes)
+        for key, group in groups.items():
+            edges = graph[key]
+            if not edges:
+                ask = ()
+            elif all(b in e for e in edges):
+                ask = (b,)
+            else:
+                check(all(4 in e for e in edges))
+                ask = (4,)
+            if key == (4,0,0):
+                check(ask == (4,) and {(4,5),(4,6)} <= edges, edges)
+            if key == (0,3,0):
+                check(ask == (b,))
+            if key == (4,0,2):
+                check(not ask)
+            labels = defaultdict(set)
+            for x in group:
+                labels[tuple(x[i] for i in ask)].add(rows[x])
+            check(all(len(label) == 1 for label in labels.values()))
+        for x, label in rows.items():
+            a, h, g = key = tuple(x[i] for i in first)
+            if key in changes:
+                decision = x[4] == 2
+            else:
+                decision = (h == x[b] == 3) or (a == 4 and g == 2)
+            check(decision == label, b, x)
+    print("Seven months, both omissions checked on", len(rows), "rows")
+
+
+def three_peak_example(rows):
+    """Check the printed three-question tree and the directed hidden edges."""
+    for x, label in rows.items():
+        a, b, c, g, e = x
+        if b == 0:
+            decision = (True, g != 1, c == 0, e == 1, True)[a]
+        elif b == 1:
+            decision = (a == 0, False, True)[g]
+        elif b == 2:
+            decision = e == 1 or g == 2
+        else:
+            decision = True
+        check(decision == label, x)
+    names = "ABCGE"
+    witnesses = {"AB": ("02020","02011","02101"), "AG": ("01300","01201","02101"),
+                 "AE": ("00310","01120","01120"), "BC": ("20020","20011","30001"),
+                 "BG": ("10201","10201","30001"), "BE": ("00310","00220","10120"),
+                 "GE": ("03100","01300","01300")}
+    tested = {}
+    for first, records in witnesses.items():
+        hidden = [i for i, name in enumerate(names) if name not in first]
+        answers = (0, 2) if first == "AB" else (0, 0)
+        for (i, j), record in zip(combinations(hidden, 2), records, strict=True):
+            x = tuple(map(int, record))
+            z = list(x)
+            z[j] -= 1
+            z[i] += 1
+            check(rows[x] and not rows[tuple(z)], first, i, j, record)
+            check(tuple(x[names.index(name)] for name in first) == answers, first, x)
+            # Include the exchange of B and C when extending shorter lists.
+            for permutation in ((0, 1, 2, 3, 4), (0, 2, 1, 3, 4)):
+                s = frozenset(permutation[names.index(l)] for l in first)
+                pair = frozenset((permutation[i], permutation[j]))
+                xx = tuple(x[k] for k in permutation)
+                zz = tuple(z[k] for k in permutation)
+                check(rows[xx] and not rows[zz])
+                key = tuple(xx[k] for k in sorted(s))
+                if s in tested:
+                    check(tested[s][0] == key, s, key)
+                else:
+                    tested[s] = key, set()
+                tested[s][1].add(pair)
+    for length in range(3):
+        for first in combinations(range(5), length):
+            unseen = set(range(5)) - set(first)
+            for pair in combinations(unseen, 2):
+                check(any(set(first) <= s and frozenset(pair) in edges and
+                          (length == 2 or all(key[sorted(s).index(k)] == 0 for k in first))
+                          for s, (key, edges) in tested.items()), first, pair)
+    print("Rank three, tree and 21 printed transfers checked, including symmetric variants")
+
+
 def finite(c, r, u, v, hx, hy, expected):
     """No branch compression by capacity, no use of the upper bound."""
     rows = defaultdict(list)
@@ -134,6 +256,10 @@ def finite(c, r, u, v, hx, hy, expected):
                  if any(all(x[k] == z[k] for k in range(m) if k not in (i,j))
                         and abs(x[i] - z[i]) == 1 for x, z in product(yes, no))}
         check(edges == {(1, 2), (1, 3), (2, 3), (2, 4), (3, 4)}, edges)
+    if (c, r, u, v, hx, hy) == ((4,3,3,2,2,1,1), 6, 5, 5, 2, 2):
+        seven_followup({x: label for label, group in rows.items() for x in group})
+    if (c, r, u, v, hx, hy) == ((4,3,3,2,1), 4, 3, 7, 3, 3):
+        three_peak_example({x: label for label, group in rows.items() for x in group})
     n = len(yes) + len(no)
     root = (1 << n) - 1
     positive = (1 << len(yes)) - 1
@@ -178,7 +304,7 @@ def finite(c, r, u, v, hx, hy, expected):
         cert.append((prev ^ ambiguous).bit_count())
         if not ambiguous:
             break
-    # On the small two-peak inputs, explicitly enumerate both batches.
+    # On the small inputs, explicitly enumerate both batches.
     b = f
     if m <= 7:
         for size in range(1, f):
@@ -206,7 +332,15 @@ def numerical_examples():
         b = complement(c, z)
         check(sum(z) == sum(x) and sum(b) == sum(y) and min(b) >= 0)
         check(peak(z, 4) == peak(b, 4) == level, z, b)
-    print("Baseline and three-column change checked")
+    # Section 12.3. The donor and the final list position change order.
+    c = (3,3,3,3,3,3,2)
+    for w, donor in ((2,1), (1,2)):
+        for pair, expected in (((0,3), True), ((1,2), False)):
+            row = (3,0,w,0,*pair,donor)
+            other = complement(c, row)
+            check(sum(row) == 9 and min(other) >= 0)
+            check((peak(row) >= 6 and peak(other) >= 6) == expected)
+    print("Baseline, three-column change and final-reply adjustment checked")
 
 
 def main():
@@ -217,6 +351,7 @@ def main():
     numerical_examples()
     finite((4,3,3,2,2,1,1), 6, 5, 5, 2, 2, (334,3,5,5,3,3,2))
     finite((4,3,3,2,1), 5, 4, 5, 2, 2, (66,7,4,4,3,4,2))
+    finite((4,3,3,2,1), 4, 3, 7, 3, 3, (48,26,4,4,3,4,3))
     finite((3,2,2,1), 3, 2, 3, 2, 2, (14,8,2,3,2,2,2))
     finite((4,3,3,3,2,2,2,1,1,1), 6, 5, 8, 2, 3, (2291,6,7,7,4,None,2))
     finite((6,4,4,4,3,3,3,1,1,1), 12, 11, 11, 3, 3, (34499,4,7,7,4,None,3))

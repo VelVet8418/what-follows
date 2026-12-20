@@ -22,12 +22,13 @@ FORMAL = {
     'fairness': ['fairness/FairDraft.lean'],
     'disclosure': ['disclosure/Disclosure.lean', 'disclosure/Minimum.lean']
 }
-# The general proof shares seven modules with the two-peak development.
-MODULES = ROOT/'tourism/adaptivity/general/MODULES.txt'
-for module in MODULES.read_text(encoding='utf8').splitlines():
-    rel = 'tourism/adaptivity/'+module
-    if rel not in FORMAL['proofs']:
-        FORMAL['proofs'].append(rel)
+# Import the common modules only once, preserving the order of dependencies.
+ADAPT = ROOT/'tourism/adaptivity'
+for listing in ['general/MODULES.txt', 'batches/formal/MODULES.txt', 'batches/formal/MODULES_SHARP.txt']:
+    for module in (ADAPT/listing).read_text(encoding='utf8').splitlines():
+        rel = 'tourism/adaptivity/'+module
+        if rel not in FORMAL['proofs']:
+            FORMAL['proofs'].append(rel)
 ENV = dict(os.environ, PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1')
 ENV.pop('PYTHONOPTIMIZE', None)
 
@@ -65,6 +66,9 @@ def proofs(binary, tracks):
         raise SystemExit('Lean not found. Use --lean PATH_TO_LEAN or run without --lean.')
     print(status, flush=True)
     require(f'version {version},' in status, f'Expected Lean {version} from lean-toolchain')
+    if 'proofs' in tracks:
+        expected = {file.relative_to(ROOT).as_posix() for file in ADAPT.rglob('*.lean')}
+        require(expected == set(FORMAL['proofs']), 'Check decision tree module manifests')
     with tempfile.TemporaryDirectory(prefix='wf-check-') as tmp:
         env = dict(ENV, LEAN_PATH=tmp)
         names = set()
@@ -102,6 +106,7 @@ def tourism(full):
     python('tourism','test_questions.py')
     python('tourism','worst_case.py')
     python('tourism','sensitivity/check.py','--check')
+    python('tourism','calendar/windows.py','--check')
     python('notes/peak','check_peak.py','--snapshot','../../tourism/eu27.csv')
     python('notes/peak','check_discrete.py',*([] if full else ['--quick']),show=full)
 
@@ -122,12 +127,14 @@ def questions(full):
     small = json.loads(python(folder,'frontier.py','--input','five.json','--two-rounds','--depth'))
     require((small['F'],small['B2'],small['D']) == (4,4,3), 'Five-month batches')
     python(folder,'test_frontier.py')
+    python(folder+'/batches','test_batch_plan.py')
     if full:
         python('notes/queries','check_queries.py',show=True)
         python(folder,'verify_queries.py',show=True)
         python(folder,'verify_replies.py',show=True)
         python(folder,'verify_sharp_replies.py',show=True)
         batches = folder+'/batches'
+        python(batches,'check_all_prefix_plan.py',show=True)
         python(batches,'check_replies.py',show=True)
         for args in ((6,7,5), (7,6,5), (7,5,6), (8,5,6)):
             python(batches,'check_structural.py',*map(str, args),show=True)
@@ -152,6 +159,7 @@ def disclosure(full):
 def evidence(full):
     python('evidence','scan.py')
     python('evidence','audit/sample.py',show=full)
+    python('evidence','audit/test_compare.py',show=full)
     python('evidence/claims','check.py',show=full)
     data = json.loads((ROOT/'evidence/review.json').read_bytes())
     require(len(data)==20 and len({r['id'] for r in data})==20, 'Review IDs')

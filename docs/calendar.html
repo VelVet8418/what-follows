@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="When does the year begin? · What Follows?">一年从几月开始？ · 推得出吗？ What Follows?</title>
+<meta name="theme-color" content="#081931"><meta name="description" content="一年从几月开始？ · When does the year begin?. What Follows? 开放管理科学研究计划。">
+<link rel="icon" href="mark.svg"><script src="init.js"></script>
+<link rel="stylesheet" href="common.css"><link rel="stylesheet" href="calendar.css">
+<script defer src="assets/atlas.js"></script><script defer src="assets/tirol.js"></script><script defer src="seasoncalc.js"></script><script defer src="common.js"></script><script defer src="calendar.js"></script>
+</head>
+<body><a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
+<header id="masthead" class="overlay"></header>
+<main id="main">
+ <section id="crossing" aria-label="乘着火车换季" data-en-label="A railway between seasons">
+  <div class="view">
+   <div class="outlook">
+    <img id="winter" alt="白雪覆盖着塞费尔德的铁道，一列红色列车迎面驶来。" data-en-alt="A red train approaches through the snow near Seefeld." src="photos/tirol/tirol-seefeld-train-winter.webp" width="1920" height="1280" fetchpriority="high">
+    <img id="summer" alt="齐尔，列车驶过两山之间的林中高架桥。" data-en-alt="The train crosses a forest viaduct in Zirl." src="photos/tirol/tirol-zirl-train-summer.webp" width="1920" height="1280">
+   </div>
+   <div class="frame"></div>
+   <div class="horizon">
+    <p id="stop">Tirol · AT33</p>
+    <h1><span data-en="When does">一年从</span><br><span data-en="a year begin?">几月开始？</span></h1>
+    <p id="scene-caption" class="lede"></p>
+    <div class="actionrow"><button class="goldbtn" id="season"></button><a href="#dial" data-en="Turn the dial ↓">亲手转动日历 ↓</a></div>
+   </div>
+   <div class="milestones"><div id="rulemarks" aria-hidden="true"></div>
+    <div class="railcredit"><span id="hero-credit"></span><a href="#prints" data-en="Same line, different places · Credits ↓">同线异地 · 摄影说明 ↓</a></div>
+   </div>
+  </div>
+ </section>
+ <div id="intro" class="wrap">
+  <div>
+   <p class="datum" data-en="Two winters, two summers">两个冬天，两个夏天</p>
+   <h2 data-en="February and August.">二月，还有八月。</h2>
+  </div>
+  <div>
+   <p class="lede" data-en="In Austrian Tyrol, February and August were the two busiest months in both 2023 and 2024. They took a larger share of all guest-nights in the second year.">奥地利蒂罗尔州，2023、2024 两年住宿夜数最多的都是二月和八月。这两个月合起来，占全年住宿夜数的比重上升了。</p>
+   <p data-en="Start in July instead. August now shares a year with the following February. Six months leave each window and six new ones enter. The share falls. Did we mean the year a winter starts, or the year it ends?">把一年拨到七月开头。八月配上的，是次年二月。每段时间都移走了六个月，又添进来六个月。占比转而下降了。我们说的这一年，究竟是冬天开始的那年，还是结束的那年？</p>
+   <p class="fine" data-en="The railway photographs set the scene. We compare exact monthly counts from Eurostat. The year of each photograph appears with its credit.">铁路照片带你认识这里。比较用的是欧盟统计局逐月记录，照片的拍摄年份单独标明。</p>
+  </div>
+ </div>
+ <section id="dial" class="wrap" aria-labelledby="instrument-title">
+  <div class="choices">
+   <p class="datum" data-en="01　 /　 The boundary">01　 /　 一年的边界</p>
+   <h2 id="instrument-title" data-en="Turn the calendar.">转动日历。</h2>
+   <p data-en="Choose the first month on the dial. Two bars per month show guest-nights. Diamonds mark the peak months selected separately in each period.">点选或拖动表盘上的起始月。每月两条线表示两个时段的住宿夜数。菱形点出各时段选中的旺季月份。</p>
+   <div class="places"><label for="cohort" data-en="Region and three available years">地区与三个可用年份</label>
+    <select id="cohort"></select>
+    <div class="shortcuts"><button id="tirol" data-en="Tyrol · Start years">蒂罗尔 · 按起年</button><button id="saarland" data-en="Saarland · End years">萨尔州 · 按止年</button></div>
+   </div>
+   <div id="toggles">
+    <div class="controls" role="group" aria-label="对齐方式" data-en-label="Reference years">
+      <button data-align="start" aria-pressed="true" data-en="Same start years">起始年相同</button>
+      <button data-align="end" aria-pressed="false" data-en="Same end years">结束年相同</button>
+    </div>
+    <div class="controls" role="group" aria-label="旺季算法" data-en-label="Peak rule">
+      <button data-peak="top2" aria-pressed="true" data-en="Any two months">任意两月</button>
+      <button data-peak="adjacent2" aria-pressed="false" data-en="Two consecutive">相邻两月</button>
+    </div>
+   </div>
+   <p class="fine" id="alignment"></p>
+  </div>
+  <div class="timepiece">
+   <div class="controls" role="group" id="groups" aria-label="住宿夜数" data-en-label="Guest-nights">
+    <button data-row="0" aria-pressed="true" data-en="Overall">总体</button>
+    <button data-row="1" aria-pressed="false" data-en="Domestic">境内组</button>
+    <button data-row="2" aria-pressed="false" data-en="Foreign">境外组</button>
+   </div>
+   <div class="wheel">
+    <svg id="sky" viewBox="-260 -260 520 520" aria-hidden="true"></svg>
+    <div id="face" aria-live="polite"><span id="starts"></span><strong id="difference"></strong><span id="points" data-en="percentage points">个百分点</span></div>
+    <div id="bezel" role="slider" aria-label="起始月" data-en-label="First month" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1" tabindex="0"></div>
+   </div>
+   <div class="steppers"><button id="earlier" aria-label="上个月" data-en-label="Previous month">←</button>
+    <button data-set-month="0" data-en="Start in January">从一月开始</button>
+    <button data-set-month="6" data-en="Start in July">从七月开始</button>
+    <button id="later" aria-label="下个月" data-en-label="Next month">→</button>
+   </div>
+  </div>
+ </section>
+ <section class="wrap" id="workbench">
+   <div class="pair" id="pair"></div>
+   <p class="fine" id="comparison"></p>
+   <div class="ribbon-head"><span data-en="The same three years. Move a boundary to replace months.">同一段三年，移动边界，看哪些月份进出。</span><span id="window-caption"></span></div>
+   <div class="timeline" id="timeline" aria-hidden="true"></div>
+   <div class="years" id="years"></div>
+   <details><summary data-en="Check all 36 monthly counts">核对 36 个逐月数字</summary>
+    <div class="stats" tabindex="0"><table id="observed"></table></div>
+    <p data-en="One person staying one night counts as one guest-night. The groups describe country of residence. We divide each peak by the sum in its own twelve months. Ties use the earliest pair in window order.">一人住一夜计一个住宿夜。境内、境外指相对于填报国的常住地。每段旺季除以所在十二个月的合计。并列时选窗口内最早的一对。</p>
+   </details>
+   <div class="actionrow" id="export"><button id="save" class="ghostbtn" data-en="Save twelve comparisons · JSON ↓">下载 12 种比较 JSON ↓</button><a id="permalink" href="#dial" data-en="Link to this setting">这组设置的链接</a><a id="origin" href="atlas.html" data-en="Go to the calendar-year point ↗">回到自然年星图 ↗</a></div>
+ </section>
+ <section class="survey" id="survey">
+   <div class="wrap">
+    <p class="datum" data-en="02　 /　 Across regions">02　 /　 换到别处</p>
+    <h2 data-en="How often does the story hold?">哪些结论经得起换年？</h2>
+    <div class="across">
+     <div>
+      <p class="lede" id="scope"></p>
+      <p id="stable"></p>
+      <p id="switches"></p>
+      <p id="cohort-rule" class="fine"></p>
+     </div>
+     <div>
+      <p class="fine" data-en="Cases retaining all three directions from January, out of 891. Choose a starting month.">与一月相比，三个方向都没变的组数。分母是 891。点一行选择起始月。</p>
+      <div id="bars"></div>
+     </div>
+    </div>
+    <details><summary data-en="What counts as a reversal here?">这里怎样算一次反转？</summary>
+      <p data-en="Overall down while both residence groups rise. That is a different question from a direction changing when a window moves. We select each group’s two peaks separately. A small shift counts, however small. These are overlapping comparisons, including pandemic years.">总体占比下降，两个客源组的占比都上升，才记一次反转。它和移动起点导致的方向改变是两个问题。每个组单独找旺季，微小变化也计入。观测窗口有重叠，且包含疫情年份。</p>
+      <p id="cases"></p>
+      <div id="try"></div>
+    </details>
+    <details><summary data-en="Why are there fewer than 1,136 comparisons?">为什么这次少于 1,136 组比较？</summary>
+      <p id="excluded"></p>
+      <p data-en="With an actual July start, December and the following January can be neighbours. Joining December back to January of the same year would make a different, artificial pair. Reordering the same twelve months never changes the share of the two largest counts.">七月开始的窗口，十二月和次年一月真的相邻。把十二月接回同一年的一月是另一种假设。只改变同一组十二个月的顺序，两大月份合计占比不会变。</p>
+      <p data-en="These are descriptive checks added after seeing the original results. They cannot separate weather, holidays and other events from changes due to window choice. Pick a definition before making a claim about a destination.">这是看到原结果后追加的描述性检查。因为窗口覆盖的月份不同，无法分离天气、假期及其他事件的影响。评价一个目的地前，应先说清选择哪一种定义。</p>
+    </details>
+    <div class="actionrow footlinks"><a href="https://doi.org/10.2908/TOUR_OCC_NIN2M">Eurostat ↗</a><a href="https://github.com/VelVet8418/what-follows/tree/main/tourism/calendar" data-en="Study plan, analysis and data">分析计划、程序和明细</a><a href="https://github.com/VelVet8418/what-follows/issues/1" data-en="Check a winter destination · T01">独立复核一个冬季度假地 · T01</a></div>
+    <p class="fine" data-en="Source · Eurostat TOUR_OCC_NIN2M, 2020–2025. Retrieved 20 December 2026. We screened, regrouped and calculated the ratios. Eurostat has no responsibility for the transformations or conclusions.">资料来自欧盟统计局 TOUR_OCC_NIN2M，覆盖 2020 至 2025 年，2026 年 12 月 20 日提取。筛选、重组和计算由本项目完成。欧盟统计局不对本项目的变换和解释负责。</p>
+   </div>
+ </section>
+ <section id="prints" class="wrap">
+   <p class="datum">AT33　 /　 Tirol, Österreich</p>
+   <div class="spread"><h2 data-en="Two sides of the valley.">山谷的另一面。</h2>
+    <p data-en="Look for the Bergisel ski jump in the summer picture. The winter photographer stood in that part of the city and looked the other way. These eight pictures have different dates and viewpoints. None repeats the same camera position.">在夏天的因斯布鲁克找一找贝吉塞尔跳台。冬景摄影师就站在那一带，朝相反方向看。八张照片拍摄日期、机位不同，没有一组在原位复拍。</p>
+   </div>
+   <div id="spreads" role="group" aria-label="四组取景" data-en-label="Four pairs of photographs"></div>
+   <div id="photos"></div>
+   <p class="fine" data-en="Open an image for the uncropped frame. The dates follow the Commons records and their EXIF fields. We resized each 3840 px rendition and converted it to WebP without filters. No original camera file was authenticated.">点击打开完整画幅。日期依 Commons 来源页及其列出的 EXIF。显示文件由官方 3840 像素版本等比缩小转成 WebP，未加滤镜。未鉴定相机原件。</p>
+   <div class="actionrow footlinks"><a href="https://github.com/VelVet8418/what-follows/tree/main/docs/photos/tirol" data-en="Source and licence records ↗">逐张查看来源与许可 ↗</a><a href="field.html" data-en="Travel back to Saarland →">回到萨尔州实景影册 →</a><a href="index.html#lab" data-en="Research catalogue">研究目录</a></div>
+ </section>
+ <noscript><p class="wrap"><a href="https://github.com/VelVet8418/what-follows/tree/main/tourism/calendar">跨年比较与静态表格 · Seasonal windows and source tables</a>　<a href="read.html">静态阅读</a></p></noscript>
+</main>
+<footer id="credits"></footer>
+</body></html>

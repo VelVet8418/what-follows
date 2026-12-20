@@ -8,6 +8,8 @@ A guest staying three nights contributes three guest-nights. For each series sep
 
 ## The question changes with what you know
 
+[Move the start of the year](https://velvet8418.github.io/what-follows/calendar.html?lang=en) to compare two aligned twelve-month periods. [The calendar study](calendar/) covers 891 complete three-year spans and explains how the two reference conventions differ. It is a separate sensitivity check on the same extract.
+
 Hide the detailed 2025 cells. Give the observer the 2024 table, all 2025 monthly totals and both annual group totals. Each question reveals the two entries in one month. In this two-group model one number is enough to obtain the other by subtraction. Allow every nonnegative integer table with these margins. Treat published figures as exact at their reported resolution.
 
 | What has to be established? | Information available when choosing | Minimum in Saarland |

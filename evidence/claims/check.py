@@ -17,6 +17,8 @@ LEAN = {
     "T3": {"Certificates.lean": ["certifies_iff"]},
     "Q1": {"WorstCase.lean": ["optimal"]},
     "Q2": {"RankBound.lean": ["rank_optima"], "RankSharp.lean": ["best_rank_constant"]},
+    "Q3": {"BatchBound.lean": ["two_batch_optima"],
+           "BatchSharp.lean": ["sharp_two_batches", "best_two_batch_constant"]},
     "D1": {"Disclosure.lean": ["published_bounds", "unchanged"]},
     "D2": {"Disclosure.lean": ["five_bounds", "six_bounds", "five_max", "six_max"]},
     "D3": {"Minimum.lean": ["minimum_changes", "minimum_levels"]},

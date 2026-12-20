@@ -16,9 +16,13 @@
 
 [亲手藏起九个月](https://velvet8418.github.io/what-follows/windows.html)　每个点代表一种披露方式。在萨尔州的 4,096 种选法里，恰好 515 种能证明两组都升。换一个地区，换一段旺季，或者只在自己的浏览器里试一份匿名表。选得不够，程序就能给出相容的反例。
 
-[看原表与反例](https://velvet8418.github.io/what-follows/read.html) · [换九种指标](https://velvet8418.github.io/what-follows/atlas.html) · [核对 29 张实景摄影的出处](docs/photos/README.md) · [检索文献](https://velvet8418.github.io/what-follows/library.html) · [逐条对照 12 个命题与原文](evidence/claims/)
+[下一站，蒂罗尔](https://velvet8418.github.io/what-follows/calendar.html)　从一月拨到七月。一年覆盖的月份变了，最旺两月住宿占比的变化从上升 0.5923 个百分点变成下降 1.3400 个百分点。共 891 组比较有完整三年记录。按起始年对齐，任取两月时，只有 153 组的总体和两个客源组方向在十二种起始月下始终不变。[口径与复算](tourism/calendar/)
+
+[看原表与反例](https://velvet8418.github.io/what-follows/read.html) · [换九种指标](https://velvet8418.github.io/what-follows/atlas.html) · [萨尔州的 29 张实景](docs/photos/README.md) · [蒂罗尔的 8 张实景](docs/photos/tirol/) · [检索文献](https://velvet8418.github.io/what-follows/library.html) · [逐条对照 12 个命题与原文](evidence/claims/)
 
 欢迎拿一条更早的文献、一份不同的公开报表、一段独立程序或一个能推翻结论的例子来。提交不要求论文或学术身份。请注明来源、假设和复现步骤。
+
+**第一份贡献可以从读 25 个题名开始。** [抽一叠题名卡](https://velvet8418.github.io/what-follows/review.html)。选一个方向，写下判断和理由，再与 AI 初判对照。可以随时保存进度。分歧请带上作品 ID，在 [L01](https://github.com/VelVet8418/what-follows/issues/5) 留下你愿意公开的部分。
 
 ## Three experiments and a reading room
 
@@ -33,7 +37,7 @@ A small decision problem connects the experiments. [Seven months](https://velvet
 
 **Different peak lengths.** Let the two rows take their largest $h$ and $k$ counts, each rank at least two, and put $p=\max(h,k)$. For positive column totals and full-column queries, even a prefix in decreasing order of the totals needs at most $D+p$ questions, where $D$ is the optimal deterministic worst case. A fixed list can cost exactly $p$ more than the adaptive plan at every size $m\ge3p+1$. In those examples the worst table-specific certificate has size $\min(h,k)$. [Formal statements](tourism/adaptivity/general/) · [Paper](docs/assets/adaptive-questions.pdf).
 
-**What if the provider accepts just two requests?** Each request can ask about several months, and each month costs one unit. In the seven-month example two requests suffice to achieve the adaptive optimum. In [a smaller example](tourism/adaptivity/CHALLENGE.md) a third request can save a question. [A new proof draft](tourism/adaptivity/batches/) bounds the cost of this restriction by a single extra column for two rows and two peak months each. [Discuss the two batches](https://github.com/VelVet8418/what-follows/discussions/7). Try the [solver](tourism/adaptivity/FRONTIER_METHODS.md) and [positive-count example](tourism/adaptivity/POSITIVE_GAP.md).
+**What if the provider accepts just two requests?** Each request can ask about several months. Each month costs one unit. In the seven-month example two requests achieve the adaptive optimum. In [a smaller example](tourism/adaptivity/CHALLENGE.md) a third request can save a question. For two peak months in each row, the maximum penalty is zero up to four columns and **one at every larger size**. [Lean upper bound](tourism/adaptivity/batches/formal/FORMAL.md) · [Matching family](tourism/adaptivity/batches/formal/SHARP.md) · [Choose the lists](tourism/adaptivity/batches/BATCH_PLAN.md) · [Discuss the result](https://github.com/VelVet8418/what-follows/discussions/7) · [Solver](tourism/adaptivity/FRONTIER_METHODS.md).
 
 ## Check it yourself
 
@@ -44,6 +48,7 @@ python -B tools/check.py
 python -B tools/check.py --track tourism
 python -B tools/check.py --track proofs
 python -B tourism/adaptivity/frontier.py --input tourism/adaptivity/five.json --two-rounds --depth
+python -B tourism/adaptivity/batches/all_prefix_plan.py --input tourism/adaptivity/five.json
 python -B tools/check.py --full
 python -B tools/check.py --proofs-only
 ```
@@ -51,6 +56,8 @@ python -B tools/check.py --proofs-only
 The last command requires Lean 4.37.1 on the path. Alternatively pass `--lean PATH_TO_LEAN`. Use `python -B tools/check.py --full --lean` for the combined run. Proof compilations use a temporary directory. No mathlib download is required. See [verification and scope](VERIFY.md).
 
 Open [docs/index.html](docs/index.html) locally after cloning. The interactive site reads versioned files directly. A browser can also serve the site with `python -m http.server 8000 --bind 127.0.0.1 --directory docs`. Both [Chinese](docs/read.html) and [English](docs/read-en.html) text editions work without JavaScript. Changes to data require regenerating the site snapshots with `python -B tools/export.py` in the integration checkout.
+
+Try the [two-letter experiment](https://velvet8418.github.io/what-follows/questions.html?lang=en#batches), [twelve starting months](https://velvet8418.github.io/what-follows/calendar.html?lang=en) or a [blind review of 25 titles](https://velvet8418.github.io/what-follows/review.html?lang=en). The [short-prefix supplement](tourism/adaptivity/batches/ONE_REPLY.md) completes the construction for two peak months without computing optimal tree depth. Its algorithm and runtime are separate from the existence proof in Lean.
 
 ## Working notes for independent review
 

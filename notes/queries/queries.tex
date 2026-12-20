@@ -19,7 +19,7 @@
  pdfkeywords={deterministic query complexity, certificates, adaptive queries, peak sums, contingency tables},
  pdflang={en}}
 \urlstyle{same}
-\newcommand{\version}{0.1}
+\newcommand{\version}{0.2}
 \newcommand{\issued}{20 December 2026}
 \newcommand{\project}{What Follows? project}
 \newcommand{\licence}{\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
@@ -82,11 +82,11 @@ rows and prescribed margins. Does each row's sum of its largest entries
 exceed its own cap? For peak lengths $h_x,h_y\ge2$, a fixed list needs at
 most $\max(h_x,h_y)$ more questions than an optimal deterministic decision
 tree in the worst case. Even a prefix in decreasing order of column total
-meets this bound. We prove sharpness for every pair of lengths and give
-instances where two batches cost strictly more than full adaptivity.
-A public tourism table illustrates a separate issue. The number of
-observations that certify a known answer can be much smaller than the
-cost of finding that answer.
+meets this bound. When each row uses two entries, allowing one follow-up list
+reduces this worst-case penalty from two questions to one. Both bounds
+are sharp. A public tourism table illustrates a separate issue.
+Three observations certify the published answer, yet even an optimal
+tree may need eleven to decide the same test with only the margins known.
 
 \section{Three months or eleven?}
 In Saarland, the two busiest months accounted for a slightly smaller
@@ -117,18 +117,20 @@ Five months, synthetic & $\Cmax=2$ & 3 & 4 & 4\\
 \noindent
 The evidence column gives the minimum for the published table, or the
 largest such minimum over all feasible tables in a synthetic instance. The other three are worst-case costs before the table is known.
-Subtracting the adaptive cost from the fixed cost measures the value
-of adaptation. For two peak months per row, the seven-month example
-attains the largest possible saving.
+The two synthetic cases show why it matters \emph{when} questions can be
+chosen. One follow-up recovers the entire saving in the seven-month
+example. It recovers nothing in the five-month example.
 
 \lead{Reading guide.}
-Sections \ref{sec:saar} and \ref{sec:seven} give the examples.
-Section \ref{sec:family} proves sharpness. Sections \ref{sec:setup}--\ref{sec:joint}
-prove the upper bound. Section \ref{sec:batches} asks whether two batches
-can ever lose both questions. Appendix \ref{sec:compute} explains how to
-check candidate instances.
+Section~\ref{sec:model} states both bounds. Sections
+\ref{sec:saar}--\ref{sec:family} give examples and
+Sections \ref{sec:setup}--\ref{sec:joint} prove the first bound.
+Sections \ref{sec:batches}--\ref{sec:follow} establish the second.
+Section~\ref{sec:algorithm} gives an algorithm and
+Section~\ref{sec:three} considers rank three.
 
 \newpage
+
 \section{Decisions and fixed lists}\label{sec:model}
 There are $m$ columns, indexed by $[m]=\{1,\ldots,m\}$, with known
 positive integer totals $c_i$, called capacities. For a vector $z$ write
@@ -146,7 +148,7 @@ A tie at a cap fails. Maximizing sets can differ and need not be
 consecutive. A query costs one and reports $x_i$, hence also $y_i$.
 Remove any zero-total columns before applying the model. If a rank
 then reaches or exceeds the number of columns left, its sum is the
-known row total. We state the theorem for two ranks in the range above.
+known row total. We assume the stated range throughout.
 
 \lead{Budgets.}
 A certificate for $x$ is a set of answers from $x$ on which every
@@ -156,15 +158,24 @@ of a correct deterministic decision tree on feasible inputs. Let $F$ be
 the length of a shortest list chosen in advance that certifies every
 input using its respective answers. Let $P$ be the length of the shortest
 such prefix when columns are ordered by nonincreasing capacity, with any
-fixed tie order. Repeated queries are charged and can be discarded.
-A leaf supplies a certificate, a fixed list gives a tree and the last
-answer follows from the total. Thus
+fixed tie order. In two batches the first list is fixed and the second
+can depend on all first replies. Either may be empty. Let $B_2$ minimize
+the worst-case total length. Repeats can be discarded.
+A leaf gives a certificate. Trees can simulate batches and batches can
+simulate fixed lists. The last answer follows from the total. Thus
 \[
- \Cmax\le D\le F\le P\le m-1.
+ \Cmax\le D\le B_2\le F\le P\le m-1.
 \]
 \begin{theorem}[Sharp additive bound]\label{thm:main}
 With $p=\max(h_x,h_y)$, we have $P\le D+p$. For every fixed pair of
 ranks, $F-D=p$ occurs at every size $m\ge 3p+1$.
+\end{theorem}
+
+\begin{theorem}[One follow-up list]\label{thm:two}
+If $h_x=h_y=2$, then $B_2\le D+1$. Equality occurs at every $m\ge5$.
+If $P\ge5$ and $D\le P-2$, there is a pair $W\subseteq[P-1]$
+with the following property. Omit either $b\in W$ and ask the rest of
+$[P-1]$. On each branch one further query, either $b$ or $P$, suffices.
 \end{theorem}
 
 \begin{lemma}[Transfer graph]\label{lem:transfer}
@@ -188,15 +199,8 @@ transitivity for distinct indices. Symmetry and reflexivity are immediate.
 The largest set containing no edge is therefore a largest class.
 \end{proof}
 
-\lead{Why keep $P$ separate?}
-Take $c=(3,2,2,1)$, $R=3$, $u=2$, $v=3$ and both ranks two.
-The passing first rows, written as strings, are
-$0021,0120,0201,0210,1020,1200,2001,3000$.
-Checking their feasible unit moves gives classes $\{1,4\},\{2\},\{3\}$.
-Thus $F=2$ by observing columns two and three, yet $P=3$.
-A depth-one tree would itself be fixed, so $D=2$.
-
 \newpage
+
 \section{The Saarland experiment}\label{sec:saar}
 We treat published guest-night counts as exact integers \cite{data}.
 The 2024 row $b$ and current total $r$ give the strict-increase test
@@ -269,8 +273,8 @@ cannot suffice.
 There are $2^9+3=515$ certifying sets. The inclusion-minimal ones are
 the triple and the three eleven-month sets each omitting one of its months.
 
-
 \newpage
+
 \section{A seven-month decision tree}\label{sec:seven}
 Consider seven synthetic months $A,B,C,G_1,G_2,U,V$, with totals
 $4,3,3,2,2,1,1$. Take $R=6$, $h_x=h_y=2$ and $u=v=5$.
@@ -338,6 +342,7 @@ The combined peak drops from ten to seven out of sixteen.
 All 334 feasible tables share that decline.
 
 \newpage
+
 \section{Sharpness at any pair of ranks}\label{sec:family}
 Interchange the rows if necessary to have $a=h_x\le h_y=p$.
 Fix $q\ge p$ and take the following columns.
@@ -353,8 +358,6 @@ Capacity each & $2a$ & $a+1$ & $a$ & $1$\\
 \end{tabular}
 \end{center}
 Set $R=a(a+1)$, $u=R-1$ and $v=p(a+1)-1$.
-Write $B_2$ for the least worst-case number of queries in two batches,
-where the second list can depend on the first answers.
 
 \begin{proposition}\label{prop:family}
 For these margins,
@@ -409,6 +412,7 @@ Here $m=1+2p+q$. Varying $q$ proves the sharpness assertion of
 Theorem~\ref{thm:main}, independently of its upper bound.
 
 \newpage
+
 \section{How to force a long path}\label{sec:setup}
 We prove the remaining inequality $D\ge P-p$. The key is to start from
 a single transfer near the end of the shortest sufficient prefix.
@@ -459,7 +463,7 @@ reserves two places in a set, it serves a fixed list of values on
 successive distinct queries there until two places remain. The roles of
 the last two can then be assigned according to their capacities. To
 \emph{commit} at the next query in the set means to choose the stated
-completion before giving that reply and to use its values thereafter.
+assignment there before replying and keep it on that set.
 Earlier replies never change. When a rule specifies $y$ instead of $x$,
 the reply in $x$ is obtained by subtraction.
 
@@ -469,8 +473,8 @@ If both rows fail, one must raise two sums at once. In each case the
 columns in $E$ outside the witnesses give a first lower bound. Columns
 belonging to just one witness will supply the missing questions.
 
-
 \newpage
+
 \section{Case I. One row fails}\label{sec:solo}
 Suppose $T_{h_y}(y)>v$. Choose a maximizing $h_y$-set $Y$ omitting
 $i$ if possible. Partition the relevant part of $E$ by
@@ -533,6 +537,7 @@ The rule has used no information about the future order.
 If $\delta\le0$ we are done. Assume $\delta>0$ henceforth.
 
 \newpage
+
 \subsection{When \texorpdfstring{$x(W)>s_x$}{W has more than the threshold}}
 Redistribute the same total $x(W)$ in $[0,s_x]$, reserving $s_x$ and
 some $a\ge1$ for the last two places. This is possible since
@@ -597,6 +602,7 @@ the first-row peak falls to $u$. This forces $1+\delta$ queries and
 completes Case I.
 
 \newpage
+
 \section{Case II. Both rows fail}\label{sec:joint}
 Suppose $T_{h_y}(y)\le v$. By the symmetric version of
 \eqref{eq:bounds}, a witness for $y^+$ has the form $Y=H\cup\{j\}$
@@ -655,6 +661,7 @@ to $a$. Both witness sums increase by one. This gives the required
 ambiguity.
 
 \newpage
+
 \subsection{When one side holds little mass}\label{sec:small}
 By symmetry we can assume $N_U<\delta$. Choose this orientation
 \emph{before} giving any replies. We no longer assume $c_i\le c_j$.
@@ -726,6 +733,7 @@ Both peaks are still 18. Transferring from $g$ to $j$ now raises both
 to 19, with $i$ fixed.
 
 \newpage
+
 \noindent
 Returning to the general argument, fix $i$ at its new value and use the set
 $G\cup\{j\}\cup W_0$, of size $b+k$. Its capacities are at least $c_j$.
@@ -785,31 +793,24 @@ remains at least $s_x$ and the recipient reaches at most $s_x$.
 The peak falls to $u$. Both alternatives force $|G|+1+\delta=P-p$
 queries, completing Theorem~\ref{thm:main}.\hfill$\square$
 
-
 \newpage
-\section{Can two batches lose both questions?}\label{sec:batches}
-A provider may accept a single follow-up list. The first list $S$ is
-fixed. After all its answers $\alpha$ have arrived, choose a final list.
-Either may be empty. Every column costs one, even when a batch makes
-some of its own answers redundant.
 
-For the two-peak problem $h_x=h_y=2$,
+\section{The price of one follow-up}\label{sec:batches}
+A data provider accepts an initial list of months and one follow-up
+list after you see the answers. How much can you save? For two peak months in each row,
+Theorem~\ref{thm:main} gives
 \[
- D\le B_2\le F\le D+2 .
+ D\le B_2\le F\le D+2.
 \]
-The family in Section~\ref{sec:family} has $B_2=D$. The next family
-has $B_2=D+1$. This leaves the following question for review.
+Section~\ref{sec:seven} shows how to recover \emph{both} questions with a
+single follow-up. We now show that some trees need a third batch even to
+save one question. Then we prove that $B_2$ can never exceed $D+1$.
 
-\begin{center}
-\begin{minipage}{.93\linewidth}
-{\color{teal}\hrule height .7pt}\smallskip
-\noindent\colhead{Question.}
-For two peak months per row, does every instance satisfy
-$B_2\le D+1$? Equivalently, if a tree saves two questions over a fixed
-list, must some two-batch plan save at least one?
-\smallskip\par{\color{teal}\hrule height .7pt}
-\end{minipage}
-\end{center}
+\lead{Two different lower bounds.}
+A tree needs a consistent sequence of replies, since every next query
+may depend on all previous ones. To defeat a second list we may use
+a different pair of indistinguishable tables for each choice of that
+list, provided all pairs agree on the first replies.
 
 \subsection{A family needing a third batch}
 Let $A,B,C$ have capacities $4,3,3$, let $G$ consist of $q\ge1$
@@ -866,6 +867,7 @@ $B=3$ & Test whether $C=2$ or $J=2$.\\
 \end{center}
 
 \newpage
+
 \lead{A lower bound against trees.}
 Answer three at the last of $A,B,C$ queried and zero at the others.
 Answer two at the last candidate queried and zero at the others.
@@ -927,14 +929,944 @@ is smaller the row cannot pass. At the passing row supported on $B,C$
 one question leaves both a positive entry and a zero hidden, so a
 transfer proves the lower bound.
 
-\lead{What a counterexample would require.}
-A depth-two tree already uses at most two batches. Hence a counterexample
-would have $D\ge3$, $B_2=F=D+2$ and $m\ge6$. The prefix bound also forces
-$P=F$. The next page gives a test for the remaining two-batch condition.
-We make no claim about whether the question has already been settled
-in the literature.
+\lead{Where the upper bound needs work.}
+A depth-two tree already uses at most two batches. If $P\le D+1$, the
+prefix works. In the remaining case Theorem~\ref{thm:main} gives
+$D=P-2\ge3$. Every additional question forced by a new reply rule will
+therefore rule out the structure that made the rule possible.
 
 \newpage
+
+\section{Which column should we leave out?}\label{sec:idea}
+From here to the end of Section~\ref{sec:follow}, both ranks are two,
+$P\ge5$ and $D=P-2$. Keep the capacity order. Use integer thresholds
+$U=u+1$ and $V=v+1$, so passing means reaching both thresholds.
+Split the columns just before and just after the end of the prefix.
+\[
+ E=[P-1],\qquad \{P\},\qquad L=\{P+1,\ldots,m\}\ne\varnothing .
+\]
+By Lemma~\ref{lem:transfer}, each pair $P,\ell$ with $\ell\in L$ admits
+a unit transfer changing the decision. Call any such change a
+\emph{boundary transfer}. No transfer inside $L$ changes the decision.
+
+\lead{The proposed plan.}
+Find two columns $W\subset E$ common to all boundary transfers in a
+sense made precise below. Choose either $b\in W$. Ask $E\setminus\{b\}$.
+If a boundary transfer agrees with the replies, ask $P$. Otherwise ask
+$b$. Existence of a consistent transfer can be tested by enumeration
+or by Appendix~\ref{sec:compute}. Computation costs no queries.
+
+\begin{center}
+\begin{tikzpicture}[x=1.7cm,y=1cm,font=\sffamily\small]
+\foreach \i/\name/\cap/\fillcol in {0/A/4/mist,1/B/3/white,2/C/3/mist,3/G_1/2/mist,4/G_2/2/white,5/U/1/white,6/V/1/white}{
+\draw[draw=rulegray,fill=\fillcol,rounded corners=1pt] (\i-.46,0) rectangle (\i+.46,.92);
+\node[text=ink] at (\i,.65) {$\name$};
+\node[text=ink] at (\i,.26) {\cap};}
+\draw[draw=teal,line width=.75pt] (.54,0) rectangle (1.46,.92);
+\draw[draw=teal,line width=.75pt] (3.54,0) rectangle (4.46,.92);
+\draw[draw=ink] (-.46,1.02) -- (-.46,1.15) -- (3.46,1.15) -- (3.46,1.02);
+\draw[draw=ink] (4.54,1.02) -- (4.54,1.15) -- (6.46,1.15) -- (6.46,1.02);
+\node at (1.5,1.4) {$E$};
+\node at (4,1.4) {$P$};
+\node at (5.5,1.4) {$L$};
+\node[text=teal] at (1,-.29) {omit $b$};
+\node[text=teal] at (4,-.29) {ask on a change};
+\end{tikzpicture}
+\end{center}
+\noindent
+For the seven months of Section~\ref{sec:seven}, take $W=\{B,C\}$ and
+omit $B$. The letters $U,V$ in the diagram are month names. The shaded
+columns are asked first. Only the first answers $(A,C,G_1)=(4,0,0)$
+permit a boundary transfer. The passing row filling $A,G_2$ can lose a
+unit to either unit column. Ask $G_2$ on this branch and pass exactly
+on two. On all other branches ask $B$. Only the passing rows filling
+$B,C$ or $A,G_1$ need to be recognized, and both are determined by
+these four answers. The plan costs four here. The earlier tree
+manages three.
+
+\lead{Why expect one pair to work?}
+In this example, using $A,G_2$ to reach six leaves no first-row mass.
+The other row reaches six on $B,C$ with no room to spare. In general a
+first-row witness can leave $J$ units, while the other row can tolerate
+$K$ first-row units on its pair. The proof will force $J\le K$ and show
+that a single pair works even when the first witness changes. If either
+conclusion fails we can force $P-1$ questions, one too many.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+\colhead{Step in the proof} & \colhead{What a depth of $P-2$ forces}\\
+\midrule
+Section~\ref{sec:witness} & Exactly one row fails before a boundary transfer.\\
+Section~\ref{sec:space} & For a fixed companion and parameters the pair is unique.\\
+Section~\ref{sec:lowerk} & The spare capacity $K$ covers the mass $J$.\\
+Section~\ref{sec:common} & The failing row and the pair are common to all transfers.\\
+Section~\ref{sec:follow} & One consistent transfer gives a test for the entire branch.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+The argument will use only the depth bound, the capacities and the
+two threshold tests. We need no description of an optimal tree.
+
+\newpage
+
+\section{The witnesses at a boundary transfer}\label{sec:witness}
+Orient a boundary transfer from failure to success. Name a failing
+row $x$, interchanging totals and thresholds as well. The notation
+of Section~\ref{sec:setup} now specializes to
+\[
+ x^+=x+e_i-e_j,\qquad \{i,j\}=\{P,\ell\},\quad \ell\in L .
+\]
+Choose a first-row witness $\{a,i\}$ at success and call $a$ the
+\emph{companion}. At failure let $\alpha=x_a$, $t=x_i$, $d=x_j$.
+By \eqref{eq:bounds},
+\begin{equation}\label{eq:original}
+ \alpha+t=U-1,\qquad 1\le d\le s=\min(\alpha,t),\quad
+ t<c_i,\quad x_k\le s\ \ (k\notin\{a,i\}).
+\end{equation}
+All lower bounds below test arbitrary deterministic trees on the
+original margins. We are free to start each test with new tables. During
+a test, only unrevealed values may change. To commit in a specified set
+fixes just that set by the indicated completion.
+
+\subsection{Exactly one row fails}
+If both fail, name them so $c_i\le c_j$. Take a second-row witness
+$\{h,j\}$ at success. Use $M=(E\setminus\{a,h\})\cup\{i,j\}$.
+Serve the original entries of $x$ on $E\setminus\{a,h\}$ at the
+first $|M|-2$ queries in $M$. All fit by \eqref{eq:original}.
+As in Section~\ref{sec:joint}, label the last places $i',j'$ to fit
+capacities $c_i,c_j$. Use $(t,d)$ or $(t+1,d-1)$. The former permutes
+$x$, the latter passes on $\{a,i'\}$ and $\{h,j'\}$.
+
+This forces $|M|-1\ge P-1$ questions unless $a,h$ are distinct members
+of $E$. Then $|M|=P-1$. If $\alpha\le c_i$, add $a$ to $M$, give
+$\alpha$ at the first query there and use that position as companion.
+The same rule on the rest forces $P-1$ again. If $\alpha>c_i$, then
+$\alpha\ge t+2$. Through $P-2$ queries, even one outside $M$ leaves
+both alternatives. If all are in $M$, commit there to the passing
+choice at the last query. Move a unit from $a$ to $h$, both hidden.
+Since $x_h\le t<c_h$ and $\alpha-1\ge t+1$, the peak falls to $U-1$.
+This also forces $P-1$, a contradiction.
+
+\subsection{Protecting the other witness}\label{sec:list}
+Choose any witnessing pair $Y$ in $y$ at failure that omits $i$.
+Such a pair exists. Replace $i$ if needed by a column
+$k\in E\setminus(\{a\}\cup Y)$, which has $c_k\ge c_i$ and $x_k\le t$.
+Set
+\[
+ M=(E\setminus(\{a\}\cup Y))\cup\{i\},\qquad n=|M|.
+\]
+Use the table of Section~\ref{sec:start} with $B=M$, donor $j$ and
+the list of values on $M\setminus\{i\}$, positive last if possible.
+Call this the \emph{list rule}. It forces $n$ queries in $M\cup\{j\}$.
+Here is the rule in the present notation. Serve the list at successive
+queries in $M$. At $j$ give $d$ if the list includes a positive value,
+$d-1$ otherwise. After $n-1$ queries inside, the two open positions admit
+these alternatives, putting $j$ second when still hidden.
+\[
+\begin{array}{lcc}
+ &\text{Failure}&\text{Success}\\
+ j\text{ hidden} &(t,d)&(t+1,d-1)\\
+ j\text{ asked, last list value }r>0 &(t,r)&(t+1,r-1)\\
+ j\text{ asked, list all zero} &(t,1)&(t+1,0)
+\end{array}
+\]
+Any such $Y$ works. It avoids $M$ and $x_j$ never increases, even if $j\in Y$.
+
+\newpage
+
+\lead{Two ways to gain a question.}
+Suppose $a\in E\setminus Y$. If $\alpha\le t+1$, call the companion
+\emph{movable}. Include $a$ in $M$ and give $\alpha$ at the first
+query there. Run the list rule on the remaining $n$ positions and
+$j$ with the original list. Its donor reply is independent of
+timing. This forces $n+1$ queries in the enlarged set with the donor.
+
+If $\alpha\ge t+2$, call the companion \emph{large}. When $h\in Y\cap E$,
+commit to the passing choice on $M\cup\{j\}$ at its $n$th query.
+Through $n$ total queries, one outside this set leaves the list
+alternatives. With all queries inside, move a unit from $a$ to $h$.
+As before, the first peak drops to $U-1$. Thus $n+1$ queries are needed.
+
+\lead{Where can $Y$ lie?}
+It follows that $Y\subseteq E$. Indeed,
+$n=P-|E\cap(\{a\}\cup Y)|$. If $Y$ had a member outside $E$, we
+would have $n\ge P-1$, or $n=P-2$ with $a\in E\setminus Y$ and a
+member of $Y$ in $E$. Either case forces $P-1$ queries.
+
+\subsection{When the witnesses overlap}\label{sec:overlap}
+Suppose $Y=\{a,h\}$. Now $n=P-2$. On the $n$th query in
+$M\cup\{j\}$, if all queries were there, both $a,h$ remain hidden.
+Otherwise the two list alternatives already suffice through $n$ queries.
+
+\lead{Two impossible overlaps.}
+If $\alpha>t$ and $x_h=0$, commit inside to the passing choice. Move one
+unit from $a$ to $h$. The new values $\alpha-1\ge t$ and $1\le t$ give
+first peak $U-1$. If $x_h>0$ and $\alpha<c_a$, commit inside to the
+failing choice. Moving a unit from $h$ to $a$ raises the first peak to
+at least $U$ and preserves the second-row sum on $Y$. Each case
+contradicts $D=P-2$.
+
+If $\alpha=c_a$, replace $a$ in $Y$ by any member of
+$E\setminus\{a,h\}$, since $y_a=0$. Otherwise the only remaining
+overlap has $\alpha\le t$. Swap the first-row entries at $a$ and
+$k\in E\setminus Y$ in both tables. These fit since
+$x_k\le\alpha\le t<c_k$. The companion moves to $k$ and $y(Y)$
+cannot decrease.
+
+\subsection{Putting the entries in order}\label{sec:normalize}
+If $a\notin E$, move the companion by the same swap. The new place
+has at least the old capacity, and the old place gets at most $\alpha$.
+We have a companion in $E$ disjoint from a witnessing pair $W$ there.
+If $i=\ell\in L$, exchange the roles of $P,\ell$ in both tables.
+Column $P$ fits $t+1$ and $\ell$ fits $d\le t$. Finally, if $\alpha<t$,
+interchange the two entries at failure, then transfer into $P$.
+The new recipient needs only $\alpha+1\le t+1$. The outside bounds and
+the second witness are preserved.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\colhead{Operation} & \colhead{Reason the witness survives}\\
+\midrule
+Replace a zero of $y$ & The incoming entry is nonnegative.\\
+Move an overlapping companion & The old $x_a$ can only decrease on $Y$.\\
+Move an outside companion & Both affected columns avoid $Y$.\\
+Exchange endpoints or sort values & Both affected columns avoid the final pair.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+These operations construct other tables on the same margins. They
+are used to learn about the original transfer. The follow-up list
+will have to work with the original values.
+
+\newpage
+
+\section{How much can the second pair hold?}\label{sec:space}
+We call the result a \emph{normal configuration}. Until we return to
+the original transfer, use $\alpha,t$ for the entries \emph{after}
+ordering, so $\alpha\ge t\ge1$. In particular $t$ is the original $s$.
+The pair $W$ witnessed the second-row test already at the original
+failing table. Indeed we either kept the original pair, or replaced a
+zero contribution there by a nonnegative one. When the companion moved
+out of an overlapping pair, that pair had already witnessed the test.
+Thus moving the companion did not create the original witness. If the
+original companion belonged to $E\setminus W$, it kept its index.
+
+Here are the full conditions, stated at the passing table. Write
+$T=t+1$, $\alpha+T=U$ and split $E$ into the companion $a$, the
+pair $W$ and the remaining set $G$. Put $g=|G|=P-4\ge1$ and
+$n=g+1=P-3$. Define
+\[
+ J=R-U,\qquad K=c(W)-V,\qquad H=\sum_{\ell\in L}\min(c_\ell,t).
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\colhead{Columns} & $a$ & $W$ & $G$ & $P$ & $L$\\
+\midrule
+First row & $\alpha$ & $\le t$ each & $\le t$ each & $T$ & $\le t$ each\\
+Additional bounds & $\alpha\le c_a$ & $x(W)\le K$ & & $T\le c_P$ & $x(L)\le H-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The tail has room for a unit from $P$, giving first peak $U-1$.
+In the reverse direction this gives a donor $j\in L$ for the list
+rule on $G\cup\{P\}$. The movable or large companion forces
+$n+1=P-2$ queries. We will repeatedly contradict this exact budget
+by forcing $n+2$.
+
+For fixed roles and parameters with $\alpha,T$ fitting their columns,
+the remaining feasibility test for a normal configuration is precisely
+\begin{equation}\label{eq:feasible}
+ K\ge0,\qquad 0\le J\le gt+H-1+\min(K,2t).
+\end{equation}
+Indeed, $J$ is the first-row mass outside $a,P$. The three terms
+bound the totals on $G,L,W$ respectively, and every intermediate
+integer total is attainable by filling positions successively.
+
+\subsection{First restriction on the spare capacity}\label{sec:min}
+We claim $\min(J,K)\le t$. Otherwise choose a normal configuration with
+$x(W)=r=\min(J,K,2t)\ge T$, possible by \eqref{eq:feasible}. Start with
+both entries at most $t$. A second split of the same total is
+$(T,r-T)$, where $0\le r-T\le t-1$. This split turns a failing list
+completion into a passing table, using $\alpha,T$ in the first row
+and preserving the complementary sum on $W$.
+
+Run the list rule with the above donor. If $\alpha\le T$, include the
+movable companion. Through $n+1$ queries, any outside query leaves
+the list alternatives. With all queries inside, commit there to the
+failing choice at the last query and use the two splits on $W$.
+
+\newpage
+
+\lead{Large companion.}
+If $\alpha>T$, the list rule forces $n$ queries in $G\cup\{P,j\}$.
+Until that many queries arrive there, use the original split on $W$.
+Consider the first $n+1$ queries overall.
+
+If fewer than $n$ are inside, use the list alternatives. If the $n$th
+inside query comes after one outside question, distinguish two cases.
+For an outside query in $W$, commit inside to the passing choice and
+move a unit from $a$ to the hidden member of $W$. This lowers the first
+peak to $U-1$. For any other outside query, commit inside to the failing
+choice and use the two splits on $W$.
+
+If the first $n$ queries are all inside, commit there to the failing
+choice at query $n$. A last question outside $W$ still allows both
+splits. For a last question in $W$, give $T$ at the queried member and
+use $r-T$ at the other. This passes. Now move one unit from $a$ to
+that \emph{other} member. Since $\alpha-1\ge T$ and $r-T+1\le t$, the
+first peak becomes $U-1$. This proves the claim.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\colhead{When the $n$th inside query arrives}
+ & \colhead{Inside choice} & \colhead{Remaining options}\\
+\midrule
+After a question in $W$ & Passing & Move from $a$ to $W$.\\
+After another outside question & Failing & Use either split on $W$.\\
+With no outside question yet & Failing & Wait to see if $W$ is asked.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+In particular the last line fixes the list and donor only. Choosing
+the split on $W$ in advance would lose the option of putting $T$ at
+whichever member of $W$ the tree asks about.
+
+\subsection{The full restriction}\label{sec:upperk}
+In fact $K\le t$. Otherwise $K\ge T$, so the claim gives $J\le t$.
+Start with $J$ in one member of $G$, zero on the rest of $G$, on $W$
+and on $L$. The donor has value one at failure. Include one member of
+$W$ in the list-rule set $G\cup\{P\}$ and append its zero to the list,
+still placing a positive entry last if possible. Keep the other member
+of $W$ zero.
+
+The rule now forces $n+1$ queries including the donor. If $\alpha\le T$,
+include the movable companion to gain one more. Every assigned value
+in the enlarged set is at most $T$ in passing completions, so
+$x(W)\le T\le K$ even when a role moves into $W$. If $\alpha>T$, use
+the large companion and the fixed zero in $W$ to gain the extra
+question. Either way we contradict $D=n+1$.
+
+\subsection{Uniqueness with a fixed companion}\label{sec:unique}
+Fix $a,\alpha,t$ admitting a normal configuration. By \eqref{eq:feasible}
+the feasible pairs in $E\setminus\{a\}$ are exactly those satisfying
+\begin{equation}\label{eq:necessary}
+ c(W)\ge V+r,\qquad r=\max(0,J-gt-H+1).
+\end{equation}
+Indeed some pair exists, so $r\le K\le t$. If two pairs are feasible,
+two feasible pairs share a member. A largest-capacity column of
+$E\setminus\{a\}$ can replace either member of a pair omitting it.
+Write the resulting alternatives as $\{b,h_1\},\{b,h_2\}$.
+
+Fix $x_b=r$. Reserve a zero at one of $h_1,h_2$ to witness the
+second-row test with $b$. We shall let the query order choose which
+position supplies the zero.
+
+\newpage
+
+\lead{Preparing the replies.}
+Start with $W=\{b,h_1\}$, $x_{h_1}=0$. Distribute $J-r$ over $G,L$
+within their bounds in \eqref{eq:feasible}. Choose a donor $j$ with room
+in $L$, and prepare the list on $G$ and the donor reply as usual. Put
+\[
+ M=(E\setminus\{a,b\})\cup\{P\}.
+\]
+Include $a$ in $M$ as well if $\alpha\le T$. Write $k=|M|$, so
+$k=n+1$ for a large companion and $k=n+2$ for a movable one.
+
+Through $k-1$ queries in $M\cup\{j\}$, give zero at the first of
+$h_1,h_2$ queried. That place joins $b$ in the witness. At other
+queries in $M$, first give $\alpha$ if the companion was included,
+then serve the prepared list. Use the prepared reply at $j$.
+
+There is just one adjustment. If neither $h_1$ nor $h_2$ has been
+queried by the $(k-1)$st query in $M\cup\{j\}$, \emph{including that
+query}, and the list contained a positive entry, reduce this last reply
+by one. It is either the positive donor reply or the last, positive
+list value. Indeed all places except $h_1,h_2$ have then been queried
+in this set.
+
+\lead{Why the choice can wait.}
+If a member of $\{h_1,h_2\}$ was queried, remove its reserved zero
+and the optional companion reply. There are exactly $n-1$ queries in
+the ordinary list rule with donor, leaving both completions. All
+potential list positions fit $T$, and either pair in
+\eqref{eq:necessary} works with $x_b=r$ and a zero.
+
+If neither was queried, the two hidden positions have total $T$.
+The list and the optional companion are fully assigned. For an all-zero
+list the donor gave its passing value. Otherwise the adjustment just
+paid for the donor's extra unit. Use $(0,T)$ or $(1,t)$. The former
+passes with $b$ and the zero as second witness. The latter fails in the
+first row.
+
+This forces $k$ queries there. For a movable companion we are done.
+For a large one, if all $k=n+1$ questions were there, use the passing
+assignment there at the $k$th reply. Both $a,b$ are hidden. Move a unit
+from $a$ to $b$. Since $\alpha-1\ge T$ and $r+1\le T$, every entry
+other than the donor is at most $T$, and the peak is at most $U-1$.
+With an outside question the earlier alternatives suffice. Thus two
+feasible pairs would force $n+2$ queries.
+
+\lead{Checking the last reply numerically.}
+To isolate the timing, take $P=6$, six capacities of three and a tail
+of capacity two. Put $R=9$, $U=V=6$, $\alpha=T=3$, $t=2$.
+Then $J=3$, $r=0$, and the list $(0,2)$ leaves one unit in the tail
+at success. The donor has value two at failure. Here $k=5$.
+Suppose $h_1,h_2$ are both unasked through four internal questions.
+Write $m_1,m_2,m_3$ for the other positions in $M$ in query order.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\colhead{Order} & \colhead{Replies} & \colhead{Values still possible at $h_1,h_2$}\\
+\midrule
+$m_1,m_2,m_3,j$ & $3,0,2,\textcolor{teal}{\mathbf{1}}$ & $(0,3)$ or $(1,2)$\\
+$m_1,m_2,j,m_3$ & $3,0,2,\textcolor{teal}{\mathbf{1}}$ & $(0,3)$ or $(1,2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+In the first line the reduction is at the donor, in the second at the
+last list entry. This example tests the reply rule in isolation. It
+does not presume these margins have optimal depth $P-2$.
+
+\lead{Allowing the companion to move.}
+For $\alpha\le T$ every column of $E$ fits $\alpha$. Hence even over
+all of $E$ there is only one pair meeting \eqref{eq:necessary}.
+Otherwise choose two sharing a member and put the companion outside
+their union, possible since $|E|\ge4$. This contradicts uniqueness for
+that companion.
+
+\newpage
+
+\section{When the witness has too little room}\label{sec:lowerk}
+The first-row pair uses $U$ units, leaving $J$ elsewhere. We have
+bounded the space $K$ available on $W$ from above. Now we show
+\emph{all} $J$ units could fit there, even though in a given table
+they need not be there.
+
+\subsection{A way to force a negative answer}\label{sec:criterion}
+Fix a normal configuration. Consider a feasible row with the same
+roles $x_a=\alpha$, $x_P=T$ and all other entries at most $t$, but with
+\begin{equation}\label{eq:failure}
+ x(W)=K+1,\qquad x(L)\le H-1.
+\end{equation}
+We claim the second row fails. Otherwise send one unit from $P$ into a
+tail position with room below $\min(c_\ell,t)$. The first peak becomes
+$U-1$. This is a boundary transfer, so the second row still passes at
+failure by Section~\ref{sec:witness}. Its extracted pair cannot be
+$W$, which still has first-row sum $K+1$.
+
+If $\alpha>t$, Section~\ref{sec:overlap} either gives a contradiction
+or keeps the companion index $a$. We obtain a different feasible pair
+for the same $a,\alpha,t$. If $\alpha=t$, the companion may move, but
+uniqueness holds throughout $E$. Both possibilities contradict
+Section~\ref{sec:unique}. This argument uses the full feasibility
+test \eqref{eq:feasible}, before we know $J\le K$.
+
+\lead{If the two roles change places.}
+The criterion survives moving $T$ within $G\cup\{P\}$. For
+$\alpha\le T$ it also survives placing the roles $\alpha,T$ at any two
+distinct positions of $G\cup\{a,P\}$, with the ordinary entries still
+at most $t$. To see this, return the $T$ at position $i$ to $P$ by a
+swap, writing $z=x_P\le T$. In the second row the change is
+\[
+ (c_i-T,c_P-z)\ \shift\ (c_i-z,c_P-T).
+\]
+The sum is fixed and the new first value dominates both old values,
+since $c_i\ge c_P$. Thus the second peak cannot decrease, whether
+a pair uses zero, one or two of the positions. A movable companion
+at $P$ goes to $i$. Any new companion is eligible and $W$ is still
+feasible with it by \eqref{eq:feasible}. Failure after the swap implies
+failure before it.
+
+\subsection{Preparing a test of the depth bound}\label{sec:prepare}
+Suppose $\delta=J-K>0$. By \eqref{eq:feasible} and $K\le t$,
+$1\le\delta\le gt+H-1$. Set
+\[
+ h=\max(1,\delta-gt+1),\qquad r=\delta-h .
+\]
+Then $1\le h\le H$ and $0\le r\le gt-1$. Prepare $g$ integers in
+$[0,t]$ summing to $r$, the last one $q<t$. Prepare a tail allocation
+of total $h$ under the individual bounds $\min(c_\ell,t)$ and a second
+one of total $h-1$ obtained by removing one unit.
+
+\newpage
+
+\subsection{Timing the last two replies}\label{sec:timing}
+Let $M=G\cup\{P\}$, adding $a$ if the companion is movable.
+Write $\varepsilon=1$ if added and zero otherwise, so $k=|M|=n+\varepsilon$.
+Serve $K,0$ on $W$ in query order. A separate companion gets $\alpha$.
+In $M$, give the movable companion first if present, then the first
+$g-1$ prepared integers. Reserve the last two places for $T,q$.
+Distinguish the roles even when $\alpha=T$.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+\colhead{First query in $L$} & \colhead{Next-to-last in $M$} & \colhead{Last in $M$} & \colhead{Tail sum}\\
+\midrule
+Before the next-to-last in $M$ & $q$ & $T$ & $h$\\
+Between the last two in $M$ & $T$ & $q+1$ & $h-1$\\
+After both or absent & $T$ & $q$ & $h$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+At the next-to-last query in $M$ we know whether $L$ has been touched.
+Choose the tail allocation at its first query. In the middle line $q$
+is still hidden, so we can raise it by one to pay for the smaller
+tail total. We have $q+1\le t$. With no tail query use the first
+allocation. Complete unasked positions in a compatible order. This
+gives a passing table of total $U+K+r+h=R$.
+
+After $n+1$ queries let $d_M,d_W,d_L$ be the counts in these sets.
+Write $\eta=1$ when a separate companion is still hidden and zero
+otherwise. Exactly $1-\varepsilon-\eta$ queries went to that companion.
+Thus
+\[
+ d_W+d_L=k-d_M+\eta .
+\]
+The following changes use hidden positions only. Each arrow sends
+one unit from the indicated role to the recipient. Write $z$ for a
+hidden zero on $W$ and $Q$ for the role holding $q$ or $q+1$.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\colhead{Queries in $M$} & \colhead{Other information} & \colhead{Change}\\
+\midrule
+$d_M\le k-2$ & Both reserved places hidden & $T\to q$\\
+$d_M=k-1$ & $T$ hidden, $d_L\ge1$, $d_W\le1$ & $T\to z$\\
+ & $Q$ hidden, $\eta=1$ & $\alpha\to Q$\\
+ & $Q$ hidden, $\eta=0$, $d_W=1$ & $L\to z$\\
+ & $Q$ hidden, $\eta=0$, $d_L=1$ & $(q+1)\to z$\\
+$d_M=k$ & $\eta=1$, $d_W+d_L=1$ & $\alpha\to z$\\
+ & $\eta=0$, $d_W+d_L=0$ & $L\to z$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+If $T$ is hidden with one place left, the tail came early. If $Q$ is
+hidden instead and $d_L=1$, the middle timing line applies.
+A donor $T$ or $\alpha$ lowers the first peak to $U-1$ since a large
+companion remains at least $T$. For $L\to z$ the untouched tail has
+$h\ge1$ units. Both this move and $(q+1)\to z$ give \eqref{eq:failure}
+with $x(L)=h-1$. Thus we would force $n+2$ queries. We conclude
+\begin{equation}\label{eq:sandwich}
+ 0\le J\le K\le t .
+\end{equation}
+
+\newpage
+
+\section{One row and one pair}\label{sec:common}
+We now relate configurations obtained from different boundary transfers.
+
+\subsection{Small tail columns}
+Suppose some $\ell\in L$ has $c_\ell\ge T$. Let
+$M=G\cup\{P,\ell\}$ and add $a$ if movable. In query order on $M$,
+give the movable companion first if present, then $J$, then zeros
+until the last place gets $T$. There are $g+1\ge2$ places apart from
+the roles $\alpha,T$, so the last two get zero and $T$. Use zeros
+elsewhere except for a separate large companion. This passes by
+\eqref{eq:sandwich}.
+
+Through $n+1$ queries, with at least two places of $M$ hidden, send
+one unit from $T$ to the reserved zero. With just one hidden, it holds
+$T$ and at most one query was outside $M$. Send a unit from $T$ to a
+hidden zero on $W$. With none hidden, every query was in $M$ and a
+separate large companion can donate to $W$. Each change makes the
+first peak $U-1$, a contradiction. Hence
+\begin{equation}\label{eq:tail}
+ c_\ell\le t\qquad(\ell\in L).
+\end{equation}
+
+\subsection{The failing row is common}
+With second-row total $S=c([m])-R$, we have
+\[
+ S-V=(K-J)+(c_a-\alpha)+(c_P-T)+c(G)+c(L)\ge c_P+1 ,
+\]
+since $g\ge1$ and $L$ is nonempty. A configuration with reversed row
+names would instead have $S-V\le t'\le c_P-1$ by
+\eqref{eq:sandwich}, where $t'$ is its parameter. Every boundary
+transfer supplies a configuration. Keep the common row names from now on.
+
+\subsection{The pair is common}\label{sec:commonpair}
+Since $J\le t\le gt$ and $H\ge1$, the minimum $r$ in
+\eqref{eq:necessary} vanishes. For each configuration we therefore have
+\begin{equation}\label{eq:sole}
+ W\text{ is the only pair in }E\setminus\{a\}\text{ with }c(W)\ge V .
+\end{equation}
+Both its members have strictly larger capacity than every member of
+$G$, since replacing one by an equal or larger column preserves the
+inequality. Thus $W$ lies among the first three positions.
+
+If two configurations have different pairs, they intersect and each
+contains the other's companion by \eqref{eq:sole}. Write the pairs
+as $\{b,a'\}$ and $\{b,a\}$ with companions $a,a'$ respectively.
+Use the larger $t$ with its smaller $\alpha=U-1-t$ in both.
+Each companion can hold $\alpha$, and \eqref{eq:feasible} still holds
+by $J\le t$. If $\alpha\le T$, this contradicts uniqueness over all
+of $E$. It remains to consider a large companion.
+
+Use the list rule with $G=E\setminus\{a,a',b\}$ and $M=G\cup\{P\}$.
+Put $J$ in one listed position and zeros in the rest. The tail is zero
+at success, giving a donor of value one at failure. Give zero at $b$.
+Of $a,a'$, the first queried gets zero and the other $\alpha$.
+Complete the order if needed. Either way $b$ and the zero member
+witness the second-row test.
+
+Fewer than $n$ queries in $M$ and the donor leave the ordinary list
+alternatives. At the $n$th such query, commit inside to the passing choice.
+Through $n+1$ total queries at most one was outside. Among $a,a',b$,
+a hidden companion and a hidden zero remain. Transferring a unit from
+the former to the latter makes the first peak $U-1$. This contradiction
+proves that all normal configurations give the same $W$.
+
+\newpage
+
+\section{Deciding an entire branch}\label{sec:follow}
+Fix either $b\in W$ and ask $E\setminus\{b\}$. If no boundary transfer
+agrees with these replies, ask $b$. Any two remaining completions are
+connected by transfers within $\{P\}\cup L$. No transfer internal to
+$L$ changes the decision, and we have excluded any other change there.
+
+Otherwise choose one consistent boundary transfer. From now on
+$\alpha,t,a$ have their \emph{original} meanings in \eqref{eq:original}.
+They need not satisfy $\alpha\ge t$. The normal configuration had
+parameter $s=\min(\alpha,t)$. By \eqref{eq:sandwich} and
+\eqref{eq:tail},
+\[
+ 0\le J\le K\le s,\qquad c_\ell\le s\quad(\ell\in L).
+\]
+The recipient was $P$ since it needs capacity at least $t+1>s$.
+The original failing table satisfied $x(W)\le K$ by
+Section~\ref{sec:space}. Our task is to prove on \emph{every}
+completion of the current branch that
+\begin{equation}\label{eq:branch}
+ f(x)=[x_P\ge t+1].
+\end{equation}
+The choice of transfer, hence the value $t$, can depend on the branch.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\colhead{Information} & \colhead{Where it comes from} & \colhead{Where it holds}\\
+\midrule
+Common row names and $W$ & Section~\ref{sec:common} & All boundary transfers\\
+$t,\alpha,s$ & Chosen transfer & Its failing endpoint\\
+$x(W)\le K$ & Extracted witness & Its failing endpoint\\
+$x_i$ for $i\in E\setminus\{b\}$ & First replies & Whole branch\\
+$c_\ell\le s$ on $L$ & Normal configuration & All tables for these margins\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+In particular, we have obtained $x(W)\le K$ at the chosen failing
+table, without proving the implication $T_2(y)\ge V\Rightarrow x(W)\le K$
+on this branch. On other completions the second row might pass on
+another pair. We must rule this out before using the bound anywhere
+else on the branch.
+
+\subsection{Which pair could witness the second row?}\label{sec:cprime}
+Put $O=E\setminus W$ and define $c'=c$, except that if $a\in O$ set
+$c'_a=c_a-\alpha$. Then $y_i\le c'_i$ on the entire branch since the
+first batch fixed $x_a$ in that case. We claim $W$ is the only pair
+anywhere with capacity sum at least $V$ under $c'$.
+
+\lead{If $a\in O$.}
+Normalization kept the companion index $a$. Equation~\eqref{eq:sole}
+excludes all other pairs avoiding $a$ in $E$. Even the larger member of
+$W$ with any member of $G$ falls short of $V$. Since $G$ is nonempty
+and its capacities dominate those of $P,L$, this excludes all other
+pairs avoiding $a$ anywhere.
+
+\newpage
+
+\noindent
+Could a pair using $a$ work? Suppose $c_a-\alpha+c_h\ge V$ for a
+largest other column $h\in E$. With $\ell\in L$ and
+$k\in E\setminus\{a,h\}$, make a new first row, zero except as shown.
+\[
+\begin{array}{c|ccccc}
+ &a&P&\ell&h&k\\ \hline
+ x&\alpha&t&1&0&J
+\end{array}
+\]
+These entries fit and sum to $R$. Since $J\le s$, transferring a unit
+from $\ell$ to $P$ changes the first peak from $U-1$ to $U$. The
+second row passes throughout on $\{a,h\}$, since
+\[
+ y_a+y_h=(c_a-\alpha)+c_h\ge V .
+\] For $\alpha>t$ this is
+the impossible overlap with $x_h=0$ of Section~\ref{sec:overlap}.
+For $\alpha\le t$, swapping the companion out of the overlap preserves
+$\{a,h\}$, contradicting commonality of $W$. This test of the original
+margins need not reproduce the first replies.
+
+\lead{If $a\in W\cup L$.}
+Now $\alpha=s$ by $x(W)\le K\le s$ at the original failing table or
+by the tail bound. Every member of $O$ can serve as the normalized
+companion of value $t$. All fit since $c_P\ge t+1$, and
+\eqref{eq:feasible} holds since $J\le s$. For each $o\in O$ choose a
+different member as companion, possible since $|O|\ge2$.
+Equation~\eqref{eq:sole} excludes even $o$ with the largest member of
+$W$. Thus $o$ is strictly smaller than both members. Columns $P,L$ have
+no larger capacities, proving the claim here too.
+
+\lead{What the claim buys.}
+As $c'=c$ on $W$, throughout this branch
+\begin{equation}\label{eq:second}
+ T_2(y)\ge V\quad\Longleftrightarrow\quad x(W)\le K .
+\end{equation}
+For $a\in W\cup L$, this equivalence holds on \emph{every feasible
+table} because $c'=c$ everywhere. We shall use that distinction below.
+
+\subsection{A companion in \texorpdfstring{$O$}{O}}
+For $a\in O$ a passing second row bounds each first-row entry outside
+$\{a,P\}$ by $s$. For $O\setminus\{a\}$ this follows from the observed
+values and \eqref{eq:original}, for $W$ from \eqref{eq:second}, and
+for $L$ from the capacities. Thus $x_P\le t$ gives first peak at most
+$\alpha+t=U-1$. Conversely $x_P\ge t+1$ gives a first witness.
+Since $W$ avoids both positions, we have
+\[
+ x(W)\le R-\alpha-x_P\le R-\alpha-(t+1)=J\le K .
+\]
+So the second row also passes. This proves \eqref{eq:branch}.
+
+\subsection{A companion in \texorpdfstring{$W$}{W} or in the tail}\label{sec:last}
+Suppose $a\in W\cup L$, so $\alpha=s\le t$. We show the only
+possibility is $\alpha=1$, $J=0$, $K=1$. Use fresh tests of the
+original depth bound, with no first replies prescribed. Put
+$M=O\cup\{P\}$, of size $P-2=D$. We seek opposite completions
+through $|M|$ questions. In both tests reserve $t+1$ for the last
+query in $M$.
+
+\newpage
+
+\lead{Test 1. Suppose $\alpha\ge2$.}
+Distribute $J$ over the other $|M|-1\ge2$ positions in amounts at most
+$\alpha-1$, possible because $J\le\alpha\le2(\alpha-1)$. Serve these
+amounts in any fixed order before $t+1$.
+
+If $a\in L$, put $\alpha$ there and zero elsewhere outside $M$.
+If $a\in W$, then $K=\alpha$ since the original entry on $W$ had
+that size and $K\le\alpha$. Give $\alpha$ at the first member of $W$
+queried and zero at the other, with $L$ zero. Both arrangements pass,
+using $t+1$ and $\alpha$ in the first row and $W$ in the second.
+
+With at least two places of $M$ hidden, move one unit from the last
+place to another hidden one there. Every entry except the former is at
+most $\alpha\le t$, so the first peak is at most $t+\alpha=U-1$.
+With exactly one hidden, at most one question was outside. Move a unit
+from the last place of $M$ to a hidden zero of $W$, with the same
+effect. If all of $M$ is visible, both the outside $\alpha$ and a zero
+of $W$ are hidden. Transfer one unit between them. All entries except
+$t+1$ are now at most $\alpha-1$. Again the first row fails.
+
+\lead{Test 2. Suppose $\alpha=1$ and $J=K$.}
+Here $J=K$ is zero or one. Use zeros in $M$ except the final $t+1$.
+Put $K$ units on $W$ and one in $L$. This passes and has total
+$t+2+J=R$.
+
+With at least two places of $M$ hidden, send a unit from the last to
+another hidden place there. The first row fails. With one hidden,
+send a unit from it to a hidden member of $W$, which has room since
+its capacity is at least $t+1\ge2$. With all of $M$ visible, send the
+unit from $L$ to $W$. The latter two moves make the second row fail
+by the global form of \eqref{eq:second}.
+
+\lead{The remaining case.}
+Each test would force $D+1$ questions. Integrality and
+$0\le J\le K\le\alpha$ leave $\alpha=1$, $J=0$, $K=1$.
+Return to the given branch. When the second row passes, every entry
+except $x_P$ is at most one, by the fixed answers in $O$, the bound
+on $W$ and the tail capacities. Thus $x_P\ge t+1$ is necessary.
+It is sufficient since $R=U=t+2$ leaves at most one unit outside $P$.
+The first row then has at most two positive entries and $x(W)\le1$.
+
+This proves \eqref{eq:branch} in the last case.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small, x=1cm,y=1cm,
+ ask/.style={draw=teal,line width=.65pt,fill=mist,inner sep=6pt,rounded corners=2pt,align=center},
+ label/.style={fill=white,inner sep=2pt, text=ink},
+ branch/.style={draw=ink,line width=.7pt,->,>=stealth}]
+\node[ask] (root) at (0,0) {\textbf{Ask $E\setminus\{b\}$}\\[2pt]Any consistent boundary transfer?};
+\node[ask] (l) at (-4.0,-1.65) {Ask $b$};
+\node[ask] (r) at (4.0,-1.65) {Ask $P$};
+\draw[branch] (root.west) -| (l.north) node[pos=.3,label] {No};
+\draw[branch] (root.east) -| (r.north) node[pos=.3,label] {Yes};
+\node[align=center] at (-4.0,-2.58) {Evaluate on any completion.\\All agree by connectivity.};
+\node[align=center] at (4.0,-2.58) {Use $t$ from one such transfer.\\\pass\ iff $x_P\ge t+1$.};
+\end{tikzpicture}
+\end{center}
+
+\noindent On every branch with a
+consistent boundary transfer we can ask $P$. Otherwise we ask $b$.
+The first list is the same on all branches and costs $P-2$. The
+follow-up costs one. Together with Proposition~\ref{prop:batches}
+this proves Theorem~\ref{thm:two}.\hfill$\square$
+
+\newpage
+
+\section{Choosing the lists without knowing \texorpdfstring{$D$}{D}}\label{sec:algorithm}
+\begin{proposition}\label{prop:algorithm}
+For ranks two and $P\ge5$, a two-batch strategy of cost at most $D+1$
+can be implemented in polynomial time on each input, without computing
+$D$ or storing a tree of possible replies.
+\end{proposition}
+\noindent
+Use the transfer graph of Lemma~\ref{lem:transfer} before or after
+disclosures. By Appendix~\ref{sec:compute}, its edges are computable in
+polynomial bit complexity. Briefly, for each directed move we try the
+two row names and all pairs of peak witnesses. The free entries fall
+into two groups with given totals. At a candidate minimum witness entry
+$s$, fill the groups from their lower bounds, preferring positions
+outside the second witness. Fixed entries contribute constants to the
+totals and interval restrictions on $s$. The resulting concave
+feasibility test takes a binary search on integers of input bit length.
+
+\lead{1. Find the prefix.}
+Build the graph. The least sufficient prefix covers every edge, so
+$P$ is the maximum of $\min(i,j)$ over edges $ij$, with empty maximum
+zero. For $P\ge5$, set $E,L,g$ as before.
+
+\lead{2. Find any normal configuration.}
+Try both $(R,U,V)$ and $(c([m])-R,V,U)$ as total and thresholds.
+For every choice of $a\in E$ and pair $W\subseteq E\setminus\{a\}$,
+form the integer interval
+\[
+ \max(1,U-1-c_a)\ \le\ t\ \le\
+ \min\bigl(c_P-1,\lfloor(U-1)/2\rfloor\bigr).
+\]
+It encodes $\alpha=U-1-t$, $t\le\alpha\le c_a$ and $t+1\le c_P$.
+Skip an empty interval. At its largest integer test
+\eqref{eq:feasible}, using $J=R-U$, $K=c(W)-V$ and
+$H=\sum_{\ell\in L}\min(c_\ell,t)$ in the chosen orientation.
+This one test suffices since the upper bound on $J$ is nondecreasing
+in $t$. Stop at the first success.
+
+\lead{3. Ask the lists.}
+If none succeeds, ask the whole prefix. Otherwise take either $b\in W$
+from this success and ask $E\setminus\{b\}$. Compute the graph on the
+remaining columns with the first answers fixed. If it has no edges,
+stop. If $b$ meets every edge, ask $b$. Otherwise, if $P$ meets every
+edge, ask $P$. In all other cases ask both. Evaluate the test on any
+completion, obtained by filling the residual total up to each capacity
+in turn.
+
+\lead{Guarantee.}
+Asking both completes the prefix, and a single covering column suffices
+by the graph lemma. If $D\ge P-1$, even the full prefix meets the
+budget. Otherwise a normal configuration exists and every one gives
+the common $W$. Section~\ref{sec:follow} guarantees that one column
+covers all remaining edges.
+
+\lead{Cost of computation.}
+The two graphs cost
+$O(m^6\log(2+\max_i c_i))$ arithmetic operations altogether, and
+the configuration search costs $O(m^4)$. All sums and products have
+polynomial bit length. This proves Proposition~\ref{prop:algorithm}.\hfill$\square$
+
+\lead{Tracing the algorithm.}
+For the seven months of Section~\ref{sec:seven}, take $a=A$,
+$W=\{B,C\}$. The interval is the singleton $\{1\}$. We have
+$\alpha=4$, $J=K=0$ and $H=2$, so this choice passes
+\eqref{eq:feasible}. Omit $B$. On $(A,C,G_1)=(4,0,0)$, the remaining
+graph has an edge between $G_2$ and each unit month. Asking $B$ cannot
+cover those edges. Every edge meets $G_2$, since receiving two there
+is necessary and sufficient. On $(0,3,0)$ the test asks $B$, and on
+$(4,0,2)$ it stops. The stopping option saves a question on the last
+branch of the plan in Section~\ref{sec:idea}.
+
+\newpage
+
+\section{What happens at rank three?}\label{sec:three}
+Let $\Delta_3$ be the largest value of $B_2-D$ over all instances
+with $h_x=h_y=3$. Theorem~\ref{thm:main} gives $\Delta_3\le3$. Its
+sharpness family has $B_2=D$, so it supplies no positive lower bound.
+A five-column example gives one. Use the same capacities as the smallest
+example in Section~\ref{sec:batches}, but change the ranks and caps.
+\[
+\begin{array}{c|ccccc}
+ &A&B&C&G&E\\ \hline
+ c&4&3&3&2&1
+\end{array}
+\qquad R=4,\qquad u=3,\qquad v=7 .
+\]
+Here $x$ passes exactly when at most three entries are positive, and
+$y$ passes exactly when its two smallest entries sum to at most one, since its total is
+nine. The following tree asks $B$ first. Each cell gives a decision
+or the final test. A dash indicates an infeasible reply. The entries
+can be checked by distributing four units, giving 48 rows and 26
+positive decisions.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$B$ & \colhead{Next} & \multicolumn{5}{c}{\colhead{Reply to the next query}}\\
+\cmidrule(l){3-7}
+& & 0 & 1 & 2 & 3 & 4\\
+\midrule
+0 & $A$ & \pass & $G\ne1$ & $C=0$ & $E=1$ & \pass\\
+1 & $G$ & $A=0$ & \fail & \pass & --- & ---\\
+2 & $E$ & $G=2$ & \pass & --- & --- & ---\\
+3 & \pass & --- & --- & --- & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+For the two-batch lower bound, first ask any two columns $S$.
+Use symmetry between $B,C$. The table gives passing rows as strings
+in order $ABCGE$. Write the three hidden columns as $i,j,k$ in
+that order. Each indicated unit move produces a feasible failure.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$S$ & \colhead{Replies} & $ijk$ & $j\to i$ & $k\to i$ & $k\to j$\\
+\midrule
+$AB$ & $02$ & $CGE$ & 02020 & 02011 & 02101\\
+$AG$ & $00$ & $BCE$ & 01300 & 01201 & 02101\\
+$AE$ & $00$ & $BCG$ & 00310 & 01120 & 01120\\
+$BC$ & $00$ & $AGE$ & 20020 & 20011 & 30001\\
+$BG$ & $00$ & $ACE$ & 10201 & 10201 & 30001\\
+$BE$ & $00$ & $ACG$ & 00310 & 00220 & 10120\\
+$GE$ & $00$ & $ABC$ & 03100 & 01300 & 01300\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+For a first list of size zero or one, reply zero. For each hidden pair
+extend that list to two columns avoiding the pair and preserving
+the earlier reply. If $A$ was asked, either extension keeps $A=0$.
+Otherwise choose the extension avoiding $A$, possible since three
+columns avoid the pair. Thus every hidden pair is an edge, forcing total cost four. A fixed list of three also fails by
+the empty-list case. Hence $B_2=4$, and $D=3$ since depth two allows
+two batches.
+
+\lead{Project question.}
+Is $\Delta_3$ one, two or three? A larger example, a better upper
+bound or an earlier reference would help. We make no claim about the
+status of this question in the literature.
+
+\newpage
+
 \appendix
 \section{Checking candidate instances}\label{sec:compute}
 \subsection{The best second list}
@@ -948,16 +1880,17 @@ Use zero if nothing is hidden. For any decision on this domain,
 Indeed, the residual domain is again a box with a fixed integer sum.
 The residual function may depend on the disclosed values. By
 Lemma~\ref{lem:transfer}, the cheapest final list has length
-$m-|S|-\lambda(S,\alpha)$. Add $|S|$ and optimize. In particular, when
-$F-D=2$, the instance is a counterexample exactly when
-\emph{every} $S$ of size at most $F-2$ admits a feasible answer vector
-with $\lambda(S,\alpha)\le m-F$. A first list of size $F-1$ already
-has a mixed branch by minimality of $F$.
+$m-|S|-\lambda(S,\alpha)$. Add $|S|$ and optimize. To certify $B_2\ge b$, give for
+each $S$ of size at most $b-2$ an answer vector with
+$\lambda(S,\alpha)\le m-b$ and check $F\ge b$.
+The latter handles first lists of size $b-1$, which must have a mixed
+branch. At rank three, a tree of depth $d$ and such a certificate for
+$b=d+2$ would improve the lower bound in Section~\ref{sec:three}.
 
 \subsection{Testing an edge without enumerating counts}
 For fixed ranks, $F$ and $P$ are computable in polynomial time.
-We give the test before disclosures. For a proposed edge try both row
-names and both directions as in \eqref{eq:transfer}. Enumerate witness
+Before disclosures take any $i\ne j$. Use the move in \eqref{eq:transfer}
+without its index restriction. Try both row names and directions. Enumerate witness
 sets $X,Y$ for the passing endpoint with $|X|=h_x$, $|Y|=h_y$,
 $i\in X$ and $j\notin X$. Set $O=[m]\setminus X$, $d=R-u$ and
 $C_k=c_k-[k=i]$, using indicators. By \eqref{eq:bounds} we seek an
@@ -991,15 +1924,86 @@ There are $O(m^2)$ pairs, $O(m^{h_x-1+h_y})$ witness choices per pair
 and linear work per search step. All numbers have polynomial bit length.
 
 \lead{After a first batch.}
-Keep witnesses on the full index set but use hidden transfer endpoints.
+Keep full witnesses and hidden endpoints. On row exchange use
+$c_k-\alpha_k$ for each known entry $\alpha_k$.
 Subtract fixed contributions from both group totals and from $M$ on $Y$.
 Known entries in $X$ bound $s$ above, and those in $O$ bound it below.
 Use only hidden indices in the remaining sums and counts, including the
 divisor in the upper bound on $s$. At least $i$ remains in $X$.
 Enumerating the first replies in \eqref{eq:batchclasses} can still be costly.
 
+\newpage
+
+\section{What the finite checks cover}\label{sec:replay}
+\lead{Independent enumeration.}
+The accompanying \cod{check\_queries.py} checks all $4{,}096$ subsets
+of the Saarland answers and $12\binom{11}{2}=660$ choices of first
+month and final hidden pair. For small synthetic tables it labels each
+row directly and computes worst-case depth by minimax on the surviving
+rows, without a structural bound. On at most seven columns it also
+enumerates two-batch plans. It tests both choices of $b$ in
+Section~\ref{sec:idea} and the tree and transfers in
+Section~\ref{sec:three}.
+
+\lead{Why keep $P$ separate?}
+Take $c=(3,2,2,1)$, $R=3$, $u=2$, $v=3$ and both ranks two.
+The passing first rows, written as strings, are
+$0021,0120,0201,0210,1020,1200,2001,3000$.
+Checking their feasible unit moves gives classes $\{1,4\},\{2\},\{3\}$.
+Thus $F=2$ by observing columns two and three, yet $P=3$.
+A depth-one tree would itself be fixed, so $D=2$.
+
+\lead{Checking the restrictions used by the two-batch proof.}
+The project's \cod{check\_structural.py} considers every sorted capacity
+vector with $1\le c_i\le C$. It ranges over positive first-row totals up
+to half the grand total, using symmetry, and both caps in
+$[0,c_1+c_2-1]$. Negative caps act like zero, and larger caps give
+constant failure. An exact recursion records hidden capacities, remaining
+mass and the top two disclosed values in each row. It selects the
+specified prefix length and $D\le P-2$. It checks that $D=P-2$, tests
+all normal configurations in both orientations, then enumerates rows
+and boundary transfers and checks both omissions on each branch.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+$m$ & $C$ & $P$ & \colhead{Vectors} & \colhead{Selected settings} & \colhead{Configurations} & \colhead{Transfers}\\
+\midrule
+6 & 7 & 5 & 924 & 1,051 & 2,245 & 3,724\\
+7 & 6 & 5 & 792 & 401 & 824 & 2,854\\
+7 & 5 & 6 & 330 & 103 & 290 & 417\\
+8 & 5 & 6 & 495 & 116 & 327 & 1,019\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+Different settings can induce identical decisions. The table counts
+settings and their witnesses.
+
+\lead{Checking the order of replies.}
+The separate \cod{check\_replies.py} generates examples for Sections
+\ref{sec:unique} and \ref{sec:timing}, with $1\le t\le3$,
+$\alpha\in\{t,t+1,t+2\}$ and $g\in\{1,2\}$. It tries every ordered
+list of distinct queries through the required budget. Each pair of
+completions must fit, agree with the replies and give opposite decisions.
+Common prefixes must always receive identical replies.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\colhead{Rule} & \colhead{Examples} & \colhead{Orders} & \colhead{Nonempty prefixes}\\
+\midrule
+Alternative witnesses & 282 & 137,520 & 179,784\\
+Timing the last two replies & 954 & 704,160 & 897,906\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+Prefixes are counted once per example. These tests isolate the reply
+rules. The universal bounds follow from the proofs in the main text.
 
 \newpage
+
 \section{Scope and checks}\label{sec:checks}
 \lead{Related problems.}
 Dafni et al.\ \cite{dafni} note that on the weight-one Boolean slice,
@@ -1014,27 +2018,30 @@ These comparisons motivate the questions. No priority claim rests on
 this targeted reading.
 
 \lead{Mathematical and formal arguments.}
-The proofs above stand on their own. The \repo{} sources for Lean
-4.37.1 include the following results. In namespace \cod{Transfers},
-\cod{fixed\_list\_minimum} proves the class formula and
-\cod{best\_two\_peak\_constant} gives the optimal constant for two
-peaks at each $m\ge7$. The separate general-rank proof
-\cod{rank\_optima} gives $D\le F\le P\le D+p$ for every valid order.
-Its companion \cod{best\_rank\_constant} proves optimality for $m\ge3p+1$.
-The two-peak family has a certificate proof in
-\cod{Adaptive.family\_exact}. The two parts of Proposition~\ref{prop:saar}
-appear in \cod{Saarland.certifies\_iff} and \cod{Saarland.WorstCase.optimal}.
-We use the paper proofs for the general certificate bound and the
-two-batch results. The formal statements take the numerical data as inputs.
+The proofs above stand on their own. In the \repo{} project for
+Lean 4.37.1, namespace \cod{Transfers}, \cod{fixed\_list\_minimum}
+gives the class formula. For Theorem~\ref{thm:main},
+\cod{rank\_optima} gives the upper bound and \cod{best\_rank\_constant}
+its sharpness. The family of Section~\ref{sec:family} has a certificate
+proof in \cod{matching\_measures}. The result \cod{matching\_two\_batches}
+includes all five costs for either order of the ranks.
 
-\lead{Finite checks.}
-The accompanying \cod{check\_queries.py} tests all $4{,}096$ Saarland
-subsets and $12\binom{11}{2}=660$ choices of first and final two
-months. Small examples use direct enumeration and minimax on surviving
-rows. Separate project tests cover $50{,}044$ equal-rank and $125{,}078$
-unequal-rank parameter settings, and replay $21{,}584$ terminal query
-orders on eleven examples. The counts refer to different tests.
-Neither finite search resolves the general two-batch question.
+For Theorem~\ref{thm:two}, \cod{two\_batch\_optima} gives
+$D\le B_2\le D+1$ and \cod{two\_batch\_boundary} gives the two choices
+of omission. \cod{sharp\_two\_batches} checks the examples in
+Section~\ref{sec:batches}. The optimal constant at every size follows
+from \cod{best\_two\_batch\_constant}. The algorithms in
+Section~\ref{sec:algorithm} and Appendix~\ref{sec:compute} use paper proofs.
+The two parts of Proposition~\ref{prop:saar} appear in
+\cod{Saarland.certifies\_iff} and \cod{Saarland.WorstCase.optimal}.
+These statements take the counts as inputs.
+
+\lead{Provenance.}
+This is a project working paper. AI assistance was used in mathematical
+development, drafting, code, proof review and typesetting. Independent
+AI readings of an earlier two-batch argument helped clarify the order
+of replies and which conclusions hold for every completion. The
+accompanying README gives reproduction commands and a source record.
 
 \lead{Use and limits.}
 All non-Saarland examples are synthetic. Published counts may be

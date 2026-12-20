@@ -1,0 +1,160 @@
+#post-office {
+  --post-sea:#145660;
+  --post-rust:#993f31;
+  --post-rule:#255b6555;
+  margin:30px 0 38px;
+}
+#post-office .post-line,
+#post-office .post-line label,
+#post-choices,
+#post-choices label {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px 16px;
+  min-width:0;
+  font-size:15px;
+}
+#post-office > .post-line {justify-content:space-between; margin-bottom:15px}
+#post-office button,
+#post-office select {min-height:44px}
+#post-office select {
+  max-width:100%;
+  border:none;
+  border-radius:0;
+  border-bottom:1px solid currentColor;
+  padding:4px 5px;
+  color:var(--gold);
+  background:var(--night);
+}
+#post-reset {color:var(--muted);text-decoration:underline;text-underline-offset:5px}
+#post-reset:hover {color:var(--gold)}
+#post-paper {
+  display:grid;
+  grid-template-columns:30% minmax(0,1fr);
+  position:relative;
+  padding:clamp(28px,3.3vw,50px);
+  color:var(--ink);
+  color-scheme:light;
+  border-radius:2px;
+  background:linear-gradient(112deg,#edf3ed 0%,#e0eeeb 32%,#f3f5ec 90%);
+  box-shadow:0 16px 30px #0003;
+  line-height:1.55;
+}
+#post-paper::before,
+#post-paper::after {
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:6px;
+  background:repeating-linear-gradient(-55deg,#215968 0 21px,transparent 21px 29px,#bc5946 29px 50px,transparent 50px 58px);
+}
+#post-paper::after {inset:auto 0 0}
+#post-paper .post-address {
+  padding-right:clamp(20px,3vw,50px);
+  border-right:1px solid var(--post-rule);
+  align-self:stretch;
+}
+#post-paper .post-address svg {display:block;width:min(100%,245px);margin-bottom:17px}
+#post-totals {font-size:15px;color:var(--post-sea)}
+#post-goal {font-size:clamp(17px,1.38vw,21px);font-weight:500;line-height:1.62;margin-top:9px}
+#post-paper .post-write {min-width:0;padding-left:clamp(20px,3vw,50px)}
+#post-step {font-size:clamp(25px,2.3vw,38px)}
+#post-step:lang(en) {font-size:clamp(34px,3vw,47px)}
+#post-instruction {color:#335864;font-size:15px;margin-top:9px}
+#post-choices:not(:empty) {margin-top:12px}
+#post-choices label {gap:0 9px;font-size:14px}
+#post-choices select {background:transparent;color:var(--post-sea);font-weight:600}
+#post-choices option {background:#f4f6ed}
+#post-grid {
+  display:grid;
+  grid-template-columns:max-content repeat(var(--post-n),minmax(0,1fr));
+  margin:18px 0;
+  border-top:1px solid var(--post-rule);
+  border-bottom:1px solid var(--post-rule);
+}
+#post-grid > * {
+  display:grid;
+  grid-template-rows:30px 40px 30px 30px;
+  align-items:center;
+  justify-items:center;
+  font-size:19px;
+  min-width:0;
+  padding-block:7px;
+  border-left:1px dashed var(--post-rule);
+}
+#post-grid > :first-child {justify-items:start;border:0;font-size:15px;padding-right:14px}
+#post-grid > * > :first-child {color:var(--post-sea);font-size:16px;font-weight:600}
+#post-grid b {font:400 37px/1 var(--book)}
+#post-grid label {cursor:pointer;position:relative}
+#post-grid input {
+  grid-row:3/5;
+  accent-color:var(--post-sea);
+  width:min(23px,86%);
+  height:23px;
+  margin:0;
+  cursor:pointer;
+}
+#post-grid label:hover {background:#2157660d}
+#post-grid label:has(:checked) {background:#1b7e721e}
+#post-grid .post-revealed {background:#f6db9b;color:var(--ink);font-weight:600}
+#post-paper .post-line {gap:4px 16px}
+#post-fee {margin-right:auto;font-weight:600;color:var(--post-sea)}
+#post-skip,#post-fill {color:var(--post-rust);text-decoration:underline;text-underline-offset:5px}
+#post-skip:hover,#post-fill:hover {color:var(--ink)}
+#post-send {background:var(--post-sea);color:#fff;padding:10px 20px;border-radius:3px;font-weight:600}
+#post-send:hover:enabled {background:#0c3847}
+#post-send:disabled {opacity:1;color:#445965;background:#cbdedb}
+#post-paper :focus-visible {outline:2px solid var(--post-rust);outline-offset:2px}
+#post-grid label:focus-within {outline:3px solid var(--post-rust);outline-offset:-2px}
+#post-grid input:focus-visible {outline:0}
+#post-result:not(:empty) {margin-top:26px;font-size:16px;color:#c6d9de}
+#post-result strong {display:block;color:var(--gold);font-size:clamp(19px,1.65vw,25px);font-weight:500}
+#post-result p {margin-top:4px}
+#post-proof:not(:empty) {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px 36px;margin-top:24px}
+#post-proof caption {text-align:left;font-size:17px;color:var(--ivory);padding-bottom:6px}
+#post-proof :is(th,td) {padding:8px 3px}
+#post-proof :is(th,td):not(:first-child) {text-align:center}
+#post-proof .post-same {background:#d09a432e;color:var(--gold)}
+#post-check {margin-top:20px}
+#post-worst {color:var(--gold)}
+@media (prefers-reduced-motion:no-preference) {
+  #post-grid .post-revealed {animation:post-unfold .28s ease-out}
+  @keyframes post-unfold {
+    from {transform:perspective(250px) rotateX(-14deg);opacity:.5}
+  }
+}
+@media (max-width:850px) {
+  #post-paper {grid-template-columns:1fr;padding:24px}
+  #post-paper .post-address {border-right:0;border-bottom:1px solid var(--post-rule);padding:0 0 14px;margin-bottom:15px}
+  #post-paper .post-address svg {float:right;width:clamp(90px,26vw,172px);margin:0 0 7px 12px}
+  #post-paper .post-write {padding-left:0}
+  #post-goal {margin-top:3px}
+}
+@media (max-width:600px) {
+  #post-paper {padding:22px 14px;width:calc(100% + 16px);margin-left:-8px}
+  #post-paper::before,#post-paper::after {height:4px}
+  #post-office .post-line,#post-office .post-line label {font-size:14px;gap:4px 10px}
+  #post-office > .post-line {margin-bottom:8px}
+  #post-step {font-size:22px}
+  #post-step:lang(en) {font-size:31px}
+  #post-grid {margin:14px 0}
+  #post-grid > * {font-size:16px;grid-template-rows:25px 34px 25px 25px}
+  #post-grid > :first-child,#post-grid > :first-child > :first-child {font-size:12px;padding-right:4px}
+  #post-grid input {width:19px;height:19px}
+  #post-grid b {font-size:31px}
+  #post-totals,#post-instruction {font-size:14px}
+  #post-goal {font-size:16px}
+  #post-send {padding:9px 13px}
+  #post-proof table {font-size:13px}
+  #post-proof :is(th,td) {padding:8px 1px}
+}
+@media (max-width:450px) {
+  #post-office > .post-line label {display:grid;gap:0}
+  #post-office > .post-line {align-items:flex-end}
+  #post-office > .post-line label span {font-size:13px;color:var(--muted)}
+  #post-office #post-case {padding-inline:0}
+  #post-paper .post-line:has(#post-skip:not([hidden])) #post-fee {width:100%}
+  #post-paper .post-line:has(#post-fill:not([hidden])) #post-fee {width:100%}
+  #post-skip,#post-fill {margin-right:auto}
+}

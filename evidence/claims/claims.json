@@ -165,7 +165,7 @@
     "id": "Q3",
     "track": "method",
     "kind": "synthetic",
-    "level": "argument",
+    "level": "lean",
     "sources": [
       "X03",
       "X02"
@@ -173,6 +173,9 @@
     "paths": [
       "tourism/adaptivity/CHALLENGE.md",
       "tourism/adaptivity/batches/BATCH_PROOF.md",
+      "tourism/adaptivity/batches/formal/BatchBound.lean",
+      "tourism/adaptivity/batches/formal/BatchSharp.lean",
+      "tourism/adaptivity/batches/BATCH_PLAN.md",
       "tourism/adaptivity/five.json",
       "tourism/adaptivity/frontier.py",
       "tourism/adaptivity/FRONTIER_METHODS.md"
@@ -182,7 +185,7 @@
       "title": "只许分两批提问，会多花几列？",
       "claim": "合成两行表的列和为 4、3、3、2、1，首行和为 5。判断两行最大两项之和是否分别严格超过 4、5。在全部非负整数补表中，最优确定性策略最坏逐问要 3 列，限两批要 4 列，固定也要 4 列。",
       "known": "X03 定义分轮决策树，允许 k 次调整对应 k+1 轮。X02 的单次读数是一个比特。",
-      "scope": "逐列收费，同批同时返回。一个例族说明两批可能多花一列。另有一份证明稿给出两行都取最旺两个月时的通用上界，最多多花一列。",
+      "scope": "逐列收费，同批同时返回。两行各取最旺两月时，Lean 核验了最坏多花一列的上界和达到上界的例族。至多四列时没有额外成本，从五列起每种规模都能多花一列。",
       "next": "复查两批上界证明的第 3、4 节，核对对手的回答是否只依赖已发生的提问。再把两组都改成最旺三月，测试两批和逐问的差。",
       "falsifier": "在这 66 张可行表上，给出最坏只读 3 列的两批策略，或证明逐问深度 3 不够。"
     },
@@ -190,7 +193,7 @@
       "title": "Does a two-batch limit cost an extra column?",
       "claim": "Synthetic two-row totals by column are 4,3,3,2,1. The first row sums to 5. Test whether the two largest entries in each row sum to more than 4 and 5 respectively. Over all nonnegative integer completions, deterministic worst-case costs are 3 sequentially, 4 in two batches and 4 on a fixed list.",
       "known": "X03 defines round-adaptive trees with k adaptations over k+1 rounds. X02 reads one bit per query.",
-      "scope": "Each column costs one and each batch returns together. A family has a one-column penalty. A separate proof draft gives a matching universal upper bound for two rows with two peak months each.",
+      "scope": "Each column costs one and each batch returns together. For two rows with two peak months each, Lean checks both the upper bound and a matching family. The maximum penalty is zero up to four columns and one at every larger size.",
       "next": "Check that the replies in Sections 3 and 4 use only the history so far. Then try three peak months in both rows and compare two batches with sequential play.",
       "falsifier": "On these 66 feasible tables, give a two-batch plan costing at most three columns, or prove that sequential depth three cannot suffice."
     }

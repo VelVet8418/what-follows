@@ -1,5 +1,11 @@
 # 题名抽查 · Title audit
 
+**准备独立复核？先到[题名卡](https://velvet8418.github.io/what-follows/review.html)抽一个方向，只读题名。** 下文会出现项目的初判。可以在浏览器里标注并保存进度。要用 Python 查看结果，保留进度文件并在项目根目录运行 `python -B evidence/audit/compare.py FILE.json`，把 FILE.json 换成实际文件名。未填完时只显示进度。
+
+**[Review 25 titles before reading further](https://velvet8418.github.io/what-follows/review.html?lang=en).** Select one track. Enter a label and a short reason for each title. The page only loads the AI readings when you request the comparison or restore an already compared track. Those readings are public elsewhere. Please report any prior exposure. No account, automatic submission or transmission of your notes is involved. Protect your exported files as you would a personal notebook.
+
+The progress export can be restored in the same edition of the site. Run `python -B evidence/audit/compare.py FILE.json` with a progress export for an offline check. A completed file yields the counts by label pair and the IDs with disagreements. A separate comparison report includes both sets of reasons and is for reading only. The edition identifier binds the sample, the initial labels and both languages of the initial reasons. The browser keeps a temporary copy in the tab when available. It cannot attest to independent review. [Translation file](notes.en.json) · [Format and offline comparison](compare.py).
+
 **AI-assisted preliminary assessment · 仅核对题名与元数据。** 本次归类由 AI 初判，尚无人类独立复判。抽查关注检索规则把什么带入了索引。未据摘要或全文判定研究质量，也未验证原文中的结论。这里没有开展系统综述。
 
 The fixed sample checks broad topic fit only. The labels are provisional AI judgments. Equal draws from unequal tracks cannot be pooled to measure index precision. The 20 selected readings form a separate collection.

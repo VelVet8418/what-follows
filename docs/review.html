@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="A blind title review · What Follows?">一叠没有答案的题名卡 · 推得出吗？ What Follows?</title>
+<meta name="theme-color" content="#081931"><meta name="description" content="一叠没有答案的题名卡 · A blind title review. What Follows? 开放管理科学研究计划。">
+<link rel="icon" href="mark.svg"><script src="init.js"></script>
+<link rel="stylesheet" href="common.css"><link rel="stylesheet" href="review.css">
+<script defer src="assets/titles.js"></script><script defer src="common.js"></script><script defer src="review.js"></script>
+</head>
+<body><a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
+<header id="masthead"></header>
+<main id="main" class="wrap">
+ <section class="study">
+  <div class="intro">
+    <a class="eyebrow" href="community.html?task=L01#choose" data-en="L01　 /　 The reading room">L01　 /　 阅览室</a>
+    <h1 data-en="Does it belong?">这篇，算吗？</h1>
+    <p class="lede" data-en="Twenty-five titles from a literature search. Decide which belong in the topic you choose. Give a short reason on each card before comparing notes with our AI.">从检索结果里抽出 25 张卡。只读题名，判断它是否属于所选方向。每张写一句理由，最后再和 AI 初判对照。</p>
+    <div id="decks" role="group" aria-label="研究方向" data-en-label="Topic"></div>
+    <p id="scope"></p>
+    <details id="instructions">
+      <summary data-en="How should I decide?">怎样判断？</summary>
+      <p data-en="A direct match clearly concerns this topic. An unclear title allows several readings or points to a neighbouring subject. Suspect a mismatch when the words clearly mean something else. A correction or book review can still match.">直接相关，指题名明确涉及这个方向。含义不确定，指题名有几种合理解读或只提到相邻话题。同一个词如果明显指向别的意思，选疑似错配。书评和勘误也可以直接相关。</p>
+      <p data-en="Before comparing, stay with the title. Read the abstract separately afterwards. We check topic fit only. A relevant title tells us nothing about the study’s quality or conclusions.">对照前只看题名。读摘要或全文得到的判断请另外记录。这次只核对主题，题名相关不能说明研究质量和结论。</p>
+    </details>
+  </div>
+  <section class="stack" aria-label="题名卡" data-en-label="Title cards">
+   <div class="card" id="card">
+    <svg aria-hidden="true" class="clip" viewBox="0 0 48 92" fill="none"><path d="M12 18v56a13 13 0 0 0 26 0V14a9 9 0 0 0-18 0v53a5 5 0 0 0 10 0V28" stroke="#9f7746" stroke-width="5" stroke-linecap="round"/><path d="M11 18v56a13 13 0 0 0 26 0V14a9 9 0 0 0-18 0v53a5 5 0 0 0 10 0V28" stroke="#f0d592" stroke-width="2" stroke-linecap="round"/></svg>
+    <div class="slip"><span id="leaf"></span><span id="meta"></span></div>
+    <h2 id="title" lang="en" dir="auto" tabindex="-1"></h2>
+    <fieldset id="marks">
+      <legend data-en="How closely does it fit?">题名与所选方向</legend>
+      <label><input type="radio" name="mark" value="direct"><span data-en="Direct match">直接相关</span></label>
+      <label><input type="radio" name="mark" value="unclear"><span data-en="Unclear">不确定</span></label>
+      <label><input type="radio" name="mark" value="mismatch"><span data-en="Possible mismatch">疑似错配</span></label>
+    </fieldset>
+    <label for="why" data-en="Which words led you there?">哪几个词让你这样判断？</label>
+    <textarea id="why" maxlength="480" rows="2" spellcheck="false" autocomplete="off" placeholder="写一句理由，不要填写个人信息。" data-en-place="Add a brief reason. Leave out personal details."></textarea>
+    <div class="turn"><button id="back" data-en="← Back">← 上一张</button><button id="next" data-en="Next →">下一张 →</button></div>
+    <div id="after" hidden></div>
+   </div>
+   <div class="progress"><span id="done" role="status"></span><button id="empty" data-en="Find unfinished →">找一张没写完的 →</button></div>
+   <div id="indexing" role="group" aria-label="按编号选题名" data-en-label="Jump to a card"></div>
+   <button class="goldbtn" id="reveal" hidden data-en="Lock my notes and compare →">锁定记录，开始对照 →</button>
+  </section>
+ </section>
+ <section id="result" hidden>
+   <h2 id="summary" tabindex="-1"></h2>
+   <p class="lede" data-en="Both readings are fallible. Select a card to see the two reasons. A disagreement points to a title worth reading more closely.">两边都可能出错。选一张卡就能对照两份理由。最值得回到原文的，往往是出现分歧的那几张。</p>
+   <div id="different"></div>
+   <div class="actionrow"><button class="goldbtn" id="save-diff" data-en="Save comparison · JSON ↓">保存对照表 JSON ↓</button>
+   <a href="https://github.com/VelVet8418/what-follows/issues/5" data-en="Discuss L01 on GitHub ↗">到 GitHub 讨论 L01 ↗</a></div>
+   <p class="fine" data-en="Share selected IDs and reasons, and one rule you would change. Record any earlier exposure to the labels. Your GitHub account and public post will be visible there.">可只分享有分歧的 ID、理由和一条建议修改的规则。如果曾看过初判，请注明。去 GitHub 发言时账号和内容会公开。</p>
+ </section>
+ <section id="drawer">
+   <div><h2 data-en="Keep your place.">先收到抽屉里。</h2>
+    <p class="fine" data-en="This tab tries to remember each topic separately. Closing the tab, using a private window or blocking storage can lose progress. Save a file to return later. Only the current topic is exported.">本页尝试在当前标签页中分别记住四个方向的进度。关页、隐私模式或禁用存储都可能让记录丢失。要留到下次，请先保存文件。每次只保存当前方向。</p>
+    <p class="fine" data-en="The file includes the words you enter. There is no account or automatic submission. Notes stay in your browser until you choose to share them.">文件里有你输入的文字。无需账号，网页不会上传你的判断或理由。是否分享，由你决定。</p>
+   </div>
+   <div>
+    <div class="actionrow"><button id="save" class="ghostbtn" data-en="Save progress · JSON ↓">保存进度 JSON ↓</button>
+     <button id="load" class="ghostbtn" data-en="Restore a file">从文件恢复</button>
+     <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="cache" class="fine"></p>
+    <button id="reset" class="fine" data-en="Clear this topic">清空本方向记录</button>
+    <div id="confirm" hidden><p id="replace"></p><div class="actionrow"><button id="yes" class="gold" data-en="Confirm">确认</button><button id="cancel" data-en="Cancel">取消</button></div></div>
+    <p id="message" role="status" class="gold"></p>
+   </div>
+ </section>
+ <section class="method">
+   <details>
+    <summary data-en="Where did these titles come from?">这 25 张卡怎么抽出来的？</summary>
+    <p data-en="We took 25 OpenAlex IDs in a fixed order from each of four topics. The index contains 1,003 tourism records, 427 on fair division, 468 on reporting and 778 on methods. Pooling four equal samples cannot estimate the accuracy of the whole index.">从 OpenAlex 题名索引的四个方向各固定抽 25 条。旅游 1,003 条，公平分配 427 条，财务披露 468 条，研究方法 778 条。四个方向规模不同，不能合并这 100 条来估计整个索引的准确率。</p>
+    <p data-en="Within a topic, sort the SHA-256 values of the UTF-8 prefix what-follows/title-audit/v1/ followed by the work ID. Take the first 25. The AI readings are public elsewhere. This is a way to read before you look, with no test of independence.">给作品 ID 加上前缀 what-follows/title-audit/v1/，按 UTF-8 编码的 SHA-256 摘要升序取前 25 条。AI 初判在其他页面已公开，这里只是把两次阅读隔开，无法证明复核人未看过它们。</p>
+    <p><a href="https://github.com/VelVet8418/what-follows/blob/main/evidence/audit/sample.py" data-en="View sample code ↗">看抽样程序 ↗</a>　<a href="https://github.com/VelVet8418/what-follows/blob/main/evidence/audit/compare.py" data-en="Read a progress file offline ↗">离线对照进度文件 ↗</a></p>
+   </details>
+ </section>
+ <noscript><p>本工具需要 JavaScript。可运行 <code>python -X utf8 evidence/audit/sample.py --draw</code> 获取空表。 This tool needs JavaScript. The command supplies blank forms. <a href="read-en.html">English text edition</a></p></noscript>
+</main>
+<footer id="credits"></footer>
+</body></html>
