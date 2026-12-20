@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the release you used. Cite original data providers and papers separately."
+title: "What Follows? Open management science experiments"
+type: software
+authors:
+  - name: "What Follows? contributors"
+version: "0.1.0"
+date-released: "2026-12-20"
+repository-code: "https://github.com/VelVet8418/what-follows"
+url: "https://velvet8418.github.io/what-follows/"
+abstract: "Reproducible examples, proofs and research questions on aggregate tourism measures, fair picking orders and corporate reporting."
+keywords:
+  - management science
+  - partial identification
+  - tourism
+  - fair division
+  - corporate reporting
+  - formal verification

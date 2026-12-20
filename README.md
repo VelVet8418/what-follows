@@ -1,0 +1,54 @@
+# What Follows? · 推得出吗？
+
+**How much evidence does a management decision need?** An open research project in tourism, fair division and financial reporting. We turn a sentence into a precise question, give two possible worlds that test it, and look for the smallest extra observation that settles it.
+
+[登上夜车](https://velvet8418.github.io/what-follows/) · [English edition](https://velvet8418.github.io/what-follows/?lang=en) · [Research tasks](https://github.com/VelVet8418/what-follows/issues) · [Discussions](https://github.com/VelVet8418/what-follows/discussions) · [Join in 中文 / EN](CONTRIBUTING.md)
+
+[![A fictional night train above the river, an original illustration for What Follows](docs/assets/illustrations/share.jpg)](https://velvet8418.github.io/what-follows/)
+
+## 一张表，两个夏天
+
+德国萨尔州把一年里住宿夜数最多的两个月加起来，除以全年总数。2024 到 2025 年，这个比重从 22.894% 降到 22.850%。按常住地拆开看，境内、境外两组的比重却都升了。关键在于，每组最忙的月份可以不同。
+
+现在把今年的明细盖住，保留去年全表、今年各月合计和各组全年合计。只问七月，就能证明至少一组上升。要点名两组都上升，最短证据是六、七、八月。若事先不知道答案，还要对每张符合合计的表都判准，最坏要问十一个月。
+
+**一道可以不断扩展的研究题**　哪些判断仅凭汇总表就成立？若不够，事后最短证据有多短，事前保证正确又要问几次？把对象从客源换成目的地、产品和营业区域，哪些证明仍然适用？
+
+[看原表与反例](https://velvet8418.github.io/what-follows/read.html) · [换九种指标](https://velvet8418.github.io/what-follows/atlas.html) · [核对 29 张实景摄影的出处](docs/photos/README.md) · [检索文献](https://velvet8418.github.io/what-follows/library.html)
+
+欢迎拿一条更早的文献、一份不同的公开报表、一段独立程序或一个能推翻结论的例子来。提交不要求论文或学术身份。请注明来源、假设和复现步骤。
+
+## Three experiments and a reading room
+
+| Start here | What to try | Evidence and scope |
+|---|---|---|
+| [Guest-nights in Saarland](tourism/README.md) | Exchange the group labels of 12,000 pairs of nights. The published margins survive while both group trends reverse. | [Eurostat extract](tourism/eu27.csv), [nine measures](tourism/sensitivity/README.md), [Lean certificates](tourism/Saarland.lean) |
+| [Six tickets, three guests](fairness/README.md) | Change the rank scores. One turn per person in each round can become impossible even when six universal orders still exist. | [Lean criterion](fairness/FORMAL.md), [prior work](fairness/sources.md), [independent comparisons](fairness/checks/comparisons.txt) |
+| [One line of Apple’s annual report](disclosure/README.md) | Temporarily hide a sentence. Reconcile the same reported totals with three directions of change, then restore the sentence. | [Bounds](disclosure/Disclosure.lean), [minimum extra disclosures](disclosure/MINIMAL.md), [cut argument](disclosure/CUTS.md) |
+| [Can we find an earlier answer?](evidence/README.md) | Follow a passage back to its source or challenge a topic assignment. | [20 selected readings](evidence/reading.md), [2,676 indexed work IDs](evidence/summary.json), [100 sampled titles](evidence/audit/README.md) |
+
+A small decision problem connects the experiments. [Seven months](https://velvet8418.github.io/what-follows/questions.html?lang=en) suffice to exhibit three different numbers. **Two** observations can certify each individual table, **three** suffice for an optimal adaptive plan, and **five** are necessary for a fixed plan. [The mathematical note](tourism/adaptivity/ADAPTIVITY.md) studies how far the gap can grow. The seven-month data are synthetic. For two groups and two peak months, at every size from seven months on, **two** is the largest possible saving in the specified model. [Lean theorem and proof map](tourism/adaptivity/SHARPNESS.md). The [Saarland worst case](tourism/WORST_CASE.md) uses a different instance.
+
+## Check it yourself
+
+Use Python 3.10 or later. The default checks use only the standard library, the files in this checkout and no network access.
+
+```sh
+python -B tools/check.py
+python -B tools/check.py --track tourism
+python -B tools/check.py --full
+python -B tools/check.py --proofs-only
+```
+
+The last command requires Lean 4.37.1 on the path. Alternatively pass `--lean PATH_TO_LEAN`. Use `python -B tools/check.py --full --lean` for the combined run. Proof compilations use a temporary directory. No mathlib download is required. See [verification and scope](VERIFY.md).
+
+Open [docs/index.html](docs/index.html) locally after cloning. The interactive site reads versioned files directly. A browser can also serve the site with `python -m http.server 8000 --bind 127.0.0.1 --directory docs`. Both [Chinese](docs/read.html) and [English](docs/read-en.html) text editions work without JavaScript. Changes to data require regenerating the site snapshots with `python -B tools/export.py` in the integration checkout.
+
+## Working notes for independent review
+
+* [What do aggregate peaks force locally?](docs/assets/aggregate-peaks.pdf) · [LaTeX, examples and discrete checks](notes/peak/)
+* [Universal EFX drafts with agent-specific rank scores](docs/assets/fair-drafts.pdf) · [LaTeX](notes/draft/drafts.tex) · [proof map](fairness/FORMAL.md)
+
+This is an AI-assisted research release. The notes have not been peer reviewed. We make no claim of discovery priority. Aggregation effects have prior literature, and the positive-Borda classification has a [prior public proof](fairness/sources.md). Lean verifies specified implications under assumptions. It cannot verify a source's interpretation, establish a policy effect, or show that the research literature has no earlier answer. The data screen is exploratory. Apple explicitly states the direction in its FY2025 filing. None of these exercises is investment advice.
+
+[How to contribute](CONTRIBUTING.md) · [Verification](VERIFY.md) · [Licence and attribution](NOTICE.md) · [Cite this release](CITATION.cff)

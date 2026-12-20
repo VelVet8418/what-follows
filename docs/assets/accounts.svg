@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" fill="none" stroke="#0c2940" stroke-width="2.3">
+<defs>
+<g id="page"><rect x="0" y="0" height="212" width="166" rx="2" fill="currentColor"/><path d="M16 27h95m-95 11h65m-65 23h133v119H16Z"/><path d="M16 75H149M16 95h133M16 115h133M16 135h133M16 155h133M44 60v120M73 60v120M100 60v120M125 60v120" stroke-width="1.2"/><path d="M78 98h18v14H78ZM20 138h20v14H20Z" fill="#d89254" stroke="none"/><path d="M103 193h45"/></g>
+</defs>
+<use href="#page" x="68" y="39" style="color:#66a09d" transform="rotate(-13 151 145)"/>
+<use href="#page" x="121" y="42" style="color:#bacdba" transform="rotate(-4 204 148)"/>
+<use href="#page" x="156" y="31" style="color:#fae1ad" transform="rotate(8 239 137)"/>
+<g transform="translate(279,148) rotate(-38)"><rect x="-11" y="51" width="22" height="102" rx="9" fill="#b5794a"/><rect x="-13" y="59" width="26" height="22" fill="#f1bc6c"/><circle r="62" fill="#e9a452"/><circle r="53" fill="#376479"/><circle r="48" fill="#eef4d8" fill-opacity=".65"/><path d="M-36-10Q-30-31-7-35" stroke="#faf5de" stroke-width="8" stroke-linecap="round"/><path d="m-16 4 10 12 26-29" stroke-width="5" stroke-linecap="round"/></g>
+</svg>

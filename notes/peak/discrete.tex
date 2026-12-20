@@ -1,0 +1,155 @@
+\section{Integer tables with one or two periods outside the peak}
+\label{sec:discrete}
+
+Assume unit periods, a complete nonnegative integer baseline table
+and nonnegative integer current column totals, all encoded in binary.
+Row totals are positive and stay fixed. Write $Q_i$ for the baseline top-$h$ amount in
+row $i$ and $d_i=r_i-Q_i$. Relabel the current columns so that
+$c_1\ge\cdots\ge c_m$. In this appendix the aggregate top-$h$ amount
+may fall or stay constant. Thus
+\begin{equation}\label{eq:disc-promise}
+ \sum_i d_i\le N-C(h),
+\end{equation}
+since the baseline aggregate top-$h$ amount is at most $\sum_i Q_i$.
+
+\begin{proposition}\label{prop:disc}
+For $h<m\le h+2$, the minimum number of local increases is
+computable in polynomial time for both integer and divisible tables.
+For $m=h+1$ the minimum is zero in both models.
+\end{proposition}
+
+\begin{proof}
+If $m=h+1$, a row obeys its cap exactly when every cell is at least
+$d_i$. By \eqref{eq:disc-promise}, every column total is at least
+$\sum_i d_i$. The baseline gives $r_i\ge m d_i$. Subtract the cell
+lower bounds and fill the remaining integer margins freely.
+
+Now let $m=h+2$ and put $S=c_{m-1}$ and $T=c_m$. For a set $V$ of
+rows whose caps are retained write $D=\sum_{i\in V}d_i\le S+T$.
+Use the following endpoints in the two models.
+\[
+\begin{array}{lcc}
+\toprule
+ & \ell_i & u_i\\
+\midrule
+\text{Integer} & \lceil d_i/2\rceil &
+      \min\{d_i,\lfloor Q_i/h\rfloor\}\\
+\text{Divisible} & d_i/2 & \min\{d_i,Q_i/h\}\\
+\bottomrule
+\end{array}
+\]
+The $h$th largest baseline entry is at least $d_i/2$ and at most
+$Q_i/h$, so $\ell_i\le u_i$ in either model.
+
+We claim that retaining $V$ is feasible precisely when
+\begin{align}
+ \sum_{i\in V}(d_i-u_i)&\le T, \label{eq:disc-tail}\\
+ \sum_{i\in V}\bigl(d_i+(h-k)\ell_i\bigr)&\le N-C(k)
+                         &&(1\le k<h). \label{eq:disc-early}
+\end{align}
+For $h=1$ the second family is empty. Use the threshold test
+\eqref{eq:z}, with integer thresholds for counts. Rows outside $V$
+have cap $r_i$ and can use threshold zero. For rows in $V$ the cut
+at $m$ requires $2z_i\ge d_i$. Reducing any $z_i>d_i$ to $d_i$
+preserves the cuts at $h+1,m$ and can only help at earlier ranks.
+Thus we may take $\ell_i\le z_i\le u_i$.
+
+Set $L_V=\sum_{i\in V}\ell_i$ and $U_V=\sum_{i\in V}u_i$.
+The sum $Z_V=\sum_{i\in V}z_i$ can attain every value in
+$[L_V,U_V]$ in the divisible model and every integer there for counts.
+The cut at $h$ follows from \eqref{eq:disc-promise}. The remaining
+cuts require
+\[
+ D-T\le Z_V,\qquad
+ Z_V\le\frac{N-C(k)-D}{h-k}\quad(1\le k<h).
+\]
+These imply \eqref{eq:disc-tail} and \eqref{eq:disc-early}.
+Conversely, choose $Z_V=\max\{L_V,D-T\}$. It is at most $U_V$ by
+\eqref{eq:disc-tail}. Each upper bound on $Z_V$ is at least $L_V$
+by \eqref{eq:disc-early} and at least $S$ because
+\[
+ N-C(k)-D=S+T-D+\sum_{j=k+1}^h c_j\ge (h-k)S.
+\]
+Since $D-T\le S$, all the cuts hold. This proves the claim.
+
+\Needspace{12\baselineskip}
+Start with all caps retained. If \eqref{eq:disc-tail} fails, then
+$L_V\le U_V<D-T\le S$, so every inequality in
+\eqref{eq:disc-early} holds. Remove caps in decreasing order of
+$d_i-u_i$ until \eqref{eq:disc-tail} holds. Otherwise remove caps
+in decreasing order of $d_i$ until all of \eqref{eq:disc-early} hold.
+For each $k<h$, the weight $d_i+(h-k)\ell_i$ is nondecreasing in
+$d_i$. The latter order therefore removes a largest possible weight
+simultaneously for every such $k$ at each fixed number of removals.
+All weights are nonnegative, so satisfied cuts stay satisfied.
+The fewest removed caps equal the minimum number of increases by the
+same two inclusions as in \eqref{eq:H}. After computing the baseline
+caps, sorting and $O(nh)$ further arithmetic operations suffice.
+All intermediate values have polynomial bit length. In particular,
+one can clear the denominators of the divisible tests by multiplying
+by $2h$.
+
+In the divisible model $L_V=D/2\le S$, hence
+\eqref{eq:disc-early} always holds. The remaining inequality is the
+single cut at $h+1$ in \eqref{eq:peak} after relaxing the other rows.
+\end{proof}
+
+\begin{example}[Falling aggregate peak with a forced integer increase]
+Let $h=2$ and take five identical baseline rows $(2,2,2,1)$.
+The current margins are $(11,8,8,8)$, so the aggregate top-two amount
+falls from 20 to 19. Equal division between rows gives each row a
+top-two amount of $19/5<4$. An integer row of total 7 with top-two
+amount at most 4 has largest cell at most 2. Indeed, a largest cell
+of at least 3 would leave the second largest at most 1. The last two
+cells then sum to at most 2, so the total is at most 6.
+The first column forces at least one increase.
+Exactly one occurs in the table with rows
+\[
+ (3,2,1,1),\quad (2,2,2,1),\quad (2,2,1,2),\quad
+ (2,1,2,2),\quad (2,1,2,2).
+\]
+Here \eqref{eq:disc-tail} holds but \eqref{eq:disc-early} at $k=1$
+would require $25\le24$ for integer rows.
+\end{example}
+
+\begin{example}[Three rows and five periods]
+Let $h=3$ and take three identical baseline rows $(2,2,2,2,1)$.
+With current margins $(7,5,5,5,5)$ the aggregate top-three amount
+falls from 18 to 17. Equal division gives $17/3<6$ per row.
+In an integer row of total 9 with top-three amount at most 6,
+a largest cell of at least 3 would force the third largest to be
+at most 1 and the total to be at most 8. Thus the first column
+forces an increase. The rows
+\[
+ (3,2,2,1,1),\qquad (2,1,2,2,2),\qquad (2,2,1,2,2)
+\]
+attain exactly one increase. In this case \eqref{eq:disc-early}
+at $k=1$ would require $21\le20$ for integer rows.
+\end{example}
+
+\subsection{Finite checks of the sorting rules}
+
+The script \texttt{check\_discrete.py} enumerates small row types
+$(r_i,Q_i)$ and sorted column totals. To classify a case as a decline
+or a tie, align the baseline rows in decreasing order. This attains
+the largest possible baseline aggregate, $\sum_iQ_i$, for those types.
+Every retained case therefore satisfies \eqref{eq:disc-promise}.
+The figures count parameter sets in the script's finite ranges.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Periods & Strict decline & Tie & Total\\
+\midrule
+$m=h+1$ & 2,252 & 2,899 & 5,151\\
+$m=h+2$ & 499,766 & 90,960 & 590,726\\
+\bottomrule
+\end{tabular}
+\end{center}
+For counts, a dynamic program appends each possible integer row,
+retaining the fewest increases for each sorted vector of partial
+column sums. Sorting is valid because a common permutation preserves
+every row's peak and all permutations of the next row are available.
+For divisible mass the script tries all relaxed subsets using
+\eqref{eq:peak}. Both comparisons agree with the sorting rules on
+all 595,877 cases. These checks supplement the proof.

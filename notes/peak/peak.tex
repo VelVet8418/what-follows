@@ -1,0 +1,893 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,booktabs}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype}
+\usepackage[hmargin=24mm,top=25mm,bottom=24mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,needspace}
+\definecolor{ink}{HTML}{193344}
+\definecolor{teal}{HTML}{006C66}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={What do aggregate peaks force locally?},
+  pdfauthor={What Follows? project},
+  pdfsubject={Sharp bounds for tables with prescribed margins. AI-assisted working note for independent review. No claim of priority. Not peer reviewed.},
+  pdfkeywords={partial identification, seasonality, transportation, majorization}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}What do aggregate peaks force locally?}
+\fancyhead[R]{\sffamily\small\color{teal}Working note}
+\fancyfoot[L]{\sffamily\small\color{ink}What Follows? project\quad/\quad 20 December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{teal}{\thesection}}{.7em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{\textcolor{teal}{\thesubsection}}{.7em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus 1ex minus .2ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .8ex minus .2ex}{.8ex}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\title{What do aggregate peaks force locally?}
+\author{What Follows? project}
+\date{20 December 2026}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{opening}%
+  \begingroup\raggedright
+  {\sffamily\small\bfseries\color{teal}WORKING NOTE\par}
+  \vspace{7pt}
+  {\fontsize{24}{28}\selectfont\bfseries\color{ink}\@title\par}
+  \vspace{3pt}
+  {\large\color{ink}Sharp bounds for tables with prescribed margins\par}
+  \vspace{10pt}
+  {\sffamily\bfseries\@author\quad\textnormal{\sffamily\@date}\par}
+  {\small AI-assisted working note for independent review. No claim of priority. Not peer reviewed.\par}
+  \vspace{6pt}{\color{teal}\hrule height .8pt}
+  \vspace{10pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\small\noindent\textsf{\textbf{\color{teal}Abstract}}\enspace}{\par}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How much can a change in the busiest months' share tell us about
+individual destinations? Given annual totals by destination, aggregate
+monthly totals and baseline peak shares, we ask whether a compatible
+table can keep every local share at or below its threshold. For divisible
+mass, a finite list of inequalities answers this question for any fixed
+number of busiest months. We extend the test to unequal period lengths
+and concave bounds starting at a common duration. A flow constructs a
+table. We derive the smallest possible worst change and the minimum
+number of strict increases. Integer counts can change that minimum.
+Suppose annual row totals stay fixed and the aggregate peak falls.
+For a peak of $h$ out of $m$ months, deciding whether at most $p$ rows
+can rise takes polynomial time when $m-h$ is one or two. It is weakly
+NP-complete in both models for every fixed pair with $m-h\ge3$.
+\end{abstract}
+
+\section{The identification question}
+
+Consider a report of visitor-nights. The busiest months of different
+destinations need not coincide. As a result, a flatter aggregate profile
+can conceal higher local concentration. Our question is what a particular
+report \emph{forces} when the underlying cross-tabulation is unavailable.
+Higher concentration is a statement about timing. Its implications for
+congestion, employment or welfare need separate evidence.
+
+For a synthetic example let
+\[
+ d=(6,4,2,-1,-3,-5,-6,-4,-2,1,3,5).
+\]
+The notation $31+2d$ means a monthly vector with entries $31+2d_j$.
+Consider the following two possible histories.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Period & Destination A & Destination B & Published aggregate\\
+\midrule
+Common baseline & $31+2d$ & $31+2d$ & $62+4d$\\
+Current I & $31+5d$ & $31-3d$ & $62+2d$\\
+Current II & $31+d$ & $31+d$ & $62+2d$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Annual totals are 372 in every local row. All counts are positive and
+every peak is unique. The aggregate peak share falls from $43/372$ to
+$37/372$. In history I the two local peaks rise to $61/372$ and
+$49/372$. In history II both fall to $37/372$. The same strict
+directions hold for the shares in the $h$ largest months for every
+$1\le h<12$. Indeed, $d$ and $-d$ have the same decreasing
+rearrangement and every proper nonempty prefix of that rearrangement
+has positive sum. Even the complete baseline table fails to distinguish
+these histories.
+
+The question belongs to a broader tradition of bounding quantities from
+aggregates \cite{duncan}. Research on seasonality already studies
+decomposition, changes over time and geographic compensation
+\cite{fernandez,grossi,viera}. Eurostat reports the share of annual
+overnight stays in the two busiest months \cite{eurostat}. This motivates
+a fixed number $h$ of months, chosen separately for each destination and
+without a contiguity restriction.
+
+Our arguments combine classical flow feasibility \cite{ford,gale},
+majorization \cite{marshall}, and the representation of a sum of largest
+entries by a threshold \cite{ogryczak}. The full-curve problem is
+related to polymatroid addition \cite{edmonds} and exact
+$K$-divisibility for $(L^1,L^\infty)$ \cite{ameur}. We give direct
+proofs for the observation model here. These connections are context
+for independent review. We have not established the historical priority
+of any of the statements below.
+
+\section{The common-duration criterion}\label{sec:criterion}
+
+Let $r_i>0$ for $1\le i\le n$ and $c_j\ge0$ for $1\le j\le m$
+have the same total $N$. A compatible table $X$ has nonnegative real
+entries, row sums $r_i$ and column sums $c_j$. Every pair $(i,j)$ is
+allowed. Write $X_i$ for row $i$. The positive period lengths are
+$w_1,\ldots,w_m$ with total $L$. For $v\in\RR_+^m$ define
+\begin{equation}\label{eq:F}
+ \F_v(t)=\max\left\{\sum_j\lambda_j v_j:
+ 0\le\lambda_j\le1,\ \sum_j\lambda_j w_j=t\right\},
+ \qquad 0\le t\le L.
+\end{equation}
+Sort periods by decreasing $v_j/w_j$. Filling them in this order,
+possibly taking a fraction of the last one, attains the maximum by a
+pairwise exchange. Thus $\F_v$ is nondecreasing, concave and piecewise
+linear. For unit lengths $\F_v(h)$ is the sum of the $h$ largest
+entries. For actual month lengths this model treats the rate as constant
+inside each month. It cannot identify daily peaks from monthly figures.
+
+Set $C=\F_c$. Fix $0<a<L$ and take
+\[
+ b_i:[a,L]\longrightarrow[0,r_i],\qquad b_i(L)=r_i.
+\]
+Assume each $b_i$ is continuous, nondecreasing and concave, and satisfies
+$b_i'(a+)\le b_i(a)/a$. This slope restriction holds for restrictions
+of concave concentration curves starting from zero. We call these
+functions admissible bounds.
+
+\begin{theorem}[Common starting duration]\label{thm:common}
+There exists a compatible table with
+$\F_{X_i}(t)\le b_i(t)$ for all $i$ and $a\le t\le L$ if and only if
+\begin{equation}\label{eq:common}
+ C(t)\le B(t):=\sum_i b_i(t)\qquad (a\le t\le L).
+\end{equation}
+It suffices to check $a$, $L$ and the cumulative lengths strictly
+between them in the decreasing-rate order for $c$.
+\end{theorem}
+
+The last statement follows because $C$ is linear between consecutive
+test points and $B$ is concave. We first give the flow argument for
+bounds defined at all durations.
+
+\begin{lemma}[Full curves]\label{lem:full}
+Let $g_i:[0,L]\to[0,r_i]$ be continuous, nondecreasing and concave,
+with $g_i(0)=0$ and $g_i(L)=r_i$. If $C\le\sum_i g_i$ on $[0,L]$,
+there is a compatible table satisfying $\F_{X_i}\le g_i$ everywhere.
+\end{lemma}
+
+\begin{proof}
+Replace each $g_i$ by its polygonal interpolation at the cumulative
+lengths for $c$, including $0$ and $L$. The replacements are below the
+originals, remain concave and still dominate $C$ in sum. Each replacement
+can be written as
+\[
+ \sum_{\ell=1}^{m} \beta_{i\ell}\min(t,t_\ell),
+ \qquad \beta_{i\ell}\ge0,
+\]
+where $t_\ell$ is the $\ell$th positive cumulative length and
+$\beta_{i\ell}$ is the drop of slope there, taking slope zero after $L$.
+
+Make a network with a source, one node for each $(i,\ell)$, the
+period nodes and a sink. Source arcs have capacities
+$\beta_{i\ell}t_\ell$. Arc $(i,\ell)\to j$ has capacity
+$\beta_{i\ell}w_j$, and period $j$ sends at most $c_j$ to the sink.
+Fix the set $S$ of periods on the sink side. Writing
+$w(S)=\sum_{j\in S} w_j$ and $c(S)=\sum_{j\in S}c_j$, the least
+capacity over placements of the layer nodes is
+\[
+ N-c(S)+\sum_{i,\ell}\beta_{i\ell}\min(t_\ell,w(S))\ge N.
+\]
+Here $c(S)\le C(w(S))$. Max-flow min-cut gives a flow of value $N$.
+Adding the layers of row $i$ gives the requisite margins. Any
+fractional choice of periods of length $t$ extracts at most
+$\beta_{i\ell}\min(t,t_\ell)$ from layer $(i,\ell)$, which proves the
+row bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:common}]
+Necessity follows by applying the maximizing selection in
+\eqref{eq:F} for $c$ to each row. For sufficiency we extend the bounds
+to shorter durations. The key is to choose the \emph{same} contact
+duration for every row.
+
+For a function $f$ on $[a,L]$ with finite right derivative at $a$, put
+$s_f(u)=(f(u)-f(a))/(u-a)$ for $u>a$ and
+$s_f(a)=f'(a+)$. Define
+\[
+ d=\sup_{a<t\le L}\frac{C(t)-B(a)}{t-a}.
+\]
+Since $C(L)=B(L)$ and $C\le B$ on $[a,L]$,
+\[
+ 0\le s_B(L)\le d\le B'(a+).
+\]
+Also $d\le C'(a+)$ because $C(a)\le B(a)$. The function $s_B$ is
+continuous and nonincreasing. Choose $u\in[a,L]$ with $s_B(u)=d$
+and set $z_i=s_{b_i}(u)$. Then $\sum_i z_i=d$ and
+$0\le z_i\le b_i(a)/a$.
+
+Extend each bound to $[0,L]$ by setting
+\[
+ g_i(t)=
+ \begin{cases}
+ b_i(a)+(t-a)z_i,&0\le t\le u,\\
+ b_i(t),&u\le t\le L.
+ \end{cases}
+\]
+The lines meet the given curves at $u$. Secant slopes of concave
+functions show that $g_i$ is concave and nondecreasing,
+$g_i(0)\ge0$, and $g_i(t)\le b_i(t)$ for $t\ge a$. On $[a,u]$
+the inequality $C\le\sum_i g_i$ follows from the definition of $d$.
+It holds beyond $u$ by hypothesis. For $t<a$, concavity gives
+\[
+ C(t)\le C(a)+(t-a)C'(a+)
+       \le B(a)+(t-a)d=\sum_i g_i(t).
+\]
+Finally put $\epsilon=\min(a,\min_j w_j)>0$ and replace each $g_i$ on
+$[0,\epsilon]$ by the segment from $(0,0)$ to
+$(\epsilon,g_i(\epsilon))$. The slopes on this interval can only
+increase. Concavity is preserved and $C$ is linear on this interval,
+so domination in sum is preserved as well. Lemma \ref{lem:full} now
+constructs the table.
+\end{proof}
+
+One can implement the proof by interpolating each $b_i$ linearly at the
+test points, including $a$. This preserves the
+hypotheses and the sum condition and never enlarges the original bounds.
+Suppose that the margins, lengths, $a$ and the supplied values of
+$b_i$ at the test points are rational. The quotient defining $d$ is
+monotone or constant on each linear piece. Its supremum is among the
+rational values at knots greater than $a$ and, when $C(a)=B(a)$,
+the rational right limit at $a$.
+Solving the secant equation on a linear piece then allows a rational
+contact point, and the flow can be chosen rational.
+
+\begin{example}[Why the slope condition matters]
+With three unit periods, take $a=1$, $r_1=r_2=3$ and $c=(3,3,0)$.
+Interpolate the bounds $(1,3,3)$ and $(3,3,3)$ linearly at $1,2,3$.
+Their sum dominates $C$, but $b_1'(1+)=2>b_1(1)$. A maximum cell
+of at most one forces the first row to be $(1,1,1)$, contradicting
+the zero third column.
+\end{example}
+
+\begin{corollary}[One peak duration]\label{cor:peak}
+Given $0\le Q_i\le r_i$, there is a compatible table with
+$\F_{X_i}(a)\le Q_i$ for all rows if and only if
+\begin{equation}\label{eq:peak}
+ C(t)\le \sum_i\min(r_i,tQ_i/a)\qquad(t\in\mathcal T),
+\end{equation}
+where $\mathcal T$ consists of the test points in
+Theorem \ref{thm:common}. With unit lengths and $a=h$ an integer,
+this becomes
+\[
+ \sum_{j=1}^k c_{(j)}\le\sum_i\min(r_i,kQ_i/h)
+ \qquad(k=h,h+1,\ldots,m)
+\]
+for the decreasing rearrangement $c_{(1)}\ge\cdots\ge c_{(m)}$.
+\end{corollary}
+
+\begin{proof}
+A concave curve through the origin has nonincreasing average slope
+$\F_{X_i}(t)/t$. Thus the constraint at $a$ is equivalent to all
+constraints with $b_i(t)=\min(r_i,tQ_i/a)$ for $t\ge a$. The test at
+$L$ forces $b_i(L)=r_i$ separately for all $i$. The theorem applies.
+\end{proof}
+
+For $h=1$ the criterion follows directly from a standard transportation
+network with capacity $Q_i$ on each arc from row $i$ to a period.
+For $h>1$, replacing every cell cap by $Q_i/h$ would incorrectly
+impose extra tests for $k<h$. For example, with a single row
+$(3,1,1,1)$ a two-month cap of 4 allows the peak of 3.
+Evaluating \eqref{eq:peak} costs $O(m\log m+nm)$ arithmetic operations.
+
+\section{What can a report certify?}
+
+Assume baseline peak shares $q_i\in[0,1]$ are observed. Write
+$p_i(X)=\F_{X_i}(a)/r_i$ and put $Q_i=r_iq_i$. A strict increase
+means $p_i(X)>q_i$. For example, one violated inequality in
+\eqref{eq:peak} certifies that \emph{every} compatible table contains
+\emph{some} local increase. The identity of that row may depend on
+the table. To test whether a specified row must increase, retain only
+its cap and set all other caps to annual totals.
+
+The converse guarantee that \emph{all} tables avoid increases is
+different. For unit lengths and integer $h$ the maximum possible
+top-$h$ amount of row $i$ is $\min(r_i,C(h))$. Put as much of that
+row as possible into the $h$ largest columns, then fill the remaining
+margins freely. This proves attainability. To guarantee no local
+increase one therefore needs $\min(r_i,C(h))\le Q_i$ for every $i$.
+
+With only the margins for both periods, the baseline shares need not
+be identified.
+In the real model each period admits the product table
+$x_{ij}=r_ic_j/N$ using its own margins. Every local profile then
+matches the period's aggregate profile after normalization. If the
+aggregate share falls, the product tables exhibit simultaneous local
+declines. Additional information is essential for a forced increase.
+
+For a comparison of entire curves, use a common duration scale in
+both years, for example twelve unit months. Different calendar
+lengths require an explicit choice of scale. If local annual
+weights $r_i/N$ stay fixed and the normalized aggregate curve falls
+weakly at \emph{every} duration, the original local profiles, rescaled to
+their current annual totals, supply full bounds for Lemma \ref{lem:full}.
+Indeed, their sum dominates the rescaled baseline aggregate by
+applying its maximizing selection to each row. Consequently a table
+with no local increase at any duration exists.
+A decline in one peak share alone leaves other possibilities open.
+
+\subsection{The smallest possible worst increase}
+
+Sort rows so that $q_1\le\cdots\le q_n$. Define
+$R_b=\sum_{i\le b} r_i$ and $W_b=\sum_{i\le b}r_i q_i$.
+
+\begin{proposition}\label{prop:delta}
+In the real model the sharp signed bound is
+\begin{equation}\label{eq:delta}
+ \delta_*=\min_X\max_i\{p_i(X)-q_i\}
+ =\max_{\substack{t\in\mathcal T\\1\le b\le n}}
+ \left(\frac a t-\frac{W_b}{R_b}
+              -\frac{a(N-C(t))}{tR_b}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $s_+=\max(s,0)$. For a candidate $\delta$ with $q_i+\delta\ge0$,
+replace $Q_i$ by
+$r_i\min(1,q_i+\delta)$. As $t\ge a$, \eqref{eq:peak} becomes
+\[
+ \sum_i r_i\pos{1-\tfrac t a(q_i+\delta)}\le N-C(t).
+\]
+The positive terms form an initial segment in the sorted order.
+The left side equals the largest untruncated prefix sum, including
+the empty prefix. Solving for $\delta$ gives \eqref{eq:delta}.
+The term $t=L,b=1$ ensures $q_i+\delta_*\ge a/L$ for every $i$.
+\end{proof}
+
+A maximizing pair $(t,b)$ certifies the lower bound. The constructive
+proof gives a witnessing table at that tolerance. If $\delta_*<0$,
+all shares can fall by at least $-\delta_*$ simultaneously.
+
+\subsection{The number of unavoidable increases}
+
+Let $B(t)=\sum_i\min(r_i,tQ_i/a)$. For divisible mass the sharp
+minimum number of increases equals
+\begin{equation}\label{eq:H}
+ H=\min_{U\subseteq\{1,\ldots,n\}}\left\{
+ |U|:\ \sum_{i\in U}\pos{r_i-tQ_i/a}\ge C(t)-B(t)
+ \quad(t\in\mathcal T)\right\}.
+\end{equation}
+Indeed, permitting increases only in rows in $U$
+means replacing their caps by $r_i$. Their gains in \eqref{eq:peak}
+are precisely the summands on the left. The increase set of any table
+must pass this test. Conversely, for every passing set a table exists
+whose increases are confined to it.
+
+Equivalently, retain a largest set $V$ of rows that will obey the
+caps. Subtracting the unrestricted contribution of all other rows
+from each cut gives
+\[
+ n-H=\max_V\left\{|V|:\ \sum_{i\in V}\pos{r_i-tQ_i/a}
+                  \le N-C(t)\quad(t\in\mathcal T)\right\}.
+\]
+This is a unit-profit multidimensional knapsack problem
+\cite{kellerer}. The item weights in successive coordinates are the
+positive parts of a single affine function per item. Complexity results
+for arbitrary weight arrays alone would leave this restriction unresolved.
+
+\Needspace{13\baselineskip}
+\begin{example}[A lower aggregate peak forces two local increases]\label{ex:two}
+Take four equal periods and $h=1$. The following tables share local
+annual totals. Both current tables have the same aggregate margins.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Row & Baseline & Current A & Current B\\
+\midrule
+1 & $(30,25,25,20)$ & $(3,72,18,7)$ & $(20,30,30,20)$\\
+2 & $(18,18,17,17)$ & $(29,35,3,3)$ & $(3,58,6,3)$\\
+3 & $(18,18,17,17)$ & $(18,18,18,16)$ & $(27,37,3,3)$\\
+4 & $(90,4,3,3)$ & $(90,4,3,3)$ & $(90,4,3,3)$\\
+\midrule
+Total & $(156,65,62,57)$ & $(140,129,42,29)$ & $(140,129,42,29)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The aggregate peak falls from $156/340$ to $140/340$, but the top
+two periods gain share. The caps are $(30,18,18,90)$. The only
+positive deficits are
+\begin{center}
+\begin{tabular}{crrrc}
+\toprule
+$k$ & $C(k)$ & $B(k)$ & Deficit & Gains from relaxing rows 1 to 4\\
+\midrule
+2 & 269 & 232 & 37 & $(40,34,34,0)$\\
+3 & 311 & 298 & 13 & $(10,16,16,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only row 1 can cover the first deficit alone. Only row 2 or 3 can
+cover the second alone. No one row suffices and A witnesses $H=2$.
+Table B and the version of A with rows 2 and 3 exchanged show that
+no named row must increase. Repeating each column three times and
+keeping $h=1$ gives a twelve-month example with the same conflict
+at ranks 6 and 9.
+For the four-period example, \eqref{eq:delta} yields $37/480$,
+about 7.71 percentage points. The binding cut uses two periods and
+the first three rows as a set, with $R_3=240$ and $W_3=66$.
+
+For integer counts, the smallest possible worst increase is $3/35$.
+Below this tolerance the first three integer cell caps are at most
+$38,23,23$, so two columns can hold at most
+$2(38+23+23)+100=268<269$. At $3/35$ the four caps become
+$(38,24,24,98)$. The four cut bounds are $184,272,340,340$.
+They suffice by integrality of the cell-cap flow.
+\end{example}
+
+\clearpage
+\section{When a single family of cuts is insufficient}
+
+\subsection{Different durations by row}
+
+For clarity take unit lengths. Give each row its own integer
+$1\le h_i<m$ and cap $Q_i\in[0,r_i]$. The following test keeps the
+auxiliary thresholds that the common-duration theorem eliminates.
+
+\begin{proposition}\label{prop:hetero}
+Feasibility is equivalent to the existence of
+$0\le z_i\le Q_i/h_i$ satisfying
+\begin{equation}\label{eq:z}
+ C(k)\le \sum_i f_{ik}(z_i),\qquad
+ f_{ik}(z)=\min\{r_i,Q_i+(k-h_i)z\},\quad 1\le k\le m.
+\end{equation}
+Equivalently, for every $\lambda\in\RR_+^m$ one must have
+\begin{equation}\label{eq:dual}
+ \sum_{k=1}^m\lambda_k C(k)\le
+ \sum_i\max_{0\le z\le Q_i/h_i}\sum_{k=1}^m\lambda_k f_{ik}(z).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a nonnegative row $x$ the identity
+$\F_x(h)=\min_{z\ge0}\{hz+\sum_j\pos{x_j-z}\}$ follows by
+using any $z$ for the upper bound and the $h$th largest entry
+for equality \cite{ogryczak}. Fix $z_i$ in the indicated intervals.
+Supply row $i$ with $r_i$ units. Give it direct arcs of capacity $z_i$
+to each period, and an arc of capacity $Q_i-h_i z_i$ to a private
+overflow node connected to all periods with unlimited capacity.
+Period $j$ has sink capacity $c_j$. Thus a feasible flow of value $N$
+is equivalent to meeting the threshold bounds. Indeed, each cell
+requires at least $(x_{ij}-z_i)_+$ units of overflow and exactly
+that much suffices. For a nonempty set of
+$k$ sink-side periods all overflow nodes must be on the sink side of
+a finite cut. Placing each row on its cheaper side costs $f_{ik}(z_i)$.
+For no sink-side periods the minimum cut with that placement of periods
+costs $N$. The usual cut calculation proves \eqref{eq:z}.
+
+The set of vectors dominated coordinatewise by
+$(\sum_i f_{ik}(z_i))_{k=1}^m$ for some admissible $z$ is convex by
+concavity, closed by compactness of the threshold box, and downward
+closed. A separating linear functional must therefore have nonnegative
+coefficients. Maximizing that functional separates over the rows,
+proving \eqref{eq:dual}.
+\end{proof}
+
+\begin{example}
+Let $(r_1,h_1,Q_1)=(20,1,10)$, $(r_2,h_2,Q_2)=(16,2,12)$ and
+$c=(20,11,4,1)$. The sums of the rowwise maximal prefix totals
+are $(20,32,36,36)$. For the first row the profile $(10,10,0,0)$
+attains every maximum. For the second, the two smallest entries sum
+to at least 4, so the second largest is at least 2 and the largest
+at most 10. The row $(10,2,2,2)$ attains that maximum and
+$(8,4,4,0)$ attains the other three.
+Consequently the individual prefix tests all pass.
+But $C(1)+C(3)=55$. The first row contributes at most 30 to this
+sum and the second at most 24, since its first and third ranked
+partial sums add to at most twice its second. In \eqref{eq:dual},
+$f_{11}+f_{13}\le30$ and $f_{21}(z)+f_{23}(z)\le(12-z)+(12+z)=24$.
+Thus $\lambda=(1,0,1,0)$ separates. The isolated maximum of $f_{21}$
+is 12 because that optimization ignores the total required at rank 4.
+\end{example}
+
+\subsection{Exact counts}
+
+For unit periods, integer ranks $h_i$, integral margins and integral
+caps, \eqref{eq:z} with
+\emph{integer} thresholds is exact. Necessity uses an integer order
+statistic and sufficiency uses integral flow. Round a fractional cap
+on a sum of whole cells down first. A fractional period selection
+can have a nonintegral value even for integer entries. For $h=1$ the
+unit-period problem reduces to a transportation test with integer
+cell caps.
+
+For $h=2$ consider two rows of total 7 with baseline $(2,2,2,1)$ each,
+so both caps equal 4. The new columns are $(5,3,3,3)$. Two copies of
+$(2.5,1.5,1.5,1.5)$ work over the reals. If an integer row of total 7
+has largest cell at least 3, its top two sum to at least 5. Thus each
+first-column entry is at most 2, contradicting the first-column total.
+Thus integer caps alone do not make \eqref{eq:peak} sufficient for
+counts. Appendix~\ref{sec:discrete} gives examples with a strict
+aggregate decline.
+
+\clearpage
+\section{Scope and implications for reporting}
+
+These bounds require additive, mutually consistent totals. A traveller
+may appear in several areas' unique visitor counts. Published integers
+can also contain sampling and rounding error. A robust guarantee
+requires a specified set of plausible reports. Closures or bounds on
+suppressed cells change the feasible set. A network may accommodate
+them, but the sorted prefix test then needs a separate argument.
+
+For the count in \eqref{eq:H}, a candidate table certifies an upper
+bound. A lower bound must exclude every smaller set of increases,
+possibly by ruling out many sets at once. Appendix~\ref{sec:hard}
+studies the difficulty of the decision problem. NP-completeness by
+itself does not rule out short certificates for all negative answers.
+
+\subsection{What one more count reveals in Saarland}\label{sec:saar}
+
+Consider a retrospective exercise with Eurostat's already published
+Saarland figures \cite{eu-data}. Here the two rows classify nights
+by the guest's country of residence, domestic or foreign. They describe
+one region. We use $h=2$ whole months, chosen separately in each row
+and year. The aggregate share fell by about 0.043 percentage points
+from 2024 to 2025. Both group shares rose.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{2024 nights} & \multicolumn{2}{c}{2025 nights}
+  & 2025 cap\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Residence & Annual & Top two & Annual & Top two & $\lfloor r_i q_i\rfloor$\\
+\midrule
+Domestic & 1,898,157 & 418,966 & 2,007,241 & 450,757 & 443,043\\
+Foreign  &   492,134 & 128,259 &   529,019 & 149,521 & 137,871\\
+Combined & 2,390,291 & 547,225 & 2,536,260 & 579,545 & \textemdash\\
+\bottomrule
+\end{tabular}
+\end{center}
+Now hide the 2025 group-by-month cells. Keep the 2024 table, the 2025
+annual totals by group and the 2025 combined monthly totals. These
+allow both shares to fall. In the published table, move 12,000 foreign
+nights from July to June and the same number of domestic nights in
+the opposite direction. This preserves all margins and gives top-two
+counts of 442,024 domestic and 137,521 foreign nights.
+
+Write $D_j,F_j$ for the two groups' 2025 counts in month $j$.
+If neither share rises, then $D_6+D_8\le443{,}043$ and
+$F_6+F_7,F_7+F_8\le137{,}871$. Adding these three inequalities gives
+\[
+ 2F_7\le443{,}043+2(137{,}871)-c_6-c_8
+ =443{,}043+275{,}742-264{,}575-301{,}832=152{,}378.
+\]
+Thus the published July foreign count of 76,707 exceeds the implied
+ceiling of 76,189. This one additional observation forces at least
+one increase. With June, July and August known, the domestic counts
+in June and August sum to 450,757 and the foreign counts in July
+and August sum to 149,521. Each pair exceeds its own cap, certifying
+both increases.
+
+These deductions treat the published numbers as exact. They establish
+no causal effect and do not measure uncertainty from survey design
+or revisions \cite{eu-meta}. The annual group totals changed here.
+The fixed-total complexity statement below concerns a separate model.
+
+\appendix
+\section{Complexity when the reported peak falls}\label{sec:hard}
+
+Take unit periods. All baseline entries, current column totals and
+the budget $p$ are nonnegative integers encoded in binary. Each row
+keeps its positive annual total. The current table has these margins
+and nonnegative real or integer entries. Assume that the
+aggregate top-$h$ amount falls strictly. Can at most $p$ rows exceed
+their baseline top-$h$ amounts $Q_i$?
+
+\begin{theorem}\label{thm:hard}
+Fix $h\ge1$. In both models the decision problem is polynomial-time
+solvable for $h<m\le h+2$ and weakly NP-complete for every fixed
+$m\ge h+3$, even with positive baseline cells and current margins.
+\end{theorem}
+
+\begin{proof}
+For divisible mass, the cut at $h$ holds since the baseline aggregate
+is at most $\sum_i Q_i$ and the current peak fell. At $m$ use
+$Q_i\ge hr_i/m$. For $m\le h+2$, at most one inequality in
+\eqref{eq:H} remains. Take the largest gains first.
+Proposition~\ref{prop:disc} proves the integer case independently.
+
+For hardness reduce from equal-cardinality selection with a specified
+sum. Given nonnegative integers $z_1,\ldots,z_n$, a target
+$0\le T\le Z=\sum_i z_i$ and $1\le p<n$, ask if a set of exactly
+$p$ items sums to $T$. This is NP-hard by padding a SUBSET SUM
+instance with as many zeros as original items and choosing the
+original number of items \cite{gj}. Targets outside the range can be
+rejected before the reduction.
+
+Put $g=h+1$, $s=m-g-1\ge1$, $B=Z+m+1$ and
+\[
+ a_i=2B+2z_i,\qquad r_i=g a_i+3B+z_i,\qquad
+ A=\sum_i a_i,\qquad D=3pB+T.
+\]
+The first $n$ baseline rows each have $g+1$ copies of $a_i$ followed
+by $s$ positive entries summing to $B-z_i$. These tails exist and
+every tail entry is less than $a_i$. Their top-$h$ counts are
+$Q_i=h a_i$. Add a further row of total $R=gM$ with one entry
+$R-m+1$ in the first period and ones elsewhere, choosing
+$M=D+m+1$. Its baseline cap is $Q_0=R-(m-h)$.
+
+The following list specifies the current column totals in order.
+\begin{equation}\label{eq:hardcols}
+ A+M+D,\quad
+ \underbrace{A+M,\ldots,A+M}_{g-1},\quad
+ A-2pB-2T,\quad
+ \underbrace{\text{positive tail of sum }(n-p)B-Z+T}_{s\ \mathrm{entries}}.
+\end{equation}
+Choose the tail in decreasing order. Its sum is at least $m+1$
+and is below the preceding entry by $(n-p)B+3(Z-T)>0$.
+The displayed list is decreasing in the weak sense and its total is
+$\sum_i r_i+R$. The baseline top-$h$ aggregate is $hA+Q_0$.
+The current one is $h(A+M)+D$, smaller by $M-(m-h)-D=h+1$.
+For fixed $m$ all numbers have bit lengths polynomial in the input length.
+
+Suppose a feasible table has at most $p$ increases. Let $U$ consist
+only of increasing rows among the original $n$ rows. The extra row
+can contribute at most $R$ to either the first $g$ or the first
+$g+1$ columns. An unrelaxed original row can contribute at most
+$k a_i$ to the first $k\ge h$ columns. The two cuts thus imply
+\[
+ \sum_{i\in U}(3B+z_i)\ge 3pB+T,\qquad
+ \sum_{i\in U}(B-z_i)\ge pB-T.
+\]
+Adding them forces $|U|\ge p$. Equality is necessary, and both
+inequalities must be equalities, so that $\sum_{i\in U}z_i=T$.
+
+Conversely take such a set $U$. Place $M$ units of the extra row in
+each of the first $g$ columns and zero elsewhere. Its top-$h$ count
+is $hM\le Q_0$. For the residual margins, cap each cell in each
+original row outside $U$ at $a_i$ and leave the rows in $U$ free.
+The residual columns are still in decreasing order. The cell-cap cuts
+at $g$ and $g+1$ hold with equality by the two displayed inequalities.
+For $k<g$ the deficit before relaxation is still $D$, and the gain
+from relaxing $U$ is at least its gain at $g$. For $k\ge g+2$ every
+row can contribute its full total since $(g+2)a_i-r_i=B+3z_i>0$.
+An integer max flow therefore realizes the remaining margins and only
+rows in $U$ can increase.
+
+Membership in NP follows from a set $U$ and the cut test for real
+tables, or from the table itself for counts. For fixed $m$ both
+versions have pseudo-polynomial algorithms on these integer inputs.
+For real tables, multiply the inequalities in \eqref{eq:H} by $h$.
+A dynamic program processes rows and records the covered amount in
+each inequality, capped at its nonnegative deficit, and the fewest
+rows needed to reach that state. Each coordinate is at most $hN$.
+For counts, record the partial totals in the first $m-1$ columns,
+enumerate each next row's integer compositions and add its indicator
+of increase to the cost. Every state coordinate is at most $N$, and
+the number of compositions per row is at most $(N+1)^{m-1}$. These
+bounds establish the stated weak complexity classification.
+\end{proof}
+
+\clearpage
+\input{discrete.tex}
+
+\clearpage
+\section{A connection to exact decomposition in interpolation theory}
+\label{sec:interpolation}
+
+This appendix identifies the part of the proof related to classical
+$K$-divisibility \cite{cwikel,bennett,ameur}. The finite network
+argument is independent of this interpretation. For a Banach couple
+$\vec A=(A_0,A_1)$ write
+\[
+ K_A(t,x)=\inf_{x=y+z}(\|y\|_{A_0}+t\|z\|_{A_1}).
+\]
+Say $D\ge0$ is admissible for $n$ terms if, whenever $x\in A_0+A_1$ and
+$K_A(t,x)\le\sum_{i=1}^n\phi_i(t)$ on $(0,\infty)$ for positive
+concave functions $\phi_i$, there is a decomposition
+$x=\sum_i x_i$ with $K_A(t,x_i)\le D\phi_i(t)$ for all $t>0$.
+The next statement transfers each admissible constant. It does not
+assume that the infimum over such constants is attained.
+
+\begin{proposition}\label{prop:transfer}
+Equip $A_0+A_1$ with norm $K_A(1,\cdot)$. Any $D$ admissible for
+$n$ terms for $\vec A$ is admissible for the same number of terms
+for $\vec Y=(A_0,A_0+A_1)$.
+\end{proposition}
+
+\begin{proof}
+Expanding the infimum over $x=u+v+w$, with $u,v\in A_0$ and
+$w\in A_1$, gives
+\[
+ K_Y(t,x)=
+ \begin{cases}
+ t K_A(1,x),&0<t\le1,\\
+ K_A(t,x),&t\ge1.
+ \end{cases}
+\]
+Indeed the two $A_0$ terms have costs $1$ and $t$ per unit of norm,
+so the cheaper term can absorb both. Suppose now
+$K_Y(t,x)\le B(t)=\sum_i\phi_i(t)$. Set $C(t)=K_A(t,x)$ and
+\[
+ d=\sup_{t>1}\frac{C(t)-B(1)}{t-1}.
+\]
+All finite positive concave functions on the positive half-line
+are nondecreasing. We have $0\le d\le\min(B'(1+),C'(1+))$,
+where nonnegativity follows by letting $t$ tend to infinity.
+Let $\ell_i=\lim_{t\to\infty}(\phi_i(t)-\phi_i(1))/(t-1)$.
+These limits exist by concavity.
+
+If $d>\sum_i\ell_i$, choose the common contact point
+$u\in[1,\infty)$ with $s_B(u)=d$, using the secants of
+Theorem \ref{thm:common} at $a=1$. Set $z_i=s_{\phi_i}(u)$ and
+extend left from $u$ by the line $\phi_i(1)+(t-1)z_i$, retaining
+$\phi_i$ to its right. If $d\le\sum_i\ell_i$, take
+$0\le z_i\le\ell_i$ with sum $d$ and use these lines everywhere.
+In both cases call the resulting functions $\psi_i$.
+They are positive and concave on $(0,\infty)$ since
+$z_i\le\phi_i'(1+)\le\phi_i(1)$. For the latter inequality,
+the supporting line at 1 with slope $\phi_i'(1+)$ must stay
+nonnegative as $t$ decreases to zero. They satisfy
+$\psi_i(1)=\phi_i(1)$ and $\psi_i(t)\le\phi_i(t)$ for $t\ge1$.
+The same secant argument gives $C\le\sum_i\psi_i$ on $(0,\infty)$.
+
+Apply admissibility for $\vec A$ to obtain $x_i$ with
+$K_A(t,x_i)\le D\psi_i(t)$. This proves the desired bound for
+$t\ge1$. For $0<t<1$, use
+$K_Y(t,x_i)=tK_A(1,x_i)\le Dt\phi_i(1)\le D\phi_i(t)$.
+\end{proof}
+
+On a finite atomic space with atom masses $w_j$ and values
+$v_j/w_j$, $K_{(L^1,L^\infty)}(t,\cdot)$ equals $\F_v(t)$ for
+$v\ge0$, extended constantly beyond $L$. To see this, fix an upper
+bound $z$ on the $L^\infty$ norm of the second summand. Clipping the
+values at $z$ minimizes the residual $L^1$ norm. Thus
+\[
+ K_{(L^1,L^\infty)}(t,v/w)
+   =\inf_{z\ge0}\left(tz+\sum_j(v_j-w_jz)_+\right).
+\]
+Every threshold gives an upper bound on \eqref{eq:F}. A rate at the
+cutoff in the sorted list gives equality, or use $z=0$ for $t\ge L$.
+
+For the exact $K$-divisibility constant of $(L^1,L^\infty)$ see
+Ameur and Cwikel \cite{ameur}. Their preprint (p.~3) attributes
+the proof to A.~A. Dmitriev (1979, their reference~16).
+Multiplying the second norm by $a$ makes the sum-space norm the
+mass in the busiest duration $a$. The new $K_Y(t,\cdot)$ then equals
+$t\F_v(a)$ up to $t=1$ and $\F_v(at)$ thereafter. This explains the
+common starting point. The finite flow construction enforces
+positivity and prescribed totals directly.
+
+\clearpage
+\pdfbookmark[1]{References}{references}
+\begin{thebibliography}{99}
+\bibitem{ameur}
+Y. Ameur and M. Cwikel (2009).
+On the $K$-divisibility constant for some special finite-dimensional
+Banach couples.
+\emph{Journal of Mathematical Analysis and Applications} 360, 130--155.
+\doi{10.1016/j.jmaa.2009.06.019}.
+\href{https://arxiv.org/abs/math/0512234}{Preprint, arXiv math/0512234}.
+
+\bibitem{bennett}
+C. Bennett and R. Sharpley (1986).
+$K$-divisibility and a theorem of Lorentz and Shimogaki.
+\emph{Proceedings of the American Mathematical Society} 96, 585--592.
+\doi{10.1090/S0002-9939-1986-0826485-7}.
+
+\bibitem{cwikel}
+M. Cwikel (1984).
+$K$-divisibility of the $K$-functional and Calder\'on couples.
+\emph{Arkiv f\"or Matematik} 22, 39--62.
+\doi{10.1007/BF02384370}.
+
+\bibitem{duncan}
+O. D. Duncan and B. Davis (1953).
+An alternative to ecological correlation.
+\emph{American Sociological Review} 18, 665--666.
+\doi{10.2307/2088122}.
+
+\bibitem{edmonds}
+J. Edmonds (1970).
+Submodular functions, matroids, and certain polyhedra.
+Reprinted in \emph{Combinatorial Optimization --- Eureka, You Shrink!}
+(2003), 11--26.
+\doi{10.1007/3-540-36478-1_2}.
+
+\bibitem{eurostat}
+Eurostat. \href{https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Tourism_statistics_-_seasonality_at_regional_level}{Tourism statistics --- seasonality at regional level}.
+\emph{Statistics Explained}, Map 1 and accompanying text.
+Dataset \texttt{tour\_occ\_nin2m}.
+
+\bibitem{eu-data}
+Eurostat. \href{https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2m/default/table?lang=en}{Nights spent at tourist accommodation establishments by month and NUTS 2 region (from 2020 onwards)}.
+Dataset \texttt{tour\_occ\_nin2m}, Saarland (\texttt{DEC0}), 2024 and 2025,
+NACE I551--I553, unit NR. Values checked on 20 December 2026.
+Calculations and hypothetical reallocations by the What Follows? project.
+
+\bibitem{eu-meta}
+Eurostat. \href{https://ec.europa.eu/eurostat/cache/metadata/en/tour_occ_esms.htm}{Occupancy of tourist accommodation establishments (tour\_occ)}.
+Reference metadata, sections on data revision and statistical processing.
+
+\bibitem{fernandez}
+A. Fern\'andez-Morales (2003).
+Decomposing seasonal concentration.
+\emph{Annals of Tourism Research} 30, 942--956.
+\doi{10.1016/S0160-7383(03)00090-2}.
+
+\bibitem{ford}
+L. R. Ford, Jr., and D. R. Fulkerson (1956).
+Maximal flow through a network.
+\emph{Canadian Journal of Mathematics} 8, 399--404.
+\doi{10.4153/CJM-1956-045-5}.
+
+\bibitem{gale}
+D. Gale (1957).
+A theorem on flows in networks.
+\emph{Pacific Journal of Mathematics} 7, 1073--1082.
+\doi{10.2140/pjm.1957.7.1073}.
+
+\bibitem{gj}
+M. R. Garey and D. S. Johnson (1979).
+\emph{Computers and Intractability: A Guide to the Theory of NP-Completeness}.
+W. H. Freeman, SUBSET SUM.
+
+\bibitem{grossi}
+L. Grossi and M. Mussini (2021).
+Seasonality in tourist flows: Decomposing and testing changes in
+seasonal concentration.
+\emph{Tourism Management} 84, 104289.
+\doi{10.1016/j.tourman.2021.104289}.
+
+\bibitem{kellerer}
+H. Kellerer, U. Pferschy and D. Pisinger (2004).
+Multidimensional knapsack problems.
+In \emph{Knapsack Problems}, 235--283.
+\doi{10.1007/978-3-540-24777-7_9}.
+
+\bibitem{marshall}
+A. W. Marshall, I. Olkin and B. C. Arnold (2011).
+\emph{Inequalities: Theory of Majorization and Its Applications},
+2nd ed. Springer.
+\doi{10.1007/978-0-387-68276-1}.
+
+\bibitem{ogryczak}
+W. Ogryczak and A. Tamir (2003).
+Minimizing the sum of the $k$ largest functions in linear time.
+\emph{Information Processing Letters} 85, 117--122.
+\doi{10.1016/S0020-0190(02)00370-8}.
+
+\bibitem{viera}
+J. M. Viera-Gonz\'alez and R. Hern\'andez-Mart\'in (2025, online).
+Multiscale perspectives on the seasonality of tourism flows in Spain
+and spatial compensation.
+\emph{Review of Regional Research}.
+\doi{10.1007/s10037-025-00251-1}.
+\end{thebibliography}
+\end{document}

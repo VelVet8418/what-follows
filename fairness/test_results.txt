@@ -1,0 +1,17 @@
+test_boundaries (__main__.DraftTests.test_boundaries) ... ok
+test_classify_and_replay (__main__.DraftTests.test_classify_and_replay) ... ok
+test_independent_worst_arc (__main__.DraftTests.test_independent_worst_arc) ... ok
+test_matching_count (__main__.DraftTests.test_matching_count) ... ok
+test_random_worst_arc (__main__.DraftTests.test_random_worst_arc) ... ok
+test_shifted_borda (__main__.DraftTests.test_shifted_borda) ... ok
+test_sparse_exceptions (__main__.DraftTests.test_sparse_exceptions) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 10.682s
+
+OK
+Position test vs. complete-graph DP, with failed words replayed: 4308
+Exhaustive observer-ranking comparisons with DP: 2178
+Independent recursive pairing counts: 460
+Shifted-Borda formula comparisons: 945
+Sharp sparse-exception boundary examples: 28

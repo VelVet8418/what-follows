@@ -1,0 +1,29 @@
+name: "Counterexample · 反例或证明疑点"
+description: "Show a case where a stated implication fails, or a proof step needs repair."
+title: "[Check] "
+body:
+  - type: input
+    id: claim
+    attributes:
+      label: "Claim, version and location · 命题与版本"
+      placeholder: "Saarland.lean, julyUpper, v0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: "Smallest example or contested step · 最小例子或有疑问的一步"
+      description: "Give all inputs, assumptions and observed entries. Use public or invented data only."
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: "Why the claim fails or needs a condition · 复核方法"
+      description: "Give the expected and observed outcome, calculation, proof or reproduction command."
+    validations:
+      required: true
+  - type: textarea
+    id: credit
+    attributes:
+      label: "Source, contributors and tools · 来源和工具"

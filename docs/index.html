@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="One ledger, two summers · What Follows?">一张表，两个夏天 · 推得出吗？ What Follows?</title>
+<meta name="description" content="跟随一列夜车，读懂一张真实的旅游报表。试着让两组旅客的旺季同时变淡，看看再问哪一个数才能分辨真相。An open management science experiment with reproducible data and Lean proofs.">
+<meta name="theme-color" content="#081931">
+<meta property="og:title" content="一张表，两个夏天 · What Follows?"><meta property="og:description" content="一趟开往萨尔州的夜车，和一道你能亲手验证的管理学问题。"><meta property="og:type" content="website">
+<meta property="og:image" content="https://velvet8418.github.io/what-follows/assets/illustrations/share.jpg">
+<link rel="icon" href="mark.svg"><link rel="preload" href="assets/illustrations/valley.webp" as="image" fetchpriority="high">
+<script src="init.js"></script><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="story.css">
+<script src="assets/reports.js" defer></script><script src="common.js" defer></script><script src="story.js" defer></script>
+</head>
+<body>
+<noscript><div class="nojs-banner"><a href="read.html">无脚本阅读版</a>　<a href="read-en.html" lang="en">English text edition</a></div></noscript>
+<a href="#book" class="skip" data-en="Skip to the data">跳到数据</a>
+<header class="overlay" id="masthead"></header>
+<main>
+<div id="ride">
+  <div id="cinema">
+    <div id="valley" aria-hidden="true">
+      <img class="scene-bg" alt="" src="assets/illustrations/valley.webp" fetchpriority="high" width="2700" height="1620">
+      <div id="glint"></div>
+      <img alt="" src="assets/illustrations/bridge.webp" width="2700" height="1620">
+      <img alt="" src="assets/illustrations/express.webp" id="express" width="2700" height="1620">
+      <img alt="" src="assets/illustrations/forest.webp" width="2700" height="1620">
+    </div>
+    <div class="topshade"></div>
+    <div id="opening">
+      <h1 class="zh">一张表，<br>两个夏天。</h1>
+      <h1 class="en">One ledger,<br>two summers.</h1>
+      <p data-en="Peak season lost ground in Saarland. Did both groups spread their stays out?">德国萨尔州，旺季住宿占比降了。<br>两群旅客，也都来得更分散了吗？</p>
+      <div class="actionrow">
+        <button class="goldbtn" id="board"><svg viewBox="0 0 28 25" width="25" height="23" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M2 6h24v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4Z"/><path d="M18 6v14" stroke-dasharray="2 2"/><path d="m6 15 4-5 2 3 1-1 2 3"/></svg><span data-en="Board the train">登上夜车</span></button>
+        <a class="textlink" href="read.html" data-en="Read instead">静态阅读</a>
+      </div>
+    </div>
+    <div id="legend"><span class="location">Saarland, 2024 – 2025</span><a href="field.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4v14H3Z"/><circle cx="12" cy="13" r="4"/></svg><span data-en="Real places">从插画看实景</span></a></div>
+    <div class="cabin" id="car" aria-hidden="true">
+      <img id="beyond" alt="" src="assets/illustrations/saar-river.webp" width="2400" height="1440" fetchpriority="low">
+      <img alt="" src="assets/illustrations/saar-cabin.webp" width="2400" height="1440" fetchpriority="low">
+    </div>
+    <div id="inside">
+      <p data-en="On your table lies a year of guest-nights.">桌上这本账，记着一整年的夜晚。</p>
+      <a href="#book" class="goldbtn"><span data-en="Open the ledger">翻开账本</span><span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</div>
+<a class="upstream" href="#ride" aria-label="回到开头" data-en-label="Return to the beginning">↑</a><noscript><p class="wrap"><a href="read.html">请阅读完整静态版 · Read without JavaScript</a></p></noscript>
+<section id="book" class="chapter">
+  <div class="wrap split">
+    <div>
+      <p class="chapterlabel" data-en="The first page">账本的第一页</p>
+      <h2 class="zh">先别看<br>分组明细。</h2><h2 class="en">Start with<br>the totals.</h2>
+      <p class="intro" data-en="One guest staying three nights counts as three guest-nights. Take the two busiest months, even if they are not adjacent. What share of the year's nights did they account for?">一位客人住三晚，记作三个住宿夜。把全年最忙的两个月加起来，看看它们占了全年多少。两个月可以不相邻。</p>
+      <p class="fine" data-en="All statistics in this story come from Eurostat's published numbers for Saarland. The journey and its illustrated town are fictional.">数据来自欧盟统计局的萨尔州公开报表。夜车和插画中的小镇是为故事创作的。</p>
+    </div>
+    <div class="ledger">
+      <div class="ledgerhead"><span data-en="All guests">全部旅客</span><span data-en="Share in the two busiest months">最旺两月占比</span></div>
+      <div class="fraction"><span>2024</span><div>547,225<small>2,390,291</small></div><strong>22.894%</strong></div>
+      <div class="fraction"><span>2025</span><div>579,545<small>2,536,260</small></div><strong>22.850%</strong></div>
+      <p class="note" data-en="July and August led in both years. Their combined count rose by 32,320 nights, while the full year grew faster.">两年最旺的都是 7 月和 8 月。两月合计多了 32,320 夜，全年增长得更快。</p>
+      <fieldset id="guess">
+        <legend data-en="Can you tell from this page how many groups saw their peak share rise? Group by residence inside or outside Germany.">按常住地分为德国境内和境外两组。只凭这一页，你能断定有几组的旺季占比上升吗？</legend>
+        <div class="choices"><button data-guess="0" data-en="Neither">都没升</button><button data-guess="1" data-en="One">一组</button><button data-guess="2" data-en="Both">两组</button><button data-guess="?" data-en="Can't tell">无法确定</button></div>
+        <p id="answer" role="status"></p>
+      </fieldset>
+    </div>
+  </div>
+</section>
+<section id="swap" class="chapter">
+  <div class="wrap">
+    <div class="storyhead">
+      <div><p class="chapterlabel" data-en="What the records show">核对原表</p>
+      <h2 data-en="Both peaks rose.">两组，竟然都升了。</h2></div>
+      <p class="intro" data-en="Each group gets its own two busiest months. In 2025, June overtook July for residents of Germany. The combined figure hides that shift.">每组都选自己最忙的两个月。2025 年，德国境内常住旅客的 6 月超过了 7 月。看全州的 7、8 月合计，就漏掉了这次换位。</p>
+    </div>
+    <div class="experiment">
+      <div class="visual">
+        <div class="figtitle"><strong id="world" data-en="Published counts · 2025">2025 公布值</strong><span><i></i><span data-en="Top two in each row">每行最旺两月</span></span></div>
+        <div id="charts" aria-label="2025 年各月住宿夜数与最旺两月占比" data-en-label="2025 monthly guest-nights and the two-month peak share"></div>
+        <p id="hoverread" class="fine" aria-live="polite"></p>
+        <details class="stats"><summary data-en="Inspect the 12 months and annual totals">逐月读数和全年合计</summary><div id="monthtable"></div></details>
+      </div>
+      <aside class="controls">
+        <p class="chapterlabel" data-en="Try a different summer">换一个夏天试试</p>
+        <p data-en="Swap the residence labels of a June night from Germany and a July night from abroad. Every monthly total and both annual group totals stay exactly the same.">把 6 月的一夜境内住宿和 7 月的一夜境外住宿对换分组。每月全州合计、每组全年合计都保持原数。</p>
+        <label for="amount"><span data-en="Pairs exchanged">交换对数</span><output id="amount-out" for="amount">0</output></label>
+        <input id="amount" type="range" min="0" max="16000" value="0" step="1">
+        <div class="rangeticks"><span>0</span><span>16,000</span></div>
+        <div class="actions">
+          <button type="button" data-set="0" data-en="Published">恢复原表</button>
+          <button type="button" data-set="12000" data-en="Swap 12,000">换 12,000 对</button>
+        </div>
+        <p id="swap-note" role="status"></p><div id="pocket-stats"></div>
+        <details><summary data-en="Find the turning points">看结论在何处翻转</summary>
+          <p data-en="Only from 11,650 through 13,019 pairs do both shares fall on this path. Step across either boundary. All simulated tables are mathematical alternatives.">沿这条交换路径，只有 11,650 至 13,019 对之间，两组占比才会一起下降。跨过边界试试。所有改动都是数学假设。</p>
+          <div class="actions edges"><button data-set="11649">11,649</button><button data-set="11650">11,650</button><button data-set="13019">13,019</button><button data-set="13020">13,020</button></div>
+        </details>
+      </aside>
+    </div>
+    <p class="fine access" data-en="Compare each row to its own 2024 share. Each chart has its own scale. Arrows use exact ratios, including changes too small for the rounded display.">每行都与自己的 2024 年占比比较。各行纵轴独立，箭头使用精确分数判断，细小差异可能在显示时被舍入。</p>
+  </div>
+</section>
+<section id="ask" class="chapter">
+  <div class="wrap">
+    <p class="chapterlabel" data-en="A question for the keeper">向记账人提问</p>
+    <div class="storyhead"><h2 data-en="You can open one month.">只能翻开一个月。</h2>
+      <p class="intro" data-en="Keep the 2024 details, the 2025 monthly totals and each group's annual total. Hide the 2025 breakdown. Which one month proves at least one group's share rose?">去年明细、今年各月合计、今年两组全年总数都保留。盖住今年的分组明细。只看哪一个月，就能证明至少有一组上升？</p></div>
+    <div class="doors" id="doors" aria-label="选择月份" data-en-label="Choose a month"></div>
+    <div class="reveal" aria-live="polite" id="clue"><p data-en="Select a month above to see the published breakdown.">选一个月份，看看多知道一个数能推多远。</p></div>
+    <details id="bound"><summary data-en="Which month works? Check the arithmetic.">揭晓月份，把证明拆开看。</summary>
+      <div class="steps">
+        <p data-en="If neither share rose, any two domestic months could contain at most 443,043 nights. Any two foreign months could have at most 137,871. Multiply each group's 2024 share by its 2025 total and round down.">假如两组都没升，把每组去年的旺季占比乘以今年的全年量，再向下取整，境内任意两月最多 443,043 夜，境外最多 137,871 夜。</p>
+        <p data-en="July alone already contains 76,707 foreign nights. Pair July with June and then August. Each of those months could have at most 61,164 foreign nights.">7 月已有 76,707 夜境外住宿。把它分别与 6 月、8 月配对，另外两个月的境外住宿各自最多只剩 61,164 夜。</p>
+        <p data-en="Subtract these two limits from the June and August totals. Domestic nights in that pair must reach 444,079, above 443,043. The initial assumption fails. Either group could account for the increase.">6 月和 8 月全州合计 566,407 夜。即使减去两份 61,164，也至少有 444,079 夜境内住宿，超过了 443,043 的上限。最初的假设矛盾，但还不能断定究竟哪组升了。</p>
+      </div>
+      <p class="formula">566,407 − 2 × (137,871 − 76,707) = 444,079 &gt; 443,043</p>
+      <p><a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/Saarland.lean" data-en="Check the Lean proof">查看 Lean 证明</a> · <a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/saarland.json" data-en="Inspect the alternative tables">核对反例表格</a></p>
+    </details>
+    <details><summary data-en="Why can it take three questions, or eleven?">为什么有时要问三次，有时要问十一次？</summary>
+      <p data-en="After seeing the published values, June, July and August are the only three months that together prove both groups rose. All 298 other sets of at most three months admit a counterexample.">看过实际答案后，6、7、8 月是唯一能同时证明两组上升的最短组合。其余 298 种不超过三个月的问法都能造出反例。</p>
+      <p data-en="Starting blind is harder. If your rule must always decide whether both rose, even choosing the next question from previous answers can take eleven months in the worst case. The last month follows by subtraction.">如果事先不知道真实答案，还要保证对每张可能的表都能判准“两组是否都升”，即使随答随问，确定性策略最坏也要问 11 个月。最后一个月才可以靠减法算出。</p>
+      <p><a href="questions.html" data-en="Try a case where adapting saves two questions →">试试能省下两次提问的七个月实验 →</a></p>
+      <p><a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/WORST_CASE.md" data-en="Inspect the two tables that beat ten questions">看十次提问仍分不出的两张表</a></p>
+    </details>
+  </div>
+</section>
+<section id="fieldshot" class="photochapter">
+  <div class="fieldframe"><img loading="lazy" src="photos/city-markt-night.webp" alt="萨尔布吕肯老城夜景" data-en-alt="Saarbrücken old town at night"></div>
+  <div class="fieldcopy">
+    <p class="chapterlabel" data-en="Field photographs">实景影册</p>
+    <h2 data-en="Step off the train.">到站，去看看。</h2>
+    <p data-en="The train window was an illustration. Here are real streets, stations and stretches of the Saar. Photographs give the numbers a setting. Only the tables can establish the counts.">车窗里是想象的风景。这些镜头拍下了真正的街角、车站和萨尔河。你可以认识这里，住宿量仍要回到报表里查。</p>
+    <a class="ghostbtn" href="field.html" data-en="Explore the photographs">走进萨尔州实景影册</a>
+    <p class="fine" id="fieldcredit"></p>
+  </div>
+</section>
+<section id="audit" class="chapter">
+  <div class="wrap split">
+    <div><p class="chapterlabel" data-en="Check the scope">结论有多远</p>
+      <h2 data-en="Does the pattern repeat?">换个地方，<br>还成立吗？</h2>
+      <p class="intro" data-en="We screened 1,136 eligible pairs of consecutive years across EU regions. Overall concentration fell in 831. In five of those pairs both residence groups rose.">我们筛了欧盟各地区 1,136 组符合条件的相邻年度比较。其中 831 组总体占比下降，像萨尔州这样两个客源组都上升的有 5 组。</p>
+      <a class="ghostbtn atlas-link" href="atlas.html" data-en="Explore all 1,136 comparisons →">看全部 1,136 组比较 →</a>
+      <p class="fine" data-en="Exploratory screen of published integers, 2020–2025. Regions and years overlap. These counts do not estimate the frequency of a policy effect.">2020 至 2025 年公布整数表的探索性筛查。地区和年份有重叠，这些数字不能估计政策效果发生的概率。</p>
+    </div>
+    <div>
+      <div class="stats"><table id="cases"></table></div>
+      <p class="fine" data-en="Change in peak share, percentage points. D = residents of Germany or the respective country, F = residents abroad.">占比变化，单位为百分点。各地按常住地分为本国、境外两组。</p>
+      <details><summary data-en="Does the choice of measure matter?">换一把尺子呢？</summary>
+        <p data-en="In Saarland the reversal survives fixing the group mix at 2024 levels and separately adjusting for month length. It disappears with two adjacent months, the top three months or the monthly Gini. A shrinking peak share says nothing by itself about crowds, prices or residents' welfare.">在萨尔州，固定 2024 年客源权重或改按月日均量重算，反转仍在。改用年内相邻两个月、最旺三个月或月度基尼系数，反转消失。一个比重不能告诉我们街道是否更拥挤、房价如何或居民过得好不好。</p></details>
+      <details><summary data-en="Source, screening rules and research note">数据来源、筛选规则与研究稿</summary>
+        <p data-en="Eurostat tour_occ_nin2m, accessed 20 December 2026. We filtered EU27 rows, removed flags and incomplete or unbalanced comparisons, recomputed ratios, and constructed hypothetical tables. Eurostat is not responsible for our transformations or conclusions.">来源为欧盟统计局 tour_occ_nin2m，2026 年 12 月 20 日访问。我们筛选欧盟 27 国、剔除带标记、缺失或加总不一致的比较，重算份额并构造假设表。欧盟统计局不对本项目的改编和结论负责。</p>
+        <p><a href="https://doi.org/10.2908/TOUR_OCC_NIN2M">Eurostat</a> · <a href="https://github.com/VelVet8418/what-follows/tree/main/tourism" data-en="Data and code">数据和代码</a> · <a href="assets/aggregate-peaks.pdf" data-en="Research note (PDF)">英文研究稿 PDF</a></p>
+      </details>
+    </div>
+  </div>
+</section>
+<section id="lab" class="chapter">
+  <div class="wrap">
+    <p class="chapterlabel" data-en="What Follows?">推得出吗？</p>
+    <h2 data-en="Which other claims hold up?">还有什么，值得追问？</h2>
+    <p class="intro" data-en="We turn claims about how to manage things into questions anyone can test. Try to break a rule, check the proof or bring a report of your own.">这是一个开放的管理科学研究计划。选一句看似有道理的话，找出它成立的条件，或带回一个让它失效的例子。</p>
+    <div class="studies">
+      <a href="questions.html"><img src="assets/platform.svg" alt="" loading="lazy" width="220" height="150"><div><span data-en="Decision trees">决策与提问</span><h3 data-en="Which month comes first?">先问哪个月？</h3><p data-en="With seven months to choose from, can three questions settle every case?">七个月，三次提问。怎样才能每次都判对？</p></div><b aria-hidden="true">↗</b></a>
+      <a href="fairness.html"><img src="assets/tokens.svg" alt="" loading="lazy" width="220" height="150"><div><span data-en="Fair allocation">公平分配</span><h3 data-en="Six tickets. Who picks first?">六张票，谁先挑？</h3><p data-en="Arrange three people's turns and test every ranking.">排好三个人的顺序，试试它能否经得住所有偏好。</p></div><b aria-hidden="true">↗</b></a>
+      <a href="disclosure.html"><img src="assets/accounts.svg" alt="" loading="lazy" width="220" height="150"><div><span data-en="Financial reporting">财务披露</span><h3 data-en="A number missing from the accounts">财报里，少了一个数。</h3><p data-en="Read two sales tables, then check the sentence that settles the question.">先看两张苹果公司的销售表，再看决定答案的那句话。</p></div><b aria-hidden="true">↗</b></a>
+      <a href="library.html#desk"><img src="assets/shelf.svg" alt="" loading="lazy" width="220" height="150"><div><span data-en="Reading room">文献复核</span><h3 data-en="Who said it first?">这句，谁说过？</h3><p data-en="Follow a claim to the page where it appeared.">找到原文那一页，再看看问题还剩下什么。</p></div><b aria-hidden="true">↗</b></a>
+    </div>
+    <div class="actionrow"><a class="goldbtn" href="community.html" data-en="Choose a research task">认领一道研究题</a><a class="ghostbtn" href="library.html" data-en="Search the evidence">查阅文献索引</a></div>
+  </div>
+</section>
+</main>
+<footer id="credits"></footer>
+</body></html>

@@ -1,0 +1,219 @@
+[
+  {
+    "id": 0,
+    "track": "tourism",
+    "q": "tourism seasonality",
+    "first_page": "https://api.openalex.org/works?filter=title.search%3Atourism+seasonality%2Cto_publication_date%3A2026-12-20&per_page=100&page=1&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cis_retracted%2Copen_access",
+    "sha256": [
+      "ceabea0f19a7732f0cff317c0f787031046c0c523c8d8df632adcefbd39e0432",
+      "ccce126af7e883985e9ab7600df1a8df1180883a32568a1e79aa866425fdc195",
+      "4d134bcacc9a175b4479edfbd0918416bdd42e7c9ffe7ddd4cc4cff9c406add2",
+      "66eac1293c2936746a5e665017d39becc7eac1d4ea72f3167329e51ccab8654a",
+      "999de4488d734b01f479864e04509190205beadb85806ad3dc501ff557527df9",
+      "cb5adc34e5155e39b43e615170af2c2de4e5f1cc7d704ebe0e468d1080c07ee4",
+      "308c009288850437f8ee5eb2f06c92409bfaee09a03e0770183aa90cd349f019",
+      "22c89d4ba20af5727b8e4cdf02a0b5ec162315a80910752662e4299e2f51e453"
+    ],
+    "reported": 780,
+    "received": 780
+  },
+  {
+    "id": 1,
+    "track": "tourism",
+    "q": "visitor dispersal",
+    "first_page": "https://api.openalex.org/works?filter=title.search%3Avisitor+dispersal%2Cto_publication_date%3A2026-12-20&per_page=100&page=1&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cis_retracted%2Copen_access",
+    "sha256": [
+      "9263630ddc9daa5f22d65039018094f8e250283e7790685f2dad491a9dcd51f9"
+    ],
+    "reported": 17,
+    "received": 17
+  },
+  {
+    "id": 2,
+    "track": "tourism",
+    "q": "overtourism crowding",
+    "first_page": "https://api.openalex.org/works?filter=title.search%3Aovertourism+crowding%2Cto_publication_date%3A2026-12-20&per_page=100&page=1&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cis_retracted%2Copen_access",
+    "sha256": [
+      "24fa61197bf5900019549061860e4f251ab57388cf8e44362f04858bccdcf63f"
+    ],
+    "reported": 12,
+    "received": 12
+  },
+  {
+    "id": 3,
+    "track": "fairness",
+    "q": "envy free allocation",
+    "first_page": "https://api.openalex.org/works?filter=title.search%3Aenvy+free+allocation%2Cto_publication_date%3A2026-12-20&per_page=100&page=1&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cis_retracted%2Copen_access",
+    "sha256": [
+      "d6addbb8fad1b85c0caaa2f0db907e3e3af7092c22b55193048028652542c75d"
+    ],
+    "reported": 100,
+    "received": 100
+  },
+  {
+    "id": 4,
+    "track": "fairness",
+    "q": "picking sequences",
+    "first_page": "https://api.openalex.org/works?filter=title.search%3Apicking+sequences%2Cto_publication_date%3A2026-12-20&per_page=100&page=1&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cis_retracted%2Copen_access",
+    "sha256": [
+      "0d0adcea241762122fabaf4a7331ac568fe5b734a763e3fa15056c96517818f5",
+      "ccd92872210f5548408e2d6ef0e6b245ff2045d07bfb27c8bde3f6260d058e6d"
+    ],
+    "reported": 119,
+    "received": 119
+  },
+  {
+    "id": 5,
+    "track": "fairness",
+    "q": "envy freeness",
+    "first_page": "https://api.openalex.org/works?filter=title.search%3Aenvy+freeness%2Cto_publication_date%3A2026-12-20&per_page=100&page=1&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cis_retracted%2Copen_access",
+    "sha256": [
+      "1fdf4e74d86ae5e661fc939e872532eb56293ff0d9bee306b9526af84e06bef5",
+      "2c61c4faf13bb21df85cb2ced7acf33a48a964ba81a0e0bb6439788ca6c3254e",
+      "bfd71f6461455172b9c81a448c7035c07e6135eb36f2fd27b2e7a38958c9e82d",
+      "818330e908da969cad822cdf16ed92ca8fa3186fda6c9d020a642adf381f24f9",
+      "ae443de672c43c89eb5028e58bf914733c7c664783ecbd566253bc9ac7662acf"
+    ],
+    "reported": 418,
+    "received": 418
+  },
+  {
+    "id": 7,
+    "track": "disclosure",
+    "q": "geographical segment",
+    "first_page": "https://api.openalex.org/works?filter=title.search%3Ageographical+segment%2Cto_publication_date%3A2026-12-20&per_page=100&page=1&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cis_retracted%2Copen_access",
+    "sha256": [
+      "a6b7f1519df69eb1069f1088ebe2f360214b7b65022a9c424a08d6d88ec3a8c6",
+      "a417949df9fe22da582ac5279120ae2201beeb86604c1dffc41bbbcd7610058b"
+    ],
+    "reported": 193,
+    "received": 193
+  },
+  {
+    "id": 8,
+    "track": "disclosure",
+    "q": "disaggregated disclosures",
+    "first_page": "https://api.openalex.org/works?filter=title.search%3Adisaggregated+disclosures%2Cto_publication_date%3A2026-12-20&per_page=100&page=1&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cis_retracted%2Copen_access",
+    "sha256": [
+      "945113749f1976025b42231cae00e62570098db7d6e53d1c66b78f485a60760c"
+    ],
+    "reported": 26,
+    "received": 26
+  },
+  {
+    "id": 9,
+    "track": "method",
+    "q": "ecological inference",
+    "first_page": "https://api.openalex.org/works?filter=title.search%3Aecological+inference%2Cto_publication_date%3A2026-12-20&per_page=100&page=1&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cis_retracted%2Copen_access",
+    "sha256": [
+      "af74aae74a89668c2ff95bf2330d53ab52124222df1eec2d8aa900bef8a580f2",
+      "3fd11abc7bcd300bf21198b5558a14adeb3806c0cb6e7689a072cb3ea1fa6a0d",
+      "ec38bf77d52897e58b887326769aaf1b1ecd547b1cf9502c3fbe7699d37f3bf1",
+      "bf46769e1aa4a665bb24202f54ad32fcefe3b43e589d9b8587a90a12329ca08a",
+      "caebcc128d0544894ed418ed7a1ee1ee7e40451f4a07eb5a1fa81957c347a2f4",
+      "6af4b338b5e0527222da750a5af15f92779e93bca816ccdeadb4ef008e10e4b3",
+      "ba21084cab6c8a78790e627884876543382cbd1750cebc1b9adf70e3276718b1"
+    ],
+    "reported": 618,
+    "received": 618
+  },
+  {
+    "id": 11,
+    "track": "method",
+    "q": "transportability causal",
+    "first_page": "https://api.openalex.org/works?filter=title.search%3Atransportability+causal%2Cto_publication_date%3A2026-12-20&per_page=100&page=1&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cis_retracted%2Copen_access",
+    "sha256": [
+      "664486082c8601a7845bda4ce7fcb7c47b1f5806f131b24ea21ac79ea537fa40",
+      "759faae5fcbc2d20e6c18f0b5e90903b4270c318a3c60582cfd280932f3ed5e9",
+      "aacf3112555c0886e090bbfef5af3ff6860c85dbe412ac1136864ae608950e51",
+      "af8b87ac6e7019cc4f288a42a9a77d72afbe580cfb45f746c737525d57616b75"
+    ],
+    "reported": 389,
+    "received": 389
+  },
+  {
+    "id": 12,
+    "track": "method",
+    "q": "Simpson paradox",
+    "first_page": "https://api.openalex.org/works?filter=title.search%3ASimpson+paradox%2Cto_publication_date%3A2026-12-20&per_page=100&page=1&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cis_retracted%2Copen_access",
+    "sha256": [
+      "04c64dcaed9cbe453d20d3b8e16c21192281b05a13432ec99011639b5e7abffc",
+      "cc345e3aff9fe4e06d96550165d7ddc3fe77f7efb22154b16d8d457992ddc4e9",
+      "2a2c6db43f0a0bec112acef62a92b7de342a0f1feab258cd47c52f771a5f2293",
+      "c19eb1619bc82dcda640a1ab2871d3f278ed65c21c48b85f99b23dceedb3d382"
+    ],
+    "reported": 392,
+    "received": 392
+  },
+  {
+    "id": 13,
+    "track": "tourism",
+    "q": "tourist seasonality",
+    "first_page": "https://api.openalex.org/works?filter=title.search%3Atourist+seasonality%2Cto_publication_date%3A2026-12-20&per_page=100&page=1&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cis_retracted%2Copen_access",
+    "sha256": [
+      "446cf943ff152ea3bdd54808abe43011acae2552a08854a92697f5949a9a6368",
+      "dad15a5cc40cabcb6153e8a71d216fc497beac10435d1d63220fddcc890add51",
+      "2cd84a1b9163fc95a5707eaa02e9dadf2a06cc431aa269f81c851ffed59d94e3"
+    ],
+    "reported": 237,
+    "received": 237
+  },
+  {
+    "id": 14,
+    "track": "disclosure",
+    "q": "\"segment reporting\"",
+    "first_page": "https://api.openalex.org/works?filter=title.search%3A%22segment+reporting%22%2Cto_publication_date%3A2026-12-20&per_page=100&page=1&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cis_retracted%2Copen_access",
+    "sha256": [
+      "76f07c73beb2c559f916cc423dd570fbecdf2b6a4786ed71ac1501fa0ea91f1a",
+      "3bbae45ca7e36df64d3a245e2567dec91ef2ab6d5b03aaa2f652321677907edf",
+      "f5b0dd93b434440d8388400203d134b21138ded4e06cb2e695f602c101578620",
+      "122422111d1631ddd413d4dc3d237bee9ad4fd61a33597f5489c21e0ce65a0cb"
+    ],
+    "reported": 388,
+    "received": 388
+  },
+  {
+    "id": 15,
+    "track": "fairness",
+    "q": "\"fair division\" picking",
+    "first_page": "https://api.openalex.org/works?filter=title.search%3A%22fair+division%22+picking%2Cto_publication_date%3A2026-12-20&per_page=100&page=1&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cis_retracted%2Copen_access",
+    "sha256": [
+      "70738858faee8b0f88a3201f4a998847b4335663f9b8792a4b46e3398b70b2b6"
+    ],
+    "reported": 3,
+    "received": 3
+  },
+  {
+    "id": 16,
+    "track": "fairness",
+    "q": "\"Borda\" \"draft\"",
+    "first_page": "https://api.openalex.org/works?filter=title.search%3A%22Borda%22+%22draft%22%2Cto_publication_date%3A2026-12-20&per_page=100&page=1&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cis_retracted%2Copen_access",
+    "sha256": [
+      "8a6709dcbefb2fa0659a1b7c7d30f066c5073ef026fb0eb9220cc1d2aa519181"
+    ],
+    "reported": 3,
+    "received": 3
+  },
+  {
+    "id": 17,
+    "track": "method",
+    "q": "\"partial identification\" \"bounds\"",
+    "first_page": "https://api.openalex.org/works?filter=title.search%3A%22partial+identification%22+%22bounds%22%2Cto_publication_date%3A2026-12-20&per_page=100&page=1&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cis_retracted%2Copen_access",
+    "sha256": [
+      "8e1244310613b8c0c2b6e7c78847e5d1fa69e5286bf57cb40e6be7f4aa0433a8"
+    ],
+    "reported": 10,
+    "received": 10
+  },
+  {
+    "id": 18,
+    "track": "tourism",
+    "q": "\"tourism\" \"spatial aggregation\"",
+    "first_page": "https://api.openalex.org/works?filter=title.search%3A%22tourism%22+%22spatial+aggregation%22%2Cto_publication_date%3A2026-12-20&per_page=100&page=1&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cis_retracted%2Copen_access",
+    "sha256": [
+      "d612d25f497e36db950aeef895336921267fd9a6407f433b0b10444697c1ac00"
+    ],
+    "reported": 3,
+    "received": 3
+  }
+]

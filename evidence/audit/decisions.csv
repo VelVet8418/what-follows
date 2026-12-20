@@ -1,0 +1,101 @@
+track,rank,id,type,title,route_match,label,note
+tourism,1,W4410460739,article,"Examination of the Interaction of Tourism Seasonality, Hospitality Enterprise Size, and Patronage Rate in Visitor Flow Dynamics in Kisumu Region, Kenya",touris,direct,季节性与游客流量动态直接相关。
+tourism,2,W1847191539,article,STUDYING THE EFFECT OF SEASONALITY TOURISM ON THE EMPLOYEES' JOB SECURITY OF TOURISM SECTOR (CASE STUDY: SAREIN CITY),touris,direct,明确研究旅游季节性对就业保障的影响。
+tourism,3,W2109969336,article,Tourism and seasonal retirement migration,touris,unclear,季节性修饰退休迁居，旅游需求的季节变化不明确。
+tourism,4,W4380677096,article,Seasonality of tourism demand in Turkey: a multi-methodical analysis,touris,direct,直接分析土耳其旅游需求的季节性。
+tourism,5,W3127695208,conference-paper,Crowding y Overtourism en la literatura de turismo y cruceros,touris,direct,讨论邮轮旅游的拥挤和过度旅游。
+tourism,6,W7213627546,article,IMPROVING ECONOMIC MECHANISMS TO REDUCE SEASONALITY IN TOURISM (THE CASE OF BUKHARA REGION),touris,direct,明确讨论缓解旅游季节性的经济机制。
+tourism,7,W2062928920,article,Herzberg's Two-Factor Theory of work motivation tested empirically on seasonal workers in hospitality and tourism,touris,unclear,研究季节工的工作动机，客流季节性是否进入分析不明。
+tourism,8,W2493168145,article,The seasonal nature of tourist flows in relation to meteorological conditions as illustrated by the case of Zachodniopomorskie Voivodeship,touris,direct,讨论游客流量的季节变化与气象条件。
+tourism,9,W1994698437,article,Effects of Climate Change on the Seasonality of Weather for Tourism in Alaska,touris,unclear,季节变化指旅游适宜天气，是否研究游客行为不明。
+tourism,10,W1902324500,book-chapter,Islands Tourism Seasonality,touris,direct,题名直接指向岛屿旅游季节性。
+tourism,11,W3021555771,book-chapter,Seasonality in Tourism: Issues and Implications,touris,direct,直接讨论旅游季节性及影响。
+tourism,12,W4231255197,book-review,"Seasonality in Tourism: A Guide to the Analysis of Seasonality and Trends for Policy Making. Raphael Raymond V. BarOn. The Economist Intelligence Unit Limited, Spencer House, 27 St. James's Place, London, SWIA 1NT England. 1975. 70p plus appendix",touris,direct,书评题名直接涉及旅游季节性，不能据此视为原始实证。
+tourism,13,W2243074143,article,Seasonality of Tourism Services Demand: An Econometric Analysis,touris,direct,旅游服务需求的季节性是分析对象。
+tourism,14,W4390875750,article,Comparison of the Work of Wastewater Treatment Plant “Ravda” in Summer and Winter Influenced by the Seasonal Mass Tourism Industry and COVID-19,touris,direct,比较季节性大众旅游影响下污水处理的夏冬差异。
+tourism,15,W3209639011,article,The economic and environmental effects of seasonality of tourism: A look at solid waste,touris,direct,研究旅游季节性对固体废物的影响。
+tourism,16,W2155883733,preprint,SEASONAL ANALYSIS OF TOURIST REVENUES: AN EMPIRICAL RESEARCH FOR GREECE,touris,direct,直接讨论旅游收入指标的季节变化。
+tourism,17,W1793999168,article,A high order seasonal fuzzy time series model and application to international tourism demand of Turkey,touris,direct,将季节时间序列模型用于旅游需求。
+tourism,18,W4386138010,article,Seasonality Research in the Context of Smart Tourism – Evidence for an Empirical Research Gap,touris,direct,明确讨论智慧旅游中的季节性研究。
+tourism,19,W7215367915,dissertation,The Whole Mountain : A Holistic Understanding of Retention Among Skilled Seasonal Tourism Professionals – Ski Instructors,touris,unclear,研究季节性从业者留任，客流变化的作用不明。
+tourism,20,W2246968207,article,Influencing seasonal fluctuations in tourism demand in the GDR.,touris,direct,明确讨论旅游需求的季节性波动。
+tourism,21,W2478647767,book-chapter,"Sickness, Health, Tourism and the Ever-Present Threat of Death: Nineteenth-Century Spa and Seasonal Travel",touris,unclear,季节性旅行与健康史有关，是否分析游客季节分布不明。
+tourism,22,W4415835573,article,An Analysis of Seasonal Variation and Demand Forecasting of Foreign Tourists to Busan Using Time Series Models,touris,direct,明确分析赴釜山外国游客的季节变化。
+tourism,23,W1095730237,article,Trends and seasonal variation of tourist demand in Spain: The role of rural tourism,touris,direct,西班牙旅游需求的季节变化是主要议题。
+tourism,24,W4385299882,book-chapter,Möglichkeiten einer Landesmarketingorganisation zur Besucher- und Nutzerlenkung in Zeiten von Overtourism und Crowding,touris,direct,题名涉及过度旅游、拥挤与访客引导。
+tourism,25,W2909253821,article,"Tourism seasonality, online user rating and hotel price: A quantitative approach based on the hedonic price model",touris,direct,明确联系旅游季节性、线上评分与酒店价格。
+fairness,1,W2603931501,report,Maximin Envy-Free Division of Indivisible Items,envy,direct,无嫉妒的不可分物品分割。
+fairness,2,W2592202774,article,Bounded and envy-free cake cutting,envy,direct,有界无嫉妒切蛋糕。
+fairness,3,W2952997420,article,Almost envy-free allocations with connected bundles,envy,direct,连通物品束的近似无嫉妒分配。
+fairness,4,W4399697656,article,Approximate envy-freeness in graphical cake cutting,envy,direct,图上切蛋糕的近似无嫉妒。
+fairness,5,W7124303497,conference-paper,Weighted Envy-free Allocation with Subsidy,envy,direct,带补贴的加权无嫉妒分配。
+fairness,6,W3110494312,article,An Envy-free and Truthful Mechanism for the Cake-cutting Problem (New Trends in Algorithms and Theory of Computation),envy,direct,兼顾真实性与无嫉妒的切蛋糕机制。
+fairness,7,W3157080438,article,Envy-Free Allocation by Sperner’s Lemma Adapted to Rotation Shifts in a Company,envy,direct,将无嫉妒分配用于轮班。
+fairness,8,W2737784017,article,Almost Envy-Freeness with General Valuations,envy,direct,一般估值下的近似无嫉妒。
+fairness,9,W3175080860,article,Envy-freeness and relaxed stability for lower-quotas: A parameterized perspective,envy,direct,无嫉妒与最低配额下的稳定性。
+fairness,10,W7138325309,conference-paper,Centralized Group Equitability and Individual Envy-Freeness in the Allocation of Indivisible Items,envy,direct,不可分物品分配中的个体无嫉妒。
+fairness,11,W2963995129,article,ENVY‐FREE DIVISION USING MAPPING DEGREE,envy,direct,用映射度研究无嫉妒分割。
+fairness,12,W2055256463,conference-paper,Sincere and sophisticated players in the envy-free allocation problem,envy,direct,无嫉妒分配问题中的参与者策略。
+fairness,13,W1999566761,article,Envy-free rights assignments and self-oriented preferences,envy,direct,权利分配中的无嫉妒。与下一条同题。
+fairness,14,W4251903447,erratum,Envy-free rights assignments and self-oriented preferences,envy,direct,同题且主题吻合，记录类型为勘误，不能直接当作独立结果。
+fairness,15,W4416891972,article,Lower bounds on the number of envy-free divisions,envy,direct,无嫉妒分割数目的下界。
+fairness,16,W2069333429,article,Envy-free two-player m -cake and three-player two-cake divisions,envy,direct,多个蛋糕的无嫉妒分割。
+fairness,17,W7223131226,preprint,Exact Envy-Free Cake Cutting with Polynomial Expected Queries,envy,direct,精确无嫉妒切蛋糕的查询复杂度。
+fairness,18,W7124317720,conference-paper,A Complete Landscape for the Price of Envy-Freeness,envy,direct,无嫉妒的代价。
+fairness,19,W2081331628,article,Envy-Free Makespan Approximation,envy,direct,完工时间近似问题明确带无嫉妒条件。
+fairness,20,W3189849428,conference-paper,Budget-feasible Maximum Nash Social Welfare is Almost Envy-free,envy,direct,纳什社会福利与近似无嫉妒。
+fairness,21,W4413786933,article,Towards optimal subsidy bounds for envy-freeable allocations,envy,direct,实现无嫉妒分配所需的补贴界。
+fairness,22,W3179776497,conference-paper,On Interim Envy-Free Allocation Lotteries,envy,direct,随机分配中的中期无嫉妒。
+fairness,23,W2516096199,article,Envy-free solution and allocation rule of indivisible goods,envy,direct,不可分物品的无嫉妒解与分配规则。
+fairness,24,W4401315092,article,Ex ante and ex post envy-freeness on polytope resources,envy,direct,资源分配的事前与事后无嫉妒。
+fairness,25,W7213372028,preprint,Envy-Free Chore Allocation with Unit Subsidies under Negative Dichotomous Valuations,envy,direct,负估值、补贴与无嫉妒任务分配。
+disclosure,1,W2401557034,dissertation,Corporate culture-gap assessments within a segmented population : a comparative analysis of culture norms within a geographically segmented population,corporate culture-gap assessments within a segment,mismatch,分组的是受访人群，主题是企业文化差异。
+disclosure,2,W3003449573,article,Implementation of segment reporting in healthcare public sector: profiles of innovation and accountability needs.,segment report,direct,公共医疗部门的分部报告制度。
+disclosure,3,W2899947606,article,Geographic Segment Disclosure in Indonesia,segment disclos,direct,印度尼西亚的地理分部披露。
+disclosure,4,W4229059429,article,"The impact of IFRS-8, segment reporting, on the disclosure practices of Polish listed companies",segment report,direct,IFRS 8 与上市公司分部披露。
+disclosure,5,W2076983296,article,ASSESSING CURRENCY EXCHANGE RATE EXPOSURE USING GEOGRAPHIC SEGMENT DISCLOSURES: THE IMPORTANCE OF CURRENCY-SPECIFIC TYPE AND DEGREE OF EXPOSURE,segment disclos,direct,用地理分部披露评估汇率风险。
+disclosure,6,W4372298489,article,Breaking it Down: Economic Consequences of Disaggregated Cost Disclosures,disclos,direct,分拆披露成本的经济后果。
+disclosure,7,W7217879361,article,La costruzione del Segment Reporting secondo gli IAS : implicazioni sul sistema amministrativo,segment report,direct,IAS 下的分部报告编制。
+disclosure,8,W2923909229,article,"The interplay between mandatory country-by-country reporting, geographic segment reporting, and tax havens: Evidence from the European Union",segment report,direct,联系逐国报告、地理分部报告与避税地。
+disclosure,9,W4235913667,book-chapter,Segment Reporting,segment report,direct,题名直接为分部报告，具体应用不明。
+disclosure,10,W4237543526,book-chapter,ASC 280 SEGMENT REPORTING,segment report,direct,明确为 ASC 280 分部报告。
+disclosure,11,W3194471987,dissertation,Dampak Tingkat pengungkapan Segment Reporting Dan Struktur Kepemilikan terhadap Manajemen Laba Perusahaan Komponen Indkes Kompas 100 Tahun 2016-2018,segment report,direct,联系分部报告披露与盈余管理。
+disclosure,12,W1576045788,dissertation,Variability of returns of common stocks of multinational enterprises as a result of geographical segment information disclosure,segment information disclos,direct,地理分部披露与跨国公司股票回报。
+disclosure,13,W1975110985,article,Electrophoretic mobility confirms reassortment bias among geographic isolates of segmented RNA phages,firms reassortment bias among geographic isolates of segment,mismatch,噬菌体的分节 RNA。confirms 内的 firm 触发企业关键词。
+disclosure,14,W4247447860,preprint,The 2009 Commission on Narcotic Drugs and its High Level Segment- Report of Proceedings,segment- report,mismatch,麻醉药品委员会高级别会议的会议记录。
+disclosure,15,W2594500009,article,The Impact of IFRS 8 Adoption on the Usefulness of Segment Reports,segment report,direct,IFRS 8 与分部报告的有用性。
+disclosure,16,W2744329232,conference-abstract,Segment Reporting in Hotel Industry,segment report,direct,旅馆业分部报告，元数据类型为会议摘要。
+disclosure,17,W1511416076,book-chapter,IAS 14 – Segmentberichterstattung (Segment Reporting),segment report,direct,IAS 14 分部报告。
+disclosure,18,W2063764476,article,Modeling Competition Between Mobile and Desktop Personal Computer LCD Panels Based on Segment Reporting Sales Information,segment report,unclear,液晶面板销售分组可能是市场细分，是否使用会计分部数据不明。
+disclosure,19,W2489875376,article,A Study of Segment Reporting Practices: Empirical Evidence from Romanias Banks,segment report,direct,银行业分部报告实践。
+disclosure,20,W3124363758,article,Segment Reporting: Is IFRS 8 Really Better?,segment report,direct,明确评议 IFRS 8 与分部报告。
+disclosure,21,W2164944647,article,External-Memory Algorithms for Processing Line Segments in Geographic Information Systems,segments in geographic information,mismatch,地理信息系统中的几何线段与外存算法。
+disclosure,22,W1476672482,article,Segmental Reporting in Responsibility Accounting Under International Financial Reporting Standards,segmental report,direct,责任会计和国际财务报告准则中的分部报告。
+disclosure,23,W2584842380,article,Post-implementation Review on Standard of Segmental Reporting,segmental report,direct,分部报告准则的实施后评估。
+disclosure,24,W1607771053,book-chapter,ASC 280 Segment Reporting,segment report,direct,ASC 280 分部报告。与本组第十条规范题名相同。
+disclosure,25,W2043626282,article,GEOGRAPHICAL SEGMENT DISCLOSURE AND MULTINATIONAL RISK PROFILE,segment disclos,direct,地理分部披露与跨国公司风险。
+method,1,W4397035236,article,An ecological inference approach to the origins of proportional representation,ecological inference,direct,政治代表制研究明确采用生态推断。
+method,2,W1980986748,article,Simpson’s Paradox in Natural Resource Evaluation,simpson’s paradox,direct,自然资源评估中的辛普森悖论。
+method,3,W2089144630,article,Characterizing and Circumventing Simpson's Paradox for Ordered Bivariate Data,simpson's paradox,direct,有序双变量数据的辛普森悖论。
+method,4,W2074409620,article,Dead before detection: addressing the effects of left truncation on survival estimation and ecological inference for neonates,ecological inference,unclear,新生个体存活估计与左截断，生态推断可能只是生态学研究中的推断。
+method,5,W4243708492,book-chapter,Simpson's Paradox,simpson's paradox,direct,明确为辛普森悖论，应用范围未说明。
+method,6,W7165456367,preprint,GEO and SEO as Independent Dimensions: Simpson's Paradox in 81 Brazilian Companies and the Fallacy of Equivalence between Search Volume and Citability in Artificial Intelligences,simpson's paradox,direct,用辛普森悖论讨论搜索量和被引用的关系。
+method,7,W2015423766,article,Simpson’s Paradox,simpson’s paradox,direct,明确为辛普森悖论，应用范围未说明。
+method,8,W1986016493,article,Visualizing Statistical Mix Effects and Simpson's Paradox,simpson's paradox,direct,统计混合效应与辛普森悖论的可视化。
+method,9,W4415198317,article,"Explainability, fairness and the Simpson’s paradox in credit lending",simpson’s paradox,direct,信贷公平与辛普森悖论。
+method,10,W7132039355,article,"Review of A Solution to the Ecological Inference Problem: Reconstructing Individual Behaviour from Aggregate Data by King, G",ecological inference,direct,书评题名明确从聚合数据重构个体行为，类型字段却为 article。
+method,11,W2406978668,article,Group Biases in the Prisoner’s Dilemma Game: Looking for Simpson’s Paradox Effects on Cooperation,simpson’s paradox,direct,合作行为中的辛普森悖论。
+method,12,W2022304750,article,Estimating Spatially Disaggregated Data by Entropy Econometrics: An Exercise of Ecological Inference for Income in Spain,ecological inference,direct,从空间汇总数据推断更细收入分布。
+method,13,W2246457807,book,Integrating Bayesian networks and Simpson's paradox in data mining,simpson's paradox,direct,贝叶斯网络与辛普森悖论。
+method,14,W7125630183,preprint,"Constraints on Causal Inference as Experiment Comparison: A Framework for Identification, Transportability, and Policy Learning","causal inference as experiment comparison: a framework for identification, transportab",direct,因果识别、可迁移性与政策学习。
+method,15,W7115588484,dataset,"Data and code for ""Combining disparate camera-trap surveys: impacts of spatial bias and design variation on large-scale ecological inference.""",ecological inference,mismatch,相机陷阱调查的空间偏差和生态学推断，题名未显示从群体推到个体。
+method,16,W7220723690,preprint,"""Signal Certification in the Voynich Manuscript: A Statistical Auditing Framework with Simpson Paradox Resolution and Artifact Probability Scoring",simpson paradox,direct,题名明确声称处理辛普森悖论，未判定该主张是否成立。
+method,17,W3127023372,article,"COVID-19, the Yule-Simpson paradox and research evaluation",simpson paradox,direct,研究评价中的尤尔–辛普森悖论。
+method,18,W2443593576,article,Experience Simpson's Paradox in the Classroom,simpson's paradox,direct,辛普森悖论的教学。
+method,19,W2891891735,book-review,"Gary King, A Solution to the Ecological Inference Problem. Reconstructing Individual Behavior from Aggregate Data, Princeton, Princeton University Press, 1997, pp. 342, £ 45, Isbn 0-691-01241-5 (hb.)",ecological inference,direct,书评题名明确从汇总数据重构个体行为。
+method,20,W4399584781,dataset,eiPack: Ecological Inference and Higher-Dimension Data Management,ecological inference,unclear,高维数据管理与生态推断工具，未明确聚合与个体层级。
+method,21,W4389563924,conference-paper,A geochemical perspective on DNA preservation in sediments: implications for ecological inference and bacterial evolution,ecological inference,mismatch,沉积物 DNA 与细菌演化中的生态学推断，题名未显示从群体推到个体。
+method,22,W2189890581,letter,"Dutch research funding, gender bias, and Simpson’s paradox",simpson’s paradox,direct,研究资助性别差异与辛普森悖论。
+method,23,W2127307434,article,EI: A Program for Ecological Inference,ecological inference,unclear,EI 是生态推断程序，题名未说明它是否承担从聚合到个体的推断。
+method,24,W2142114978,article,Bayes computation for ecological inference,ecological inference,unclear,仅提及贝叶斯计算与生态推断，缺少区分聚合推断和生态学推断的线索。
+method,25,W3002400088,preprint,Geometric Conditions for the Discrepant Posterior Phenomenon and Connections to Simpson's Paradox,simpson's paradox,direct,后验分布现象与辛普森悖论的联系。

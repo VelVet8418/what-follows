@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Saarland in photographs · What Follows?">下车以后，真实的萨尔州 · 推得出吗？ What Follows?</title>
+<meta name="theme-color" content="#081931"><meta name="description" content="下车以后，真实的萨尔州 · Saarland in photographs. What Follows? 开放管理科学研究计划。">
+<link rel="icon" href="mark.svg"><script src="init.js"></script>
+<link rel="stylesheet" href="common.css"><link rel="stylesheet" href="field.css">
+<script defer src="assets/photos.js"></script><script defer src="common.js"></script><script defer src="field.js"></script>
+</head>
+<body><a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
+<header id="masthead"></header>
+<main id="main">
+ <section class="fieldintro wrap">
+   <div><h1 class="zh">车窗之外。</h1><h1 class="en">Beyond the window.</h1>
+   <p class="lede" data-en="The train in our opening scene is imagined. These 29 photographs trace real places in Saarland, from a bend in the river to a platform in the capital.">开场的夜车来自想象。这里的 29 张实景照片，从萨尔河的弯道，一路走到州府的站台。</p></div>
+   <a href="index.html#book" class="ghostbtn" data-en="Return to the ledger">回到车厢账本</a>
+ </section>
+ <figure class="riverland">
+   <img src="photos/saarschleife-autumn.webp" alt="萨尔河在秋晨的林地间拐弯" data-en-alt="The Saarschleife and forest on an autumn morning" width="1920" height="1280" fetchpriority="high">
+   <figcaption id="bend-credit"></figcaption>
+ </figure>
+ <section class="walk wrap">
+  <div><h2 data-en="One corner, two visits.">同一个街角。</h2>
+    <p class="lede" data-en="Move the divider across 32 St. Johanner Markt. The photographs were taken from different positions almost two years apart.">萨尔布吕肯，圣约翰市场 32 号。拖动分界线，看两位摄影者在不同年份、不同机位记录的同一个街角。</p>
+    <p class="fine" data-en="The dates and viewpoints differ. This is not a time-lapse. A bright restaurant tells us nothing conclusive about that year's guest-nights.">白天摄于 2024 年 5 月，夜景摄于 2022 年 11 月。灯火明亮的餐馆，不能告诉我们那一年的住宿量。</p>
+    <div id="two-credits"></div>
+  </div>
+  <div class="diptych">
+   <div id="compare">
+    <img src="photos/city-markt-night.webp" alt="2022 年 11 月的市场夜景" data-en-alt="The market corner after dark in November 2022">
+    <img class="day" src="photos/city-markt-day.webp" alt="2024 年 5 月的街角日景" data-en-alt="The street corner by day in May 2024">
+    <div class="seam" aria-hidden="true"><span>↔</span></div>
+    <input type="range" min="0" max="100" value="47" id="compare-range" aria-label="日景显示比例" data-en-label="Proportion of daylight photograph visible">
+   </div>
+   <div class="time"><button data-pos="100" data-en="Day · 3 May 2024">日　2024.05.03</button><button data-pos="50" data-en="Split">对照</button><button data-pos="0" data-en="Night · 1 Nov 2022">夜　2022.11.01</button></div>
+  </div>
+ </section>
+ <section class="album wrap" id="album">
+   <h2 data-en="The full contact sheet">把镜头交还给现场。</h2>
+   <p class="lede" data-en="Choose a photograph for its full frame, description and source. The date comes from the photographer or file record. The photographs document the places. Only statistical tables are used to compare years.">打开照片，查看原比例画面、作者与资料页。拍摄日期依据摄影者或档案记录。不同年代的画面只介绍地点，不参与统计比较。</p>
+   <div class="filters"><button data-cat="all" aria-pressed="true" data-en="All 29">全部 29</button><button data-cat="land" aria-pressed="false" data-en="River and valley">山谷与河岸</button><button data-cat="city" aria-pressed="false" data-en="City">城市街景</button><button data-cat="rail" aria-pressed="false" data-en="Rail">铁路档案</button></div>
+   <div id="gallery"></div>
+   <p class="fine"><a href="https://github.com/VelVet8418/what-follows/blob/main/docs/photos/README.md" data-en="Full photo credits and modifications">逐图出处、修改和授权说明</a> · <a href="photos/catalog.json" data-en="Digital catalogue (JSON)">下载图录 JSON</a></p>
+ </section>
+</main>
+<dialog id="view" aria-labelledby="label"><div class="toolbar"><span id="count"></span><a id="full" target="_blank" rel="noopener" data-en="View at full size ↗">查看完整大图 ↗</a><button data-dir="-1" aria-label="上一张" data-en-label="Previous">←</button><button data-dir="1" aria-label="下一张" data-en-label="Next">→</button><button id="close" aria-label="关闭" data-en-label="Close">×</button></div>
+<div class="large"><img id="hero-photo" alt=""></div><h3 id="label"></h3><p class="fine" id="dateplace"></p><div id="record"></div><p id="changes" class="fine"></p></dialog>
+<footer id="credits"></footer></body></html>

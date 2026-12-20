@@ -1,0 +1,61 @@
+{
+  "queries": 17,
+  "hits": 3708,
+  "works": 3571,
+  "index": 2676,
+  "exclusions": {
+    "off_topic": 6,
+    "route": 814,
+    "format": 75
+  },
+  "with_doi": 2028,
+  "oa_flag": 1358,
+  "track_counts": {
+    "method": 778,
+    "fairness": 427,
+    "disclosure": 468,
+    "tourism": 1003
+  },
+  "lens_counts": {
+    "tourism": {
+      "aggregation": 19,
+      "limits": 1,
+      "change": 121,
+      "replication": 3,
+      "proof": 11,
+      "fairness": 4,
+      "measurement": 88,
+      "disclosure": 0
+    },
+    "fairness": {
+      "aggregation": 0,
+      "limits": 16,
+      "change": 11,
+      "replication": 2,
+      "proof": 86,
+      "fairness": 423,
+      "measurement": 9,
+      "disclosure": 0
+    },
+    "disclosure": {
+      "aggregation": 93,
+      "limits": 3,
+      "change": 19,
+      "replication": 1,
+      "proof": 5,
+      "fairness": 3,
+      "measurement": 12,
+      "disclosure": 363
+    },
+    "method": {
+      "aggregation": 712,
+      "limits": 24,
+      "change": 33,
+      "replication": 20,
+      "proof": 22,
+      "fairness": 10,
+      "measurement": 41,
+      "disclosure": 0
+    }
+  }
+}

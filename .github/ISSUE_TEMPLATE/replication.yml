@@ -1,0 +1,25 @@
+name: "Replication · 独立复核或新案例"
+description: "Report what happened when you checked a result or ran it on a new public case."
+title: "[Replication] "
+body:
+  - type: textarea
+    id: target
+    attributes:
+      label: "Question and version · 问题与版本"
+      description: "What is known, what is hidden, and what would count as a different answer?"
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: "Source, licence, units and dates · 来源、授权、单位和时段"
+      description: "Use synthetic or shareable public data. Leave out confidential and personal information."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Steps, tools, results and limits · 复现过程、结果与限制"
+      description: "Include failed runs or null findings, and mark material AI assistance."
+    validations:
+      required: true

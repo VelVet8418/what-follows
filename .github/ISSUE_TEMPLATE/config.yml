@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Ask a research question · 讨论研究问题"
+    url: "https://github.com/VelVet8418/what-follows/discussions"
+    about: "For early ideas, interpretation and possible collaborations."

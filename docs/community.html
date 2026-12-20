@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Join the project · What Follows?">下一页，留给你 · 推得出吗？ What Follows?</title>
+<meta name="theme-color" content="#081931"><meta name="description" content="下一页，留给你 · Join the project. What Follows? 开放管理科学研究计划。">
+<link rel="icon" href="mark.svg"><script src="init.js"></script>
+<link rel="stylesheet" href="common.css"><link rel="stylesheet" href="community.css">
+<script defer src="common.js"></script><script defer src="community.js"></script>
+</head>
+<body><a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
+<header id="masthead"></header>
+<main id="main">
+<section class="platform wrap">
+  <div><h1 data-en="The next page is yours.">下一页，留给你。</h1>
+  <p class="lede" data-en="You can start with a single sentence. Bring an earlier answer, a figure that does not add up, or a case where our reasoning breaks.">你可以带来一条更早的答案、一个加不拢的数字，或一张让我们推不下去的表。第一步，只需要把它指出来。</p>
+  <div class="actionrow"><a href="#choose" class="goldbtn" data-en="Pick a question ↓">选一道题 ↓</a><a class="ghostbtn" href="https://github.com/VelVet8418/what-follows/discussions" data-en="Visit Discussions ↗">去讨论区 ↗</a></div></div>
+  <figure><img src="assets/platform.svg" width="480" height="256" alt=""></figure>
+</section>
+<section id="choose">
+ <div class="wrap">
+  <div class="stations"><h2 data-en="Where do you want to start?">从哪一站开始？</h2>
+    <div id="stops" role="group" aria-label="选一个研究方向" data-en-label="Choose a track"></div>
+    <p class="fine" data-en="The ticket is yours to keep. See the linked issue for current progress. Leave a comment if you would like to try part of it.">每张票都能保存。实际进展以 GitHub 中的任务为准，想试哪一小步，可以直接在任务下留言。</p>
+  </div>
+  <div class="passframe">
+    <article id="pass" aria-live="polite">
+      <div class="stamp"><span>What Follows ?</span><strong id="code"></strong></div>
+      <div class="face">
+       <p class="route" id="route"></p>
+       <h3 id="job"></h3>
+       <p id="brief"></p>
+       <p class="deliver" data-en="A useful first contribution">可以交回来的第一件东西</p><p id="target"></p>
+      </div>
+      <div class="tear"><a href="#choose" id="materials" data-en="Open the materials">打开材料</a><a href="https://github.com/VelVet8418/what-follows/issues" id="work" data-en="View task on GitHub ↗">查看 GitHub 任务 ↗</a></div>
+    </article>
+    <div class="under"><button id="save-pass" data-en="Save the task · Markdown ↓">保存研究票 Markdown ↓</button><a id="share-pass" href="#choose" data-en="Link to this task">本题链接</a></div>
+  </div>
+ </div>
+ <noscript><p class="wrap"><a href="https://github.com/VelVet8418/what-follows/issues">查看研究任务 · All research tasks</a></p></noscript>
+</section>
+<section class="workbench wrap">
+ <div class="write">
+  <div><h2 data-en="Write your first observation.">写下第一条观察。</h2><p class="lede" data-en="This draft stays in this tab. Copy it into a discussion or issue when ready. Use public material and keep personal or confidential data out.">草稿只留在当前页面。准备好后可以复制到讨论区或问题单。请使用公开材料，避开个人信息、内部数据和受限全文。</p>
+    <p class="fine" data-en="You can write in English or Chinese. A failed replication, a prior result and a small counterexample all count.">可以写中文或英文。没复现出来、找到了已有答案、构造出一个小反例，都是有用的结果。</p>
+    <div class="actionrow"><a href="https://github.com/VelVet8418/what-follows/issues/new/choose" data-en="Open an issue ↗">提交问题 ↗</a><a href="https://github.com/VelVet8418/what-follows/discussions" data-en="Discuss an idea ↗">讨论想法 ↗</a></div>
+  </div>
+  <div class="sheet">
+   <label for="memo" data-en="My observation">我的观察</label>
+   <textarea rows="9" id="memo" spellcheck="false" autocomplete="off"></textarea>
+   <div class="actionrow"><button class="ghostbtn" id="copymemo" data-en="Copy draft">复制草稿</button><span class="fine" id="status" role="status"></span></div>
+  </div>
+ </div>
+</section>
+<section class="practice wrap">
+ <h2 data-en="How do we check a claim?">一条结论，怎么过关？</h2>
+ <div>
+  <details open><summary data-en="Write down what the observer can see.">先写清谁能看见什么。</summary>
+   <p data-en="‘One month is enough’ can mean that someone has seen the answers and picked the best evidence. A decision maker who has seen no answers faces a different problem. Specify the observation, the claim and what would overturn it.">“问一个月就够”可能是在看过答案之后挑证据。还没看过表的决策者，面对的是另一道题。先写清已知、待证和怎样才算推翻它。</p>
+  </details>
+  <details><summary data-en="Keep the record, the example and the proof separate.">区分原始记录、例子与证明。</summary>
+    <p data-en="A report tells us what was published. A simulated table tests what could have followed under a model. A finite search checks only its stated cases. A Lean proof checks a precise implication under its assumptions. Please say which evidence supports each step.">报告能告诉我们公布了什么。假设表能试探一种模型允许什么。枚举只覆盖列明的范围，Lean 核查给定假设下的精确命题。每走一步，写下依靠的是哪一种证据。</p>
+  </details>
+  <details><summary data-en="Keep the example that changed our minds.">让反例和修订一起留下。</summary>
+    <p data-en="When a counterexample survives replay, preserve it in the tests and change the claim. When an earlier paper already answers a question, link to the passage and credit the authors. Describe any remaining difference.">反例通过复算，就把它写进测试，同步修订命题。前人已经回答的问题，标明作者、日期和原文位置，再看还剩什么差别。</p>
+  </details>
+  <details><summary data-en="Run the checks on your machine.">在自己的电脑上复验。</summary>
+    <p data-en="Clone the public repository and enter it. The basic checks use Python 3.10+ and the standard library. The final command requires Lean 4.37.1.">下载公开仓库后进入项目目录。基础复算使用 Python 3.10 以上标准库，最后一条命令另需 Lean 4.37.1。</p>
+    <pre id="commands">git clone https://github.com/VelVet8418/what-follows.git
+cd what-follows
+python -B tools/check.py
+python -B tools/check.py --proofs-only</pre>
+    <button class="copy gold" data-for="#commands" data-en="Copy commands">复制命令</button>
+  </details>
+ </div>
+</section>
+<section class="listpapers">
+ <div class="wrap"><h2 data-en="Notes for review">征求复核的研究稿</h2>
+  <p class="fine" data-en="Both are AI-assisted drafts awaiting independent review. Neither has been peer reviewed. We make no priority claim.">两份英文稿都有 AI 辅助，正在征求独立复核，未经同行评审。项目不主张首创。</p>
+  <a href="assets/aggregate-peaks.pdf"><span data-en="Tourism · 12 pages">旅游与识别　12 页</span><strong>What do aggregate peaks force locally?</strong><span>PDF ↗</span></a>
+  <a href="assets/fair-drafts.pdf"><span data-en="Fair division · 7 pages">公平分配　7 页</span><strong>Universal EFX drafts with agent-specific rank scores</strong><span>PDF ↗</span></a>
+  <div class="actionrow"><a href="https://github.com/VelVet8418/what-follows" data-en="Browse code and data ↗">公开代码和数据 ↗</a>
+  <a href="https://github.com/VelVet8418/what-follows/blob/main/CONTRIBUTING.md" data-en="Contributions and credit ↗">贡献与署名规则 ↗</a><a href="https://github.com/VelVet8418/what-follows/blob/main/VERIFY.md" data-en="Proof coverage ↗">机器证明范围 ↗</a></div>
+ </div>
+</section></main><footer id="credits"></footer></body></html>

@@ -1,0 +1,52 @@
+Python checks run on 20 December 2026 from fairness/
+-S disables site packages for the three standard-library runs.
+
+python -B -S checks/independent_checks.py
+Python 3.12.4
+Direct full-profile maxima on lengths 1..4: 120
+Play-tree / interleaving / witness comparisons at lengths 1..10: 14583
+Three-agent six-good example. Winners among 729: ABBACC ABBCAC ABBCCA BAABCC BAACBC BAACCB
+Winners among the 36 two-round orders: 0
+Extra labelled-word checks with no gap needed, sparse rows or Borda: 45162
+Additional named examples CABBA and equality ABBB: pass
+One-pass product / manuscript count / existence tests: 1878
+Of which explicit pairing recurrence: 644
+Of which noninteger additive shifts checked with floor(c): 528
+Direct-play reduction sample (1, 3) (1, 3) (2, 6) matching words 1
+Direct-play reduction sample (1, 3) (1, 3) (3, 5) matching words 0
+Direct-play reduction sample (1, 1) (1, 1) (2, 2) matching words 4
+Direct-play reduction sample (3, 1) (2, 1) (4, 3) matching words 1
+Direct-play reduction sample (4, 1, 2) (1, 3, 2) (4, 6, 3) matching words 1
+Direct-play reduction sample (2, 1, 2) (3, 1, 1) (3, 4, 3) matching words 4
+Direct-play reduction sample (3, 2, 1) (2, 3, 1) (5, 5, 2) matching words 2
+Direct-play reduction sample (1, 1, 1) (1, 1, 1) (2, 2, 2) matching words 36
+Direct-play reduction sample (1, 1, 1) (1, 1, 3) (3, 2, 3) matching words 0
+Complete labelled words across reduction samples: 330596
+All independent comparisons passed.
+
+python -B -S checks/verify_reduction.py
+Raw EFX check (1, 3) (1, 3) (2, 6) words 729 accepted 1
+Raw EFX check (1, 3) (1, 3) (3, 5) words 729 accepted 0
+Raw EFX check (1, 1) (1, 1) (2, 2) words 729 accepted 4
+r 2 balanced instances 320 YES 136 NO 184 differences 0
+r 3 balanced instances 3293 YES 810 NO 2483 differences 0
+
+python -B -S checks/two_types.py
+Standard-library exhaustive matching on small inputs
+End-to-end comparisons with direct sincere play: 114
+Three-agent output: (1, 2, 2, 3, 3, 1)
+Three-agent two-round output: None
+Three-type example, attainable colour counts: [(0, 0, 2), (0, 1, 1), (0, 2, 0), (1, 0, 1)]
+Cross-round restriction: False input pairs of shifted graphs: 17477 uncapacitated feasibility: 9350
+Cross-round restriction: True input pairs of shifted graphs: 17477 uncapacitated feasibility: 9350
+All interval and matching-path checks passed.
+
+python -B checks/two_types.py --networkx
+NetworkX 3.4.2
+End-to-end comparisons with direct sincere play: 114
+Three-agent output: (1, 2, 2, 3, 3, 1)
+Three-agent two-round output: None
+Three-type example, attainable colour counts: [(0, 0, 2), (0, 1, 1), (0, 2, 0), (1, 0, 1)]
+Cross-round restriction: False input pairs of shifted graphs: 17477 uncapacitated feasibility: 9350
+Cross-round restriction: True input pairs of shifted graphs: 17477 uncapacitated feasibility: 9350
+All interval and matching-path checks passed.

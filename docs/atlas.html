@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="A thousand summers · What Follows?">一千多个夏天 · 推得出吗？ What Follows?</title>
+<meta name="theme-color" content="#081931"><meta name="description" content="一千多个夏天 · A thousand summers. What Follows? 开放管理科学研究计划。">
+<link rel="icon" href="mark.svg"><script src="init.js"></script>
+<link rel="stylesheet" href="common.css"><link rel="stylesheet" href="atlas.css">
+<script defer src="assets/atlas.js"></script><script defer src="common.js"></script><script defer src="atlas.js"></script>
+</head>
+<body><a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
+<header id="masthead"></header>
+<main id="main">
+<section class="atlashead wrap">
+  <div><a href="index.html#audit" data-en="← Back to Saarland">← 回到萨尔州</a><h1 data-en="A thousand summers.">一千多个夏天。</h1></div>
+  <p class="lede" data-en="Every light compares one European region across two years. Five turn gold when the overall peak share falls but both groups rise. Make the months consecutive and see which lights stay on.">每一点，都是一个欧洲地区的两个相邻年份。总体下降、两组都上升的 5 点亮成金色。把两个月连起来看，还有哪几盏灯亮着？</p>
+</section>
+<section class="sky wrap" id="explore">
+ <div class="toolbar" role="group" aria-label="比较口径" data-en-label="Choose a measure">
+  <div id="measures"></div>
+  <label class="more"><select id="extras" aria-label="更多指标" data-en-label="More measures"></select></label>
+  <label class="period"><select id="period" aria-label="比较年度" data-en-label="Years compared"></select></label>
+ </div>
+ <p id="definition" class="fine"></p>
+ <div class="dome">
+  <div class="plot">
+    <div class="keyline"><span class="gold" id="total-stars" aria-live="polite"></span><span class="fine" id="other-stars"></span></div>
+    <div class="chartbox"><canvas id="starmap" role="img" aria-describedby="mapping" aria-label="地区变化散点图，完整数字见下方数据表" data-en-label="Scatterplot of regional changes. All values in the table below."></canvas></div>
+    <p class="fine" id="mapping" data-en="Left means a fall overall. Up means the smaller of the two group changes is positive. Both axes use a nonlinear scale to spread out points close to zero. Tap a point or choose a row below.">向左是总体下降，向上是两组中较小的变化也大于零。两轴均用非线性刻度放大零附近。点击光点，或从下方表格中选择一行。</p>
+  </div>
+  <aside class="detail" id="selection">
+    <div class="detailhead"><span id="geo"></span><button id="pin" data-en="Saarland ↺">萨尔州 ↺</button></div>
+    <h2 id="place"></h2>
+    <p id="caption" role="status"></p>
+    <div id="delta"></div>
+    <div class="ruleunit fine" id="unit"></div>
+    <p class="titleSmall" data-en="Monthly guest-nights · later year">后一年实际住宿夜数</p><div id="mini"></div>
+    <p class="fine" id="hoverread"></p>
+    <div class="goldnav"><button id="backstar" aria-label="上一个金色点" data-en-label="Previous gold point">←</button><button id="forwardstar" data-en="Next gold point →">下一颗金色星 →</button></div>
+  </aside>
+ </div>
+ <div id="special"></div>
+ <details id="nights"><summary id="datatitle"></summary><div class="stats" tabindex="0"><table id="values"></table></div><button id="download" data-en="Download this pair · JSON ↓">下载这组逐月数据 JSON ↓</button></details>
+</section>
+<section class="explain">
+ <div class="wrap">
+  <h2 data-en="Five, then three. No repeats.">从五例到三例，<br>没有一例重复。</h2>
+  <div>
+  <p data-en="Saarland’s two largest domestic months in 2025 were June and August. The domestic share rose by 0.3843 percentage points. Force the months to touch and the strongest two-month run fell by 0.6486 points. All 1,136 pairs are the same in both calculations.">萨尔州 2025 年的境内组，6 月和 8 月最多。选这两个月，占比上升 0.3843 个百分点。要求两个月相邻，占比就下降 0.6486 个百分点。两次重算，用的都是相同的 1,136 组比较。</p>
+  <p data-en="Even small differences matter. Require all three movements to exceed 0.01 percentage points in their respective directions and four of the original five remain. Raise that threshold to 0.05 and none remain. These are illustrative thresholds.">差多少也值得问。要求三个变化在各自方向上都超过 0.01 个百分点，原来的五例还剩四例。要求都超过 0.05，一个也不剩。这两个数只是用来试探结论有多敏感。</p>
+  <p class="fine" data-en="We explored these definitions after seeing the initial result. Regions recur, neighbouring comparisons share years, and geographic codes can change. The counts describe this snapshot alone.">各项指标是在看到主结果后追加的探索。地区重复出现，相邻比较会共享年份，统计代码也会调整。这里数的是这份快照中的实例。</p>
+  <p><a href="https://github.com/VelVet8418/what-follows/tree/main/tourism/sensitivity" data-en="Review all definitions and checks ↗">看全部定义与核验记录 ↗</a></p>
+  </div>
+ </div>
+</section>
+<section class="records wrap" id="records">
+ <div class="indexhead"><h2 data-en="Choose a region.">挑一个地区。</h2>
+   <div><label><span data-en="Region name or reporting code">地区原名或统计代码</span><input id="searchplace" type="search" placeholder="Saarland · DEC0"></label>
+   <label class="goldonly"><input type="checkbox" id="goldonly"><span data-en="Gold points only">只看金色点</span></label></div>
+ </div>
+ <p id="paircount" class="fine" aria-live="polite"></p>
+ <div class="stats" tabindex="0"><table id="list"></table></div>
+ <div class="paginator"><button id="prev" class="ghostbtn" data-en="← Previous">← 上页</button><span id="pagenum"></span><button id="next" class="ghostbtn" data-en="Next →">下页 →</button></div>
+ <details><summary data-en="About the source and scales">读图、单位与数据来源</summary>
+  <p data-en="Each dot comes from one four-character regional code and two adjacent years in 2020–2025. We retained 1,136 comparisons across 245 codes. A domestic guest resides in the reporting country. Residence need not match citizenship. A night is one person staying one night.">每点对应一个四位地区统计代码与 2020—2025 年间的相邻两年。245 个代码共 1,136 组通过筛查。境内组指常住在填报国的人，和国籍分开。一人住一晚计一夜。</p>
+  <p data-en="Source: Eurostat tour_occ_nin2m, accessed 20 December 2026. We selected EU27 records and kept complete, flag-free series that add up monthly and annually. We computed all contrasts. Eurostat bears no responsibility for our analysis or conclusions.">原表来自欧盟统计局 tour_occ_nin2m，2026 年 12 月 20 日访问。保留欧盟 27 国中无标记、完整、按月按年核对相符的比较。全部指标由项目计算。欧盟统计局不对本项目的分析和结论负责。</p>
+  <p data-en="Both axes use asinh(change / 0.05). The labels show changes on the original scale. Changes are in percentage points for shares. For Gini and HHI we report 100 times the index difference. The exact sign is determined before rounding. Select a point to read all three changes.">两轴位置都按 asinh(变化量 / 0.05) 映射，刻度写原数值。占比的变化用百分点，基尼和 HHI 用指数差乘 100。先用精确分数判方向，再舍入显示。选中一点，可读出三项变化。</p>
+  <p><a href="https://doi.org/10.2908/TOUR_OCC_NIN2M">Eurostat ↗</a> · <a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/eu27.csv" data-en="Frozen CSV">冻结样本 CSV</a> · <a href="https://github.com/VelVet8418/what-follows/tree/main/tourism/sensitivity" data-en="Reproduction code">复算程序</a></p>
+ </details>
+ <noscript><a href="read.html">阅读静态版 · Read the text version</a></noscript>
+</section></main>
+<footer id="credits"></footer></body></html>

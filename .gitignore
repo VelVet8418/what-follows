@@ -17,3 +17,8 @@ Thumbs.db
 .env
 .env.*
 scratch/
+art/images/
+art/_render/
+art/*.webp
+art/*.png
+art/saar-night.svg

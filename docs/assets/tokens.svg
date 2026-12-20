@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300">
+<defs>
+ <pattern id="mesh" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V9" stroke="#73431f" stroke-width="1.3" opacity=".22"/></pattern>
+ <g id="pass">
+ <path id="body" d="M-145-66H145V-21a21 21 0 0 0 0 42V66H-145V21a21 21 0 0 0 0-42Z" fill="currentColor"/>
+ <path d="M-133-55H133V-30a33 33 0 0 0 0 60V55H-133V30a33 33 0 0 0 0-60Z" fill="url(#mesh)" stroke="#194051" stroke-width="2"/>
+ <g fill="none" stroke="#133340">
+ <circle cx="-47" r="39" stroke-width="4"/><circle cx="-47" r="46" stroke-width="1.6"/>
+ <path d="M-82 14Q-63 4-48 14T-12 14M-72 22Q-56 17-45 22T-24 22" stroke-width="3"/>
+ <path fill="#153946" d="M-72 4a25 25 0 0 1 50 0q-9 6-25 0t-25 0Z"/>
+ <path d="M52-66V66" stroke-dasharray="4 6" stroke-width="2"/>
+ <path d="M12-27h24m-24 9h24M12 0h22M12 19h24m-24 8h24M68-34h40m-40 68h40" stroke-width="2.1"/>
+ <path d="M73 14 87-19l15 33-15-8Z" fill="#103542"/>
+ </g>
+ </g>
+</defs>
+<use href="#pass" x="216" y="168" style="color:#050f22" transform="rotate(-19 216 168)" opacity=".36"/>
+<use href="#pass" x="184" y="140" style="color:#73bdb6" transform="rotate(-23 184 140)"/>
+<use href="#pass" x="216" y="134" style="color:#eee0c5" transform="rotate(3 216 134)"/>
+<use href="#pass" x="233" y="178" style="color:#f3bc6a" transform="rotate(16 233 178)"/>
+</svg>

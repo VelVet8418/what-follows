@@ -1,0 +1,34 @@
+name: "Evidence · 更早研究、误收或来源纠正"
+description: "Bring a paper, a public document, a misclassified title or an attribution correction."
+title: "[Evidence] "
+body:
+  - type: input
+    id: source
+    attributes:
+      label: "DOI, public link or record ID · 出处"
+    validations:
+      required: true
+  - type: input
+    id: locator
+    attributes:
+      label: "Page, section, version or title · 页码、章节、版本或题名"
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: "What did you check? · 核到哪一层？"
+      options:
+        - "Title or metadata · 题录"
+        - "Abstract · 摘要"
+        - "Passage in the full source · 全文对应段落"
+        - "Reproduction or proof · 独立复算或核证"
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: "What should change here? · 需要改哪句话？"
+      description: "State what the source supports and any differences in assumptions. Do not upload restricted material."
+    validations:
+      required: true

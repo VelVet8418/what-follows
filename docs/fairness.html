@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Six tickets, who picks first? · What Follows?">六张票，谁先挑？ · 推得出吗？ What Follows?</title>
+<meta name="theme-color" content="#081931"><meta name="description" content="六张票，谁先挑？ · Six tickets, who picks first?. What Follows? 开放管理科学研究计划。">
+<link rel="icon" href="mark.svg"><script src="init.js"></script>
+<link rel="stylesheet" href="common.css"><link rel="stylesheet" href="studies.css">
+<script defer src="assets/orders.js"></script><script defer src="common.js"></script><script defer src="fairness.js"></script>
+</head>
+<body><a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
+<header id="masthead"></header>
+<main id="main">
+ <section class="wrap studyintro">
+   <div><a class="back" href="index.html#lab" data-en="All studies">研究目录</a><h1 data-en="Six tickets. Who picks first?">六张票，谁先挑？</h1>
+    <p class="lede" data-en="Three guests take turns picking from six distinct excursions. Each picks their favourite remaining ticket. Can a fixed order protect everyone before you know a single preference?">三位旅客轮流挑六张不同的体验票，每次都拿剩下最喜欢的一张。不知道各自的喜好，能不能先排出一个保证公平的顺序？</p>
+   </div><img src="assets/tokens.svg" alt="" width="420" height="300">
+ </section>
+ <section class="wrap definition"><p data-en="Here fairness means EFX. Using my own scores, after any one of your tickets is removed, I value what is left of yours no more than my bundle. This must hold for every pair of guests and every possible strict ranking.">这里用 EFX 衡量公平。按我的分数评价，从你的票里任意拿走一张，剩下的总分都不能高于我的全部票。每两位旅客之间、无论大家怎样严格排序，都得成立。</p></section>
+ <section class="wrap challenge">
+   <div class="modebar"><span data-en="How the guests score their choices">从最喜欢到最不喜欢</span><div class="switches"><button data-mode="0" aria-pressed="true" data-en="Same scale">同一套分值</button><button data-mode="1" aria-pressed="false" data-en="Different scales">不同分值</button></div></div>
+   <div id="personas" class="personas"></div><p class="fine" data-en="Scores belong to ranks. The guests can rank the tickets differently even on the same scale. The numbers in this experiment are invented.">分数按名次给。同一套分值下，每个人仍可以喜欢不同的票。实验分值为虚构设定。</p>
+   <div class="turntop"><h2 data-en="Set the six turns.">排一下六次出手。</h2><p class="fine" data-en="Select any letter to change the guest. Repeated turns are allowed.">点击字母换人。可以连选，也可以安排某人不出场。</p></div>
+   <div id="turns" class="turns" aria-live="off"></div>
+   <div class="switches presets"><button data-word="ABCABC" data-en="Two rounds">顺排两轮</button><button data-word="ABCCBA" data-en="Reverse round two">第二轮倒序</button><button data-word="ABBCCA">ABBCCA</button><button id="random" data-en="Shuffle">随机试试</button></div>
+   <div id="outcome" role="status" aria-live="polite"></div>
+   <details id="words"><summary id="wordtitle"></summary><div id="words-list" class="switches"></div></details>
+ </section>
+ <section class="wrap readable"><h2 data-en="Why the rules matter">换了分值，轮次也得换。</h2>
+  <p data-en="On the 6-to-1 scale, ABCCBA works. On turn t the picker can get at least 7 − t points. Each pair of turns guarantees at least seven. Removing any one of someone else's two tickets leaves at most six.">每人按 6 到 1 打分时，ABCCBA 能通过。第 t 次至少拿到 7 − t 分，每人两次加起来至少 7 分。别人的两张票拿掉一张，剩下一张最多 6 分。</p>
+  <p data-en="Switch to different scales. A and B value the top rank at 100. One of them cannot go first and must take turns 2 and 3 to guarantee at least 100. It is impossible to give each guest one turn per round and still meet EFX for every ranking. ABBCCA works.">换到不同分值，A 和 B 都给第一名 100 分。至少有一位不能首选。要让这位保证拿到 100 分，只有第二、三次连选可行。这时每轮每人一次的排法全都失效，ABBCCA 却可以。</p>
+  <details><summary data-en="Read the general criterion">看一般判据</summary><p data-en="For n ≥ 2 agents and n &lt; m ≤ 2n tickets, set s = 2n − m. Scores decrease strictly and are positive. If m ≥ n + 2, all but at most s guests must score ranks 2 and 3 together above rank 1.">设 n ≥ 2 人、n &lt; m ≤ 2n 张票，s = 2n − m。每人分值严格递减且为正。当 m ≥ n + 2 时，除了至多 s 人，其他人第二、三名的分数之和必须超过第一名。</p>
+  <p data-en="Exactly the following orders work. The first s positions go to distinct guests who never pick again. All others pick twice. Except for the first double picker, each double picker's two turn numbers used as ranks must together score at least their top rank.">恰好以下排法保证 EFX。前 s 位由不同的人各挑一张，之后不再出场。其余人各挑两张。除这些人中最早出手的那位外，每个人把自己两次出手的位置当作名次，所得分数之和必须至少等于自己给第一名的分数。</p></details>
+  <details><summary data-en="Scope and prior work">证明范围与前人成果</summary>
+   <p data-en="The ticket story is hypothetical. The model omits strategic behaviour, tied rankings, linked bookings and interpersonal utility comparisons. EFX permits envy before removal. It is one definition of fairness.">选票故事为虚构情境。模型没有策略行为、并列偏好、同行绑定等约束，也不比较不同人的效用。EFX 允许拿走一张票之前存在嫉妒，它只是公平的一种定义。</p>
+   <p><a href="https://arxiv.org/abs/2611.41596v1" data-en="Anholcer et al., Conjecture 4.4">Anholcer 等人的猜想 4.4</a><span data-en=" concerns positive Borda scores. A ">讨论正 Borda 计分。已有</span><a href="https://github.com/Matthew-Eucaristo/universal-efx-draft-classification/blob/36b2eeab0c863586008695284b27a53d326cb607/proof.tex" data-en="prior public proof">公开在先证明</a><span data-en=" covers that classification. Our work studies different score rows and checks the criterion in Lean. The counting argument and general dynamic program are outside the machine proof. No priority claim is made.">覆盖该分类。本项目研究异质分值并用 Lean 核验判据。一般计数和动态规划另有数学推导，不在机器证明内。未主张首创。</span></p>
+  </details>
+  <div class="actionrow"><a class="goldbtn" href="https://github.com/VelVet8418/what-follows/blob/main/fairness/proof.md" data-en="Read the derivation">读数学推导</a><a class="ghostbtn" href="https://github.com/VelVet8418/what-follows/blob/main/fairness/FairDraft.lean">Lean</a><a href="assets/fair-drafts.pdf" data-en="Working paper (PDF)">英文研究稿 PDF</a></div>
+ </section>
+ <a class="nextcase" href="disclosure.html" data-en="Continue to the missing number in Apple's report">下一站，去苹果财报里找一个数 ↗</a>
+</main><footer id="credits"></footer></body></html>

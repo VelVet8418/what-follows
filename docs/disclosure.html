@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="The missing number in the accounts · What Follows?">财报里，少了一个数 · 推得出吗？ What Follows?</title>
+<meta name="theme-color" content="#081931"><meta name="description" content="财报里，少了一个数 · The missing number in the accounts. What Follows? 开放管理科学研究计划。">
+<link rel="icon" href="mark.svg"><script src="init.js"></script>
+<link rel="stylesheet" href="common.css"><link rel="stylesheet" href="studies.css">
+<script defer src="assets/apple.js"></script><script defer src="common.js"></script><script defer src="disclosure.js"></script>
+</head>
+<body><a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
+<header id="masthead"></header>
+<main id="main">
+<section class="wrap studyintro">
+ <div><a class="back" href="index.html#lab" data-en="All studies">研究目录</a><h1 data-en="One missing number.">财报里，少了一个数。</h1>
+ <p class="lede" data-en="Apple’s worldwide iPhone sales rose, while total sales in Greater China fell. Which way did iPhone sales in Greater China go? Start with just two tables from the 2025 Form 10-K.">苹果全球 iPhone 净销售额上升，大中华区所有产品净销售额下降。那大中华区的 iPhone 呢？先只给你 2025 财年 10-K 的两张数字表。</p></div>
+ <img src="assets/accounts.svg" width="420" height="300" alt="">
+</section>
+<section class="wrap reports">
+ <div class="reportcard"><span data-en="Worldwide iPhone net sales">全球 iPhone 净销售额</span><strong>201,183 → 209,586</strong></div>
+ <div class="reportcard"><span data-en="Greater China, all products">大中华区所有产品净销售额</span><strong>66,952 → 64,377</strong></div>
+</section>
+<p class="unit wrap" data-en="Reported numbers · FY2024 → FY2025 · USD millions · both fiscal years had 52 weeks">公司公布值　2024 → 2025 财年　单位为百万美元　两年各 52 周</p>
+<section class="wrap challenge accounts">
+ <h2 data-en="Try all three answers.">三种答案都试一遍。</h2>
+ <p class="lede" data-en="Every interior cell below is invented. The last row and column match the published totals. Change the highlighted iPhone cell and watch three other cells compensate.">下表内部的交叉格都是假想数字，最后一行和一列对应实际披露的合计。切换大中华区 iPhone 的涨跌，看看哪三格跟着移动。</p>
+ <div class="modebar"><div class="switches"><button data-world="decrease" data-en="Fall">下降</button><button data-world="unchanged" data-en="Stay flat">持平</button><button data-world="increase" data-en="Rise">上升</button></div>
+ <div class="switches"><button data-year="2024" data-en="FY2024 baseline">2024 假设基准</button><button data-year="2025" data-en="FY2025 example">2025 假设表</button></div></div>
+ <p id="claim" role="status"></p>
+ <div class="stats" tabindex="0" aria-label="可横向滚动的合计表" data-en-label="Scrollable table of sales totals"><table id="accounts"></table></div>
+ <p class="fine" id="matrixnote"></p>
+ <details><summary data-en="How far could the number move?">只看这些数字，区间能有多宽？</summary>
+  <p data-en="Use nonnegative integer cells measured in millions. With just the two sets of totals the change can be anywhere from −66,952 to +64,377. The endpoints are mathematically feasible, not realistic sales estimates. Other evidence can narrow this interval.">把金额当作非负的百万美元整数。只给两年的行列合计，变化的下界是 −66,952，上界是 +64,377。两端在数学上都能构成完整表。它们不能拿来估计真实销售额，加入别的证据后范围会缩小。</p>
+  <p data-en="The examples also respect twelve other direction statements. We separately imposed a 2–6 percentage-point iPhone mix premium for Greater China over the world and constrained the other product shares. Tightening 6 to 5 forces a fall of at least 146. These numerical bands are assumptions we invented for sensitivity analysis.">三个例子还保留了其他 12 条涨跌信息。我们另外假设大中华区 iPhone 占比高于全球 2 至 6 个百分点，并限制其他产品占比的偏差。把 6 改成 5，在同一组限制下就必定至少下降 146。这些阈值都是研究者的敏感性假设。</p>
+  <a href="https://github.com/VelVet8418/what-follows/tree/main/disclosure" data-en="See all constraints and certified endpoints">核对全部限制和端点表</a>
+ </details>
+</section>
+<section class="wrap readable">
+ <h2 data-en="Turn to page 22.">翻到第 22 页。</h2>
+ <p data-en="So far we have used selected numbers, not the text explaining the results. Now bring back the sentence in Item 7 under Greater China.">刚才故意把一条决定性证据盖住了。现在翻到年报第 7 项，读管理层对大中华区的解释。</p>
+ <details class="quotation"><summary data-en="Reveal what Apple reported">揭晓苹果的原文</summary>
+  <blockquote lang="en">“Greater China net sales decreased during 2025 compared to 2024 primarily due to lower net sales of iPhone, partially offset by higher net sales of Mac.”</blockquote>
+  <p data-en="Apple reports a decline in iPhone net sales in Greater China. This sentence gives the direction, with no exact amount. The examples above show the limits of the two numeric tables alone.">苹果明确说，大中华区 iPhone 净销售额下降了。这句话给出方向，没有给出具体降幅。上面的例子展示的是只看两张数字表时的局限。</p>
+  <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm" data-en="Apple FY2025 10-K on the SEC website">在 SEC 核对苹果 2025 财年 10-K</a>
+ </details>
+ <details><summary data-en="How many other numbers would settle it?">如果只能再看其他格子呢？</summary>
+  <p data-en="In our masking experiment you must choose other cells before seeing their values. To settle the direction for every table under the stated 2–6 point assumptions, you need exactly eight annual cell values or, on a different menu, four year-over-year changes. Four other regions in the iPhone row suffice, using the worldwide total.">在设定的 2 至 6 个百分点假设下，如果不能问目标格，只能事先指定其他格子，且要对所有可能的表都能判断方向，最少要 8 个年度金额。如果允许直接问同比差额，最少需要 4 个差额。知道 iPhone 在另外四个地区的变动，从全球变动中减掉，就够了。</p>
+  <p data-en="The two menus are separate. The question does not recommend that Apple change its disclosures. Its report already states the direction.">两种问法分别计数。这是对遮挡实验的分析，苹果年报已经说明了方向。</p>
+  <a href="https://github.com/VelVet8418/what-follows/blob/main/disclosure/MINIMAL.md" data-en="Read the minimality proof">查看最小性证明</a>
+ </details>
+ <div class="actionrow"><a class="goldbtn" href="https://github.com/VelVet8418/what-follows/tree/main/disclosure" data-en="Reproduce the analysis">复现计算</a><a class="ghostbtn" href="https://github.com/VelVet8418/what-follows/blob/main/disclosure/Minimum.lean">Lean</a></div>
+</section>
+<a class="nextcase" href="community.html" data-en="Bring another report to the project">带一份你读过的报表来 ↗</a>
+</main><footer id="credits"></footer></body></html>

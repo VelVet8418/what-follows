@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="The reading room · What Follows?">循着一句话，找到原文 · 推得出吗？ What Follows?</title>
+<meta name="theme-color" content="#081931"><meta name="description" content="循着一句话，找到原文 · The reading room. What Follows? 开放管理科学研究计划。">
+<link rel="icon" href="mark.svg"><script src="init.js"></script>
+<link rel="stylesheet" href="common.css"><link rel="stylesheet" href="library.css">
+<script defer src="assets/papers.js"></script><script defer src="common.js"></script><script defer src="library.js"></script>
+</head>
+<body><a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
+<header id="masthead"></header>
+<main id="main">
+<section class="shelf wrap">
+  <div>
+    <h1 data-en="The reading room.">这句，谁说过？</h1>
+    <p class="lede" data-en="A sentence about tourism took us to a map of Spain. A conjecture led to a proof someone had already posted. Open one of twenty notes, or search the larger title index.">一句关于旅游的判断，带我们找到了西班牙的地图。一份写着“猜想”的论文，又把我们引向了别人已经公开的证明。</p>
+    <a class="jumper" href="#index" data-en="Search 2,676 titles ↓">检索 2,676 条题录 ↓</a>
+  </div>
+  <img src="assets/shelf.svg" width="460" height="268" alt="">
+</section>
+<section id="desk" class="wrap">
+  <div class="noteindex">
+    <h2 data-en="20 reading notes">20 份阅读笔记</h2>
+    <p class="fine" data-en="Seventeen passages checked in full texts. Three based on abstracts alone. Selected independently of the search below.">17 份核对到全文相应位置，3 份只依据摘要。这些材料单独选取，和下方批量检索分开。</p>
+    <div id="bookmarks"></div>
+    <a class="fine" href="https://github.com/VelVet8418/what-follows/blob/main/evidence/reading.md" data-en="How we checked each source ↗">逐项核验说明 ↗</a>
+  </div>
+  <article id="note" aria-live="polite">
+    <div class="ribbon"><span id="cat"></span><span id="level"></span></div>
+    <p id="finding" class="serif"></p>
+    <h3 data-en="Our next question">我们接着问</h3><p id="question"></p>
+    <div class="cite"><a href="#desk" id="source" lang="en" dir="auto"></a><span id="locator" lang="en"></span></div>
+    <div class="notefoot"><a href="#desk" id="permalink" data-en="Link to this note">这份笔记的链接</a><button id="nextnote" data-en="Next note →">下一份 →</button></div>
+  </article>
+</section>
+<section id="index">
+ <div class="wrap">
+  <div class="indexintro">
+    <h2 data-en="Follow a clue.">顺着题名找线索。</h2>
+    <p class="lede" data-en="Select a cell to see the titles behind the count. A small number can reflect the words we used, the language or how the database is indexed. It cannot establish a research gap.">点一个数字，读它背后的题名。格子里数字小，可能只是检索词、语言或数据库覆盖的问题。凭它还不能判定学术空白。</p>
+  </div>
+  <div class="stats" id="matrix" role="region" aria-label="按研究方向与题名线索交叉统计，可横向滚动" data-en-label="Title matches by track and keyword family. Scroll horizontally." tabindex="0">
+    <table id="counts"></table>
+  </div>
+  <p class="fine" data-en="Counts include overlapping English keyword families. A title can match several families or none. The matrix always describes the full snapshot.">按英语题名关键词分组，一条记录可能命中多列，也可能一列都不命中。上表始终显示整份快照。</p>
+  <details class="method"><summary data-en="See the queries, filters and known errors">看检索词、筛选过程与已知误差</summary>
+    <p data-en="On 20 December 2026, 17 title searches in OpenAlex returned 3,708 hits and 3,571 distinct work IDs. We excluded 814 topic-filter misses, 75 formatting failures and six false positives involving pollen or radon. Of the 2,676 titles left, 2,028 carry a DOI and 1,358 carry an Open Access flag.">2026 年 12 月 20 日，17 组 OpenAlex 题名检索得到 3,708 条命中，按作品标识符去重后为 3,571 条。移除未过主题筛选的 814 条、格式不符的 75 条和涉及花粉或氡气的 6 条误命中。保留的 2,676 条中，2,028 条有 DOI，1,358 条带开放获取标记。</p>
+    <p data-en="English searches miss work in other languages. Titles may describe a different meaning of the same term. An OA flag can be stale. We have not reviewed the full texts of the index. Metadata comes from OpenAlex (CC0).">英语检索会漏掉其他语言的研究，题名也会让同一个词的不同含义混在一起。开放获取标记可能失效。批量题录未逐篇核读全文。元数据来自 OpenAlex（CC0）。</p>
+    <p><span data-en="We drew 25 records per track. A preliminary AI assessment flagged six possible topic mismatches and ten ambiguous titles. See ">每个方向固定抽取 25 条，AI 初判有 6 条疑似错配，10 条含义不确定。查看</span><a href="https://github.com/VelVet8418/what-follows/tree/main/evidence/audit" data-en="the 100 decisions and reassess them independently.">100 条判读与复核方法。</a></p>
+    <p><a href="https://github.com/VelVet8418/what-follows/blob/main/evidence/queries.json" data-en="All 17 queries">17 组查询</a> · <a href="https://github.com/VelVet8418/what-follows/tree/main/evidence" data-en="Code, snapshot and exclusions">代码、快照和排除记录</a> · <a href="https://openalex.org/" lang="en">OpenAlex</a></p>
+  </details>
+  <form id="finder" role="search">
+    <label class="search"><span data-en="Title, DOI or OpenAlex ID">题名、DOI 或 OpenAlex 编号</span><input type="search" id="search" placeholder="例如  seasonality" data-en-place="Try seasonality" autocomplete="off"></label>
+    <label><span data-en="Track">方向</span><select id="track"></select></label>
+    <label><span data-en="Keyword family">题名线索</span><select id="lens"></select></label>
+    <label><span data-en="Published">出版年份</span><select id="since"></select></label>
+    <label><span data-en="Open access">获取标记</span><select id="access"></select></label>
+    <button type="reset" data-en="Reset all">清空筛选</button>
+  </form>
+  <div class="resultsbar"><strong id="count" aria-live="polite"></strong><button type="button" id="save" data-en="Download matches · JSON ↓">导出匹配题录 JSON ↓</button></div>
+  <ol id="results"></ol>
+  <div class="pager" id="pager"><button id="prev" class="ghostbtn" data-en="← Previous">← 上页</button><span id="pageno"></span><button class="ghostbtn" id="next" data-en="Next →">下页 →</button></div>
+  <p class="correction"><span data-en="Found a bad match or an earlier result? ">发现误收或更早的研究？</span><a href="https://github.com/VelVet8418/what-follows/issues/new/choose" data-en="Bring it to the project ↗">带着出处来更正 ↗</a></p>
+  <noscript><p><a href="https://github.com/VelVet8418/what-follows/tree/main/evidence">查看完整数据和笔记 · Browse the data and notes</a></p></noscript>
+ </div>
+</section>
+</main>
+<footer id="credits"></footer></body></html>
