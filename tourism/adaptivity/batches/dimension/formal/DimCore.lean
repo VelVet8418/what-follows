@@ -80,6 +80,27 @@ theorem exchange_frame (f : Frame c h k d E i j) : Frame c k h d E j i := by
   rw [Nat.max_comm]
   exact rev.target
 
+/-- Only the depth optimum and positivity are needed to reverse an arena.
+The number of columns and the length of a fixed list play no role here. -/
+structure Budget (c : Row m) (R h k d : Nat) (u v : Int) : Prop where
+  pos : ∀ t, 0 < c t
+  tree : AdaptiveMinimum c R (voteN c h k u v) d
+
+theorem Limit.budget (lim : Limit c R h k d u v) : Budget c R h k d u v :=
+  ⟨lim.pos, lim.tree⟩
+
+theorem Budget.flip (lim : Budget c R h k d u v) (hz : Feasible c R z) :
+    Budget c (total c - R) k h d v u := by
+  have tot := Batch.total_complement hz
+  have fixed := fixed_list_minimum (R := R) (f := voteN c h k u v) lim.pos
+  exact ⟨lim.pos, (reverse_minima (by omega) fixed lim.tree).2⟩
+
+theorem flip_budget (lim : Budget c R h k d u v)
+    (st : Arena c z R h k d u v E i j A s)
+    (cross : Cross c (other c z) k v j i H r) :
+    Arena c (other c z) (total c - R) k h d v u E j i H r :=
+  ⟨(lim.flip st.hz).tree.1, other_feasible st.hz, exchange_frame st.frame, cross⟩
+
 theorem flip_arena (lim : Limit c R h k d u v)
     (st : Arena c z R h k d u v E i j A s)
     (cross : Cross c (other c z) k v j i H r) :

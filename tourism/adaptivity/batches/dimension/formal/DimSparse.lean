@@ -14,7 +14,7 @@ namespace Transfers.Dimension
 variable {m : Nat} {c z : Row m} {R h k d s t : Nat} {u v : Int}
   {E A H G U W : List (Fin m)} {i j : Fin m}
 
-theorem sparse_regular (lim : Limit c R h k d u v)
+theorem sparse_regular_budget (lim : Budget c R h k d u v)
     (st : Arena c z R h k d u v E i j A s)
     (cy : Cross c (other c z) k v j i H t) (parts : Parts E A H G U W)
     (poor : (U.map (other c z)).sum < d - G.length)
@@ -41,7 +41,7 @@ theorem sparse_regular (lim : Limit c R h k d u v)
   intro Q nq bound
   obtain ⟨x,s',sx,cx,off,_,answers,hidden⟩ :=
     distribute_sparse st cy parts (by omega) nq
-  have rev := flip_arena lim sx cx
+  have rev := flip_budget lim sx cx
   have back : Cross c (other c (other c x)) h u i j A s' := by
     rw [other_other sx.hz]
     exact sx.jump
@@ -82,5 +82,12 @@ theorem sparse_regular (lim : Limit c R h k d u v)
     have au : a ∉ U := fun hu => aa ((parts.u a).mp hu).2.1
     have eq' := (same a au).symm.trans eq
     simp [K,test,ha,ah,eq']
+
+theorem sparse_regular (lim : Limit c R h k d u v)
+    (st : Arena c z R h k d u v E i j A s)
+    (cy : Cross c (other c z) k v j i H t) (parts : Parts E A H G U W)
+    (poor : (U.map (other c z)).sum < d - G.length)
+    (fit : t ≤ c i) : False :=
+  sparse_regular_budget lim.budget st cy parts poor fit
 
 end Transfers.Dimension

@@ -9,13 +9,13 @@ namespace Transfers.Dimension
 variable {m : Nat} {c z : Row m} {R h k d s t : Nat} {u v : Int}
   {E A H G U W : List (Fin m)} {i j : Fin m}
 
-private theorem tiny_sparse (lim : Limit c R h k d u v)
+private theorem tiny_sparse (lim : Budget c R h k d u v)
     (st : Arena c z R h k d u v E i j A s)
     (cy : Cross c (other c z) k v j i H t) (parts : Parts E A H G U W)
     (tiny : c i < t) (low : ∀ a ∈ U, other c z a ≤ 1) : False := by
   by_cases empty : G = []
   · subst G
-    exact no_spare lim st cy parts tiny low
+    exact no_spare_budget lim st cy parts tiny low
   obtain ⟨g,hg⟩ := List.exists_mem_of_ne_nil G empty
   obtain ⟨ge,ga,gh⟩ := (parts.g g).mp hg
   have gj : g ≠ j := fun e => st.frame.mj (e ▸ ge)
@@ -89,18 +89,18 @@ private theorem tiny_sparse (lim : Limit c R h k d u v)
   · intro a ha eq
     exact List.mem_filter.mpr ⟨((parts.w a).mp ha).2.2,decide_eq_true ⟨ha,eq⟩⟩
 
-private theorem poor_side (lim : Limit c R h k d u v)
+private theorem poor_side (lim : Budget c R h k d u v)
     (st : Arena c z R h k d u v E i j A s)
     (cy : Cross c (other c z) k v j i H t) (parts : Parts E A H G U W)
     (poor : (U.map (other c z)).sum < d - G.length) : False := by
   by_cases fit : t ≤ c i
-  · exact sparse_regular lim st cy parts poor fit
+  · exact sparse_regular_budget lim st cy parts poor fit
   obtain ⟨su,_⟩ := joint_count st cy parts
   obtain ⟨x,s',sx,cx,_,low,_,_⟩ :=
     distribute_sparse (Q := []) st cy parts (by omega) (by simp)
   exact tiny_sparse lim sx cx parts (by omega) low
 
-theorem simultaneous (lim : Limit c R h k d u v)
+theorem simultaneous_budget (lim : Budget c R h k d u v)
     (st : Arena c z R h k d u v E i j A s)
     (cy : Cross c (other c z) k v j i H t) : False := by
   obtain ⟨G,U,W,parts⟩ := parts_exists st.frame.nd A H
@@ -110,9 +110,14 @@ theorem simultaneous (lim : Limit c R h k d u v)
   · have back : Cross c (other c (other c z)) h u i j A s := by
       rw [other_other st.hz]
       exact st.jump
-    exact poor_side (lim.flip st.hz) (flip_arena lim st cy) back parts.swap
+    exact poor_side (lim.flip st.hz) (flip_budget lim st cy) back parts.swap
       (by rw [other_other st.hz]; exact right)
-  exact both_rich lim st cy parts (by omega) (by omega)
+  exact both_rich_budget lim st cy parts (by omega) (by omega)
+
+theorem simultaneous (lim : Limit c R h k d u v)
+    (st : Arena c z R h k d u v E i j A s)
+    (cy : Cross c (other c z) k v j i H t) : False :=
+  simultaneous_budget lim.budget st cy
 
 #print axioms simultaneous
 

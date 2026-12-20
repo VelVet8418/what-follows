@@ -4,6 +4,8 @@
 
 This retrospective exercise asks which figures support a claim made from an existing table. It does not estimate collection costs. An analyst can choose the supporting months after seeing the table. A reader can verify the implication using just those answers and the public totals.
 
+[One August, two possible increases · PDF](../../docs/assets/seasonal-evidence.pdf) · [Manuscript sources and checks](../../notes/records/)
+
 [All 1,136 comparisons](portfolio.csv) · [Analysis plan and scope correction](PLAN.md) · [Calculate](portfolio.py) · [Check](check.py)
 
 [Replay the figures](https://velvet8418.github.io/what-follows/records.html?lang=en) · [Year and code sensitivity, related work](review/REVIEW.md) · [Check all fixed lists](FIXED.md) · [A ten-question adversary in Lean](ADAPTIVE.md)

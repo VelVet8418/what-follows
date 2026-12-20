@@ -86,7 +86,7 @@ private theorem cap_threshold {L : List (Fin m)} (fail : ¬ AboveN z h u)
   rw [cut_sum hr z] at cap
   omega
 
-private theorem extract_cross (hw : Feasible c R w) (tr : Transfer j i z w)
+theorem extract_cross (hw : Feasible c R w) (tr : Transfer j i z w)
     (fail : ¬ AboveN z h u) (pass : AboveN w h u) : ∃ A s, Cross c z h u i j A s := by
   obtain ⟨A, nd, len, mi, mj, cap⟩ := crossing tr fail pass
   have nd' : (i :: A).Nodup := List.nodup_cons.mpr ⟨mi, nd⟩
@@ -101,7 +101,7 @@ private theorem extract_cross (hw : Feasible c R w) (tr : Transfer j i z w)
     fun t ti ta => small t (by simp [ti, ta])⟩
 
 /-- Direct the transfer from the failing table to the passing table. -/
-private theorem order_edge (frame : Frame c h k d E i j)
+theorem order_edge (frame : Frame c h k d E i j)
     (edge : Edge c R (voteN c h k u v) i j) :
     ∃ (z w : Row m) (a b : Fin m), Frame c h k d E a b ∧
       Feasible c R z ∧ Feasible c R w ∧ Transfer b a z w ∧

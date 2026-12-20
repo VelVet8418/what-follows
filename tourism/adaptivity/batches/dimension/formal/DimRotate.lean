@@ -24,10 +24,10 @@ theorem threshold_three (st : Arena c z R h k d u v E i j A s)
 /-- The passing transfer raises the second peak to v+1. All positions
 outside that peak are now at most t-1. A hidden donor in W and a hidden
 recipient in U can restore the cap without altering any queried cell. -/
-theorem no_spare (lim : Limit c R h k d u v) (st : Arena c z R h k d u v E i j A s)
+theorem no_spare_budget (lim : Budget c R h k d u v) (st : Arena c z R h k d u v E i j A s)
     (cy : Cross c (other c z) k v j i H t) (parts : Parts E A H [] U W)
     (tiny : c i < t) (low : ∀ a ∈ U, other c z a ≤ 1) : False := by
-  have rev := flip_arena lim st cy
+  have rev := flip_budget lim st cy
   have three := threshold_three st tiny
   have pos := cy.pos
   have ij := st.frame.ij
@@ -209,5 +209,10 @@ theorem move_three (st : Arena c z R h k d u v E i j A s)
     have eq : other c x a = other c z a := congrArg (c a - ·) (same a ai aj ag)
     rw [eq]
     exact cy.small a aj ah
+
+theorem no_spare (lim : Limit c R h k d u v) (st : Arena c z R h k d u v E i j A s)
+    (cy : Cross c (other c z) k v j i H t) (parts : Parts E A H [] U W)
+    (tiny : c i < t) (low : ∀ a ∈ U, other c z a ≤ 1) : False :=
+  no_spare_budget lim.budget st cy parts tiny low
 
 end Transfers.Dimension

@@ -77,7 +77,7 @@ def main():
                 continue
             target = (f.parent/unquote(u.path)).resolve()
             check(target.is_relative_to(ROOT) and target.exists(),f'Broken local reference in {f.name} → {ref}')
-    papers = ('aggregate-peaks','fair-drafts','adaptive-questions','sharp-queries')
+    papers = ('aggregate-peaks','fair-drafts','adaptive-questions','sharp-queries','seasonal-evidence')
     for name in papers:
         data=(WEB/'assets'/(name+'.pdf')).read_bytes()
         check(data.startswith(b'%PDF-') and data.rstrip().endswith(b'%%EOF'), 'Incomplete PDF '+name)

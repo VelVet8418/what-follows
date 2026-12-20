@@ -75,6 +75,7 @@ Try the [two-letter experiment](https://velvet8418.github.io/what-follows/questi
 
 ## Working notes for independent review
 
+* [One August, two possible increases](docs/assets/seasonal-evidence.pdf) · [TeX and exhibit checks](notes/records/) · [Try July’s answer](https://velvet8418.github.io/what-follows/august.html?lang=en)
 * [When two batches cost two extra queries](docs/assets/sharp-queries.pdf) · [TeX, decision trees and projection checks](notes/sharp/) · [Play the ten-column example](https://velvet8418.github.io/what-follows/six.html?lang=en)
 * [How many questions can adaptivity save?](docs/assets/adaptive-questions.pdf) · [LaTeX, examples and independent checks](notes/queries/)
 * [What do aggregate peaks force locally?](docs/assets/aggregate-peaks.pdf) · [LaTeX, examples and discrete checks](notes/peak/)

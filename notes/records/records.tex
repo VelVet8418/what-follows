@@ -1,0 +1,678 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,booktabs,array}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scaled=.92]{helvet}
+\usepackage{microtype}
+\usepackage[hmargin=24mm,top=25mm,bottom=24mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,needspace,tikz}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{teal}{HTML}{00685F}
+\definecolor{rust}{HTML}{A33A27}
+\definecolor{mist}{HTML}{E5F2EC}
+\definecolor{rose}{HTML}{F8E7DF}
+\definecolor{fog}{HTML}{EBF1F4}
+\definecolor{slate}{HTML}{445E70}
+\definecolor{line}{HTML}{9EB3BC}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={One August, two possible increases},
+ pdfauthor={What Follows? project},
+ pdfsubject={How much evidence does a negative tourism comparison need? AI-assisted research note for independent review.},
+ pdfkeywords={tourism seasonality, guest-nights, partial identification, certificates, fixed margins, adaptive queries},pdflang={en}}
+\urlstyle{same}
+\newcommand{\project}{What Follows? project}
+\newcommand{\marktopic}[1]{\markboth{#1}{#1}}
+\newcommand{\source}[2]{\href{https://github.com/VelVet8418/what-follows/blob/be1198ee992c555dee09ac64e4abf057f4e0f2de/#1}{#2}}
+\newcommand{\tour}[2]{\source{tourism/portfolio/#1}{#2}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi.org/#1}}
+\newcommand{\site}[2]{\href{https://velvet8418.github.io/what-follows/#1}{#2}}
+\newcommand{\sub}[1]{\par\medskip{\noindent\sffamily\bfseries\color{teal}#1}\par\nobreak\smallskip}
+\newcommand{\fine}[1]{\par{\small\sffamily\color{slate}#1\par}}
+\newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\hi}[1]{\textcolor{rust}{\textbf{#1}}}
+\newcommand{\exhibit}[2]{\par\smallskip\noindent{\sffamily\small\color{ink}\textbf{#1}\quad #2\par}\smallskip}
+\newcommand{\nexts}[2]{\clearpage\marktopic{#1}\section{#2}}
+\newcommand{\pg}[1]{\mbox{p.\,\pageref{#1}}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\N}{\mathbb{N}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}One August, two possible increases}
+\fancyhead[R]{\sffamily\small\color{teal}\nouppercase{\leftmark}}
+\fancyfoot[L]{\sffamily\small\color{slate}\project\quad/\quad20 December 2026\quad/\quad v0.1}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{ink}}{\textcolor{teal}{\thesection}}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.1em}
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\begin{document}
+\color{ink}\thispagestyle{opening}
+{\sffamily\bfseries\color{teal}WHAT FOLLOWS?\quad/\quad RESEARCH NOTE\hfill TOURISM}
+\par\vspace{8mm}
+{\fontsize{34pt}{38pt}\selectfont\bfseries One August,\\two possible increases\par}
+\vspace{3mm}
+{\sffamily\large\color{teal}How much evidence does a negative comparison need?\par}
+\vspace{2mm}
+{\small\project\quad\textperiodcentered\quad Data, proofs and interactive exhibits\par}
+\medskip
+\hrule height .45pt\medskip
+An editor is told that domestic and foreign guests did not \emph{both}
+spend a larger share of their guest-nights in their respective two busiest
+months. A reader asks which
+group failed to do so. The figures that settle the first question may
+leave the second unanswered.
+
+\sub{Abstract}
+We measure how many published monthly breakdowns suffice to establish a
+change in the share of annual guest-nights spent in each group's two
+busiest months. We hold fixed the preceding year's table, the current
+monthly totals and both current annual group totals. Among 1,136 same-code
+comparisons of adjacent years in a Eurostat extract, 1,004 give a negative
+answer to the question of whether both shares increased. In \key{81 of those
+1,004}, every shortest set of disclosed months leaves each increase
+separately possible. Identifying a particular group that did not increase
+takes one more month in 79 cases and two more months in the remaining two.
+
+For Belgium's Province of Luxembourg in 2022, July alone rules out a
+joint increase. The two groups would need 236,051 more nights than August
+contains. By contrast, a questioner facing the same public totals who must
+always be correct can need eleven answers, even when each question can
+depend on all previous answers. We give constructions, data checks and
+the scope of machine-checked proofs. These are logical implications of a
+retrospective model. They do not measure a policy effect or a saving in
+data collection.
+
+\vfill
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \fill[mist] (0,0) rectangle (162,27);
+ \foreach \x/\n/\a/\b in {6/1/Show the negative/answer,58/2/Identify a group/that did not rise,110/11/Guarantee a verdict/for any hidden table}{
+  \node[anchor=west,text=teal,font=\fontsize{25}{26}\selectfont\bfseries,inner sep=0pt] at (\x,14){\n};
+  \node[anchor=west,align=left,font=\sffamily\fontsize{9}{11}\selectfont,inner sep=0pt] at (\x+12,14){\a\\\b};
+ }
+ \draw[line] (53,6)--(53,21) (105,6)--(105,21);
+\end{tikzpicture}
+\fine{Numbers of monthly splits for one Belgian comparison.
+\site{august.html?lang=en}{Try the example} \quad
+\site{records.html?lang=en}{Explore all 1,136 records}}
+\smallskip
+\fine{AI-assisted working draft for independent review. No claim of priority.
+This note has not been peer reviewed.}
+
+\nexts{The decision}{Two questions for a regional editor}
+\label{setup}
+
+Let a guest-night be one person staying one night in a covered establishment.
+Domestic residence means residence in the reporting country, even when the
+guest lives in a different region. We call the complementary group foreign.
+The two groups partition guest-nights, not establishments.
+
+For a row $z$ of twelve counts let $P(z)=\max_{i<j}(z_i+z_j)$. Each group
+chooses its own pair afresh in each year. A pair can be nonconsecutive.
+This is a group-specific application of Eurostat's two-month indicator
+\cite{indicator}. It measures concentration in the two largest calendar
+months. It does not identify a continuous season.
+
+\sub{Public information}
+Index groups by $g\in\{d,f\}$. The preceding year's rows $b_g$ and positive
+annual totals $B_g$ are public. In the current year both group totals $R_g>0$
+and all monthly totals $c_j$ are public. The current group rows $x_g$ are
+hidden. Permit \emph{all} nonnegative integer completions satisfying
+\[
+    x_{dj}+x_{fj}=c_j,\qquad \sum_j x_{gj}=R_g.
+\]
+The claim about group $g$ is $P(x_g)/R_g>P(b_g)/B_g$. To avoid floating
+point thresholds, test
+\[
+    P(x_g)\ge U_g,\qquad U_g=\left\lfloor R_g\,P(b_g)/B_g\right\rfloor+1 .
+\]
+A tie in shares fails the test. Write $A_g$ for this event. Our binary
+decision is the conjunction $A_d\land A_f$.
+
+\sub{Two standards of evidence}
+A monthly answer reveals that month's exact split. For an observed table
+$x$ and a set of months $S$, let $\T(S,x)$ be the completions agreeing with
+$x$ on $S$. The smallest $|S|$ forcing the published decision across
+$\T(S,x)$ is the \emph{certificate length} $C(x)$.
+
+On a negative record, let $N(x)$ be the smallest $|S|$ forcing a
+\emph{particular} group to fail. The analyst may choose which group to name.
+Thus $C(x)\le N(x)$, with equality if at least one shortest certificate
+settles a named failure. The distinction is one of quantifiers.
+\[
+\begin{array}{rll}
+ C\text{ on a negative} & \forall z\in\T(S,x)\quad\exists g & A_g(z)\text{ is false},\\[3pt]
+ N & \exists g\quad\forall z\in\T(S,x) & A_g(z)\text{ is false}.
+\end{array}
+\]
+Both lengths use the table after it is known. Readers verify the numerical
+implication without inferring anything from how the months were selected.
+
+\nexts{Only one August}{What July alone can establish}
+\label{july}
+Consider code BE34, the Province of Luxembourg in Belgium. The entire
+province is the statistical unit. A photograph of Durbuy in the
+\site{august.html?lang=en}{interactive exhibit} locates one town in the
+province. It supplies none of the counts.
+
+\exhibit{Table 1}{The public inputs and the single July disclosure. All counts are guest-nights.}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Domestic & Foreign\\
+\midrule
+2021 two largest months & 780,682 & 283,390\\
+2021 annual total & 1,979,519 & 537,312\\
+2022 annual total & 2,007,322 & 1,193,169\\
+\key{2022 threshold} & \key{791,647} & \key{629,304}\\
+\midrule
+July 2022 observed & 347,313 & 226,092\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Outside July and August the two largest \emph{combined} counts are
+275,873 in May and 273,330 in April. Even the best two-month upper bounds
+without August are too low. Domestic guests can have at most
+$347{,}313+275{,}873=623{,}186$ nights. For foreign guests May and April
+could jointly hold at most $549{,}203$, exceeding what July and one of them
+could offer. Both groups therefore require August.
+
+The largest available partner for August is July's domestic entry for the
+first group and the whole of May for the second. It follows that
+\[
+ \begin{aligned}
+ x_{d,\mathrm{Aug}}&\ge791{,}647-347{,}313=444{,}334,\\
+ x_{f,\mathrm{Aug}}&\ge629{,}304-275{,}873=353{,}431 .
+ \end{aligned}
+\]
+Together those necessary counts are 797,765. August contains 561,714.
+The shortfall is \hi{236,051 guest-nights}.
+
+\begin{center}
+\begin{tikzpicture}[x=.244mm,y=1mm]
+ \fill[teal] (0,10) rectangle (208.283,19);
+ \fill[rose] (208.283,10) rectangle (444.334,19);
+ \fill[ink] (444.334,10) rectangle (561.714,19);
+ \node[font=\sffamily\small,text=white] at (104.14,14.5){Foreign possible};
+ \node[font=\sffamily\small,text=rust] at (326.3,14.5){Neither possible};
+ \node[font=\sffamily\footnotesize,text=white] at (503,14.5){Domestic};
+ \foreach \x/\n in {0/0,208.283/{208,283},444.334/{444,334},561.714/{561,714}}{
+   \draw[slate] (\x,8)--(\x,10);
+   \node[font=\sffamily\footnotesize,anchor=north] at (\x,8){\n};
+ }
+ \node[font=\sffamily\small,text=slate] at (280.8,25){Domestic nights assigned to August};
+\end{tikzpicture}
+\end{center}
+\exhibit{Figure 1}{Each endpoint belongs to the adjacent feasible group. The open interval between the thresholds permits neither rise. The next page constructs a completion at every integer allocation.}
+
+\nexts{Completions}{A ledger at each end of the gap}
+\label{completion}
+
+Let $a$ denote domestic nights in August. Keep July as observed and give
+all of May to foreign guests. Their remaining count outside May, July
+and August is
+\[
+   1{,}193{,}169-226{,}092-275{,}873-(561{,}714-a)=129{,}490+a.
+\]
+Spread it evenly across the nine remaining months, placing one extra
+night in the earliest months as needed. Even at the largest $a$ this
+uses at most 76,801 in any of those months. The smallest capacity is
+127,877. Subtraction recovers the domestic row. All integer splits
+$0\le a\le561{,}714$ therefore have a completion.
+
+\exhibit{Table 2}{Two hypothetical completions, in foreign guest-nights. The published split is required only for July. Subtract either example column from the combined count to obtain its domestic complement.}
+\begin{center}
+\small\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+2022 & Combined & Example A & Example B\\
+\midrule
+January    &127,877&37,531&63,759\\
+February   &138,418&37,531&63,759\\
+March      &169,897&37,531&63,758\\
+April      &273,330&37,530&63,758\\
+May        &275,873&275,873&275,873\\
+June       &265,383&37,530&63,758\\
+\key{July} &\key{573,405}&\key{226,092}&\key{226,092}\\
+\hi{August} &\hi{561,714}&\hi{353,431}&\hi{117,380}\\
+September  &234,757&37,530&63,758\\
+October    &238,388&37,530&63,758\\
+November   &172,108&37,530&63,758\\
+December   &169,341&37,530&63,758\\
+\midrule
+Year       &3,200,491&1,193,169&1,193,169\\
+Domestic peak & &583,113&\key{791,647}\\
+Foreign peak & &\key{629,304}&501,965\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In A, May and August carry the foreign group exactly to its threshold.
+In B, July and August do that for the domestic group. The construction
+also works all the way out to either extreme of Figure~1. Within the gap
+no completion can qualify either group, even without the equal-spreading
+rule. The rule supplies witnesses and is no assumption about behaviour.
+
+The actual 2022 peaks were 619,834 and 515,285. Neither rose as a share.
+July by itself did not entitle the editor to say that.
+
+\nexts{Minimality}{One month to rule out a joint rise}
+\label{min}
+
+\sub{Why any split is necessary}
+With no monthly splits revealed, assign July and May entirely to domestic
+guests and August and April entirely to foreign guests. The two peak
+counts are then at least 849,278 and 835,044. Neither assigned total
+exceeds its row budget. Any remaining domestic requirement can be filled
+in the other months up to capacity, leaving the rest to foreign guests.
+There is a feasible joint rise. The published table gives a negative
+decision, so the margins alone do not settle it.
+
+The same argument works with one revealed month outside July and August.
+Pick two of April, May and June that remain hidden. Assign one together
+with July to domestic guests, and one together with August to foreign
+guests. Each additional month contains at least 265,383 nights, enough
+for the two thresholds. The largest single disclosure outside summer
+is bounded by 275,873. Even counting the disclosed amount, the proposed
+assignments fit each annual row budget. The two residual budgets sum to
+the unused capacity, so a free fill completes the table.
+
+\sub{What if August is the disclosed month?}
+The reported split in August is 272,521 domestic and 289,193 foreign.
+Without July, the best domestic pair is bounded by May and April, at
+549,203. The best foreign pair is bounded by August and May, at 565,066.
+Both require July, where the necessary amounts would be
+\[
+   (791{,}647-275{,}873)+(629{,}304-289{,}193)
+       =855{,}885>573{,}405 .
+\]
+Here too, either group could increase if assigned the whole of July.
+That allocation fits the annual margins for each separate example.
+
+\sub{Why identifying a group needs two months}
+The only singleton certificates are therefore July and August. Neither
+identifies a group that must fail. Reveal both. The largest possible
+domestic pair now reaches at most $347{,}313+275{,}873$, and the largest
+possible foreign pair at most $289{,}193+275{,}873$. Each bound is below
+its threshold. Thus $C=1$ and $N=2$. These minima also have a
+\tour{FORMAL.md}{Lean proof with an explicit numerical specification}.
+
+\medskip
+\fine{A useful editing check is to ask a second reader to construct two tables.
+Can the domestic group meet its threshold in one and the foreign group
+meet its own in the other, while preserving all the disclosed counts?
+If so, neither group can be named from those figures alone.}
+
+\nexts{Decision procedure}{A test for any disclosed set}
+\label{test}
+
+Fix $S$. Let $H$ be the remaining months and $r_g$ the nights left in
+row $g$. Put $c(A)=\sum_{j\in A}c_j$ for $A\subseteq H$. We first test
+if a single completion can accommodate both increases.
+
+\sub{A joint rise is possible exactly when three capacities suffice}
+For each group choose a set of zero, one or two hidden positions, called
+$A$ for domestic and $B$ for foreign. Complete its pair with the largest
+available disclosed entries. Skip choices needing too many disclosed
+positions. Subtract the disclosed contribution from each threshold and
+truncate below at zero, giving remaining requirements $a,b$.
+
+For some choice we must have $a\le r_d$, $b\le r_f$, and
+\begin{equation}
+  a\le c(A),\qquad b\le c(B),\qquad a+b\le c(A\cup B). \label{cuts}
+\end{equation}
+Necessity follows by taking the actual peak pairs in a passing
+completion. Replacing a disclosed entry by a larger disclosed entry
+can only relax a lower bound.
+
+For sufficiency give domestic guests up to $a$ nights in $A\setminus B$
+and foreign guests up to $b$ in $B\setminus A$. The unpaid requirements
+are $(a-c(A\setminus B))_+$ and $(b-c(B\setminus A))_+$. If only one
+is positive it fits the intersection by its individual inequality.
+If both are positive their sum fits by the union inequality. Assign the
+required amounts, then distribute the remaining row totals freely. They
+are nonnegative and add up to the remaining capacity. All steps can use
+integers.
+
+At most four hidden months enter the chosen pairs. An unused month of
+greater capacity can replace a smaller one wherever it occurs in
+$A$ and $B$. This preserves the intersection pattern and never reduces
+any of the three capacities. We need consider only the four largest
+hidden totals, or all of them if there are fewer.
+
+\sub{Certifying either answer}
+Failure of every choice rules out a joint rise. To check whether a group
+can pass alone, retain only its row budget and individual capacity test.
+A negative certificate is \emph{joint} when each row can still pass alone.
+
+For a positive certificate, minimize the peak separately in each row.
+Move a unit from a larger hidden entry to a smaller one with room whenever
+their difference is at least two. No such transfer raises the sum of the
+two largest entries. The sum of squares decreases, so this stops. If all hidden
+cells are full, the row is unique. Otherwise let $q$ be the least count in
+an unsaturated hidden cell. Every capacity at most $q$ is filled and
+all other hidden entries equal $q$ or $q+1$. In fact $q$ is the largest
+integer with $\sum_{j\in H}\min(c_j,q)\le r_g$. Thus the residual fixes
+the final multiset, so every starting row reaches the same minimum peak.
+Both separate minima must reach their thresholds.
+
+\nexts{Before any answers}{One July answer or eleven questions?}
+\label{tree}
+
+A fixed list must settle the decision for \emph{every} table with the
+public margins. Let its minimum length be $F$. Allow a questioner to use
+all previous answers when choosing the next month, and let $D$ be the
+least possible worst-case depth of such a deterministic strategy. For any
+one table, $C(x)\le D\le F$. Subtraction gives the last split once eleven
+are known. For BE34 we show that $D=F=11$.
+
+\sub{A one-night change}
+Call the summer months July and August $H,L$ in either order. Choose
+$K$ from April and May, and a fourth month $J$ outside $H,L,K$. Assign
+foreign nights as follows.
+\[
+ \begin{array}{c|rrrr}
+  \text{Month} & H & L,\ K\ \text{(each)} & J & \text{Each of eight others}\\ \hline
+  \text{Foreign} & 549{,}303 & 17{,}933 & 80{,}000 & 66{,}000
+ \end{array}
+\]
+This sums to 1,193,169. The foreign peak $629{,}303$ misses by one.
+Domestic guests already have at least $799{,}178$ in $L,K$. Move a
+foreign night from any month outside $H,J$ to either $H$ or $J$, with
+the domestic night moving in reverse. Capacities hold. The domestic
+count in $L,K$ cannot fall and the foreign peak reaches 629,304.
+
+\sub{Keeping the changed entries out of sight}
+We may pad an early stop and ignore the extra answers. Answer the first
+nine questions by assigning $H$ to the first summer month asked and $L$
+to the second. Assign $K$ to the first spring candidate asked. Use the
+listed values and answer 66,000 elsewhere. Repeated questions receive
+the same answer. At the tenth question, assign roles by the same rules,
+ordering an entirely unasked pair arbitrarily.
+
+\key{If $H$ has been asked}, pick $J$ among the at least two months
+remaining hidden, avoiding $L,K$. If $K$ is hidden, both spring candidates
+are hidden and the other is available. Otherwise only $L$ can obstruct
+the choice. Another hidden month can donate a night to $J$.
+
+\key{If $H$ has not been asked}, both summer months are hidden. Pick $J$
+from the at least three unasked months before the tenth query, avoiding
+$H,L,K$. If $K$ was still unasked then, so was its partner. Answer 80,000
+if the final query is $J$. Move a night from $L$ to $H$.
+
+The two tables induce the same ordered transcript and opposite verdicts.
+The \tour{ADAPTIVE.md}{formal proof} covers repeats and early stops.
+
+\nexts{Study population}{Which comparisons enter the register?}
+\label{cohort}
+
+We use a frozen extract of Eurostat's regional accommodation table
+\cite{data,metadata}. It contains 8,703 rows across geographic levels.
+We retain the EU-27 four-character NUTS~2 codes, NACE Rev.~2 groups
+55.1--55.3, and years 2020--25. The establishments include hotels,
+holiday accommodation and campsites. Nights measure neither unique
+travellers nor all stays.
+
+\exhibit{Table 3}{Same-code pairs of adjacent calendar years. Exclusions are sequential.}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Criterion & Removed & Remaining\\
+\midrule
+249 codes, five possible ending years & & 1,245\\
+Both years and all three series present &35&1,210\\
+All monthly values present &19&1,191\\
+No flags on either year's rows &55&1,136\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All 19 comparisons with missing counts also have flags. Flags include
+several kinds of qualification. A blank should not be presumed
+confidential. For retained pairs, each annual total equals the sum of
+its twelve months and both residence rows add up to the combined series.
+Current combined monthly counts are positive. We found no exact ties in
+either group's share comparison. Strict inequality remains the rule.
+
+\sub{Geography and timing}
+The retained comparisons span 245 codes and 27 countries. A code is a
+statistical identifier. Identical codes do not establish unchanged
+boundaries or reporting methods. All 249 source codes appear in at least
+one of two official inventories \cite{gis}. The 2023 values for NL31
+and NL35 coincide in every field of the three count series, as do those
+for NL33 and NL36. We do not join distinct codes. The
+\tour{review/REVIEW.md}{coverage audit} documents additional changes.
+
+The July question is retrospective. The model assumes knowledge of the
+whole current year's group totals. In particular it would be wrong to
+interpret a one-month certificate as an in-season forecast.
+
+\sub{Scope of the plan}
+The \tour{PLAN.md}{analysis plan} records a correction to the geographic
+restriction after examining coverage and before computing the portfolio
+answers. The project already knew the source and selected examples. This
+was an unregistered secondary analysis. The year and code restrictions
+on \pg{negative} are subsequent descriptive checks. We give each comparison
+equal weight, regardless of its number of guest-nights.
+
+\nexts{Evidence lengths}{The cost of a precommitted list}
+\label{hist}
+
+Both shares rose in 132 comparisons, only the domestic share in 187,
+only the foreign share in 202, and neither share in 615. Any of the
+last three cases gives a negative conjunction.
+
+\exhibit{Table 4}{Number of comparisons by minimum disclosures. Each pair of columns has the same 1,136 records. Length zero means that the margins already settle the decision.}
+\begin{center}
+\small
+\begin{tabular}{@{}r rr rr@{}}
+\toprule
+& \multicolumn{2}{c}{\key{After inspection, $C$}}&
+\multicolumn{2}{c}{\textbf{Fixed in advance, $F$}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Months&Yes&No&Yes&No\\
+\midrule
+0&0&167&0&167\\
+1&0&99&0&0\\
+2&102&258&0&0\\
+3&26&89&0&0\\
+4&4&69&0&3\\
+5&0&55&1&7\\
+6&0&75&0&5\\
+7&0&55&2&21\\
+8&0&28&6&21\\
+9&0&33&2&28\\
+10&0&52&1&61\\
+11&0&24&120&691\\
+\midrule
+Total&132&1,004&132&1,004\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every positive decision had a certificate of length at most four.
+Indeed, showing both observed peak pairs always suffices and their
+union contains at most four months. Negative certificates run the
+whole range from zero to eleven. In Vienna (AT13), 2023--24, any eleven
+monthly answers settle the published negative answer and no ten do.
+In Saarland (DEC0), 2024--25, the only shortest positive certificate
+consists of June, July and August.
+
+\sub{How we computed fixed lists}
+Draw an edge between two months if transferring one domestic night from
+one to the other, with a foreign night returning, can flip the decision.
+A sufficient list has to meet every edge. Conversely, two completions
+agreeing on the list can be joined by unit transfers between undisclosed
+months, correcting a surplus against a deficit at each step. Opposite
+decisions would require a flip along the way.
+
+The \tour{FIXED.md}{fixed-list audit} tests all 74,976 month pairs.
+In 811 comparisons $F=11$. The contrast with $C$ shows what hindsight
+can change. Only a comparison of $F$ with $D$ measures a possible gain
+from adapting to answers. We do not estimate $D$ across the portfolio.
+
+\nexts{Negative answers}{When naming a group costs more}
+\label{negative}
+
+Among the 1,004 negatives, 143 have at least one shortest certificate
+that rules out two increases while allowing each increase separately.
+In 62 of these comparisons a different certificate of the same length
+identifies a group, so there is no additional cost for attribution.
+The remaining \key{81 comparisons} have $N>C$.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \fill[fog] (0,19) rectangle (162,34);
+ \fill[ink] (0,19) rectangle (138.925,34);
+ \fill[teal] (138.925,19) rectangle (148.929,34);
+ \fill[rust] (148.929,19) rectangle (162,34);
+ \node[anchor=west,font=\sffamily\small,text=white] at (3,26.5){861\quad No shortest set needs a joint argument};
+ \draw[teal,thick] (143.9,19)--(143.9,13)--(108,13);
+ \node[text=teal,font=\sffamily\small,anchor=east] at (108,13){62\quad Either route works};
+ \draw[rust,thick] (155.4,19)--(155.4,5)--(108,5);
+ \node[text=rust,font=\sffamily\small,anchor=east] at (108,5){81\quad Every shortest set needs a joint argument};
+\end{tikzpicture}
+\end{center}
+\exhibit{Figure 2}{Classifying the 1,004 negative comparisons by their shortest certificates. Counting the certificates themselves would weight cases with many ties more heavily.}
+
+There are 463 joint shortest sets across the 143 comparisons and 266 in
+the 81 requiring joint evidence. Those 81 comparisons cover 54 region
+codes in 18 countries. In the underlying full tables both groups failed
+in 43, only domestic rose in 18, and only foreign rose in 20.
+
+In 79 of the 81 comparisons, identifying a group costs one additional
+month. In ES62 ending in 2021 the lengths are four and six. In ES21
+ending in 2024 they are seven and nine. Even the absence of new
+disclosures can be informative. For BE22 and ITH2 ending in 2022, the
+margins alone rule out two increases but either is possible separately.
+
+\exhibit{Table 5}{Sensitivity to the ending year and code coverage. The three restrictions below the rule overlap.}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Ending year or restriction & All & Negative & $N>C$ & $C=0$\\
+\midrule
+2021 &211&186&8&45\\
+2022 &212&212&13&112\\
+2023 &234&231&18&8\\
+2024 &239&176&19&1\\
+2025 &240&199&23&1\\
+\midrule
+All five comparisons per code &1,030&917&70&163\\
+Ending in 2024--25 &479&375&42&2\\
+Both restrictions &412&327&34&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of 167 records decided by the margins alone, 157 end in 2021 or 2022.
+Adjacent comparisons share observations. These counts do not establish
+a trend, a pandemic effect or a stable frequency for future years.
+
+\nexts{Interpretation}{What can an editor safely print?}
+
+For BE34 a verifiable sentence is \emph{the two peak shares could not both
+have risen}. With the margins and July alone, \emph{domestic guests became
+less seasonal} goes further than the numbers permit. Even a correct
+statement about this particular share would need additional assumptions
+to describe crowding, prices or resident welfare.
+
+\sub{Where the question sits}
+Prior work decomposes seasonal concentration by origin and motivation
+\cite{fernandez}, studies two categories of visitors in Eurostat data
+\cite{szajt}, and analyses regional Gini concentration over a recent
+European panel \cite{ruzic}. Our check treats the measure as given. It
+asks which entries are logically sufficient for a reader to verify one
+comparison. A different season definition can change both the decision
+and its shortest explanation.
+
+Bounds under known margins are central to disclosure control
+\cite{dobra}. Partial identification also arises in ecological analysis
+\cite{jiang}. We retain only arithmetic restrictions and the answers
+shown. The question concerns a joint event, so attaining separate bounds
+in two different completions can be insufficient. Our construction uses
+already published tables. A short certificate provides no privacy
+guarantee.
+
+Certificates and deterministic query depth are established concepts
+\cite{dafni,byramji}. The coordinate here gives an integer count and
+its complement. A bit query in a fixed-weight Boolean string need not
+have the same cost. Our \tour{review/REVIEW.md}{targeted reading record}
+distinguishes passage checks from abstract-level comparisons. The search
+cannot establish research priority.
+
+\sub{What to reproduce}
+The \tour{portfolio.csv}{register} records the ending year. The
+\site{records.html?lang=en}{browser link} encodes the starting year.
+For BE34, use 2022 in the CSV and \texttt{BE34-2021} in a link. Check the
+answer on a disclosed set and every smaller set, or just the preceding
+size since sufficiency is monotone under further disclosure.
+
+The \tour{check.py}{portfolio checker} reproduces positive minima and
+rechecks 466,607 candidate sets for negative minima. The
+\tour{review/audit_series.py}{cohort audit} also checks the smallest cost
+of naming a group. Running \source{tests/both.js}{\texttt{node tests/both.js -{}-full}}
+checks the browser algorithm on all 4,653,056 disclosure sets against the
+portfolio summaries.
+These checks complement the numerical and decision-tree proofs for one
+region. They cannot authenticate source records or validate a causal
+reading.
+
+\clearpage\marktopic{Sources and reproduction}
+\phantomsection\pdfbookmark[1]{Sources and reproduction}{refs}
+\section*{Sources and reproduction}
+{\small\setlength{\parskip}{3pt}
+\makeatletter
+\renewenvironment{thebibliography}[1]
+ {\list{\@biblabel{\@arabic\c@enumiv}}{\settowidth\labelwidth{\@biblabel{#1}}
+ \leftmargin\labelwidth \advance\leftmargin\labelsep
+ \setlength{\itemsep}{4pt}\setlength{\parsep}{0pt}
+ \usecounter{enumiv}\let\p@enumiv\@empty\renewcommand\theenumiv{\@arabic\c@enumiv}}}
+ {\endlist}
+\makeatother
+\begin{thebibliography}{11}
+\bibitem{indicator}Eurostat. \href{https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Tourism_statistics_-_seasonality_at_regional_level}{Tourism statistics --- seasonality at regional level}.
+Statistics Explained. Indicator definition.
+\bibitem{data}Eurostat. Nights spent at tourist accommodation establishments by month and NUTS 2 region (from 2020 onwards).
+\href{https://doi.org/10.2908/TOUR_OCC_NIN2M}{doi.org/10.2908/TOUR\_OCC\_NIN2M}. \source{tourism/eu27.csv}{Project extract}, 20 December 2026.
+\bibitem{metadata}Eurostat. \href{https://ec.europa.eu/eurostat/cache/metadata/en/tour_occ_esms.htm}{Occupancy of tourist accommodation establishments}. Reference metadata, especially \S\S3, 15 and 17.
+\bibitem{gis}Eurostat GISCO. Statistical units, NUTS \href{https://gisco-services.ec.europa.eu/distribution/v2/nuts/nuts-2021-units.json}{2021} and \href{https://gisco-services.ec.europa.eu/distribution/v2/nuts/nuts-2024-units.json}{2024} inventories.
+\href{https://ec.europa.eu/eurostat/web/nuts/history}{Revision history}.
+\bibitem{fernandez}A.~Fern\'andez-Morales, J.\,D.~Cisneros-Mart\'inez and S.~McCabe (2016).
+\href{https://doi.org/10.1016/j.tourman.2016.04.004}{Seasonal concentration of tourism demand: Decomposition analysis and marketing implications}.
+\emph{Tourism Management} 56, 172--190.
+\bibitem{szajt}M.~Szajt (2022).
+\href{https://doi.org/10.24917/20833296.181.13}{Two-tier seasonal concentration of tourism in the European Union}.
+\emph{Przedsi\k{e}biorczo\'s\'c --- Edukacja} 18(1).
+\bibitem{ruzic}I.~Ru\v{z}i\'c and T.~Gavri\'c (2026).
+\href{https://doi.org/10.3390/tourhosp7080231}{Regional determinants of tourism seasonality in Mediterranean EU NUTS--2 regions: A panel analysis using the Gini coefficient (2020--2024)}.
+\emph{Tourism and Hospitality} 7(8), 231.
+\bibitem{dobra}A.~Dobra and S.\,E.~Fienberg (2000).
+\href{https://doi.org/10.1073/pnas.97.22.11885}{Bounds for cell entries in contingency tables given marginal totals and decomposable graphs}.
+\emph{PNAS} 97, 11885--11892.
+\bibitem{jiang}W.~Jiang, G.~King, A.~Schmaltz and M.\,A.~Tanner (2020).
+\href{https://doi.org/10.1017/pan.2019.19}{Ecological regression with partial identification}. \emph{Political Analysis} 28, 65--86.
+\bibitem{dafni}N.~Dafni, Y.~Filmus, N.~Lifshitz, N.~Lindzey and M.~Vinyals (2021).
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2021.87}{Complexity measures on the symmetric group and beyond (Extended Abstract)}. \emph{ITCS}, article 87.
+\href{https://arxiv.org/html/2010.07405v1#S2.SS2}{Long version, \S2.2}.
+\bibitem{byramji}F.~Byramji (2024). \href{https://doi.org/10.1016/j.disc.2024.113954}{Query complexity of Boolean functions on slices}.
+\emph{Discrete Mathematics} 347, 113954.
+\end{thebibliography}
+}
+\vfill
+\sub{Files, credit and review}
+\fine{\href{https://github.com/VelVet8418/what-follows/tree/main/notes/records}{Source and exhibit checks}
+\quad/\quad\tour{README.md}{Data methods}
+\quad/\quad\href{https://github.com/VelVet8418/what-follows/discussions/8}{Corrections and replications}}
+\smallskip
+\fine{Project calculations based on Eurostat data. Eurostat is not responsible for our transformations or conclusions. AI assistance was used in the mathematics, code, writing and checks. Separate project checks are internal. Cite the original data and this version separately.
+Text and diagrams \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}, What Follows? contributors.}
+\end{document}

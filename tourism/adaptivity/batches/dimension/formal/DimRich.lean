@@ -63,7 +63,7 @@ private theorem back_cross (st : Arena c z R h k d u v E i j A s) :
 
 /-- Choose the smaller-capacity endpoint as first recipient after both
 positive sets have been prepared. -/
-private theorem rich_finish (lim : Limit c R h k d u v) (st : Arena c z R h k d u v E i j A s)
+private theorem rich_finish (lim : Budget c R h k d u v) (st : Arena c z R h k d u v E i j A s)
     (cy : Cross c (other c z) k v j i H t) (parts : Parts E A H G U W)
     (left : ∀ Q : List (Fin m), Q.length < d - G.length →
       ∃ a ∈ U, a ∉ Q ∧ 0 < other c z a)
@@ -71,11 +71,11 @@ private theorem rich_finish (lim : Limit c R h k d u v) (st : Arena c z R h k d 
       ∃ a ∈ W, a ∉ Q ∧ 0 < z a) : False := by
   by_cases order : c i ≤ c j
   · exact rich_schedule st cy parts order left right
-  apply rich_schedule (flip_arena lim st cy) (back_cross st) parts.swap (by omega) _ left
+  apply rich_schedule (flip_budget lim st cy) (back_cross st) parts.swap (by omega) _ left
   rw [other_other st.hz]
   exact right
 
-theorem both_rich (lim : Limit c R h k d u v) (st : Arena c z R h k d u v E i j A s)
+theorem both_rich_budget (lim : Budget c R h k d u v) (st : Arena c z R h k d u v E i j A s)
     (cy : Cross c (other c z) k v j i H t) (parts : Parts E A H G U W)
     (enoughU : d - G.length ≤ (U.map (other c z)).sum)
     (enoughW : d - G.length ≤ (W.map z).sum) : False := by
@@ -90,12 +90,18 @@ theorem both_rich (lim : Limit c R h k d u v) (st : Arena c z R h k d u v E i j 
     rw [other_other sx.hz, List.map_congr_left stable]
     exact enoughW
   obtain ⟨y, t', sy, cy', off', right⟩ :=
-    distribute_rich (flip_arena lim sx cx) (back_cross sx) parts.swap (d - G.length) (by omega) still
+    distribute_rich (flip_budget lim sx cx) (back_cross sx) parts.swap (d - G.length) (by omega) still
   apply rich_finish (lim.flip sx.hz) sy cy' parts.swap right
   intro Q short
   obtain ⟨a, ha, aq, pos⟩ := left Q short
   refine ⟨a, ha, aq, ?_⟩
   rw [off' a (disjoint a ha)]
   exact pos
+
+theorem both_rich (lim : Limit c R h k d u v) (st : Arena c z R h k d u v E i j A s)
+    (cy : Cross c (other c z) k v j i H t) (parts : Parts E A H G U W)
+    (enoughU : d - G.length ≤ (U.map (other c z)).sum)
+    (enoughW : d - G.length ≤ (W.map z).sum) : False :=
+  both_rich_budget lim.budget st cy parts enoughU enoughW
 
 end Transfers.Dimension

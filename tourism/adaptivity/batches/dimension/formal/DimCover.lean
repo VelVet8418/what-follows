@@ -36,14 +36,18 @@ theorem tight_cover (parts : Parts E A H G U W) (nd : E.Nodup)
   have eq := same_size nd sub (by rw [List.length_append,List.length_append]; omega)
   exact fun {_} ha => eq.symm.subset (List.mem_append.mpr (.inr ha))
 
-theorem Solo.full_A (sh : Solo c z w R h k d u v E i j A s Y Z G U W)
-    (lim : Limit c R h k d u v) (eq : G.length + W.length = d) :
+theorem Solo.full_A_of_short (sh : Solo c z w R h k d u v E i j A s Y Z G U W)
+    (short : d < h) (eq : G.length + W.length = d) :
     A ⊆ E ∧ d ≤ A.length := by
   have := sh.st.count
   have := sh.st.jump.len
   have := sh.parts.swap.cover sh.st.frame.nd
-  have := lim.short sh.st.frame
   exact ⟨tight_cover sh.parts.swap sh.st.frame.nd (by omega),by omega⟩
+
+theorem Solo.full_A (sh : Solo c z w R h k d u v E i j A s Y Z G U W)
+    (lim : Limit c R h k d u v) (eq : G.length + W.length = d) :
+    A ⊆ E ∧ d ≤ A.length :=
+  sh.full_A_of_short (lim.short sh.st.frame).1 eq
 
 theorem oneFree_of_all (ha : i ∈ B) (all : B ⊆ Q) : OneFree B Q :=
   ⟨i,ha,fun {_} h => List.mem_cons_of_mem _ (all h)⟩

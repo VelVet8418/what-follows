@@ -21,4 +21,4 @@ For the remaining bound, sort columns by nonincreasing capacity, breaking ties a
 
 In the short case the proof also characterizes equality in the prefix bound at depths at least two. In the long case a change of decision caused by moving one unit between column $P$ and a later column tells the strategy when it may leave $b$ unobserved. Both notes establish query bounds. They give no time bound for computing a strategy from the inputs.
 
-These are mathematical proofs written for the project. The conclusions concern exact deterministic queries in the specified integer model.
+[Lean verification of the short case](formal/SHORT_FORMAL.md) covers $P<h+k$. The general long case is a written argument with [finite checks and an internal review](../higher_review/REVIEW.md). The conclusions concern exact deterministic queries in the specified integer model.

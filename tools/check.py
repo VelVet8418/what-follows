@@ -29,7 +29,9 @@ for listing in ['general/MODULES.txt', 'batches/formal/MODULES.txt', 'batches/fo
                 'batches/compact/MODULES.txt', 'batches/compact/small/MODULES.txt',
                 'batches/triple/MODULES.txt', 'batches/triple/lower/MODULES.txt',
                 'batches/dimension/formal/MODULES.txt', 'batches/dimension/prefix/MODULES.txt',
-                'batches/ordered/MODULES.txt']:
+                'batches/ordered/MODULES.txt', 'batches/higher/formal/MODULES.txt',
+                'batches/higher/formal/community/ALLOCATION_MODULES.txt',
+                'batches/higher/formal/community/MODULES.txt']:
     for module in (ADAPT/listing).read_text(encoding='utf8').splitlines():
         rel = 'tourism/adaptivity/'+module
         if rel not in FORMAL['proofs']:
@@ -121,6 +123,7 @@ def tourism(full):
         python('tourism/portfolio','check_fixed.py',show=True)
         python('tourism/portfolio/review','audit_series.py','../..',show=True)
         python('tourism/portfolio','check_ranks.py',show=True)
+    python('notes/records','check_records.py',show=True)
     python('notes/peak','check_peak.py','--snapshot','../../tourism/eu27.csv')
     python('notes/peak','check_discrete.py',*([] if full else ['--quick']),show=full)
 

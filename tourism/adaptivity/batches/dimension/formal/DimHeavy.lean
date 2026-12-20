@@ -15,7 +15,7 @@ namespace Solo
 variable (sh : Solo c z w R h k d u v E i j A s Y Z G U W)
 include sh
 
-private theorem partial_heavy (lim : Limit c R h k d u v)
+private theorem partial_heavy (short : d < h)
     (nq : Q.Nodup) (bound : Q.length ≤ d)
     (condition : up = true ↔ G.length + W.length = d ∧ ∀ e ∈ A, z e = c e)
     (pkt : Deal c z x R h k s u v (i :: G) [] A W Q D N X L i j b)
@@ -44,7 +44,7 @@ private theorem partial_heavy (lim : Limit c R h k d u v)
     apply drop_at_cut hy cut yes seen
     · by_cases bq : b ∈ Q
       · obtain ⟨tight,full⟩ := condition.mp (raised.resolve_right (fun h => h bq))
-        obtain ⟨ae,large⟩ := sh.full_A lim tight
+        obtain ⟨ae,large⟩ := sh.full_A_of_short short tight
         obtain ⟨e,ea,eq⟩ := leave_second (B := [b]) (by simp) sh.st.jump.nd
           (fun e ea h => pool.fixed e ea ((List.mem_singleton.mp h).symm ▸ st.member))
           (by simp only [List.length_cons,List.length_nil]; omega) bound
@@ -89,7 +89,7 @@ private theorem partial_heavy (lim : Limit c R h k d u v)
 
 /-- A threshold singleton is included because it supplies the same final
 donor as the longer list, without ever using a two-position move. -/
-theorem heavy (lim : Limit c R h k d u v)
+theorem heavy_of_short (short : d < h)
     (many : s < (W.map z).sum ∨ (W ≠ [] ∧ ∀ a ∈ W, s ≤ z a)) : False := by
   obtain ⟨M,t,len,sum,small,pos,tail⟩ := heavy_list sh.parts.nw sh.small sh.st.positive many
   obtain ⟨L,pay,perm,mode⟩ := heavy_pay z G W j M
@@ -105,8 +105,12 @@ theorem heavy (lim : Limit c R h k d u v)
   obtain ⟨a,slot⟩ := final_slot sh.parts.nw nq sup pos tail
   by_cases done : j ∈ Q ∧ W ⊆ Q
   · exact sh.heavy_end nq bound up perm mode pkt slot obs done
-  exact sh.partial_heavy lim nq bound condition pkt slot obs
+  exact sh.partial_heavy short nq bound condition pkt slot obs
     (mode.unpaid slot sh.parts.nw nq sh.outsideW.2.1 done) done
+
+theorem heavy (lim : Limit c R h k d u v)
+    (many : s < (W.map z).sum ∨ (W ≠ [] ∧ ∀ a ∈ W, s ≤ z a)) : False :=
+  sh.heavy_of_short (lim.short sh.st.frame).1 many
 
 end Solo
 

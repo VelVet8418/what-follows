@@ -24,16 +24,18 @@ structure Corner (c z w : Row m) (R h k d : Nat) (u v : Int) (E : List (Fin m))
 variable {c z w : Row m} {R h k d s : Nat} {u v : Int}
   {E A Y Z G U W : List (Fin m)} {i j : Fin m}
 
-theorem to_corner (lim : Limit c R h k d u v)
+/-- The counting argument before the dimension restriction is used. -/
+theorem corner_facts (short : d < h)
     (sh : Solo c z w R h k d u v E i j A s Y Z G U W) :
-    Corner c z w R h k d u v E i j A s Y Z G U W := by
+    h ≤ k ∧ d = G.length + U.length + 1 ∧ (G ++ U ++ Y).Perm E ∧
+    ∀ a ∈ A, a ∉ U → z a = s := by
   have light : W = [] ∨ ∃ a ∈ W, z a < s := by
     by_cases nil : W = []
     · exact .inl nil
     right
     apply Classical.byContradiction
     intro no
-    exact sh.heavy lim (.inr ⟨nil,fun a h => Nat.le_of_not_gt fun lt => no ⟨a,h,lt⟩⟩)
+    exact sh.heavy_of_short short (.inr ⟨nil,fun a h => Nat.le_of_not_gt fun lt => no ⟨a,h,lt⟩⟩)
   let small := fun a : Fin m => decide (z a ≤ z i + 1)
   let K := U.filter small
   let T := U.filter (fun a => !small a)
@@ -75,7 +77,7 @@ theorem to_corner (lim : Limit c R h k d u v)
   rw [List.length_append,List.length_append] at this
   have := sh.pre.len
   have := sh.st.count
-  refine ⟨lim,sh,by omega,count,(same_size nd sub
+  refine ⟨by omega,count,(same_size nd sub
     (by rw [List.length_append,List.length_append]; omega)).symm,?_⟩
   intro a ha miss
   have ac : a ∈ C := mem_free.mpr ⟨ha,fun h => miss (ku h)⟩
@@ -85,6 +87,12 @@ theorem to_corner (lim : Limit c R h k d u v)
     have af : a ∈ F := List.mem_filter.mpr ⟨ac,decide_eq_true large⟩
     exact miss (List.mem_filter.mp (eq.symm.subset af)).1
   exact Nat.le_antisymm le (sh.st.jump.high a ha)
+
+theorem to_corner (lim : Limit c R h k d u v)
+    (sh : Solo c z w R h k d u v E i j A s Y Z G U W) :
+    Corner c z w R h k d u v E i j A s Y Z G U W := by
+  obtain ⟨le, count, cover, fixed⟩ := corner_facts (lim.short sh.st.frame).1 sh
+  exact ⟨lim, sh, le, count, cover, fixed⟩
 
 namespace Corner
 
