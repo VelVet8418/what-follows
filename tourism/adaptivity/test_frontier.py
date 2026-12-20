@@ -5,19 +5,21 @@ from functools import cache
 from itertools import combinations, combinations_with_replacement, product
 import unittest
 
-from frontier import Problem, adaptive, certificates, family, fixed, resolve, separator
+from frontier import (Problem, adaptive, certificates, family, first_replies, fixed, resolve,
+                      separator, two_rounds)
 
 
-def row_peaks(c, h):
+def row_peaks(c, h, h_y=None):
     """Group by row total. Compute peaks by trying every h-subset."""
     groups = defaultdict(dict)
     sets = list(combinations(range(len(c)), h))
+    other_sets = list(combinations(range(len(c)), h_y if h_y is not None else h))
     for row in product(*(range(cap + 1) for cap in c)):
         r = sum(row)
         if r == 0 or r == sum(c):
             continue
         a = max(sum(row[k] for k in subset) for subset in sets)
-        b = max(sum(c[k] - row[k] for k in subset) for subset in sets)
+        b = max(sum(c[k] - row[k] for k in subset) for subset in other_sets)
         groups[r][row] = a, b
     return groups
 
@@ -98,7 +100,7 @@ class CrossCheck(unittest.TestCase):
             self.assertEqual(certificates(p, x), tuple(shortest[x]))
         tree = oracle_tree(labels)
         self.assertEqual(adaptive(p), tree)
-        self.assertLessEqual(f - tree[0], 2 * p.h - 2)
+        self.assertLessEqual(prefix - tree[0], max(p.h, p.h_y))
         return max(len(sets[0]) for sets in shortest.values())
 
     def test_tiny_integer_boxes(self):
@@ -129,6 +131,56 @@ class CrossCheck(unittest.TestCase):
             p = family(q, h)
             self.assertEqual(fixed(p)[0], q + h + 1)
             self.assertEqual(adaptive(p)[0], q + 1)
+        mixed = Problem((4, 3, 3, 3, 2, 2, 2, 1, 1, 1), 6, 5, 8, 2, 3)
+        self.assertEqual((fixed(mixed)[0], adaptive(mixed)[0]), (7, 4))
+
+    def test_two_rounds_and_conditional_fixed_lists(self):
+        for p in (Problem((4, 3, 3, 2, 1), 5, 4, 5),
+                  Problem((1, 2, 1, 3, 2), 5, 3, 3, 2, 3),
+                  Problem((3, 2, 2, 1, 1), 4, 3, 3, 3, 2), family()):
+            profiles = row_peaks(p.c, p.h, p.h_y)[p.R]
+            labels = {x: a > p.u and b > p.v for x, (a, b) in profiles.items()}
+            indices = tuple(range(len(p.c)))
+            bound = len(indices) - 1
+            for k in range(len(indices) - 1):
+                for first in combinations(indices, k):
+                    buckets = defaultdict(list)
+                    for x in labels:
+                        buckets[tuple(x[j] for j in first)].append(x)
+                    self.assertEqual(set(buckets), {tuple(a[j] for j in first)
+                                                    for a in first_replies(p, first)})
+                    left = tuple(j for j in indices if j not in first)
+                    worst = 0
+                    for replies, rows in buckets.items():
+                        def enough(second):
+                            outputs = defaultdict(set)
+                            for x in rows:
+                                outputs[tuple(x[j] for j in second)].add(labels[x])
+                            return all(len(options) == 1 for options in outputs.values())
+
+                        extra = next(n for n in range(len(left))
+                                     if any(enough(second) for second in combinations(left, n)))
+                        if len(indices) <= 5 or k < 2:
+                            self.assertEqual(fixed(p, dict(zip(first, replies)))[0], extra)
+                        worst = max(worst, extra)
+                    bound = min(bound, k + worst)
+            self.assertEqual(two_rounds(p)[0], bound)
+            if p.h != p.h_y:
+                self.check_problem(p, profiles)
+
+    def test_two_round_gap(self):
+        for q in (1, 2, 3):
+            p = Problem((4, 3, 3) + (2,) * q + (1,), 5, 4, 5)
+            self.assertEqual((fixed(p)[0], two_rounds(p)[0], adaptive(p)[0]),
+                             (q + 3, q + 3, q + 2))
+
+    def test_positive_reversal(self):
+        p = Problem((23, 17, 17, 11, 11, 5, 5), 34, 28, 28)
+        x = (1, 16, 13, 1, 1, 1, 1)
+        self.assertEqual(fixed(p)[0], 5)
+        self.assertEqual(two_rounds(p), (3, (0,)))
+        self.assertTrue(p.decision(x))
+        self.assertEqual(certificates(p, x), ((1, 2),))
 
     def test_validation(self):
         with self.assertRaises(ValueError):

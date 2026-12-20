@@ -1,35 +1,35 @@
 'use strict';
 const tasks=[
  {
- id:'T01',label:t('旅游与测量','Tourism measures'),tag:'tourism',
+ id:'T01',link:GH+'/issues/1',label:t('旅游与测量','Tourism measures'),tag:'tourism',
  title:t('换成跨年旺季，谁会消失？','What if peak season crosses New Year?'),
  brief:t('年内相邻两月的三例反转，和“任取两月”的五例没有重合。冬季目的地的一段旺季，可能被 12 月 31 日截断了。','None of the three reversals with consecutive months occur in the original five. A winter season can be split at 31 December.'),
  goal:t('找一个冬季目的地，按同一组完整数据重算自然年和 7 月至次年 6 月。列出月份、分母与结论，即使没有变化。','For one winter destination compare calendar years with July–June years on complete data. Report the months, denominators and any change, including none.'),
  links:['atlas.html?rule=adjacent2&pair=DEC0-2024',GH+'/tree/main/tourism/sensitivity']
  },
  {
- id:'Q01',label:t('数学与形式化','Mathematics'),tag:'proof',
+ id:'Q01',link:GH+'/issues/2',label:t('数学与形式化','Mathematics'),tag:'proof',
  title:t('先问哪个月，才不会白问？','Which question is worth asking first?'),
  brief:t('一个七个月的例子中，事先选好问题得问五次，先看答案再选只需三次。把两组扩到三组，每次仍看一整列。','In a seven-month example, a fixed list takes five questions. An adaptive plan needs three. Add a third group while keeping one whole column per question.'),
  goal:t('写出小规模整数穷举器，给出一组固定与自适应最少次数不同的三行表。附能重放的树和更短策略不可能的证据。','Write a small enumerator for three rows. Give an instance with different fixed and adaptive costs, a replayable tree and evidence ruling out shorter plans.'),
  links:['questions.html',GH+'/tree/main/tourism/adaptivity']
  },
  {
- id:'F01',label:t('公平分配','Fair division'),tag:'fairness',
+ id:'F01',link:GH+'/issues/3',label:t('公平分配','Fair division'),tag:'fairness',
  title:t('允许两张票并列第一呢？','What if two tickets tie for first?'),
  brief:t('六张票实验给每个人严格的名次。想象游客对两条游船线路完全无差别。由同一人或不同的人打破平局，哪些顺序仍然可靠？','Our six-ticket experiment uses strict rankings. A guest may be indifferent between two cruises. Which orders survive when the tie can be broken either way?'),
  goal:t('先写清分值和破同分规则。小规模枚举全部偏好，带来一个失效例子，或一段解释结果为何不变的证明。','Specify scores and tie-breaking. Enumerate a small domain and share a witness or an argument that the result is unchanged.'),
  links:['fairness.html',GH+'/tree/main/fairness']
  },
  {
- id:'D01',label:t('财务披露','Reporting'),tag:'disclosure',
+ id:'D01',link:GH+'/issues/4',label:t('财务披露','Reporting'),tag:'disclosure',
  title:t('别的公司也有这句话吗？','Can you find that sentence elsewhere?'),
  brief:t('苹果年报里，管理层的一句话给出了交叉销售额的方向。换一家也同时公布产品和区域合计的公司，看一看文字又多告诉我们什么。','In Apple’s report one sentence settled the direction of a cross-classified sale. Find another issuer reporting totals by both product and region. What does its text add?'),
  goal:t('给出两年原文链接、页码、单位、两套一致的总数。写明数字能推出什么，文字又增加了什么。','Link two years, pages, units and reconciled totals. Separate what the numbers imply from what the narrative adds.'),
  links:['disclosure.html',GH+'/tree/main/disclosure']
  },
  {
- id:'L01',label:t('文献复核','Literature'),tag:'evidence',
+ id:'L01',link:GH+'/issues/5',label:t('文献复核','Literature'),tag:'evidence',
  title:t('一个词，牵错了哪篇论文？','Which title slipped through?'),
  brief:t('英文单词 confirms 里藏着 firm，恰好骗过了企业分部关键词规则。固定样本里还有哪些这样的问题？','The word “confirms” contains “firm”. That was enough to trigger part of a reporting rule. Which other matches deserve a second look?'),
  goal:t('从固定样本挑一个方向。先独立判断 25 条题名，再对照初判。用具体编号指出分歧和可能的漏收。','Choose a track and judge its 25 sampled titles before reading our labels. Cite specific IDs, disagreements and likely omissions.'),

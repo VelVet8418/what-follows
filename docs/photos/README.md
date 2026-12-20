@@ -2,6 +2,8 @@
 
 These photographs retain their individual licences. The software licence does not cover them. All captions are project descriptions. The website may display a partial frame in a viewport. Open the lightbox for the full frame. No photograph represents a statistical observation. Retrieved 20 December 2026.
 
+[逐图核对记录 · Photo provenance](audit/README.md) · [CSV](audit/photo-audit.csv)
+
 照片按各自许可使用，排版中的取景窗口可裁去部分画面。点击查看原比例。所有摄影作品均独立于数据和插画。
 
 ## Saarschleife Autumn 2020
@@ -10,7 +12,7 @@ These photographs retain their individual licences. The software licence does no
 
 An October morning over the Saar loop, with mist still hanging above the forest.
 
-Pascal Dihé / [www.dihe.eu](https://www.dihe.eu/) / CC BY-SA 4.0 · 2020-10-31 · Saarschleife, Mettlach
+© Pascal Dihé / [www.dihe.eu](https://www.dihe.eu/) / CC BY-SA 4.0 · 2020-10-31 · Saarschleife, Mettlach
 
 [Source](https://commons.wikimedia.org/wiki/File:Saarschleife_Autumn_2020.jpg) · [Source image](https://upload.wikimedia.org/wikipedia/commons/8/8a/Saarschleife_Autumn_2020.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Display file](saarschleife-autumn.webp)
 
@@ -18,9 +20,9 @@ Converted a proportionally resized Wikimedia Commons JPEG to WebP. No crop or fi
 
 ## Tussen Dreisbach en Mettlach, de Saarschleife IMG 5988 2023-05-13 10.02
 
-从萨尔河面望向山顶，奥尔朔尔茨观景塔露出林梢。
+德赖斯巴赫与梅特拉赫之间，萨尔河对岸的塔楼露出林梢。
 
-From the river between Dreisbach and Mettlach, the Orscholz observation tower rises above the trees.
+Between Dreisbach and Mettlach, a tower rises above the trees across the Saar.
 
 Michielverbeek · 2023-05-13 · Dreisbach – Mettlach
 
@@ -46,7 +48,7 @@ Converted a proportionally resized Wikimedia Commons JPEG to WebP. No crop or fi
 
 Saareck Castle and the bend in the Saar seen from the Lutwinus Chapel.
 
-Dietmar Rabich · 2023-08-16 · Schloss Saareck, Mettlach
+[Dietmar Rabich](https://commons.wikimedia.org/wiki/User:XRay) / [Wikimedia Commons](https://commons.wikimedia.org/) / [“Mettlach, Blick auf Schloss Saareck -- 2023 -- 1222”](https://commons.wikimedia.org/wiki/File:Mettlach,_Blick_auf_Schloss_Saareck_--_2023_--_1222.jpg) / [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · 2023-08-16 · Schloss Saareck, Mettlach
 
 [Source](https://commons.wikimedia.org/wiki/File:Mettlach,_Blick_auf_Schloss_Saareck_--_2023_--_1222.jpg) · [Source image](https://upload.wikimedia.org/wikipedia/commons/c/c5/Mettlach%2C_Blick_auf_Schloss_Saareck_--_2023_--_1222.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Display file](saareck-bend.webp)
 
@@ -218,6 +220,8 @@ Alf van Beem · 2017-09-08 · Berliner Promenade, Saarbrücken, Germany
 
 [Source](https://commons.wikimedia.org/wiki/File:Saar_und_Berliner_Promenade_in_der_Nacht.jpg) · [Source image](https://upload.wikimedia.org/wikipedia/commons/0/07/Saar_und_Berliner_Promenade_in_der_Nacht.jpg) · [Public domain](https://commons.wikimedia.org/wiki/Template:PD-self) · [Display file](city-berliner-promenade.webp)
 
+Public-domain status concerns the photograph. Visible trademarks retain separate protection. 公有领域指照片版权，画面中的商标仍受独立保护。
+
 Converted from the Wikimedia Commons 1920 px wide JPEG rendition to WebP. Original framing retained. No filters or cropping.
 
 ## 20201117 Bahnhofstraße Saarbrücken.jpg
@@ -302,7 +306,7 @@ Phil Richards · 1988-04-12 · Saarbrücken Hauptbahnhof, Saarland, Germany
 
 [Source](https://www.flickr.com/photos/13035092@N00/14416924561) · [Source image](https://live.staticflickr.com/2924/14416924561_b8236a50f7_b.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Display file](rail-f0.webp)
 
-Converted the publicly available Flickr JPEG to WebP at its native dimensions. No cropping, filters or resizing. The same license applies.
+Converted the public Flickr JPEG rendition to WebP. No crop or filters. The same licence applies.
 
 ## Saarbrücken Hauptbahnhof
 
@@ -314,7 +318,7 @@ Cornelius Kibelka · 2011-07-11 · Saarbrücken Hauptbahnhof, Saarland, Germany
 
 [Source](https://www.flickr.com/photos/77704362@N00/5936098155) · [Source image](https://live.staticflickr.com/6131/5936098155_9cd88107be_b.jpg) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) · [Display file](rail-f4.webp)
 
-Converted the publicly available Flickr JPEG to WebP at its native dimensions. No cropping, filters or resizing. The same license applies.
+Converted the public Flickr JPEG rendition to WebP. No crop or filters. The same licence applies.
 
 ## SAARBRÜCKEN
 
@@ -326,7 +330,7 @@ hakzelf · 2015-08-17 · Saarbrücken Hauptbahnhof, Saarland, Germany
 
 [Source](https://www.flickr.com/photos/87079797@N02/23863990472) · [Source image](https://live.staticflickr.com/1554/23863990472_1eed155d9b_b.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · [Display file](rail-f10.webp)
 
-Converted the publicly available Flickr JPEG to WebP at its native dimensions. No cropping, filters or resizing. The same license applies.
+Converted the public Flickr JPEG rendition to WebP. No crop or filters. The same licence applies.
 
 ## SAARBRÜCKEN
 
@@ -338,7 +342,7 @@ hakzelf · 2015-08-17 · Saarbrücken Hauptbahnhof, Saarland, Germany
 
 [Source](https://www.flickr.com/photos/87079797@N02/23394000953) · [Source image](https://live.staticflickr.com/5794/23394000953_69512bb81b_b.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · [Display file](rail-f12.webp)
 
-Converted the publicly available Flickr JPEG to WebP at its native dimensions. No cropping, filters or resizing. The same license applies.
+Converted the public Flickr JPEG rendition to WebP. No crop or filters. The same licence applies.
 
 ## SAARBRÜCKEN
 
@@ -350,4 +354,4 @@ hakzelf · 2015-08-17 · Saarbrücken Hauptbahnhof, Saarland, Germany
 
 [Source](https://www.flickr.com/photos/87079797@N02/23676579670) · [Source image](https://live.staticflickr.com/1716/23676579670_0b9f350b2c_b.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · [Display file](rail-f14.webp)
 
-Converted the publicly available Flickr JPEG to WebP at its native dimensions. No cropping, filters or resizing. The same license applies.
+Converted the public Flickr JPEG rendition to WebP. No crop or filters. The same licence applies.

@@ -4,7 +4,8 @@ Keep changes in the assigned track. A contribution to one track should run on it
 
 | Track | Files owned by that track |
 |---|---|
-| Tourism and partial identification | `tourism/` |
+| Tourism and partial identification | `tourism/` except `tourism/adaptivity/` |
+| Decision trees and proofs | `tourism/adaptivity/` |
 | Fair division | `fairness/` |
 | Corporate reporting | `disclosure/` |
 | Literature and replications | `evidence/` |

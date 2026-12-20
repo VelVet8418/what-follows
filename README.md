@@ -2,7 +2,7 @@
 
 **How much evidence does a management decision need?** An open research project in tourism, fair division and financial reporting. We turn a sentence into a precise question, give two possible worlds that test it, and look for the smallest extra observation that settles it.
 
-[登上夜车](https://velvet8418.github.io/what-follows/) · [English edition](https://velvet8418.github.io/what-follows/?lang=en) · [Research tasks](https://github.com/VelVet8418/what-follows/issues) · [Discussions](https://github.com/VelVet8418/what-follows/discussions) · [Join in 中文 / EN](CONTRIBUTING.md)
+[登上夜车](https://velvet8418.github.io/what-follows/) · [English edition](https://velvet8418.github.io/what-follows/?lang=en) · [Research tasks](https://github.com/VelVet8418/what-follows/issues) · [Welcome · 社区第一帖](https://github.com/VelVet8418/what-follows/discussions/6) · [Discussions](https://github.com/VelVet8418/what-follows/discussions) · [Join in 中文 / EN](CONTRIBUTING.md)
 
 [![A fictional night train above the river, an original illustration for What Follows](docs/assets/illustrations/share.jpg)](https://velvet8418.github.io/what-follows/)
 
@@ -29,6 +29,8 @@
 
 A small decision problem connects the experiments. [Seven months](https://velvet8418.github.io/what-follows/questions.html?lang=en) suffice to exhibit three different numbers. **Two** observations can certify each individual table, **three** suffice for an optimal adaptive plan, and **five** are necessary for a fixed plan. [The mathematical note](tourism/adaptivity/ADAPTIVITY.md) studies how far the gap can grow. The seven-month data are synthetic. For two groups and two peak months, at every size from seven months on, **two** is the largest possible saving in the specified model. [Lean theorem and proof map](tourism/adaptivity/SHARPNESS.md). The [Saarland worst case](tourism/WORST_CASE.md) uses a different instance.
 
+**What if the provider accepts just two requests?** Each request can ask about several months, and each month costs one unit. In the seven-month example two requests suffice to achieve the adaptive optimum. In [a smaller example](tourism/adaptivity/CHALLENGE.md) a third request can save a question. Try the [solver](tourism/adaptivity/FRONTIER_METHODS.md) and [positive-count example](tourism/adaptivity/POSITIVE_GAP.md).
+
 ## Check it yourself
 
 Use Python 3.10 or later. The default checks use only the standard library, the files in this checkout and no network access.
@@ -36,6 +38,8 @@ Use Python 3.10 or later. The default checks use only the standard library, the 
 ```sh
 python -B tools/check.py
 python -B tools/check.py --track tourism
+python -B tools/check.py --track proofs
+python -B tourism/adaptivity/frontier.py --input tourism/adaptivity/five.json --two-rounds --depth
 python -B tools/check.py --full
 python -B tools/check.py --proofs-only
 ```

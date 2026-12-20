@@ -18,7 +18,19 @@ For another small example put this object in a file named `example.json` and run
 {"c":[3,2,2,1],"R":3,"u":2,"v":3,"h":2,"x":[1,2,0,0]}
 ~~~
 
-The field `x` is optional and requests certificates for that table. The rank `h` defaults to two. Here $F=D=2$ and $P=3$, where $P$ denotes the minimum sufficient prefix in decreasing order of column totals, ties in input order. The two months with total two form a shortest fixed list. Omit `--depth` for large counts. The CLI prints one-based indices. Python calls use zero-based indices.
+The field `x` is optional and requests certificates for that table. The rank `h` defaults to two. Set `h_y` to use a different peak length in the second row. Here $F=D=2$ and $P=3$, where $P$ denotes the minimum sufficient prefix in decreasing order of column totals, ties in input order. The two months with total two form a shortest fixed list. Use `--two-rounds` to calculate the minimum worst-case cost of two batches. Omit both `--depth` and `--two-rounds` for large counts. The CLI prints one-based indices. Python calls use zero-based indices.
+
+~~~python
+from frontier import Problem, adaptive, fixed, separator, two_rounds
+
+p = Problem((4, 3, 3, 2, 1), 5, 4, 5)
+assert fixed(p)[0] == 4
+assert two_rounds(p)[0] == 4
+assert adaptive(p)[0] == 3
+assert fixed(p, {1: 0})[0] == 3
+no, yes = separator(p, 0, 2, {1: 0})
+assert not p.decision(no) and p.decision(yes)
+~~~
 
 ## Fixed lists in polynomial time for each fixed rank
 
@@ -63,6 +75,14 @@ Each of $L_X,L_O$ is convex in the real variable $s$. The minimum of the two con
 
 Testing every pair requires at most $O(m^{2h+2}\log(2+\max c_k))$ arithmetic operations for fixed $h$. There are $O(m^2)$ pairs, $O(m^{h-1})$ choices of $X$, $O(m^h)$ choices of $Y$ and linear work per search step. The integers have polynomial bit length in the input. The implementation needs only tests against one representative of each equivalence class found so far. This complexity statement concerns $F$ and the prefix length $P$.
 
+For different ranks, enumerate $X$ and $Y$ with the corresponding sizes $h_x$ and $h_y$. The exponent of $m$ becomes $h_x+h_y+2$. The same substitution applies to the separate top lists and demands below. When the roles of the rows are exchanged, the ranks follow their rows.
+
+### After a first batch
+
+The endpoints $i,j$ must be hidden. Keep enumerating witnesses over all positions. For each fixed entry subtract its value from its group's required sum, and also from $B$ if the entry lies in $Y$. Apply the formulas to the remaining positions, using the number of remaining positions in $X$ in the upper bound on $s$. At least $i$ remains. A disclosed entry on $X$ puts an upper bound on $s$ and one on $O$ puts a lower bound on $s$. This gives $F(S,a)$ for any feasible batch $S$ with answers $a$.
+
+The [two-batch solver](frontier.py) starts with the option of an empty first list, which costs $F$. For each shorter first list, take the worst residual fixed cost over feasible replies and add the first-list length. Lists with the same multiset of capacities are equivalent by relabeling. Every first list shorter than $F$ leaves at least one mixed branch, so its cost is at least its length plus one. This justifies stopping when longer lists cannot improve the best cost. The solver returns one optimal first batch. An empty list in that field means that asking everything required in the second batch already attains the optimum. The outer enumeration can be expensive because it branches on actual counts.
+
 ## Deciding when a tree may stop
 
 After observations retain the hidden capacities, residual first-row total $r$, residual second-row total $r'$ and the largest $h$ disclosed entries in each row. Pad shorter lists with zeros. The state suffices because the undisclosed rows are complementary and the two peak sums use only those disclosed values. Let $a(k),b(k)$ be the sums of the $k$ largest disclosed entries of the respective rows.
@@ -94,4 +114,6 @@ For an observed table the certificate routine tests subsets in increasing size w
 
 The test oracle enumerates the full Cartesian product of allowed column values and filters by row sum. It computes peaks by enumerating all $h$-subsets. For each observation mask it groups complete tables by their actual replies. This checks all three possible stopping outcomes, every shortest certificate, the fixed optimum, the prefix length and the edge tests. A separate minimax recursion keeps the surviving tables and named columns explicitly and tries every next question.
 
-The small grid uses nondecreasing capacities in $1,\ldots,3$ for three months and in $1,2$ for four and five months. It checks every positive pair of row totals, $2\le h<m$ and each combination of caps drawn from the attainable peak sums plus zero. These choices cover the possible strict threshold labels in this grid. The grid contains 1,412 parameter settings and 20,539 feasible rows counted across settings. The tests also examine all 334 feasible rows of the seven-month example, other specified instances and several larger members of the constructed family. These checks complement the proofs.
+The small grid uses nondecreasing capacities in $1,\ldots,3$ for three months and in $1,2$ for four and five months. It checks every positive pair of row totals, $2\le h<m$ and each combination of caps drawn from the attainable peak sums plus zero. These choices cover the possible strict threshold labels in this grid. The grid contains 1,412 parameter settings and 20,539 feasible rows counted across settings. The tests also examine all 334 feasible rows of the seven-month example, other specified instances and several larger members of the constructed family.
+
+For four selected instances the test oracle separately enumerates the first list, all its feasible reply groups and every possible second list until it finds the shortest one for that reply group. It compares the resulting two-batch cost with the solver. Additional checks cover differing ranks, the strictly positive example and the first three members of the [two-batch family](CHALLENGE.md). These checks complement the proofs.

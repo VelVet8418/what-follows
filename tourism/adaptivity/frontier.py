@@ -22,12 +22,15 @@ class Problem:
     u: int
     v: int
     h: int = 2
+    h_y: int | None = None
 
     def __post_init__(self):
-        if any(type(a) is not int for a in (*self.c, self.R, self.u, self.v, self.h)):
+        if self.h_y is None:
+            object.__setattr__(self, "h_y", self.h)
+        if any(type(a) is not int for a in (*self.c, self.R, self.u, self.v, self.h, self.h_y)):
             raise ValueError("Expected integer totals, caps and rank")
-        if not 2 <= self.h < len(self.c):
-            raise ValueError("Require 2 <= h < number of positive columns")
+        if not all(2 <= h < len(self.c) for h in (self.h, self.h_y)):
+            raise ValueError("Require each rank between 2 and the number of columns minus one")
         if min(self.c) < 1 or not 0 < self.R < sum(self.c):
             raise ValueError("Require positive column and row totals")
 
@@ -40,14 +43,14 @@ class Problem:
     def decision(self, x):
         self.check_row(x)
         y = tuple(c - a for c, a in zip(self.c, x))
-        return peak(x, self.h) > self.u and peak(y, self.h) > self.v
+        return peak(x, self.h) > self.u and peak(y, self.h_y) > self.v
 
 
 def peak(row, h):
     return sum(sorted(row, reverse=True)[:h])
 
 
-def _transfer(c, R, u, v, h, i, j):
+def _transfer(c, R, u, v, h, h_y, i, j, known):
     """Find z failing in this row, w=z+e_i-e_j passing in both, if possible."""
     d = R - u
     if d < 1 or u < h or c[i] < 2:
@@ -55,27 +58,35 @@ def _transfer(c, R, u, v, h, i, j):
     rest = tuple(k for k in range(len(c)) if k not in (i, j))
     for companions in combinations(rest, h - 1):
         X = (i, *companions)
-        outside = tuple(k for k in range(len(c)) if k not in X)
-        upper = {k: c[k] - (k == i) for k in X}
-        if sum(upper.values()) < u:
+        inside = tuple(k for k in X if k not in known)
+        outside = tuple(k for k in range(len(c)) if k not in X and k not in known)
+        inner_mass = u - sum(a for k, a in known.items() if k in X)
+        outer_mass = d - sum(a for k, a in known.items() if k not in X)
+        upper = {k: c[k] - (k == i) for k in inside}
+        if sum(upper.values()) < inner_mass or outer_mass < 1:
             continue
-        limit = min(u // h, min(upper.values()))
-        for Y in combinations(range(len(c)), h):
+        floor = max([1] + [a for k, a in known.items() if k not in X])
+        limit = min([inner_mass // len(inside), *upper.values()] +
+                    [a for k, a in known.items() if k in X])
+        if floor > limit:
+            continue
+        for Y in combinations(range(len(c)), h_y):
             bound = sum(c[k] for k in Y) - v - 1 - (i in Y) + (j in Y)
+            bound -= sum(a for k, a in known.items() if k in Y)
             if bound < 0:
                 continue
-            overlap = sum(k in Y for k in X)
-            need = u - sum(upper[k] for k in X if k not in Y)
+            overlap = sum(k in Y for k in inside)
+            need = inner_mass - sum(upper[k] for k in inside if k not in Y)
 
             def slack(s):
                 total = sum(min(c[k], s) for k in outside)
                 away = sum(min(c[k], s) for k in outside if k not in Y)
                 minimum_inside = max(s * overlap, need)
-                minimum_outside = max(int(j in Y), d - away)
-                return min(total - d, bound - minimum_inside - minimum_outside)
+                minimum_outside = max(int(j in Y), outer_mass - away)
+                return min(total - outer_mass, bound - minimum_inside - minimum_outside)
 
             # The forward differences of this concave integer function decrease.
-            lo, hi = 1, limit
+            lo, hi = floor, limit
             while lo < hi:
                 mid = (lo + hi) // 2
                 if slack(mid) < slack(mid + 1):
@@ -87,8 +98,8 @@ def _transfer(c, R, u, v, h, i, j):
 
             # Start at the lower bounds, then prefer columns outside Y.
             s = lo
-            z = [s if k in X else int(k == j) for k in range(len(c))]
-            for group, total in ((X, u), (outside, d)):
+            z = [known.get(k, s if k in X else int(k == j)) for k in range(len(c))]
+            for group, total in ((inside, inner_mass), (outside, outer_mass)):
                 left = total - sum(z[k] for k in group)
                 for k in sorted(group, key=lambda k: k in Y):
                     cap = upper[k] if k in X else min(c[k], s)
@@ -104,14 +115,22 @@ def _transfer(c, R, u, v, h, i, j):
     return None
 
 
-def separator(p, i, j):
+def separator(p, i, j, answers=None):
     """Opposite decisions joined by one unit transfer on i,j, or None."""
-    if i == j or not (0 <= i < len(p.c) and 0 <= j < len(p.c)):
-        raise ValueError("Use two different column indices")
+    answers = {} if answers is None else answers
+    _residual(p, answers)
+    if (i == j or i in answers or j in answers or
+            not (0 <= i < len(p.c) and 0 <= j < len(p.c))):
+        raise ValueError("Use two different hidden column indices")
     for reverse in (False, True):
-        R, u, v = (sum(p.c) - p.R, p.v, p.u) if reverse else (p.R, p.u, p.v)
+        if reverse:
+            R, u, v, h, h_y = sum(p.c) - p.R, p.v, p.u, p.h_y, p.h
+            known = {k: p.c[k] - a for k, a in answers.items()}
+        else:
+            R, u, v, h, h_y = p.R, p.u, p.v, p.h, p.h_y
+            known = answers
         for recipient, donor in ((i, j), (j, i)):
-            pair = _transfer(p.c, R, u, v, p.h, recipient, donor)
+            pair = _transfer(p.c, R, u, v, h, h_y, recipient, donor, known)
             if pair is None:
                 continue
             if reverse:
@@ -122,13 +141,17 @@ def separator(p, i, j):
     return None
 
 
-def fixed(p):
-    """Return F, shortest decreasing-capacity prefix length P, and classes."""
+def fixed(p, answers=None):
+    """Return residual F, shortest decreasing-capacity prefix P, and hidden classes."""
+    answers = {} if answers is None else answers
+    _residual(p, answers)
     groups = []
-    order = sorted(range(len(p.c)), key=lambda j: -p.c[j])
+    order = sorted((j for j in range(len(p.c)) if j not in answers), key=lambda j: -p.c[j])
+    if not order:
+        return 0, 0, ()
     for j in order:
         for group in groups:
-            if separator(p, group[0], j) is None:
+            if separator(p, group[0], j, answers) is None:
                 group.append(j)
                 break
         else:
@@ -168,7 +191,7 @@ def _resolve(p, c, r, top_x, top_y):
     """True or False when forced, None when both decisions are possible."""
     other = sum(c) - r
     if (peak(top_x + _balanced(c, r), p.h) > p.u and
-            peak(top_y + _balanced(c, other), p.h) > p.v):
+            peak(top_y + _balanced(c, other), p.h_y) > p.v):
         return True
     ys = tuple(_demands(c, other, top_y, p.v))
     for U, a in _demands(c, r, top_x, p.u):
@@ -179,11 +202,10 @@ def _resolve(p, c, r, top_x, top_y):
 
 
 def _top(values, h):
-    return tuple(sorted((*values, *(0,) * h), reverse=True)[:h])
+    return tuple(sorted(tuple(values) + (0,) * h, reverse=True)[:h])
 
 
-def resolve(p, answers):
-    """Map a dictionary of observed first-row counts to True, False or None."""
+def _residual(p, answers):
     if any(type(j) is not int or not 0 <= j < len(p.c) or
            type(x) is not int or not 0 <= x <= p.c[j] for j, x in answers.items()):
         raise ValueError("Invalid observation")
@@ -191,8 +213,14 @@ def resolve(p, answers):
     r = p.R - sum(answers.values())
     if not 0 <= r <= sum(c):
         raise ValueError("Inconsistent observations")
+    return c, r
+
+
+def resolve(p, answers):
+    """Map a dictionary of observed first-row counts to True, False or None."""
+    c, r = _residual(p, answers)
     top_x = _top(answers.values(), p.h)
-    top_y = _top((p.c[j] - x for j, x in answers.items()), p.h)
+    top_y = _top((p.c[j] - x for j, x in answers.items()), p.h_y)
     return _resolve(p, c, r, top_x, top_y)
 
 
@@ -214,7 +242,7 @@ def adaptive(p):
         worst = 0
         for x in range(max(0, r - sum(rest)), min(r, c[j]) + 1):
             child = depth(rest, r - x, _top((*top_x, x), p.h),
-                          _top((*top_y, c[j] - x), p.h))
+                          _top((*top_y, c[j] - x), p.h_y))
             worst = max(worst, child + 1)
             if worst >= stop:
                 break
@@ -234,13 +262,56 @@ def adaptive(p):
         return best
 
     c = tuple(sorted(p.c))
-    root = c, p.R, (0,) * p.h, (0,) * p.h
+    root = c, p.R, (0,) * p.h, (0,) * p.h_y
     d = depth(*root)
     if not d:
         return 0, ()
     choices = {cap for j, cap in enumerate(c) if (not j or cap != c[j - 1]) and
                cost(*root, j, d + 1) == d}
     return d, tuple(j for j, cap in enumerate(p.c) if cap in choices)
+
+
+def first_replies(p, first):
+    """All feasible first-batch observations, on small instances."""
+    if (len(set(first)) != len(first) or any(type(j) is not int or not 0 <= j < len(p.c)
+                                           for j in first)):
+        raise ValueError("Expected distinct column indices")
+
+    def extend(k, r, total, answers):
+        if k == len(first):
+            yield answers
+            return
+        j = first[k]
+        cap = p.c[j]
+        for x in range(max(0, r - (total - cap)), min(r, cap) + 1):
+            yield from extend(k + 1, r - x, total - cap, {**answers, j: x})
+
+    yield from extend(0, p.R, sum(p.c), {})
+
+
+def two_rounds(p):
+    """Exact two-batch cost and one optimal first batch. Empty means a fixed list."""
+    best, _, _ = fixed(p)
+    choice = ()
+    for size in range(1, max(1, best - 1)):
+        if size + 1 >= best:
+            break
+        seen = set()
+        for first in combinations(range(len(p.c)), size):
+            signature = tuple(sorted(p.c[j] for j in first))
+            if signature in seen:
+                continue
+            seen.add(signature)
+            worst = size
+            for answers in first_replies(p, first):
+                worst = max(worst, size + fixed(p, answers)[0])
+                if worst >= best:
+                    break
+            if worst < best:
+                best, choice = worst, first
+                if best == size + 1:
+                    return best, choice
+    return best, choice
 
 
 def family(q=2, h=2):
@@ -258,14 +329,17 @@ def _one_based(sets):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group()
-    source.add_argument("--input", type=Path, help="JSON with c, R, u, v and optional h and x")
+    source.add_argument("--input", type=Path, help="JSON with c, R, u, v and optional h, h_y, x")
     source.add_argument("--saarland", type=Path, help="Path to tourism/saarland.json")
     parser.add_argument("--depth", action="store_true",
                         help="Also enumerate possible adaptive answers on a SMALL input")
+    parser.add_argument("--two-rounds", action="store_true",
+                        help="Also enumerate the first batch on a SMALL input")
     args = parser.parse_args()
     if args.input:
         data = json.loads(args.input.read_text(encoding="utf-8-sig"))
-        p = Problem(tuple(data["c"]), data["R"], data["u"], data["v"], data.get("h", 2))
+        p = Problem(tuple(data["c"]), data["R"], data["u"], data["v"],
+                    data.get("h", 2), data.get("h_y"))
         row = data.get("x")
     elif args.saarland:
         data = json.loads(args.saarland.read_text(encoding="utf-8-sig"))
@@ -283,6 +357,9 @@ def main():
     if args.depth or not (args.input or args.saarland):
         d, first = adaptive(p)
         report.update(D=d, optimal_first_months=[j + 1 for j in first])
+    if args.two_rounds:
+        b, first = two_rounds(p)
+        report.update(B2=b, one_optimal_first_batch=[j + 1 for j in first])
     if row is not None:
         sets = certificates(p, row)
         report.update(decision=p.decision(row), C=len(sets[0]),

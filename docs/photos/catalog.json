@@ -6,7 +6,7 @@
     "en": "An October morning over the Saar loop, with mist still hanging above the forest.",
     "place": "Saarschleife, Mettlach",
     "date": "2020-10-31",
-    "author": "Pascal Dihé / www.dihe.eu / CC BY-SA 4.0",
+    "author": "© Pascal Dihé / www.dihe.eu / CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Saarschleife_Autumn_2020.jpg",
     "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Saarschleife_Autumn_2020.jpg",
     "license": "CC BY-SA 4.0",
@@ -19,8 +19,8 @@
   {
     "file": "saar-dreisbach.webp",
     "title": "Tussen Dreisbach en Mettlach, de Saarschleife IMG 5988 2023-05-13 10.02",
-    "zh": "从萨尔河面望向山顶，奥尔朔尔茨观景塔露出林梢。",
-    "en": "From the river between Dreisbach and Mettlach, the Orscholz observation tower rises above the trees.",
+    "zh": "德赖斯巴赫与梅特拉赫之间，萨尔河对岸的塔楼露出林梢。",
+    "en": "Between Dreisbach and Mettlach, a tower rises above the trees across the Saar.",
     "place": "Dreisbach – Mettlach",
     "date": "2023-05-13",
     "author": "Michielverbeek",
@@ -419,7 +419,7 @@
     "image_url": "https://live.staticflickr.com/2924/14416924561_b8236a50f7_b.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "changes": "Converted the publicly available Flickr JPEG to WebP at its native dimensions. No cropping, filters or resizing. The same license applies.",
+    "changes": "Converted the public Flickr JPEG rendition to WebP. No crop or filters. The same licence applies.",
     "width": 1024,
     "height": 675,
     "category": "rail"
@@ -436,7 +436,7 @@
     "image_url": "https://live.staticflickr.com/6131/5936098155_9cd88107be_b.jpg",
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "changes": "Converted the publicly available Flickr JPEG to WebP at its native dimensions. No cropping, filters or resizing. The same license applies.",
+    "changes": "Converted the public Flickr JPEG rendition to WebP. No crop or filters. The same licence applies.",
     "width": 1023,
     "height": 769,
     "category": "rail"
@@ -453,7 +453,7 @@
     "image_url": "https://live.staticflickr.com/1554/23863990472_1eed155d9b_b.jpg",
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
-    "changes": "Converted the publicly available Flickr JPEG to WebP at its native dimensions. No cropping, filters or resizing. The same license applies.",
+    "changes": "Converted the public Flickr JPEG rendition to WebP. No crop or filters. The same licence applies.",
     "width": 976,
     "height": 838,
     "category": "rail"
@@ -470,7 +470,7 @@
     "image_url": "https://live.staticflickr.com/5794/23394000953_69512bb81b_b.jpg",
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
-    "changes": "Converted the publicly available Flickr JPEG to WebP at its native dimensions. No cropping, filters or resizing. The same license applies.",
+    "changes": "Converted the public Flickr JPEG rendition to WebP. No crop or filters. The same licence applies.",
     "width": 1024,
     "height": 728,
     "category": "rail"
@@ -487,7 +487,7 @@
     "image_url": "https://live.staticflickr.com/1716/23676579670_0b9f350b2c_b.jpg",
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
-    "changes": "Converted the publicly available Flickr JPEG to WebP at its native dimensions. No cropping, filters or resizing. The same license applies.",
+    "changes": "Converted the public Flickr JPEG rendition to WebP. No crop or filters. The same licence applies.",
     "width": 1024,
     "height": 766,
     "category": "rail"

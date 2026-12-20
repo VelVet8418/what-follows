@@ -22,7 +22,7 @@ OpenAlex supplies the [work metadata](evidence/README.md) under [CC0](https://cr
 
 ## Photographs
 
-Each of the 29 photographs has its own attribution, file page, licence link and change record in the [credit register](docs/photos/README.md) and [machine-readable catalogue](docs/photos/catalog.json). Sources include Wikimedia Commons and Flickr. The images remain under their individual CC BY, CC BY-SA, CC0 or public-domain terms. Where ShareAlike applies, the adapted photograph remains under the listed licence. Preserve author names, attribution links, licence versions and change notices when reusing these files. In particular credit Pascal Dihé with [www.dihe.eu](https://www.dihe.eu/). The image files are full-frame WebP conversions of the retrieved versions. The site can crop a preview to the available window.
+Each of the 29 photographs has its own attribution, file page, licence link and change record in the [credit register](docs/photos/README.md) and [machine-readable catalogue](docs/photos/catalog.json). Sources include Wikimedia Commons and Flickr. See the [photo provenance audit](docs/photos/audit/README.md) for sources, capture dates and scope. The images remain under their individual CC BY, CC BY-SA, CC0 or public-domain terms. Where ShareAlike applies, the adapted photograph remains under the listed licence. Preserve author names, attribution links, licence versions and change notices when reusing these files. In particular credit Pascal Dihé with [www.dihe.eu](https://www.dihe.eu/). The image files are full-frame WebP conversions of the retrieved versions. The site can crop a preview to the available window.
 
 ## Fonts
 

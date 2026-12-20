@@ -1,6 +1,8 @@
 """Offline structural checks. For interactive smoke tests see browser.py."""
 from collections import Counter
 from html.parser import HTMLParser
+import csv
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -88,6 +90,15 @@ def main():
             check(p[f].strip(),f'Missing {f} for {p["file"]}')
         check(all(p[f] in register for f in ('url','image_url','license_url','file')),p['file'])
         check((directory/p['file']).read_bytes()[8:12]==b'WEBP',p['file'])
+    with (directory/'audit/photo-audit.csv').open(encoding='utf8',newline='') as src:
+        audit=list(csv.DictReader(src))
+    check(len(audit)==len(photos),'Missing provenance checks')
+    for row,p in zip(audit,photos):
+        for key,field in [('webp','file'),('source_url','url'),('licence_url','license_url'),
+                          ('capture_date','date'),('source_title','title'),('place','place')]:
+            check(row[key]==p[field],f"Photo record {key} differs in {p['file']}")
+        digest=hashlib.sha256((directory/p['file']).read_bytes()).hexdigest()
+        check(row['webp_sha256']==digest,'Review the image '+p['file'])
     check('https://[' not in register,'Formatting of photo attribution')
     text = (WEB/'read-en.html').read_text(encoding='utf8')
     check('<script' not in text and '?lang=en?' not in text,'Unexpected English script or language suffix')

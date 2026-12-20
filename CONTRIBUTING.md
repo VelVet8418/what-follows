@@ -17,7 +17,7 @@ Describe material AI assistance, including what a person or program actually che
 
 ## Code and data
 
-Use a branch for one question. Pick one of `tourism/`, `fairness/`, `disclosure/` or `evidence/`. For example, in a clone of your fork:
+Use a branch for one question. Pick one of `tourism/`, `tourism/adaptivity/`, `fairness/`, `disclosure/` or `evidence/`. Use the `proofs` track for `tourism/adaptivity/` and the `tourism` track for the rest of that directory. Here is one example in a clone of your fork.
 
 ```sh
 git switch -c tourism/check-one-region

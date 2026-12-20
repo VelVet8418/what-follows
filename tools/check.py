@@ -11,9 +11,10 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parent.parent
-TRACKS = ['tourism', 'fairness', 'disclosure', 'evidence']
+TRACKS = ['tourism', 'proofs', 'fairness', 'disclosure', 'evidence']
 FORMAL = {
-    'tourism': ['tourism/Saarland.lean'] + [
+    'tourism': ['tourism/Saarland.lean'],
+    'proofs': [
         'tourism/adaptivity/'+name+'.lean' for name in (
             'Transfers Adaptive TreeFacts Peaks Selection Witness '
             'ScheduleTools Schedule PairTools Joint SoloFork Solo Bound '
@@ -90,20 +91,25 @@ def tourism(full):
             'Recheck the shortest sets')
     python('tourism','test_questions.py')
     python('tourism','worst_case.py')
+    python('tourism','sensitivity/check.py','--check')
+    python('notes/peak','check_peak.py','--snapshot','../../tourism/eu27.csv')
+    python('notes/peak','check_discrete.py',*([] if full else ['--quick']),show=full)
+
+
+def questions(full):
     folder = 'tourism/adaptivity'
     first = json.loads(python(folder,'frontier.py'))
     require((first['F'],first['D'],first['C'],first['optimal_first_months']) == (5,3,2,[1]),
             'Seven-month costs')
     saar = json.loads(python(folder,'frontier.py','--saarland','../saarland.json'))
     require((saar['F'],saar['shortest_certificates']) == (11,[[6,7,8]]), 'Saarland costs')
+    small = json.loads(python(folder,'frontier.py','--input','five.json','--two-rounds','--depth'))
+    require((small['F'],small['B2'],small['D']) == (4,4,3), 'Five-month batches')
     python(folder,'test_frontier.py')
     if full:
         python(folder,'verify_queries.py',show=True)
         python(folder,'verify_replies.py',show=True)
         python(folder,'verify_sharp_replies.py',show=True)
-    python('tourism','sensitivity/check.py','--check')
-    python('notes/peak','check_peak.py','--snapshot','../../tourism/eu27.csv')
-    python('notes/peak','check_discrete.py',*([] if full else ['--quick']),show=full)
 
 
 def fairness(full):
@@ -140,7 +146,7 @@ def main():
     cli.add_argument('--proofs-only',action='store_true',help='skip the Python checks and run Lean only')
     args = cli.parse_args()
     tracks = args.track or TRACKS
-    checks = {'tourism':tourism,'fairness':fairness,'disclosure':disclosure,'evidence':evidence}
+    checks = {'tourism':tourism,'proofs':questions,'fairness':fairness,'disclosure':disclosure,'evidence':evidence}
     if not args.proofs_only:
         for name in tracks:
             print(name.upper(),flush=True)

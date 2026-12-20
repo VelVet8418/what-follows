@@ -62,6 +62,9 @@ button:disabled{opacity:.42}
 .logic .actionrow{margin-top:30px;font-size:15px}
 .next{padding:95px 0 110px}
 .next .lede{margin:22px 0 29px}
+#batches{border-bottom:1px solid #91a8ac55}
+#batches p{max-width:51em}
+#batches .actionrow{margin-top:30px}
 @media(max-width:960px){
   .labelcol{font-size:14px}.columns{grid-template-columns:9% 1fr;gap:1%}
   #columns{gap:1%}

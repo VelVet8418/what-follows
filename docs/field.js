@@ -7,8 +7,14 @@ function credit(item,full=false){
   const c=textNode('div','','credit');
   const creator=item.author.includes('dihe.eu')?
      anchor(item.author.replace(' / CC BY-SA 4.0',''),'https://www.dihe.eu/'):document.createTextNode(item.author);
-  c.append(creator,' · ',anchor(item.license,item.license_url),' · ',anchor(t('来源','Source'),item.url));
-  if(full)c.append(' · ',anchor(t('原始影像','Source image'),item.image_url));
+  if(item.author==='Dietmar Rabich'){
+    c.append(anchor(item.author,'https://commons.wikimedia.org/wiki/User:XRay'),' / ',
+      anchor('Wikimedia Commons','https://commons.wikimedia.org/'),' / ',anchor('“'+item.title+'”',item.url),
+      ' / ',anchor(item.license,item.license_url));
+  }else{
+    c.append(creator,' · ',anchor(item.license,item.license_url),' · ',anchor(full?item.title:t('来源','Source'),item.url));
+  }
+  if(full)c.append(' · ',anchor(t('来源图片','Source image'),item.image_url));
   return c;
 }
 const bend=photos.find(r=>r.file==='saarschleife-autumn.webp');
@@ -31,6 +37,7 @@ function showPhoto(i){
   $('#dateplace').textContent=pic.place+' · '+pic.date+' · '+pic.width+' × '+pic.height;
   $('#record').replaceChildren(credit(pic,true));
   $('#changes').textContent=t('等比转换为 WebP，未加滤镜。网页预览可能局部取景，完整画幅见上图。许可及处理细节见逐图清单。',pic.changes);
+  if(pic.file==='city-berliner-promenade.webp')$('#changes').textContent+=t(' 公有领域指照片版权，画面中的商标仍受独立保护。',' Public-domain status concerns the photograph. Visible trademarks retain separate protection.');
   $('#count').textContent=(at+1)+' / '+selection.length;
   $('#full').href='photos/'+pic.file;
   if(!modal.open)modal.showModal();
