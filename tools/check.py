@@ -13,18 +13,22 @@ import time
 ROOT = Path(__file__).resolve().parent.parent
 TRACKS = ['tourism', 'proofs', 'fairness', 'disclosure', 'evidence']
 FORMAL = {
-    'tourism': ['tourism/Saarland.lean', 'tourism/Certificates.lean', 'tourism/WorstCase.lean'],
+    'tourism': ['tourism/Saarland.lean', 'tourism/Certificates.lean', 'tourism/WorstCase.lean',
+                'tourism/portfolio/Ardennes.lean', 'tourism/portfolio/AdaptiveBelgium.lean'],
     'proofs': [
         'tourism/adaptivity/'+name+'.lean' for name in (
             'Transfers Adaptive TreeFacts Peaks Selection Witness '
             'ScheduleTools Schedule PairTools Joint SoloFork Solo Bound '
             'SevenMonths Sharpness').split()],
     'fairness': ['fairness/FairDraft.lean'],
-    'disclosure': ['disclosure/Disclosure.lean', 'disclosure/Minimum.lean']
+    'disclosure': ['disclosure/Disclosure.lean', 'disclosure/Minimum.lean', 'disclosure/hotel/Hilton.lean']
 }
 # Import the common modules only once, preserving the order of dependencies.
 ADAPT = ROOT/'tourism/adaptivity'
-for listing in ['general/MODULES.txt', 'batches/formal/MODULES.txt', 'batches/formal/MODULES_SHARP.txt']:
+for listing in ['general/MODULES.txt', 'batches/formal/MODULES.txt', 'batches/formal/MODULES_SHARP.txt',
+                'batches/compact/MODULES.txt', 'batches/compact/small/MODULES.txt',
+                'batches/triple/MODULES.txt', 'batches/triple/lower/MODULES.txt',
+                'batches/dimension/formal/MODULES.txt']:
     for module in (ADAPT/listing).read_text(encoding='utf8').splitlines():
         rel = 'tourism/adaptivity/'+module
         if rel not in FORMAL['proofs']:
@@ -107,6 +111,15 @@ def tourism(full):
     python('tourism','worst_case.py')
     python('tourism','sensitivity/check.py','--check')
     python('tourism','calendar/windows.py','--check')
+    require(hashlib.sha256((root/'portfolio/portfolio.csv').read_bytes()).hexdigest() ==
+            '44ecb33b83d8573401c622b221c90b91e3fc20ad7b2e8f1aa9513a9d59dfad70',
+            'Check the 1,136 retrospective evidence counts and line endings.')
+    if full:
+        python('tourism/portfolio','portfolio.py','--check',show=True)
+        python('tourism/portfolio','check.py',show=True)
+        python('tourism/portfolio','check_fixed.py',show=True)
+        python('tourism/portfolio/review','audit_series.py','../..',show=True)
+        python('tourism/portfolio','check_ranks.py',show=True)
     python('notes/peak','check_peak.py','--snapshot','../../tourism/eu27.csv')
     python('notes/peak','check_discrete.py',*([] if full else ['--quick']),show=full)
 
@@ -116,7 +129,9 @@ def questions(full):
     draft = ROOT/folder/'batches'
     for name, digest in [
         ('BATCH_PROOF.md','4f8603ec30e6fe6bd420d55ddab8e5c511c6263992fff9fb19c0b380df720521'),
-        ('review/BATCH_PROOF.received.md','dc808e9add000ad8468fe8b847071dac834661bdaca033699ef00e9c3b7dfd7b')
+        ('review/BATCH_PROOF.received.md','dc808e9add000ad8468fe8b847071dac834661bdaca033699ef00e9c3b7dfd7b'),
+        ('extensions/RANK_THREE.md','46087680d7278f9696b7f84d4a1df0683027161cb7efe1857533414d3274ea72'),
+        ('extensions/review/RANK_THREE.md','1cefaf29b594dd178cc824b07e7646b221259cc05f76c844b9ce89a8903c8fa7')
     ]:
         require(hashlib.sha256((draft/name).read_bytes()).hexdigest()==digest, 'Check proof revision: '+name)
     first = json.loads(python(folder,'frontier.py'))
@@ -126,8 +141,14 @@ def questions(full):
     require((saar['F'],saar['shortest_certificates']) == (11,[[6,7,8]]), 'Saarland costs')
     small = json.loads(python(folder,'frontier.py','--input','five.json','--two-rounds','--depth'))
     require((small['F'],small['B2'],small['D']) == (4,4,3), 'Five-month batches')
+    compact = json.loads(python(folder,'frontier.py','--input','compact.json','--two-rounds','--depth'))
+    require([compact[k] for k in ('C','D','B2','F','P')] == [2,2,2,4,4]
+            and compact['optimal_first_months']==[1], 'Two-stamp ledger')
     python(folder,'test_frontier.py')
     python(folder+'/batches','test_batch_plan.py')
+    python(folder+'/batches/gap','check_gap.py',show=True)
+    ext = folder+'/batches/extensions'
+    python(ext+'/review','five.py')
     if full:
         python('notes/queries','check_queries.py',show=True)
         python(folder,'verify_queries.py',show=True)
@@ -140,6 +161,17 @@ def questions(full):
             python(batches,'check_structural.py',*map(str, args),show=True)
         python(batches+'/review','check_orders.py',show=True)
         python(batches+'/review','check_timing.py',show=True)
+        python(ext,'check_small_sharpness.py',show=True)
+        python(ext,'check_depth_two.py',show=True)
+        python(batches+'/gap','check_equal.py',show=True)
+        python(batches+'/gap','check_unequal.py',show=True)
+        python(batches+'/dimension','check_dimension.py',show=True)
+        for args in ((7,5,6), (8,4,6), (8,4,7), ('examples',)):
+            python(ext,'check_rank_three.py',*map(str,args),show=True)
+        for args in ((6,7), (7,5)):
+            python(ext,'search_two.py',*map(str,args),show=True)
+        for name in ('check_timing.py','check_review.py'):
+            python(ext+'/review',name,show=True)
 
 
 def fairness(full):
@@ -152,7 +184,7 @@ def fairness(full):
 
 
 def disclosure(full):
-    for file in ['verify.py','minimal_disclosure.py','cut_plans.py']:
+    for file in ['verify.py','minimal_disclosure.py','cut_plans.py','hotel/verify.py','hotel/review/check.py']:
         python('disclosure',file,show=full)
 
 

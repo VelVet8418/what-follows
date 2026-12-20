@@ -46,7 +46,7 @@ button:disabled{opacity:.4}
 #special button{display:block;font-size:14px;line-height:1.4;padding:9px 13px;border:1px solid #a78c6169;color:#ffdda3;border-radius:2px}
 #special button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#473d32}
 #download{margin:12px 0;font-size:15px}
-#certify{display:inline-block;color:var(--gold);font-size:15px;margin:14px 0 2px}
+#registry{display:block;font-size:15px;color:var(--teal);margin-top:8px}#certify{display:inline-block;color:var(--gold);font-size:15px;margin:14px 0 2px}
 #nights summary{font-weight:500}
 .explain{padding:90px 0;background:#122f46}
 .explain .wrap{align-items:start;grid-template-columns: .83fr 1.17fr}

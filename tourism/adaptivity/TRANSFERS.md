@@ -1,5 +1,7 @@
 # Checking the fixed-list theorem in Lean
 
+Filmus and Ihringer's swap arguments on a fixed-weight Boolean domain imply the fixed-list formula after grouping bits into columns. [The correspondence and sources](../../evidence/queries/NEIGHBORS.md) distinguish the cost of observing a column from that of observing one bit. The proof below works directly with bounded integer entries.
+
 [Transfers.lean](Transfers.lean) verifies the fixed-list calculation in
 [ADAPTIVITY.md](ADAPTIVITY.md). It imports only `Init`. From this directory
 run the following commands with Lean 4.37.1.

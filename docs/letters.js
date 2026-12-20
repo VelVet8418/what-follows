@@ -12,7 +12,8 @@
   const examples = {
     five:  { totals:[4,3,3,2,1],     home:5, rank:2, target:[5,6] },
     seven: { totals:[4,3,3,2,2,1,1], home:6, rank:2, target:[6,6] },
-    three: { totals:[4,3,3,2,1],     home:4, rank:3, target:[4,8] }
+    three: { totals:[4,3,3,2,1],     home:4, rank:3, target:[4,8] },
+    compact:{totals:[9,5,4,2,1],   home:10, rank:2, target:[10,8] }
   };
   const names = 'ABCDEFG';
   const sum = row => row.reduce((a,b) => a+b, 0);
@@ -234,6 +235,9 @@
     showGrid(seen,group[0],locked);
     get('send').hidden = !!settled;
     get('fill').hidden = !reply || !!locked;
+    for (const b of get('answers').children) {
+      b.setAttribute('aria-pressed', !!reply && first===1 && b.value===String(reply.group[0].x[0]));
+    }
     describe();
     result(group,seen,reply);
     if (focus) get(focus).focus();
@@ -275,7 +279,29 @@
     render();
   }
   function switchBook() {
-    book = ledger(examples[get('case').value]);
+    const id = get('case').value;
+    book = ledger(examples[id]);
+    get('route').hidden = id !== 'compact';
+    get('answers').replaceChildren();
+    if (id==='compact') {
+      const choices = book.plans[1].replies;
+      for (let x=0; x<=book.totals[0]; x++) {
+        const i = choices.findIndex(r => r.group[0].x[0]===x);
+        if (i<0) continue;
+        const b = node('button', String(x));
+        b.type = 'button';
+        b.value = String(x);
+        b.setAttribute('aria-label',t('重放 A 月本国组 '+x+' 夜','Replay A with '+x+' home nights'));
+        b.onclick = () => {
+          first=1;
+          branch=i;
+          last=null;
+          second=choices[i].next;
+          render();
+        };
+        get('answers').append(b);
+      }
+    }
     const {totals,home,rank,target:[a,b]} = book;
     get('totals').textContent = t('本国共 '+home+' 夜，境外共 '+(sum(totals)-home)+' 夜。','Home guests stayed '+home+' nights in all. Guests from abroad stayed '+(sum(totals)-home)+'.');
     get('goal').textContent = t('各取自己最旺的'+(rank===2?'两':'三')+'个月。本国住够 '+a+' 夜，境外也住够 '+b+' 夜了吗？',
@@ -283,7 +309,15 @@
     reset();
   }
   get('reset').onclick = () => { reset(); get('step').focus(); };
-  get('case').onchange = switchBook;
+  const requested = new URLSearchParams(location.search).get('ledger');
+  if (Object.hasOwn(examples,requested)) get('case').value=requested;
+  get('case').onchange = () => {
+    switchBook();
+    const url = new URL(location.href);
+    url.searchParams.set('ledger', get('case').value);
+    url.hash='batches';
+    try { history.replaceState(null,'',url); } catch {}
+  };
   switchBook();
   desk.hidden=false;
 })();

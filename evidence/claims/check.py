@@ -16,7 +16,9 @@ FIELDS = {"title", "claim", "known", "scope", "next", "falsifier"}
 LEAN = {
     "T3": {"Certificates.lean": ["certifies_iff"]},
     "Q1": {"WorstCase.lean": ["optimal"]},
-    "Q2": {"RankBound.lean": ["rank_optima"], "RankSharp.lean": ["best_rank_constant"]},
+    "Q2": {"RankBound.lean": ["rank_optima"], "RankSharp.lean": ["best_rank_constant"],
+           "CompactSharp.lean": ["compact_rank_constant","compact_five_decision","compact_five"],
+           "CompactSmall.lean": ["best_two_peak_constant_all","compact_threshold"]},
     "Q3": {"BatchBound.lean": ["two_batch_optima"],
            "BatchSharp.lean": ["sharp_two_batches", "best_two_batch_constant"]},
     "D1": {"Disclosure.lean": ["published_bounds", "unchanged"]},
@@ -72,7 +74,7 @@ def validate(root):
     extras = indexed(HERE / "references.json")
     claims = indexed(HERE / "claims.json")
     require(not (notes.keys() & extras.keys()), "Overlapping source IDs")
-    require(set(extras) == {"X01", "X02", "X03"}, "Supplement references")
+    require(set(extras) == {"X01", "X02", "X03", "X04", "X05", "X06"}, "Supplement references")
     refs = notes | extras
     require(set(claims) == {p + str(i) for p in TRACKS for i in (1, 2, 3)}, "Claim IDs")
     cited = set()

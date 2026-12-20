@@ -28,5 +28,35 @@
     "level": "passage",
     "locator": "arXiv v1, Definition 4.2, round-adaptive decision trees",
     "path": "tourism/adaptivity/CHALLENGE.md"
+  },
+  {
+    "id": "X04",
+    "title": "Boolean constant degree functions on the slice are juntas",
+    "authors": "Y. Filmus and F. Ihringer",
+    "year": 2018,
+    "url": "https://arxiv.org/html/1801.06338v2#S3.Thmtheorem2",
+    "level": "passage",
+    "locator": "Preprint, §2 and §3.1, Lemma 3.2 and proof of Lemma 3.3 in v2",
+    "path": "evidence/queries/NEIGHBORS.md"
+  },
+  {
+    "id": "X05",
+    "title": "Junta threshold for low degree Boolean functions on the slice",
+    "authors": "Y. Filmus",
+    "year": 2022,
+    "url": "https://arxiv.org/html/2203.04760v2#S2.Thmtheorem2",
+    "level": "passage",
+    "locator": "Preprint, §2, Lemma 2.2 in v2",
+    "path": "evidence/queries/NEIGHBORS.md"
+  },
+  {
+    "id": "X06",
+    "title": "Uncertainty exploration",
+    "authors": "J. Meißner",
+    "year": 2018,
+    "url": "https://doi.org/10.14279/depositonce-7327",
+    "level": "passage",
+    "locator": "TU Berlin dissertation, §§4.3.1, 4.5, 4.5.2, pp. 78, 86, 97–100",
+    "path": "evidence/queries/NEIGHBORS.md"
   }
 ]

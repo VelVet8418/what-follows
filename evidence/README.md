@@ -25,6 +25,10 @@ On 20 December 2026, 17 retained title queries in the [OpenAlex Works API](https
 
 The [audit](audit/README.md) records publication types, duplicate titles, selection errors and exclusions. An unanchored substring can make a biological title look like corporate reporting. Relevant non-English titles can be dropped. No systematic coverage, individual paper quality, field-wide rate or novelty conclusion follows.
 
+## Checking the closest prior results
+
+A [second search](queries/NEIGHBORS.md) went beyond the title screen. Its [24 query records](queries/queries.tsv) include slice juntas, value queries and uncertainty exploration. The fixed-list characterization can be recovered by grouping bits in prior slice arguments. Rank-dependent bounds for other query and benchmark choices also predate this project. Cite those distinctions when describing the proof track. A [tourism comparison](../tourism/portfolio/review/REVIEW.md) looks separately at seasonality, disclosure control and partial identification. The searches support specific comparisons with the works checked. They cannot certify novelty.
+
 ## Run offline
 
 At repository root, use Python 3.10 or later.

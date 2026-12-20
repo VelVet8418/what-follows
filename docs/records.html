@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="How many months make the case? · What Follows?">留几个月，才算数？ · 推得出吗？ What Follows?</title>
+<meta name="theme-color" content="#081931"><meta name="description" content="留几个月，才算数？ · How many months make the case?. What Follows? 开放管理科学研究计划。">
+<link rel="icon" href="mark.svg"><script src="init.js"></script>
+<link rel="stylesheet" href="common.css"><link rel="stylesheet" href="records.css">
+<script defer src="assets/atlas.js"></script><script defer src="assets/portfolio.js"></script><script defer src="common.js"></script><script defer src="both.js"></script><script defer src="records.js"></script>
+</head>
+<body><a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
+<header id="masthead"></header>
+<main id="main">
+<section class="opening wrap">
+ <p class="k"><span data-en="THE REGISTER">证据簿</span> <i></i> 2020 – 2025 <i></i> EUROSTAT</p>
+ <h1 data-en="How many months make the case?">留几个月，才算数？</h1>
+ <p class="lede" data-en="A region, two years, two groups of guests. Did both groups spend a greater share of their nights in their own two busiest months? Each light below is one comparison.">同一地区，相邻两年。境内和境外常住旅客，各自最旺两个月的住宿占比都升了吗？下面每盏灯，都代表一次比较。</p>
+</section>
+<section class="register wrap" aria-labelledby="question">
+ <div class="sorting">
+  <div class="modes" role="group" aria-label="按哪种月数排列" data-en-label="Sort lights by">
+   <button data-mode="C" aria-pressed="true" data-en="After seeing the table">看过账本再选</button>
+   <button data-mode="F" aria-pressed="false" data-en="Before any answers">事先定好清单</button>
+  </div>
+  <h2 id="question"></h2>
+ </div>
+ <div id="buildings">
+  <canvas id="lamps" aria-hidden="true"></canvas>
+  <div id="streets" role="group" aria-label="按月数筛选" data-en-label="Filter by number of months"></div>
+ </div>
+ <div class="legend">
+  <p data-en="Months required · select a column below its count to filter">横轴为所需月数 · 选择一列筛选</p>
+  <div><span class="yes" data-en="Both rose">都升</span><span class="joint" data-en="Joint evidence essential">必须合看</span><span class="no" data-en="Other negatives">其他否定</span></div>
+ </div>
+ <p id="remark"></p>
+ <p class="fine" data-en="For 81 comparisons, every shortest way to rule out two increases still leaves each one possible separately. These are the coral lights. Their colour stays the same when you change the sorting.">珊瑚色的 81 盏灯代表一种特殊的否定。无论选哪份最短证据，单独看任意一组仍可能升，两组放在一起却不行。切换排列方式，颜色始终记着这件事。</p>
+</section>
+<section class="wrap" id="reader">
+ <div class="lead-in">
+  <h2 data-en="Pick a light.">选一盏灯。</h2>
+  <p data-en="Assume last year’s table, this year’s monthly totals and both annual counts are public. Pay one question to see a month’s real split. Treat all unseen counts as unknown nonnegative integers.">上一年的表、这一年的月合计和两组全年总数都已公开。每问一次，就能看一个月的真实分组。其余格子可以是任何符合合计的非负整数。</p>
+ </div>
+ <div class="trail" role="group" aria-label="五个案例" data-en-label="Five starting points">
+  <button data-case="BE34-2021" data-en="One July">七月就够</button>
+  <button data-case="BE22-2021" data-en="Ask nothing">一问不用</button>
+  <button data-case="ES62-2020" data-en="Two months saved">少看两月</button>
+  <button data-case="AT13-2023" data-en="Eleven needed">要十一问</button>
+  <button data-case="DEC0-2024" data-en="Back to Saarland">回到萨尔州</button>
+ </div>
+ <div class="controls">
+  <label><span data-en="Published decision">真实账本的结论</span><select id="category">
+   <option value="all" data-en="All · 1,136">全部 · 1,136</option>
+   <option value="yes" data-en="Both rose · 132">两组都升 · 132</option>
+   <option value="no" data-en="Not both · 1,004">没有同时升 · 1,004</option>
+   <option value="joint" data-en="Joint evidence essential · 81">最短证据必须合看 · 81</option>
+  </select></label>
+  <label><span id="filtertitle" data-en="Months required">所需月数</span><select id="cost"></select></label>
+  <label class="search"><span data-en="Search for a place or code">按地名或代码查找</span><input type="search" id="place" placeholder="BE34 / Wien / Tirol" autocomplete="off"></label>
+ </div>
+ <div class="lookup">
+  <label for="pair" id="matches" aria-live="polite"></label>
+  <select id="pair" aria-labelledby="matches"></select>
+  <div><button id="prev" aria-label="上一项" data-en-label="Previous comparison">←</button><button id="next" aria-label="下一项" data-en-label="Next comparison">→</button></div>
+  <button id="restore" data-en="Clear filters">清空筛选</button>
+ </div>
+ <p id="empty" hidden data-en="No match. Clear a filter or try a different spelling.">没有匹配的记录。可以清空筛选，或换一种拼法。</p>
+ <article id="sheet">
+  <div class="byline"><span id="code"></span><span data-en="GUEST-NIGHTS">住宿夜数</span></div>
+  <div class="title"><h3 id="title"></h3><a id="actual" data-en="Published table ↗">核对原表 ↗</a></div>
+  <div id="measures"></div>
+  <p class="fine" data-en="Threshold = last year’s share × this year’s total, rounded up to the next strictly greater integer. Select or hide the split under any monthly total.">门槛是去年占比乘今年全年夜数，再取严格大于结果的最小整数。每格上方是当月合计，点按即可揭开或藏起两组各自的夜数。</p>
+  <div id="months" role="group" aria-label="披露真实分组夜数" data-en-label="Reveal actual group counts"></div>
+  <div class="keys"><span class="dom" data-en="Domestic">境内</span><span class="for" data-en="Foreign">境外</span><span data-en="?　Split hidden">?　分组隐藏</span></div>
+  <div class="tools">
+   <button id="short"></button><button id="fixed"></button><button id="none" data-en="Hide all">全部藏起</button><button id="every" data-en="Reveal all">全部揭开</button>
+  </div>
+  <div class="decision" aria-live="polite" aria-atomic="true">
+   <div><p id="count"></p><h3 id="verdict"></h3></div>
+   <p id="reason"></p>
+  </div>
+  <p id="depth"></p><button id="another" hidden></button>
+  <details id="examples">
+   <summary data-en="Compare tables consistent with what you see">比较几张同样说得通的表</summary>
+   <p class="fine" data-en="The marked rows keep the disclosed figures. All other splits in a constructed table are hypothetical. Switch examples to see what can change while all totals stay fixed.">带底色的行保留已经揭开的真实答复。构造表里，其余月份的分配都是假设。切换表格，看看所有合计不变时，结论能怎么变。</p>
+   <div id="variants" role="group" aria-label="切换表格" data-en-label="View table"></div>
+   <div id="example"></div>
+  </details>
+  <div class="tools take">
+   <a id="permalink" data-en="Link to this selection ↗">这次选择的链接 ↗</a>
+   <button id="download" data-en="Save evidence · JSON ↓">保存证据 · JSON ↓</button>
+  </div>
+ </article>
+</section>
+<section class="wrap methods">
+ <p class="k" data-en="CHECK THE WORK">复核方法</p>
+ <h2 data-en="What did the reader know?">读者手上有什么？</h2>
+ <details>
+  <summary data-en="Why two different lengths?">为什么有两种长度？</summary>
+  <p data-en="C is the smallest number of true answers from a particular table that settle the decision. You choose them after seeing the table. A reader can ignore how you chose them and verify the decision from those figures and the totals alone. F is the shortest fixed list that will settle the question for every possible table with these totals.">C 是看过完整账本后，最少要出示几个真实答案，才能让读者独自判定。读者无须知道你挑月份的策略，只看数字和合计。F 是事先承诺一份清单，无论实际回答怎样都能判定时，最短要列几个月。</p>
+  <p data-en="Their difference is not a measure of the gain from adapting to replies. In the Belgian case one July answer works for the published table, yet even choosing months as you go can take eleven answers in the worst case.">两数之差不能衡量边问边选的收益。比利时案例里，看一次七月就足以判断真实账本。但如果任何账本都要判断正确，可以边问边选，最坏也要十一问。</p>
+  <a href="august.html#ten" data-en="Try the ten-question challenge →">试试十问挑战 →</a>
+ </details>
+ <details>
+  <summary data-en="How does the decision work?">如何判定？</summary>
+  <p data-en="To prove both increased, spread each group’s hidden nights as evenly as capacities allow, separately. If both groups still pass at their own minimum, the answer must be yes. To rule out two increases, check every way the two groups might choose their busiest months. Their requirements must fit in the selected months separately and in the union together.">要证明都升，分别把各组没露面的住宿夜数在容量允许时尽量摊平。如果连各自的最小值都达到门槛，就一定都升。要否定都升，检查两组挑选最旺月的各种搭配。各自需要的夜数要能装进自己的月份，合起来还要能装进双方用到的月份并集。</p>
+  <p data-en="At most four hidden months enter those two pairs. A larger unused monthly total can replace a smaller one in both pairs. It suffices to try the four largest hidden totals. The examples can be checked by addition.">两对月份至多用到四个隐藏月。用合计更大的闲置月份同时替换两对里用到的较小月份，不会让条件变严。因此只需尝试隐藏合计最大的四个月。构造出的示例可以直接相加复核。</p>
+  <a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/portfolio/FIXED.md" data-en="How to check the fixed list ↗">怎样核对事先清单 ↗</a>
+ </details>
+ <details>
+  <summary data-en="Which comparisons were included?">哪些比较进入了这本证据簿？</summary>
+  <p data-en="Eurostat tour_occ_nin2m, retrieved 20 December 2026, sectors I551–I553. From 1,210 adjacent-year pairs of NUTS 2 codes we excluded 19 with missing monthly counts and 55 more with flags. The remaining 1,136 comparisons cover 245 region codes. Some years and regions recur. No inference to omitted regions or causal interpretation is intended.">欧盟统计局 tour_occ_nin2m，2026 年 12 月 20 日提取，行业 I551–I553。1,210 对 NUTS 2 同代码相邻年份中，剔除 19 对缺月度值的，再剔除 55 对带标记的，余下 1,136 对，覆盖 245 个地区代码。地区和年份有重复，结果不能直接外推到被排除的地区，也无法说明原因。</p>
+  <p data-en="The zero-month result is concentrated in two years. Of 167 such comparisons, 157 end in 2021 or 2022. For 2024 and 2025 alone there are 375 negative answers, of which 42 require joint evidence in every shortest set. Code changes can also change the sample.">合计就能判定的 167 次比较里，有 157 次的后一年是 2021 或 2022 年。只看 2024 和 2025 年结束的比较，375 个否定答案中仍有 42 个必须合看才能给出最短证据。代码变动也会改变样本构成。</p>
+  <a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/portfolio/review/REVIEW.md" data-en="Year and code sensitivity ↗">年度与代码复核 ↗</a>　<a href="https://doi.org/10.2908/TOUR_OCC_NIN2M" data-en="Original dataset ↗">原始数据集 ↗</a>
+ </details>
+ <div class="actionrow"><a class="goldbtn" href="august.html" data-en="Follow one August →">走进那个八月 →</a><a href="https://github.com/VelVet8418/what-follows/tree/main/tourism/portfolio" data-en="Code and proofs ↗">代码与证明 ↗</a><a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/portfolio/portfolio.csv" data-en="All records · CSV ↗">全部记录 · CSV ↗</a></div>
+</section>
+<noscript><p class="wrap"><a href="https://github.com/VelVet8418/what-follows/tree/main/tourism/portfolio">阅读静态记录 · Results without JavaScript</a></p></noscript>
+</main><footer id="credits"></footer></body></html>

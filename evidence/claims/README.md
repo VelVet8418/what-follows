@@ -22,6 +22,9 @@ Read `known` for the outside source, then `claim` and `scope` for the project re
 - [2,676 条题录与题名抽查](../audit/README.md)只用于发现线索。这里的近邻是本项目已记录的相近来源。任何一个后续问题都可能已有答案。欢迎带上版本、命题、假设对应表和具体页码来更正。
 - The [2,676 indexed IDs and title checks](../audit/README.md) supply leads only. Each comparison is limited to sources recorded by this project. A next question may already have an answer. Report an earlier result with its version, precise statement, assumptions and page.
 
+- X04–X06 来自另一次[最接近工作的定向检索](../queries/NEIGHBORS.md)，分别核对交换不变性、切片函数的相关坐标和不确定性探索的查询模型。它们列在补充表里，不加入 20 条核读记录或题名抽样的分母。
+- X04–X06 come from a [separate targeted search](../queries/NEIGHBORS.md). These passages distinguish existing slice results from the grouped-count interpretation, and an earlier query benchmark from the present comparison. They do not change the denominator for the title sample or the 20 selected readings.
+
 ## F3 · 加分门槛 / A bonus with infimum zero
 
 这是项目对 F02 笔记问题的一条推论。ABCCAB 每人两半各取一件。从 0 起，A、B、C 的两次轮次和分别为 4、6、5，符合[正博尔达分类](../../fairness/FORMAL.md)。现在按共同排名从好到差给物品编号 1 到 6。只把 B 第一名的分值从 6 加到 6+δ，δ > 0。诚实取物顺序不变。B 拿到第 2、6 件，得 5+1=6 分。A 拿到第 1、5 件。从 A 处删掉第 5 件后，B 仍认为第 1 件值 6+δ，故违反 EFX。实数增幅不存在最小正值。若限正整数，最小增幅为 1。

@@ -113,12 +113,13 @@
       if(en)map.searchParams.set('lang','en');
       map.searchParams.set('rule',[1,2,3].includes(data.h)?'top'+data.h:'top2');map.hash='explore';
       $('#map').href=map.href;
+      $('#registry').href='records.html?pair='+key(pair)+'&mask='+mask+(en?'&lang=en':'')+'#reader';
       $('#map').textContent=data.h<=3?t('在星图里看这组比较 →','See this pair in the atlas →'):t('在星图里看最旺两月 →','See the top two in the atlas →');
     }
     try{history.replaceState(null,'',u.href)}catch{}
     u.hash='desk';$('#perma').href=u.href;
     $('#privacy').hidden=!input;
-    $('#map').hidden=$('#perma').hidden=!!input;
+    $('#map').hidden=$('#registry').hidden=$('#perma').hidden=!!input;
   }
   function refresh(h,chosen){
     data=Evidence.analyze({...(input||publicInput(pair)),h});

@@ -20,7 +20,8 @@ data=json.loads(subprocess.check_output(['node','-e',js]))
 for name,capacity,home,rank,a,b,expected in (
     ('five',(4,3,3,2,1),5,2,5,6,[66,7,4,4]),
     ('seven',(4,3,3,2,2,1,1),6,2,6,6,[334,3,3,5]),
-    ('three',(4,3,3,2,1),4,3,4,8,[48,26,4,4])):
+    ('three',(4,3,3,2,1),4,3,4,8,[48,26,4,4]),
+    ('compact',(9,5,4,2,1),10,2,10,8,[174,7,2,4])):
     xs=tuple(row for row in product(*(range(c+1) for c in capacity)) if sum(row)==home)
     n=len(capacity)
     peak=lambda row:max(map(sum,combinations(row,rank)))
@@ -45,7 +46,11 @@ for name,capacity,home,rank,a,b,expected in (
         return next(m for m in sorted(range(1<<n),key=int.bit_count) if fixed(rows,m))
     costs=[]
     assert data[name][:4]==expected
-    assert (len(xs),sum(votes.values()),depth(xs))==(*expected[:2],3)
+    assert (len(xs),sum(votes.values()),depth(xs))==(*expected[:2],2 if name=='compact' else 3)
+    if name=='compact':
+        for x, yes in votes.items():
+            A,B,C,D,_=x
+            assert yes == (A==9 or (A,B)==(5,5) or (A,C)==(6,4) or (A,D)==(8,2))
     tested=0
     for m in range(1<<n):
         cost,branches=data[name][4][m]

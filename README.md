@@ -18,26 +18,36 @@
 
 [下一站，蒂罗尔](https://velvet8418.github.io/what-follows/calendar.html)　从一月拨到七月。一年覆盖的月份变了，最旺两月住宿占比的变化从上升 0.5923 个百分点变成下降 1.3400 个百分点。共 891 组比较有完整三年记录。按起始年对齐，任取两月时，只有 153 组的总体和两个客源组方向在十二种起始月下始终不变。[口径与复算](tourism/calendar/)
 
-[看原表与反例](https://velvet8418.github.io/what-follows/read.html) · [换九种指标](https://velvet8418.github.io/what-follows/atlas.html) · [萨尔州的 29 张实景](docs/photos/README.md) · [蒂罗尔的 8 张实景](docs/photos/tirol/) · [检索文献](https://velvet8418.github.io/what-follows/library.html) · [逐条对照 12 个命题与原文](evidence/claims/)
+[八月，只有一个](https://velvet8418.github.io/what-follows/august.html)　比利时卢森堡省，只看真实的七月记录就能排除两组都升。单看每一组，它又都可能升。两边的需求加起来，八月还少 **236,051** 夜。换成任何账本都必须判断正确，问满十次还能有两张表只差一次对换，答案却相反。[核验这段推理](tourism/portfolio/ADAPTIVE.md)
+
+[1,136 盏灯，1,136 次比较](https://velvet8418.github.io/what-follows/records.html)　1,004 个否定答案中，有 81 个必须合看两组才能给出最短证据。试试选择不同的月份，下载真实回答和相容的假想账本。[核对样本和年份](tourism/portfolio/review/REVIEW.md)
+
+[芝加哥的清晨](https://velvet8418.github.io/what-follows/hotel.html)　窗户亮着，酒店就一定在营业吗？读过照片，再读希尔顿财报。每扇窗代表一种可能的费用对账方式。把附注放回去，540 扇窗只剩 27 扇。[原文位置、假设与检验](disclosure/hotel/)
+
+[看原表与反例](https://velvet8418.github.io/what-follows/read.html) · [换九种指标](https://velvet8418.github.io/what-follows/atlas.html) · [四地 49 张实景](https://velvet8418.github.io/what-follows/#fieldshot) · [照片来源和许可](docs/photos/) · [检索文献](https://velvet8418.github.io/what-follows/library.html) · [逐条对照 12 个命题与原文](evidence/claims/)
 
 欢迎拿一条更早的文献、一份不同的公开报表、一段独立程序或一个能推翻结论的例子来。提交不要求论文或学术身份。请注明来源、假设和复现步骤。
 
 **第一份贡献可以从读 25 个题名开始。** [抽一叠题名卡](https://velvet8418.github.io/what-follows/review.html)。选一个方向，写下判断和理由，再与 AI 初判对照。可以随时保存进度。分歧请带上作品 ID，在 [L01](https://github.com/VelVet8418/what-follows/issues/5) 留下你愿意公开的部分。
 
-## Three experiments and a reading room
+## Experiments and a reading room
 
 | Start here | What to try | Evidence and scope |
 |---|---|---|
 | [Guest-nights in Saarland](tourism/README.md) | Exchange the group labels of 12,000 pairs of nights. The published margins survive while both group trends reverse. | [Eurostat extract](tourism/eu27.csv), [nine measures](tourism/sensitivity/README.md), [Lean certificates](tourism/Saarland.lean) |
+| [Only one August](https://velvet8418.github.io/what-follows/august.html?lang=en) | For the published Belgian table, July alone rules out two increases. Even ten adaptive questions can fail on other tables with the very same margins. | [Case proof](tourism/portfolio/FORMAL.md), [adversary](tourism/portfolio/ADAPTIVE.md), [1,136 comparisons](tourism/portfolio/README.md) |
 | [Six tickets, three guests](fairness/README.md) | Change the rank scores. One turn per person in each round can become impossible even when six universal orders still exist. | [Lean criterion](fairness/FORMAL.md), [prior work](fairness/sources.md), [independent comparisons](fairness/checks/comparisons.txt) |
 | [One line of Apple’s annual report](disclosure/README.md) | Temporarily hide a sentence. Reconcile the same reported totals with three directions of change, then restore the sentence. | [Bounds](disclosure/Disclosure.lean), [minimum extra disclosures](disclosure/MINIMAL.md), [cut argument](disclosure/CUTS.md) |
+| [A morning in Chicago](https://velvet8418.github.io/what-follows/hotel.html?lang=en) | Apply two notes to a model reconciling segment and consolidated Hilton fees. Keep a stronger assumption separate. | [Reconciliation](disclosure/hotel/), [filing review](disclosure/hotel/review/REVIEW.md), [formal scope](disclosure/hotel/FORMAL.md) |
 | [Can we find an earlier answer?](evidence/README.md) | Follow a passage back to its source or challenge a topic assignment. | [20 selected readings](evidence/reading.md), [2,676 indexed work IDs](evidence/summary.json), [100 sampled titles](evidence/audit/README.md) |
 
-A small decision problem connects the experiments. [Seven months](https://velvet8418.github.io/what-follows/questions.html?lang=en) suffice to exhibit three different numbers. **Two** observations can certify each individual table, **three** suffice for an optimal adaptive plan, and **five** are necessary for a fixed plan. [The mathematical note](tourism/adaptivity/ADAPTIVITY.md) studies how far the gap can grow. The seven-month data are synthetic. For two groups and two peak months, at every size from seven months on, **two** is the largest possible saving in the specified model. [Lean theorem and proof map](tourism/adaptivity/SHARPNESS.md). The [Saarland worst case](tourism/WORST_CASE.md) uses a different instance.
+A small decision problem connects the experiments. [Seven months](https://velvet8418.github.io/what-follows/questions.html?lang=en) suffice to exhibit three different numbers. **Two** observations can certify each individual table, **three** suffice for an optimal adaptive plan, and **five** are necessary for a fixed plan. [The mathematical note](tourism/adaptivity/ADAPTIVITY.md) studies how far the gap can grow. The seven-month data are synthetic. For two groups and two peak months, the maximum saving is zero for three months, one for four and **two** at every size from five on. [Try the five-month case](https://velvet8418.github.io/what-follows/questions.html?ledger=compact&lang=en#batches) · [Small dimensions](tourism/adaptivity/batches/compact/small/FORMAL.md). [Lean theorem and proof map](tourism/adaptivity/SHARPNESS.md). The [Saarland worst case](tourism/WORST_CASE.md) uses a different instance.
 
-**Different peak lengths.** Let the two rows take their largest $h$ and $k$ counts, each rank at least two, and put $p=\max(h,k)$. For positive column totals and full-column queries, even a prefix in decreasing order of the totals needs at most $D+p$ questions, where $D$ is the optimal deterministic worst case. A fixed list can cost exactly $p$ more than the adaptive plan at every size $m\ge3p+1$. In those examples the worst table-specific certificate has size $\min(h,k)$. [Formal statements](tourism/adaptivity/general/) · [Paper](docs/assets/adaptive-questions.pdf).
+**Different peak lengths.** Let the two rows take their largest $h$ and $k$ counts, each rank at least two, and put $p=\max(h,k)$. For positive column totals and full-column queries, even a prefix in decreasing order of the totals needs at most $D+p$ questions, where $D$ is the optimal deterministic worst case. A [compact family](tourism/adaptivity/batches/compact/FORMAL.md) attains the full fixed-list saving $p$ at every size $m\ge h+k+1$. Its worst table-specific certificate and both adaptive costs equal $\min(h,k)$. The [small-size argument](tourism/adaptivity/batches/dimension/DIMENSION.md) proves this threshold is necessary. [Lean proof](tourism/adaptivity/batches/dimension/formal/FORMAL.md). [Earlier paper](docs/assets/adaptive-questions.pdf) · [Prior work on slice juntas and uncertainty](evidence/queries/NEIGHBORS.md).
 
 **What if the provider accepts just two requests?** Each request can ask about several months. Each month costs one unit. In the seven-month example two requests achieve the adaptive optimum. In [a smaller example](tourism/adaptivity/CHALLENGE.md) a third request can save a question. For two peak months in each row, the maximum penalty is zero up to four columns and **one at every larger size**. [Lean upper bound](tourism/adaptivity/batches/formal/FORMAL.md) · [Matching family](tourism/adaptivity/batches/formal/SHARP.md) · [Choose the lists](tourism/adaptivity/batches/BATCH_PLAN.md) · [Discuss the result](https://github.com/VelVet8418/what-follows/discussions/7) · [Solver](tourism/adaptivity/FRONTIER_METHODS.md).
+
+**Three busiest months per row.** The upper bound becomes $B_2\le D+2$. In a ten-column example the optimum is five questions sequentially and seven in two batches. The example has 24,452 feasible rows and just 13 pass. [Lean upper bound](tourism/adaptivity/batches/triple/FORMAL.md) · [Lean proof of sharpness for every size from ten on](tourism/adaptivity/batches/triple/lower/FORMAL.md) · [Example and verification](tourism/adaptivity/batches/gap/GAP_TWO.md) · [What is known at other ranks](tourism/adaptivity/README.md).
 
 ## Check it yourself
 

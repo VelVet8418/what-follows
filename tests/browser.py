@@ -10,7 +10,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 SITE = Path(__file__).resolve().parents[1]/'docs'
-PAGES = ('index','questions','atlas','windows','calendar','field','library','review','fairness','disclosure','community','read','read-en')
+PAGES = ('index','questions','atlas','windows','august','records','calendar','field','library','review','fairness','disclosure','hotel','community','read','read-en')
 
 
 def need(value, reason):
@@ -93,6 +93,23 @@ def interactions(page, name, tmp):
             else:
                 need(loc('#clue tr').count()==14,'Missing alternative')
         need(loc('#cases tr').count()==6,'EU screen')
+        need(loc('.destinations button').count()==4,'Four stops')
+        need(page.evaluate('new Set(JOURNEY.flat().map(p=>p.file)).size')==49,'49 photographs')
+        for i,slug,first in [(1,'calendar','30'),(2,'august','38'),(3,'hotel','44'),(0,'field','01')]:
+            click(f'[data-stop="{i}"]')
+            need(slug+'.html' in loc('#continue').get_attribute('href') and text('#filmnumber').startswith(first),'Change place')
+        click('#laststill')
+        need(text('#filmnumber').startswith('49') and 'hotel.html' in loc('#continue').get_attribute('href'),'Last frame')
+        click('#openstill')
+        need(loc('#slidebox').is_visible() and text('#reel').startswith('49'),'Open photograph')
+        click('#lightnext')
+        need(text('#reel').startswith('01') and 'Alfvanbeem' in text('#slidecredit'),'Original photo')
+        page.keyboard.press('ArrowRight')
+        need(text('#reel').startswith('02'),'Advance with keyboard')
+        page.keyboard.press('Escape')
+        loc('#slidebox').wait_for(state='hidden')
+        loc('button[data-stop="0"]').press('ArrowRight')
+        need(text('#filmnumber').startswith('30'),'Next chapter')
     elif name=='atlas':
         need('1,136' in text('#total-stars') and loc('#special button').count()==5, 'Atlas size')
         for key,count in [('adjacent2',3),('top3',11),('top1',9),('top2',5)]:
@@ -152,6 +169,90 @@ def interactions(page, name, tmp):
         need(text('#proved')!='0' and loc('#pair').input_value()=='local','Synthetic data')
         click('#shortest')
         need(json.loads(download('#save','local.json'))['certified'],'Local evidence')
+    elif name=='august':
+        click('#split-detail summary')
+        loc('#aug-table .real').wait_for()
+        need('347,313' in text('#aug-table .real') and '226,092' in text('#aug-table .real'),'Real July split')
+        for preset,x,n in [('home',444334,1),('abroad',208283,1),('half',280857,0)]:
+            click(f'[data-preset={preset}]')
+            need(loc('#allocation').input_value()==str(x) and text('#west')==f'{x:,}' and text('#east')==f'{561714-x:,}','August share')
+            need(loc('#missing span.met').count()==n and f'{x:,}' in text('#aug-table tr.move'),'August construction')
+        loc('#allocation').press('ArrowLeft')
+        need(text('#west')=='280,856','August keyboard')
+        for j in (11,0,6,5,4,8,2,1,3,7):
+            loc('#months button').nth(j).click()
+        need(loc('#twins').is_visible() and loc('#months .secret').count()==2,'Ten letters')
+        for j,k in enumerate(['629,303','629,304']):
+            need(k in loc('#twins table .peakrow').nth(j).inner_text(),'One guest-night apart')
+        click('#undo')
+        need(loc('#twins').is_hidden() and text('#tally')=='9 / 10','Undo last question')
+        click('#clear')
+        need(text('#tally')=='0 / 10' and not loc('#months .known').count(),'Reset letters')
+        click('#fill')
+        need(loc('#twins').is_visible() and loc('#twins tr.move').count()==4,'Rebuild the final two tables')
+        need(loc('#rail figure').count()==6 and loc('#rail figcaption a').count()>=18,'Durbuy photos')
+        click('#after')
+        page.wait_for_function("document.querySelector('#frame').textContent.startsWith('02')")
+        loc('#rail').press('ArrowLeft')
+        page.wait_for_function("document.querySelector('#frame').textContent.startsWith('01')")
+    elif name=='records':
+        def decision(status,n):
+            need(loc('#sheet').get_attribute('data-decision')==status and
+                 loc('#months [aria-pressed=true]').count()==n,f'Expected {status} with {n} months')
+        need(loc('#pair option').count()==1136 and loc('#pair').input_value()=='BE34-2021','Belgium default')
+        decision('joint',1)
+        need('mask=64' in loc('#permalink').get_attribute('href'),'July link')
+        click('#examples summary')
+        need(loc('#example tr.real').count()==1 and '347,313' in text('#example .real'),'July evidence')
+        click('[data-view=for]')
+        need('629,304' in text('#example tfoot'),'Foreign target')
+        click('#another')
+        decision('joint',1)
+        need('mask=128' in loc('#permalink').get_attribute('href'),'Other shortest evidence')
+        click('#none')
+        decision('open',0)
+        need(loc('[data-view=both]').count()==loc('[data-view=fail]').count()==1,'Constructed examples')
+        loc('#months button').nth(6).click()
+        decision('joint',1)
+        obj=json.loads(download('#download','evidence.json'))
+        need(obj['mask']==64 and obj['answers'][0][6]==347313 and obj['answers'][0].count(None)==11,'Partial export')
+        need(obj['hypothetical_examples']['both'] is None and obj['possible_separately']==[True,True],'Exclusion')
+        click('#fixed')
+        decision('no',11)
+        click('#every')
+        decision('no',12)
+        for k,state,n in [('DEC0-2024','yes',3),('BE22-2021','joint',0),('ES62-2020','joint',4),('AT13-2023','no',11)]:
+            click(f'[data-case="{k}"]')
+            decision(state,n)
+            need(k in loc('#actual').get_attribute('href'),'Original table link')
+        loc('#category').select_option('joint')
+        need(loc('#pair option').count()==81,'Obligate joint comparisons')
+        loc('#place').fill('BE34')
+        need(loc('#pair').input_value()=='BE34-2021','Locate BE34')
+        loc('#place').fill('No place with this name')
+        need(loc('#sheet').is_hidden() and loc('#empty').is_visible(),'Empty results')
+        click('#restore')
+        click('[data-mode=F]')
+        need(text('#streets button:last-child span')=='811','Fixed histogram')
+        click('#streets button:last-child')
+        need(loc('#pair option').count()==811,'Fixed F = 11')
+        click('[data-mode=C]')
+        click('#streets button:nth-child(3)')
+        need(loc('#pair option').count()==360,'Minimum C = 2')
+        loc('#category').select_option('yes')
+        need(loc('#pair option').count()==102,'Two disclosures for a positive')
+        loc('#pair').select_option(index=0)
+        click('#next')
+        need(text('#matches')=='2 / 102','Next')
+        click('#prev')
+        need(text('#matches')=='1 / 102','Previous')
+        click('#none')
+        decision('open',0)
+        uri=loc('#permalink').get_attribute('href')
+        page.goto(uri)
+        decision('open',0)
+        click('#short')
+        decision('yes',2)
     elif name=='calendar':
         need(loc('#cohort option').count()==891 and '+0.5923' in text('#difference'),'Three-year coverage')
         click('#season')
@@ -243,6 +344,19 @@ def interactions(page, name, tmp):
         loc('#post-case').select_option('three')
         click('#post-check summary')
         need('48' in text('#post-best') and '26' in text('#post-best'),'Three-month peaks')
+        loc('#post-case').select_option('compact')
+        click('#post-check summary')
+        need('174' in text('#post-best') and '7' in text('#post-best'),'Compact ledger')
+        for a in range(10):
+            click(f'#post-answers [value="{a}"]')
+            next_month={5:'B',6:'C',8:'D'}.get(a)
+            need(loc(f'#post-answers [value="{a}"][aria-pressed=true]').count()==1, 'Replay reply')
+            if not next_month:
+                need(loc('#post-send').is_hidden(),'A alone should decide')
+            else:
+                need(loc(f'#post-grid input[value={next_month}]:checked').count()==1, 'Follow-up changed')
+                click('#post-send')
+                need(loc('#post-proof table').count()==0 and '2' in text('#post-fee'),'Second stamp failed')
     elif name=='field':
         for mode,n in [('rail',5),('land',12),('city',12),('all',29)]:
             click(f'[data-cat={mode}]')
@@ -370,6 +484,37 @@ def interactions(page, name, tmp):
             need(text('#accounts .target')=='36,000','Baseline')
         click('.quotation summary')
         need('lower net sales of iPhone' in text('blockquote'),'Quotation')
+    elif name=='hotel':
+        click('[data-guess=unsure]')
+        need(loc('#dispatch').is_visible() and '2021' in text('#dispatch'),'Clipping')
+        click('#again')
+        need(loc('#dispatch').is_hidden(),'Back to the street')
+        click('[data-guess=yes]')
+        click('#dispatch .goldbtn')
+        for table in ('#bridge','#deduct','#us-grid'):
+            need(loc(table).evaluate('e=>e.getBoundingClientRect().right<=e.parentElement.getBoundingClientRect().right+1'),
+                 'Financial table wider than its paper '+table)
+        for model,count,valid in [(0,540,[13,28,8]),(1,27,[13,17,19]),(2,1,[0,30,19])]:
+            click(f'[data-model="{model}"]')
+            need(text('#possible')==str(count) and loc('.pane:not(.out)').count()==count,'Lit windows')
+            need(loc('#franchise').is_disabled()==(model==2) and loc('#incentive').is_disabled()==(model>0),'Control locks')
+            need(loc('#deduct tbody td:nth-child(3)').all_text_contents()==list(map(str,valid)),'Example eliminations')
+        ex=json.loads(download('#save-case','hotel.json'))
+        need(ex['model_count']==1 and ex['displayed']['elimination']==[0,30,19]
+             and ex['all_possible_changes_from_2024_by_row']==[[0,0],[0,0],[19,19]],'Hotel export')
+        click('[data-model="0"]')
+        loc('#building .pane').last.click()
+        need(text('#val-i')=='19' and text('#val-f')=='26','Last window')
+        loc('#incentive').press('Home')
+        need(text('#val-i')=='0','Window keyboard')
+        for mode,val in [('increase','2,100'),('decrease','1,900'),('tie','2,000')]:
+            click('[data-us='+mode+']')
+            need(val in text('#us-grid .marked td'),'Region allocation')
+        need(loc('#negatives button').count()==6,'Chicago photographs')
+        click('#prev-print')
+        need('2024' in text('#print-place'),'Last print')
+        loc('#prev-print').press('ArrowRight')
+        need('2010' in text('#print-place') and 'Daniel Schwen' in text('#print-author'),'Photo credit')
     elif name=='community':
         need(loc('#stops button').count()==5,'Tasks')
         for code in ('Q01','F01','D01','L01','T01'):

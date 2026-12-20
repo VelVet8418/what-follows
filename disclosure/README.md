@@ -17,6 +17,10 @@ Item 7, “Segment Operating Performance,” p. 22, supplies the missing directi
 
 For the exercise below, set aside the clause about lower iPhone sales. Restore it at the end to learn the reported direction. **All constructed amounts below are synthetic.** They illustrate what selected pieces of evidence imply. They do not estimate Apple's internal figures or test the truth of management's explanation.
 
+## A second issuer
+
+[Hilton](hotel/) supplies a different test. Applying the classifications in its notes to a nonnegative elimination model reduces 540 possible 2025 fee allocations to 27. The direction of a particular adjustment is then identified under those assumptions. The exercise also checks a geographic margin that remains ambiguous. [Interactive story](https://velvet8418.github.io/what-follows/hotel.html?lang=en) · [Source and wording review](hotel/review/REVIEW.md) · [Formal scope](hotel/FORMAL.md).
+
 ## How four cells change the answer
 
 Each year has a five-by-five table. Rows are sales categories and columns are reportable segments. The following four cells are enough to see the difference between the three FY2025 examples. The other 21 cells of FY2025 are identical in all three.

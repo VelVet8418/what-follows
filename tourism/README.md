@@ -6,6 +6,8 @@
 
 A guest staying three nights contributes three guest-nights. For each series separately, sum its two largest monthly counts and divide by its annual total. Months need not be consecutive. DOM and FOR refer to **country of residence**, inside and outside the reporting country.
 
+[Only one August](https://velvet8418.github.io/what-follows/august.html?lang=en) asks the reverse question. One real split can prove a negative answer without establishing which residence group failed. [Open the register](https://velvet8418.github.io/what-follows/records.html?lang=en) to replay any of 1,136 comparisons, including cases requiring no disclosures. See the [portfolio](portfolio/), [sample and annual sensitivity](portfolio/review/REVIEW.md), [fixed-list checks](portfolio/FIXED.md) and [adaptive lower bound](portfolio/ADAPTIVE.md).
+
 ## The question changes with what you know
 
 [Move the start of the year](https://velvet8418.github.io/what-follows/calendar.html?lang=en) to compare two aligned twelve-month periods. [The calendar study](calendar/) covers 891 complete three-year spans and explains how the two reference conventions differ. It is a separate sensitivity check on the same extract.

@@ -12,7 +12,7 @@ const tasks=[
  title:t('先问哪个月，才不会白问？','Which question is worth asking first?'),
  brief:t('一个七个月的例子中，事先选好问题得问五次，先看答案再选只需三次。把两组扩到三组，每次仍看一整列。','In a seven-month example, a fixed list takes five questions. An adaptive plan needs three. Add a third group while keeping one whole column per question.'),
  goal:t('写出小规模整数穷举器，给出一组固定与自适应最少次数不同的三行表。附能重放的树和更短策略不可能的证据。','Write a small enumerator for three rows. Give an instance with different fixed and adaptive costs, a replayable tree and evidence ruling out shorter plans.'),
- links:['questions.html',GH+'/tree/main/tourism/adaptivity']
+ links:['questions.html',GH+'/tree/main/tourism/adaptivity','https://velvet8418.github.io/what-follows/august.html#ten',GH+'/tree/main/tourism/portfolio']
  },
  {
  id:'F01',link:GH+'/issues/3',label:t('公平分配','Fair division'),tag:'fairness',
@@ -26,7 +26,7 @@ const tasks=[
  title:t('别的公司也有这句话吗？','Can you find that sentence elsewhere?'),
  brief:t('苹果年报里，管理层的一句话给出了交叉销售额的方向。换一家也同时公布产品和区域合计的公司，看一看文字又多告诉我们什么。','In Apple’s report one sentence settled the direction of a cross-classified sale. Find another issuer reporting totals by both product and region. What does its text add?'),
  goal:t('给出两年原文链接、页码、单位、两套一致的总数。写明数字能推出什么，文字又增加了什么。','Link two years, pages, units and reconciled totals. Separate what the numbers imply from what the narrative adds.'),
- links:['disclosure.html',GH+'/tree/main/disclosure']
+ links:['disclosure.html',GH+'/tree/main/disclosure','https://velvet8418.github.io/what-follows/hotel.html',GH+'/tree/main/disclosure/hotel']
  },
  {
  id:'L01',link:GH+'/issues/5',label:t('文献复核','Literature'),tag:'evidence',

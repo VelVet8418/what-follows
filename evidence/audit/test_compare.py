@@ -14,6 +14,11 @@ def main():
         assert compare(obj)["disagreements"] == []
         obj["rows"][3]["label"] = "direct" if obj["rows"][3]["label"] != "direct" else "unclear"
         assert [r["id"] for r in compare(obj)["disagreements"]] == [obj["rows"][3]["id"]]
+        obj["rows"][0]["note"] = "\u2002\ufeff\u2029\ufeff \u3000"
+        assert validate(obj, deck) == 24
+        obj["rows"][0]["note"] = "\u0085"
+        assert validate(obj, deck) == 25
+        obj["rows"][0]["note"] = "dummy"
         obj["revealed"] = True
         for change in ({"snapshot": "x"}, {"rows": []}, {"track": "unknown"},
                        {"revealed": 1}, {"current": True}, {"current": 25}, {"actor": "somebody"}):

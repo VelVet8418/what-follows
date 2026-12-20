@@ -29,6 +29,21 @@
 }
 #post-reset {color:var(--muted);text-decoration:underline;text-underline-offset:5px}
 #post-reset:hover {color:var(--gold)}
+#post-route {margin:0 0 22px}
+#post-route p {font-size:15px;color:var(--muted);margin:0 0 12px}
+#post-answers {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:650px}
+#post-answers button {
+  font:400 27px/1 var(--book);
+  background:#12324a;
+  color:var(--ivory);
+  border:1px solid #86c7be66;
+  border-radius:2px;
+}
+#post-answers button:hover {border-color:var(--gold)}
+#post-answers button[aria-pressed=true] {color:var(--ink);background:var(--gold)}
+@media (max-width:550px) {
+  #post-answers {grid-template-columns:repeat(5,minmax(0,1fr))}
+}
 #post-paper {
   display:grid;
   grid-template-columns:30% minmax(0,1fr);

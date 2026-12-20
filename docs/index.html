@@ -8,8 +8,9 @@
 <meta property="og:title" content="一张表，两个夏天 · What Follows?"><meta property="og:description" content="一趟开往萨尔州的夜车，和一道你能亲手验证的管理学问题。"><meta property="og:type" content="website">
 <meta property="og:image" content="https://velvet8418.github.io/what-follows/assets/illustrations/share.jpg">
 <link rel="icon" href="mark.svg"><link rel="preload" href="assets/illustrations/valley.webp" as="image" fetchpriority="high">
-<script src="init.js"></script><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="story.css">
+<script src="init.js"></script><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="story.css"><link rel="stylesheet" href="passage.css">
 <script src="assets/reports.js" defer></script><script src="common.js" defer></script><script src="story.js" defer></script>
+<script src="assets/journey.js" defer></script><script src="passage.js" defer></script>
 </head>
 <body>
 <noscript><div class="nojs-banner"><a href="read.html">无脚本阅读版</a>　<a href="read-en.html" lang="en">English text edition</a></div></noscript>
@@ -128,15 +129,47 @@
     <div class="actionrow afterask"><a class="goldbtn" href="windows.html" data-en="Try all 4,096 sets →">试试全部 4,096 种选法 →</a><a href="windows.html#local" data-en="Try your own table">核验自己的表</a></div>
   </div>
 </section>
-<section id="fieldshot" class="photochapter">
-  <div class="fieldframe"><img loading="lazy" src="photos/city-markt-night.webp" alt="萨尔布吕肯老城夜景" data-en-alt="Saarbrücken old town at night"></div>
-  <div class="fieldcopy">
-    <p class="chapterlabel" data-en="Field photographs">实景影册</p>
-    <h2 data-en="Step off the train.">到站，去看看。</h2>
-    <p data-en="The train window was an illustration. Here are real streets, stations and stretches of the Saar. Photographs give the numbers a setting. Only the tables can establish the counts.">车窗里是想象的风景。这些镜头拍下了真正的街角、车站和萨尔河。你可以认识这里，住宿量仍要回到报表里查。</p>
-    <a class="ghostbtn" href="field.html" data-en="Explore the photographs">走进萨尔州实景影册</a>
-    <p class="fine" id="fieldcredit"></p>
+<section id="fieldshot" class="photochapter" aria-labelledby="stage-title">
+  <div class="fieldframe">
+    <img loading="lazy" src="photos/city-markt-night.webp" alt="萨尔布吕肯老城夜景" data-en-alt="Saarbrücken old town at night">
   </div>
+  <div class="fieldcopy">
+    <div class="destinations" aria-label="四地实景" data-en-label="Four places" role="group">
+      <button data-stop="0" aria-pressed="true" data-en="Saarland">萨尔州</button>
+      <button data-stop="1" aria-pressed="false" data-en="Tyrol">蒂罗尔</button>
+      <button data-stop="2" aria-pressed="false" data-en="Durbuy">杜尔比</button>
+      <button data-stop="3" aria-pressed="false" data-en="Chicago">芝加哥</button>
+    </div>
+    <div class="offtrain">
+     <div aria-live="polite" aria-atomic="true">
+      <p class="chapterlabel" id="stage-line" data-en="FIELD NOTES　/　GERMANY">实景手记　/　德国</p>
+      <h2 id="stage-title" data-en="Step off the train.">到站，去看看。</h2>
+      <p id="stage-note" data-en="The train window was an illustration. Here are real streets, stations and stretches of the Saar. Photographs give the numbers a setting. Only the tables can establish the counts.">车窗里是想象的风景。这些镜头拍下了真正的街角、车站和萨尔河。你可以认识这里，住宿量仍要回到报表里查。</p>
+     </div>
+     <a class="ghostbtn" id="continue" href="field.html" data-en="Explore the photographs →">走进萨尔州影册 →</a>
+    </div>
+    <div class="film">
+      <div class="projector-controls">
+        <button id="laststill" aria-label="前一张" data-en-label="Previous photograph">←</button>
+        <span id="filmnumber" role="status">01　/　49</span>
+        <button id="nextstill" aria-label="后一张" data-en-label="Next photograph">→</button>
+        <button id="openstill" aria-haspopup="dialog" data-en="Full frame ＋">看完整画幅 ＋</button>
+      </div>
+      <p class="fine" id="fieldcredit"></p>
+    </div>
+  </div>
+  <dialog id="slidebox" aria-label="实景照片" data-en-label="Photographs">
+   <form method="dialog"><button aria-label="关闭" data-en-label="Close" autofocus>×</button></form>
+   <div class="neg">
+    <img alt="">
+    <button id="lightback" aria-label="上一幅" data-en-label="Previous photograph">←</button>
+    <button id="lightnext" aria-label="下一幅" data-en-label="Next photograph">→</button>
+   </div>
+   <div class="framefoot">
+    <p id="reel" aria-live="polite"></p>
+    <div><p id="description"></p><p class="fine" id="slidecredit"></p><p id="alter" class="fine"></p></div>
+   </div>
+  </dialog>
 </section>
 <section id="audit" class="chapter">
   <div class="wrap split">
@@ -144,7 +177,8 @@
       <h2 data-en="Does the pattern repeat?">换个地方，<br>还成立吗？</h2>
       <p class="intro" data-en="We screened 1,136 eligible pairs of consecutive years across EU regions. Overall concentration fell in 831. In five of those pairs both residence groups rose.">我们筛了欧盟各地区 1,136 组符合条件的相邻年度比较。其中 831 组总体占比下降，像萨尔州这样两个客源组都上升的有 5 组。</p>
       <a class="ghostbtn atlas-link" href="atlas.html" data-en="Explore all 1,136 comparisons →">看全部 1,136 组比较 →</a>
-      <p><a class="gold" href="calendar.html" data-en="Ride to Tyrol and move the start of the year →">下一站，蒂罗尔。把一月拨到七月 →</a></p>
+      <p><a class="gold" href="august.html" data-en="A July entry in Belgium rules out two increases →">比利时的一行七月记录，能排除两组都升 →</a></p>
+      <p><a class="gold" href="records.html" data-en="How short a proof can each region show? →">选一盏灯，找出当地最短的证据 →</a></p>
       <p class="fine" data-en="Exploratory screen of published integers, 2020–2025. Regions and years overlap. These counts do not estimate the frequency of a policy effect.">2020 至 2025 年公布整数表的探索性筛查。地区和年份有重叠，这些数字不能估计政策效果发生的概率。</p>
     </div>
     <div>
@@ -170,7 +204,7 @@
       <a href="disclosure.html"><img src="assets/accounts.svg" alt="" loading="lazy" width="220" height="150"><div><span data-en="Financial reporting">财务披露</span><h3 data-en="A number missing from the accounts">财报里，少了一个数。</h3><p data-en="Read two sales tables, then check the sentence that settles the question.">先看两张苹果公司的销售表，再看决定答案的那句话。</p></div><b aria-hidden="true">↗</b></a>
       <a href="library.html#desk"><img src="assets/shelf.svg" alt="" loading="lazy" width="220" height="150"><div><span data-en="Reading room">文献复核</span><h3 data-en="Who said it first?">这句，谁说过？</h3><p data-en="Follow a claim to the page where it appeared.">找到原文那一页，再看看问题还剩下什么。</p></div><b aria-hidden="true">↗</b></a>
     </div>
-    <div class="actionrow"><a class="goldbtn" href="community.html" data-en="Choose a research task">认领一道研究题</a><a class="ghostbtn" href="library.html" data-en="Search the evidence">查阅文献索引</a></div>
+    <div class="actionrow"><a class="goldbtn" href="community.html" data-en="Choose a research task">认领一道研究题</a><a class="ghostbtn" href="library.html" data-en="Search the evidence">查阅文献索引</a><a href="hotel.html" data-en="A morning in Chicago · 540 windows →">芝加哥的清晨 · 540 扇窗 →</a></div>
   </div>
 </section>
 </main>

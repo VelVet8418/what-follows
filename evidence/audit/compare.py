@@ -13,6 +13,11 @@ LABELS = ("direct", "unclear", "mismatch")
 TRACKS = ("tourism", "fairness", "disclosure", "method")
 N = 25
 LIMIT = 480
+# ECMAScript WhiteSpace and LineTerminator. Python's default also strips
+# U+0085, and a second strip cannot handle arbitrarily interleaved U+FEFF.
+TRIM = ("\u0009\u000a\u000b\u000c\u000d\u0020\u00a0\u1680"
+        "\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008"
+        "\u2009\u200a\u2028\u2029\u202f\u205f\u3000\ufeff")
 
 
 def check(ok, msg):
@@ -70,7 +75,7 @@ def validate(review, deck):
         check(isinstance(item, dict) and set(item) == {"id", "label", "note"}
               and item["id"] == card["id"], f"Wrong ID or record at {pos}")
         check(item["label"] in (*LABELS, "") and note_ok(item["note"]), f"Invalid fields at {pos}")
-        count += int(bool(item["label"] and item["note"].strip("\ufeff \t\n\r\u00a0").strip()))
+        count += int(bool(item["label"] and item["note"].strip(TRIM)))
     check(count == N or not review["revealed"], "Incomplete comparison")
     return count
 

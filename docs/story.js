@@ -217,4 +217,3 @@ for(const [ix,c] of [null,...screen.cases].entries()){
   cells.forEach((a,i)=>row.append(textNode(i===0||!ix?'th':'td',a)));
   if(c&&c.geo==='DEC0') row.classList.add('current');$('#cases').append(row);
 }
-$('#fieldcredit').innerHTML='<a href="https://commons.wikimedia.org/wiki/File:Die_Kartoffel,_Sankt-Johanner-Markt_32,_66111_Saarbr%C3%BCcken,_Germany.jpg">Alfvanbeem</a> · 2022-11-01 · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>';

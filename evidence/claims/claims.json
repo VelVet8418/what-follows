@@ -135,28 +135,34 @@
     "kind": "theory",
     "level": "lean",
     "sources": [
-      "X02"
+      "X02",
+      "X04",
+      "X05"
     ],
     "paths": [
       "tourism/adaptivity/SHARP_BOUND.md",
       "tourism/adaptivity/general/RankBound.lean",
       "tourism/adaptivity/general/RankSharp.lean",
+      "tourism/adaptivity/batches/compact/CompactSharp.lean",
+      "tourism/adaptivity/batches/compact/small/CompactSmall.lean",
+      "tourism/adaptivity/batches/compact/FORMAL.md",
+      "evidence/queries/NEIGHBORS.md",
       "tourism/adaptivity/CHALLENGE.md"
     ],
     "issue": 2,
     "zh": {
       "title": "两组旺季长短不同，最多能省几问？",
-      "claim": "两行非负整数表的行列和已知且为正，m 列。判断各行最大的 h、k 项之和是否都严格超过各自整数阈值，2 ≤ h,k < m。令 p = max(h,k)。固定清单比自适应策略最多多问 p 列，每个 m ≥ 3p+1 都有达到此差距的例子。",
-      "known": "X02 研究固定 1 的个数、逐位读取布尔串。若本模型各列和均为 1，两个峰值都已固定。把一列拆成若干位会改变每问读到的信息。",
-      "scope": "允许所有相容表，按确定性策略的最坏整列数计费。rank_optima 给上界，best_rank_constant 给逐维最优常数。两行证明依赖第二行可由第一行相减得到。",
+      "claim": "两行非负整数表的行列和已知且为正，m 列。判断各行最大的 h、k 项之和是否都严格超过各自整数阈值，2 ≤ h,k < m。令 p = max(h,k)。固定清单比自适应策略最多多问 p 列，每个 m ≥ h+k+1 都有达到此差距的例子。",
+      "known": "X02 研究固定重量的布尔串。把一列拆成若干位后，X04 的置换对称性可以推出固定清单公式。X05 给出跨集合交换的下界思路。逐位询问与整列收费仍需区分。",
+      "scope": "允许所有相容表，按确定性策略的最坏整列数计费。rank_optima 给上界，compact_rank_constant 给出达界例族。两组都取两项时，每个规模的最优界是 min(2, max(0, m−3))。",
       "next": "扩到三行，固定三组年总量和各列总量。先找两种最坏成本不同的小例，提交逐枝可重放的树和排除更浅树的证据。",
       "falsifier": "在两行原模型中给出固定最少问 F 列的下界和深度小于 F−p 的正确树，或推翻某个达界构造的成本。"
     },
     "en": {
       "title": "How much can unequal peak lengths save?",
-      "claim": "Take two nonnegative integer rows with known positive margins and m columns. Test whether both top sums, of lengths 2 ≤ h,k < m, strictly beat their own integer caps. For p = max(h,k), a fixed list costs at most p more than adaptive queries. Each m ≥ 3p+1 admits equality.",
-      "known": "X02 studies bit queries at fixed Hamming weight. Unit column totals here make both peak sums constant. Splitting a count into bits changes what one query returns.",
-      "scope": "All completions are allowed. Cost counts whole columns in the deterministic worst case. rank_optima bounds the gap and best_rank_constant proves sharpness by dimension. Subtraction recovers the second row.",
+      "claim": "Take two nonnegative integer rows with known positive margins and m columns. Test whether both top sums, of lengths 2 ≤ h,k < m, strictly beat their own integer caps. For p = max(h,k), a fixed list costs at most p more than adaptive queries. Each m ≥ h+k+1 admits equality.",
+      "known": "X02 studies bit queries at fixed Hamming weight. Grouping bits into columns lets the permutation argument in X04 recover the fixed-list formula. X05 uses a swap obstruction across sets. Bit and column queries have different costs.",
+      "scope": "All completions are allowed. Cost counts whole columns in the deterministic worst case. rank_optima bounds the gap and compact_rank_constant proves sharpness in the stated range. For h = k = 2 the best uniform bound is min(2, max(0, m−3)).",
       "next": "Try three rows with all margins fixed. Give a small instance with different worst-case costs, a replayable tree and evidence excluding every shallower tree.",
       "falsifier": "For two rows, certify a fixed-list lower bound F and a correct tree of depth below F−p, or invalidate a claimed cost in a matching construction."
     }
@@ -168,7 +174,8 @@
     "level": "lean",
     "sources": [
       "X03",
-      "X02"
+      "X02",
+      "X06"
     ],
     "paths": [
       "tourism/adaptivity/CHALLENGE.md",
@@ -176,6 +183,8 @@
       "tourism/adaptivity/batches/formal/BatchBound.lean",
       "tourism/adaptivity/batches/formal/BatchSharp.lean",
       "tourism/adaptivity/batches/BATCH_PLAN.md",
+      "tourism/adaptivity/batches/extensions/RANK_THREE.md",
+      "evidence/queries/NEIGHBORS.md",
       "tourism/adaptivity/five.json",
       "tourism/adaptivity/frontier.py",
       "tourism/adaptivity/FRONTIER_METHODS.md"
@@ -184,17 +193,17 @@
     "zh": {
       "title": "只许分两批提问，会多花几列？",
       "claim": "合成两行表的列和为 4、3、3、2、1，首行和为 5。判断两行最大两项之和是否分别严格超过 4、5。在全部非负整数补表中，最优确定性策略最坏逐问要 3 列，限两批要 4 列，固定也要 4 列。",
-      "known": "X03 定义分轮决策树，允许 k 次调整对应 k+1 轮。X02 的单次读数是一个比特。",
+      "known": "X03 定义分轮决策树。X02 每问读一位。X06 的批次不限长度，但要从区间中选出某个次序统计量，比较基准是具体实例的证书。",
       "scope": "逐列收费，同批同时返回。两行各取最旺两月时，Lean 核验了最坏多花一列的上界和达到上界的例族。至多四列时没有额外成本，从五列起每种规模都能多花一列。",
-      "next": "复查两批上界证明的第 3、4 节，核对对手的回答是否只依赖已发生的提问。再把两组都改成最旺三月，测试两批和逐问的差。",
+      "next": "把两组都改成最旺三月。十列账本能让两批恰好多花两问。有没有列数更少的例子？",
       "falsifier": "在这 66 张可行表上，给出最坏只读 3 列的两批策略，或证明逐问深度 3 不够。"
     },
     "en": {
       "title": "Does a two-batch limit cost an extra column?",
       "claim": "Synthetic two-row totals by column are 4,3,3,2,1. The first row sums to 5. Test whether the two largest entries in each row sum to more than 4 and 5 respectively. Over all nonnegative integer completions, deterministic worst-case costs are 3 sequentially, 4 in two batches and 4 on a fixed list.",
-      "known": "X03 defines round-adaptive trees with k adaptations over k+1 rounds. X02 reads one bit per query.",
+      "known": "X03 defines round-adaptive trees. X02 reads one bit per query. X06 allows unrestricted batch sizes for selecting an order statistic under interval uncertainty, with a certificate benchmark on each instance.",
       "scope": "Each column costs one and each batch returns together. For two rows with two peak months each, Lean checks both the upper bound and a matching family. The maximum penalty is zero up to four columns and one at every larger size.",
-      "next": "Check that the replies in Sections 3 and 4 use only the history so far. Then try three peak months in both rows and compare two batches with sequential play.",
+      "next": "With three peaks in both rows, ten columns suffice to lose two questions in two batches. Can a smaller table do it?",
       "falsifier": "On these 66 feasible tables, give a two-batch plan costing at most three columns, or prove that sequential depth three cannot suffice."
     }
   },

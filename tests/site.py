@@ -100,26 +100,30 @@ def main():
         digest=hashlib.sha256((directory/p['file']).read_bytes()).hexdigest()
         check(row['webp_sha256']==digest,'Review the image '+p['file'])
     check('https://[' not in register,'Formatting of photo attribution')
-    tirol = directory/'tirol'
-    alpine = json.loads((tirol/'catalog.json').read_bytes())
-    with (tirol/'photo-audit.csv').open(encoding='utf8',newline='') as src:
-        records = list(csv.DictReader(src))
-    register = (tirol/'README.md').read_text(encoding='utf8')
-    check(len(records) == len(alpine) == 8, 'Tyrol photo count')
-    check({f.name for f in tirol.glob('*.webp')} == {p['file'] for p in alpine}, 'Tyrol file register')
-    for row, p in zip(records, alpine):
-        for key, field in [('webp','file'),('source_url','url'),('licence_url','license_url'),
-                           ('capture_date','date'),('source_title','title'),('place','place'),
-                           ('credit','author'),('licence','license')]:
-            check(row[key]==p[field] and p[field] in register, f'Tyrol attribution {key} in {p["file"]}')
-        content = (tirol/p['file']).read_bytes()
-        check(p['image_url'] in register and content[8:12]==b'WEBP', p['file'])
-        check(hashlib.sha256(content).hexdigest()==row['webp_sha256'], 'Tyrol photograph '+p['file'])
+    count=len(photos)
+    for subdir,size in (('tirol',8),('chicago',6),('durbuy',6)):
+        place=directory/subdir
+        records=json.loads((place/'catalog.json').read_bytes())
+        with (place/'photo-audit.csv').open(encoding='utf8',newline='') as src:
+            audit=list(csv.DictReader(src))
+        register=(place/'README.md').read_text(encoding='utf8')
+        check(len(records)==len(audit)==size, subdir+' photo count')
+        check({f.name for f in place.glob('*.webp')} == {p['file'] for p in records},subdir+' file register')
+        for row,p in zip(audit,records):
+            for key,field in [('webp','file'),('source_url','url'),('licence_url','license_url'),
+                              ('capture_date','date'),('source_title','title'),('place','place'),
+                              ('credit','author'),('licence','license')]:
+                check(row[key]==p[field] and p[field] in register, f'{subdir} attribution {key} in {p["file"]}')
+            content=(place/p['file']).read_bytes()
+            check(p['image_url'] in register and content[8:12]==b'WEBP', p['file'])
+            check(hashlib.sha256(content).hexdigest()==row['webp_sha256'], subdir+' photograph '+p['file'])
+        count+=len(records)
+    check(count==len(list(directory.rglob('*.webp'))),'Unregistered field photograph')
     text = (WEB/'read-en.html').read_text(encoding='utf8')
     check('<script' not in text and '?lang=en?' not in text,'Unexpected English script or language suffix')
     for f in ['Saarland.lean','adaptivity/Bound.lean','adaptivity/Sharpness.lean']:
         check('#print axioms' in (ROOT/'tourism'/f).read_text(encoding='utf8'),f)
-    print(f'{len(pages)} HTML pages, local links, styles, three PDFs and {len(photos)+len(alpine)} photo credits checked.')
+    print(f'{len(pages)} HTML pages, local links, styles, three PDFs and {count} photo credits checked.')
 
 
 if __name__ == '__main__':

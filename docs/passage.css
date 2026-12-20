@@ -1,0 +1,73 @@
+/* A chapter of full-frame photographs in the illustrated journey. */
+#fieldshot{background:#051324;min-height:max(745px,94svh);position:relative;isolation:isolate}
+#fieldshot .fieldframe img{transition:opacity .47s ease-in;object-position:63% 48%}
+#fieldshot .fieldframe:before{z-index:1;background:linear-gradient(90deg,#03142af5,#04172abd 29%,#07192b07 79%),linear-gradient(180deg,#07162b9c,transparent 31%,transparent 64%,#041427cf 98%)}
+#fieldshot[data-stop="1"] .fieldframe img{object-position:71% 49%}
+#fieldshot .fieldcopy{width:100%;display:flex;flex-direction:column;min-height:inherit;justify-content:space-between;gap:46px;padding:50px var(--side);margin:0}
+.destinations{display:flex;align-self:flex-start;gap:clamp(18px,4.5vw,78px);position:relative;isolation:isolate}
+.destinations::before{content:"";position:absolute;bottom:7px;left:0;right:0;border-top:1px solid #efdeaf7e}
+.destinations button{position:relative;padding:0 0 24px;color:#e4e9e7;min-height:52px;min-width:46px;font-size:17px;transition:color .18s}
+.destinations button:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#0b2339;border:1px solid var(--ivory);bottom:2px;left:calc(50% - 5px)}
+.destinations [aria-pressed=true],.destinations button:hover{color:var(--gold)}
+.destinations [aria-pressed=true]::after{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px #071824,0 0 0 5px #efc27670,0 0 18px 6px #fdba6970}
+.offtrain{width:min(36vw,530px);min-width:428px}
+.offtrain h2{margin:11px 0 22px;letter-spacing:-.02em;text-wrap:balance}
+.offtrain .ghostbtn{margin:28px 0 0!important;border-color:#e9dbbe99;background:#07162c2b}
+.offtrain .ghostbtn:hover{background:#07162cba}
+#stage-line{margin-bottom:11px}
+#stage-note{color:#f0f3ee;font-size:clamp(16px,1.3vw,21px);line-height:1.77;text-shadow:0 1px 16px #00102e}
+.film,.projector-controls,.framefoot{display:flex;align-items:center;gap:15px 22px;flex-wrap:wrap}
+.film{justify-content:space-between}
+.film p{margin:0}
+#fieldcredit{font-size:14px;color:#fff7dd;text-shadow:0 1px 5px #000}
+#laststill,#nextstill,.neg button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid #dfdcc9a9;background:#07152555;font-size:21px;color:var(--ivory)}
+.projector-controls button:hover,.neg button:hover{color:var(--gold)!important;border-color:var(--gold)!important}
+#filmnumber{font:400 26px/1 var(--book)}
+#openstill{font-size:15px;margin-left:15px;text-decoration:underline;text-underline-offset:6px;min-height:44px}
+.cinema{overflow:hidden}
+#slidebox{padding:0;border:none;background:#041324;color:var(--ivory);width:100vw;height:100dvh;max-width:none;max-height:none;position:fixed;inset:0;overscroll-behavior:contain}
+#slidebox[open]{display:flex;flex-direction:column}
+#slidebox::backdrop{background:#030d1d}
+#slidebox form{position:fixed;right:20px;top:20px;z-index:2}
+#slidebox form button{border:1px solid #e8eadd60;background:#0311248f;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:26px}
+.neg{position:relative;flex:1;min-height:260px}
+.neg img{position:absolute;inset:0;height:100%;width:100%;max-width:none;object-fit:contain}
+.neg button{position:absolute;top:calc(50% - 24px);left:22px;background:#030f20ad}
+#lightnext{right:22px;left:auto}
+.framefoot{align-items:start;flex-wrap:nowrap;justify-content:center;gap:42px;padding:26px var(--side) 32px}
+#reel{font:400 36px/1.2 var(--book);white-space:nowrap;color:var(--gold)}
+.framefoot p{max-width:79ch;margin:0}
+.framefoot .fine{margin-top:6px;font-size:14px;line-height:1.5}
+#slidecredit a{color:var(--gold)}
+@media(max-width:850px){
+ #fieldshot{min-height:0}
+ #fieldshot .fieldcopy{gap:33px;padding-block:32px 60px}
+ #fieldshot .fieldframe{position:absolute;inset:0 0 auto;height:max(75vw,330px);width:100%}
+ #fieldshot .fieldframe::before{background:linear-gradient(180deg,#06152ce0 0%,#06152c55 26%,transparent 49%,#051324 100%)}
+ .destinations{align-self:stretch;justify-content:space-between;gap:0;padding:0}
+ .destinations button{font-size:16px;min-width:0}
+ .offtrain{padding-top:max(calc(75vw - 204px),130px);width:min(100%,530px);min-width:0}
+ .offtrain h2{font-size:clamp(34px,8.3vw,60px)}
+ .offtrain h2:lang(en){font-size:clamp(42px,10vw,67px)}
+ #fieldcredit{font-size:13px}
+ #stage-line:lang(en){font-size:19px;letter-spacing:.023em}
+ .film{gap:18px}.projector-controls{gap:14px}
+ .framefoot{display:block;padding:20px var(--side) 34px;font-size:15px}
+ .framefoot .fine{font-size:13px}
+ #reel{font-size:24px;margin-bottom:8px}
+ .neg button{top:auto;bottom:16px;left:var(--side)}
+ #lightnext{right:var(--side)}
+ #openstill{margin-left:0;font-size:14px}
+}
+@media(max-width:395px){
+ #filmnumber{font-size:20px}
+ #laststill,#nextstill{height:42px;width:42px}
+ .projector-controls{gap:11px}
+ .destinations button{font-size:14px}
+ #openstill{font-size:13px}
+}
+@media(max-width:340px){
+ .projector-controls{gap:8px}
+ .destinations button{font-size:13px}
+ #laststill,#nextstill{width:38px;height:38px}
+}

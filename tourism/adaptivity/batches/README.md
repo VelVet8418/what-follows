@@ -10,6 +10,10 @@ A data provider will answer two lists of questions. Any number of months may be 
 
 这份证明稿研究的是两组住宿、每组取最旺两个月。给定行列合计，容许所有相容非负整数表。每问一整列收费一次，回信必须完全准确。相对于每次收到答案再选下一问，只准分两批提交，最优方案的最坏成本最多多一问。有无穷多个例子刚好多一问。
 
+## What happens if three months count?
+
+The one-question result above concerns two peaks per row. With three in each row, the [formal upper bound](triple/FORMAL.md) gives at most two extra questions. [A ten-column example](gap/GAP_TWO.md) needs both. The [broader proof map](../README.md) also covers compact fixed-list examples and constructions for different peak lengths. Earlier working drafts in [extensions](extensions/) preserve what was open at their revision dates.
+
 ## What changed
 
 The [original challenge](../CHALLENGE.md) and the first version of the [adaptive questions paper](../../../notes/queries/) asked whether the largest loss was one or two. The proof draft in this directory narrows that interval to one. These are project arguments, with no claim of priority. The proofs assume the stated mathematical model. The results do not estimate the benefit of changing a real reporting procedure.

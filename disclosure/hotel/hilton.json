@@ -1,0 +1,66 @@
+{
+  "issuer": "Hilton Worldwide Holdings Inc.",
+  "cik": "0001585689",
+  "unit": "USD million",
+  "years_ended": ["2024-12-31", "2025-12-31"],
+  "accessed": "2026-12-20",
+  "policy_excerpt": "the amortization of contract acquisition costs is recognized as a reduction to franchise and licensing fees or base and other management fees, depending on the contract type.",
+  "filings": {
+    "2024": {
+      "url": "https://ir.hilton.com/sec-filings/all-sec-filings/content/0001585689-25-000008/hlt-20241231.htm",
+      "filed": "2025-02-06",
+      "pages": {"operations": 64, "policy": 73, "intangibles": 83, "segments": 99, "countries": 100},
+      "policy_id": "f-539",
+      "numeric_ids": [164,167,170,173,176,182,185,668,1475,1478,1481,1484,1487,1490,1493,1496,1499,1502,1505,1571,1574,1577]
+    },
+    "2025": {
+      "url": "https://ir.hilton.com/sec-filings/all-sec-filings/content/0001585689-26-000007/hlt-20251231.htm",
+      "filed": "2026-02-11",
+      "pages": {"operations": 60, "policy": 69, "intangibles": 79, "segments": 95, "countries": 96},
+      "policy_id": "f-533",
+      "numeric_ids": [160,163,166,169,172,178,181,657,1455,1458,1461,1464,1467,1470,1473,1476,1479,1482,1485,1550,1553,1556]
+    }
+  },
+  "revenue_types_2025": ["Franchise and licensing fees", "Base and other management fees", "Incentive management fees", "Ownership", "Other revenues", "Cost reimbursement revenues"],
+  "countries": ["U.S.", "All other"],
+  "reported": {
+    "2024": {
+      "consolidated": [2600,369,290,1255,232,6428],
+      "geography": [8779,2395],
+      "total": 11174,
+      "segment_fees": [2622,427,290],
+      "management_and_franchise": 3339,
+      "segment_revenues": 4594,
+      "amortization_deduction": 50,
+      "elimination_deduction": 30
+    },
+    "2025": {
+      "consolidated": [2780,376,313,1233,252,7085],
+      "geography": [9523,2516],
+      "total": 12039,
+      "segment_fees": [2806,437,332],
+      "management_and_franchise": 3575,
+      "segment_revenues": 4808,
+      "amortization_deduction": 57,
+      "elimination_deduction": 49
+    }
+  },
+  "derived": {
+    "us_franchise_and_licensing": {"2024": [205,2600], "2025": [264,2780], "change": [-2336,2575]},
+    "fee_differences": {"2024": [22,58,0], "2025": [26,61,19]},
+    "rounded_incentive_change_outer": [17,20],
+    "elimination_change": {
+      "incentive_margins": [0,19],
+      "incentive_policy": [19,19],
+      "base_margins": [-26,41],
+      "base_policy": [-26,22],
+      "base_policy_and_no_franchise_elimination": [0,0]
+    }
+  },
+  "synthetic_us_by_type": {
+    "2024_reference": [2000,300,200,900,150,5229],
+    "2025_decrease": [1900,300,200,900,150,6073],
+    "2025_tie": [2000,300,200,900,150,5973],
+    "2025_increase": [2100,300,200,900,150,5873]
+  }
+}
