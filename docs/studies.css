@@ -1,3 +1,27 @@
+.bonus{padding:84px 0;background:#102e44}
+.bonusframe{display:grid;grid-template-columns:.95fr 1.05fr;gap:44px 8%;align-items:start}
+.bonusframe div{min-width:0}
+.bonusframe h2{font-size:clamp(39px,3.8vw,63px)}
+.bonusframe h2:lang(en){font-size:clamp(49px,5vw,82px)}
+.bonusframe>.lede,.bonusframe .lede{font-size:18px;margin:24px 0}
+.bonusframe label,.survive,#bonusmarks{display:flex;gap:14px;align-items:baseline;justify-content:space-between}
+.survive{justify-content:flex-start;font-size:18px;margin-bottom:19px}
+.survive strong,#stars{font:400 56px/1.15 var(--book);color:var(--gold)}
+#bonuspoints{width:100%;margin:13px 0 0;accent-color:var(--gold)}
+#bonusmarks{margin:0 0 25px}
+#bonusmarks button{min-height:42px;min-width:32px;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+#bonusmarks button[aria-pressed=true]{color:var(--gold)}
+#bonusorders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#bonusorders button{font:15px/1.15 ui-monospace,Consolas,monospace;display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;color:#a7c1ca;border:1px solid #638c9b7a;border-radius:3px}
+#bonusorders button.stable{color:#f2d299;background:#97682224;border-color:#d6ad6c87}
+#bonusorders button[aria-pressed=true]{border-color:#ffdd9d;box-shadow:inset 0 0 0 1px #ffdd9d}
+#bonusorders button:hover{color:var(--ivory)}
+#margin{display:grid;gap:10px;margin-top:24px;font-size:16px}
+#margin strong{color:var(--gold)}
+.bonusframe details{grid-column:1/-1}
+@media(max-width:1050px){#bonusorders{grid-template-columns:repeat(3,minmax(0,1fr))}.bonusframe{gap:39px 5%}}
+@media(max-width:795px){.bonus{padding:57px 0}.bonusframe{grid-template-columns:1fr}.bonusframe .lede{font-size:16px}#bonusorders button{font-size:14px;gap:5px}}
+@media(max-width:370px){#bonusorders button{font-size:12px}}
 .studyintro{display:grid;grid-template-columns:1fr minmax(240px,28%);gap:6vw;align-items:center;padding-block:65px 85px}
 .back{font-size:15px;color:var(--gold);text-decoration:none;display:inline-block;margin-bottom:30px}
 .back:before{content:'‹';display:inline-block;font-size:19px;padding-right:13px}

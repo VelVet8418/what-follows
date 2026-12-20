@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#081931"><meta name="description" content="循着一句话，找到原文 · The reading room. What Follows? 开放管理科学研究计划。">
 <link rel="icon" href="mark.svg"><script src="init.js"></script>
 <link rel="stylesheet" href="common.css"><link rel="stylesheet" href="library.css">
-<script defer src="assets/papers.js"></script><script defer src="common.js"></script><script defer src="library.js"></script>
+<script defer src="assets/papers.js"></script><script defer src="common.js"></script><script defer src="library.js"></script><script defer src="claims.js"></script>
 </head>
 <body><a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
 <header id="masthead"></header>
@@ -15,7 +15,7 @@
   <div>
     <h1 data-en="The reading room.">这句，谁说过？</h1>
     <p class="lede" data-en="A sentence about tourism took us to a map of Spain. A conjecture led to a proof someone had already posted. Open one of twenty notes, or search the larger title index.">一句关于旅游的判断，带我们找到了西班牙的地图。一份写着“猜想”的论文，又把我们引向了别人已经公开的证明。</p>
-    <a class="jumper" href="#index" data-en="Search 2,676 titles ↓">检索 2,676 条题录 ↓</a>
+    <div class="actionrow"><a class="jumper" href="#claims" data-en="Trace 12 claims ↓">追溯 12 条命题 ↓</a><a class="jumper" href="#index" data-en="Search 2,676 titles ↓">检索 2,676 条题录 ↓</a></div>
   </div>
   <img src="assets/shelf.svg" width="460" height="268" alt="">
 </section>
@@ -33,6 +33,22 @@
     <div class="cite"><a href="#desk" id="source" lang="en" dir="auto"></a><span id="locator" lang="en"></span></div>
     <div class="notefoot"><a href="#desk" id="permalink" data-en="Link to this note">这份笔记的链接</a><button id="nextnote" data-en="Next note →">下一份 →</button></div>
   </article>
+</section>
+<section id="claims" class="wrap">
+  <div class="claimintro"><h2 data-en="Where does the source stop?">原文说到了哪一步？</h2>
+   <p data-en="Pick a claim. Compare the cited passage with what we checked. Try to overturn our result under the same assumptions, or change one assumption and see what happens.">选一句话，把文献中的原话与项目实际检验的内容分开看。可以在同一组假设下找反例，也可以换掉一个假设，看看答案怎样变。</p></div>
+  <div class="folios"><div id="claimlist" role="group" aria-label="选择命题" data-en-label="Choose a claim"></div>
+    <article id="claimbody" aria-labelledby="claimtitle" aria-live="polite">
+     <div class="tags"><span id="tag"></span><span id="grade"></span></div>
+     <h3 id="claimtitle" tabindex="-1"></h3>
+     <div id="argument"></div>
+     <details id="sources"><summary data-en="Sources and precise locations">原文与具体位置</summary><div id="citations"></div></details>
+     <details><summary data-en="Project files and checks">核验文件与程序</summary><div id="claimfiles"></div></details>
+     <div class="actionrow" id="replyto"></div>
+    </article>
+  </div>
+  <p class="fine" data-en="A Lean label applies to the formal part only. Data selection and source interpretation require separate checks. Links marked X refer to three additional passages in the decision-tree note, outside the 20 notes above.">Lean 标注只覆盖已形式化的部分。选数和原文解释仍需另行复核。X 开头的 3 处出处沿用提问研究稿中的段落定位，独立于上方 20 份笔记。</p>
+  <p class="fine"><a href="https://github.com/VelVet8418/what-follows/tree/main/evidence/claims" data-en="Review all claims and checks ↗">查看命题表与校验程序 ↗</a>　<button class="gold" id="saveclaim" data-en="Save selected claim and sources · JSON ↓">下载所选命题和出处 JSON ↓</button></p>
 </section>
 <section id="index">
  <div class="wrap">

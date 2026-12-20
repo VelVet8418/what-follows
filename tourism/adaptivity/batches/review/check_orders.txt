@@ -1,0 +1,17 @@
+Section 3 - 255 parameter choices
+  both hidden, no reduction = 1660
+  both hidden, reduce donor = 1800
+  both hidden, reduce last list entry = 6430
+  extensions with a large companion = 25800
+  zero reserved, donor asked = 122740
+  zero reserved, donor hidden = 56070
+  total = 214500
+Section 4 - 246 parameter choices
+  M exhausted, L untouched = 3852
+  M exhausted, large companion hidden = 4548
+  T hidden = 23620
+  last small entry and large companion hidden = 7952
+  last small entry hidden, L untouched = 26880
+  last small entry raised = 5940
+  two or more hidden in M = 117648
+  total = 190440

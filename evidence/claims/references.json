@@ -1,0 +1,32 @@
+[
+  {
+    "id": "X01",
+    "title": "Complexity Measures on the Symmetric Group and Beyond",
+    "authors": "N. Dafni, Y. Filmus, N. Lifshitz, N. Lindzey and M. Vinyals",
+    "year": 2020,
+    "url": "https://arxiv.org/html/2010.07405v1",
+    "level": "passage",
+    "locator": "arXiv v1, §3, weight-one example before §3.2",
+    "path": "tourism/adaptivity/CHALLENGE.md"
+  },
+  {
+    "id": "X02",
+    "title": "Query complexity of Boolean functions on slices",
+    "authors": "F. Byramji",
+    "year": 2022,
+    "url": "https://arxiv.org/html/2211.16402v1",
+    "level": "passage",
+    "locator": "arXiv v1, introduction and §2, queries on a fixed Hamming-weight domain",
+    "path": "tourism/adaptivity/CHALLENGE.md"
+  },
+  {
+    "id": "X03",
+    "title": "An Adaptivity Hierarchy Theorem for Property Testing",
+    "authors": "C. L. Canonne and T. Gur",
+    "year": 2017,
+    "url": "https://arxiv.org/html/1702.05678v1",
+    "level": "passage",
+    "locator": "arXiv v1, Definition 4.2, round-adaptive decision trees",
+    "path": "tourism/adaptivity/CHALLENGE.md"
+  }
+]

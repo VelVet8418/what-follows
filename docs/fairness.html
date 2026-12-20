@@ -26,6 +26,27 @@
    <div id="outcome" role="status" aria-live="polite"></div>
    <details id="words"><summary id="wordtitle"></summary><div id="words-list" class="switches"></div></details>
  </section>
+ <section class="bonus" id="bonus">
+  <div class="wrap bonusframe">
+   <div><h2 data-en="A fraction of a point.">只多喜欢一点点。</h2>
+    <p class="lede" data-en="Start with the 24 orders that work when everyone scores tickets from 6 down to 1. Suppose B now cares a little more about a first choice. How many of those orders survive?">三个人都按 6 到 1 计分，有 24 个顺序能保证 EFX。如果 B 把自己最喜欢的票看得再重一点，原来的 24 个顺序还能保留多少？</p>
+    <label for="bonuspoints"><span data-en="B’s score for first place">B 的第一名分数</span><output id="stars" for="bonuspoints"></output></label>
+    <input type="range" id="bonuspoints" min="0" max="30" step="1" value="0">
+    <div id="bonusmarks"><button data-plus="0">6</button><button data-plus="1">6.1</button><button data-plus="10">7</button><button data-plus="20">8</button><button data-plus="30">9</button></div>
+    <p class="fine" data-en="Only B’s first score changes. Everyone still takes a favourite remaining ticket. The slider tests the original 24 orders in tenths. Select any order on the right or below to inspect it.">只有 B 的第一名分数改变。所有人仍然诚实选择剩下最喜欢的一张。滑块每步 0.1 分，单独检验原来的 24 个顺序。还可以点击任一顺序，检查它的变化。</p>
+   </div>
+   <div>
+    <div class="survive"><strong id="survivors"></strong><span data-en="of 24 still work">／ 24 仍然可行</span></div>
+    <div id="bonusorders"></div>
+    <div id="margin" role="status"></div>
+   </div>
+   <details><summary data-en="Why can even a tiny change matter?">为什么再小的变化也会有影响？</summary>
+    <p data-en="In ABCCAB, let all three have the same ranking. B takes the second and sixth tickets, scoring 5 + 1. A retains the first ticket after the fifth is removed. B values it at 6 plus the bonus. Any positive bonus is enough to break the guarantee.">看 ABCCAB。假设三人喜欢的顺序完全相同。B 拿走第二和第六张，加起来 5 + 1 分。把 A 的第五张拿掉，A 留下的第一张在 B 眼里是 6 分再加一笔。无论这笔多小，原来的保证都失效了。</p>
+    <p data-en="Eight of the original orders put B first and can tolerate any nonnegative bonus. Among the other sixteen, eight tolerate no increase, six allow up to one point and two allow up to two. This is a written argument with an enumeration check.">原有 24 种中，8 种让 B 先选，增幅再大也不怕。其余 16 种里，8 种一点也不能加，6 种最多加 1 分，2 种最多加 2 分。分组依据数学推导与枚举复算。</p>
+    <p><a href="library.html?claim=F3#claims" data-en="Trace the argument and source →">追溯这个推论和它的出处 →</a></p>
+   </details>
+  </div>
+ </section>
  <section class="wrap readable"><h2 data-en="Why the rules matter">换了分值，轮次也得换。</h2>
   <p data-en="On the 6-to-1 scale, ABCCBA works. On turn t the picker can get at least 7 − t points. Each pair of turns guarantees at least seven. Removing any one of someone else's two tickets leaves at most six.">每人按 6 到 1 打分时，ABCCBA 能通过。第 t 次至少拿到 7 − t 分，每人两次加起来至少 7 分。别人的两张票拿掉一张，剩下一张最多 6 分。</p>
   <p data-en="Switch to different scales. A and B value the top rank at 100. One of them cannot go first and must take turns 2 and 3 to guarantee at least 100. It is impossible to give each guest one turn per round and still meet EFX for every ranking. ABBCCA works.">换到不同分值，A 和 B 都给第一名 100 分。至少有一位不能首选。要让这位保证拿到 100 分，只有第二、三次连选可行。这时每轮每人一次的排法全都失效，ABBCCA 却可以。</p>

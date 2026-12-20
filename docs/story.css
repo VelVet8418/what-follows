@@ -100,6 +100,7 @@ h2+.intro,.intro+.fine{margin-top:26px}
 .edges button{padding:7px 4px;font-size:14px}.controls details{border-bottom:0}
 .access{max-width:78ch;margin-top:22px}
 #ask{background:#0b1d32}
+#ask .afterask{margin-top:32px;gap:16px 28px;font-size:16px}
 #ask .storyhead h2{flex:1.2}
 .doors{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(7px,1.2vw,20px);padding-block:35px 29px;align-items:flex-end;background:linear-gradient(transparent 40%,#183e53);border-bottom:4px solid #3c6170;padding-inline:2.4vw}
 .door{display:flex;flex-direction:column;align-items:center;gap:13px;padding:0 4px 17px;min-height:85px;font-size:15px;color:#c3dce1}

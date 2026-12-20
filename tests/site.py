@@ -77,7 +77,7 @@ def main():
                 continue
             target = (f.parent/unquote(u.path)).resolve()
             check(target.is_relative_to(ROOT) and target.exists(),f'Broken local reference in {f.name} → {ref}')
-    for name in ('aggregate-peaks','fair-drafts'):
+    for name in ('aggregate-peaks','fair-drafts','adaptive-questions'):
         data=(WEB/'assets'/(name+'.pdf')).read_bytes()
         check(data.startswith(b'%PDF-') and data.rstrip().endswith(b'%%EOF'), 'Incomplete PDF '+name)
     directory=WEB/'photos'
@@ -104,7 +104,7 @@ def main():
     check('<script' not in text and '?lang=en?' not in text,'Unexpected English script or language suffix')
     for f in ['Saarland.lean','adaptivity/Bound.lean','adaptivity/Sharpness.lean']:
         check('#print axioms' in (ROOT/'tourism'/f).read_text(encoding='utf8'),f)
-    print(f'{len(pages)} HTML pages, local links, styles, two PDFs and {len(photos)} photo credits checked.')
+    print(f'{len(pages)} HTML pages, local links, styles, three PDFs and {len(photos)} photo credits checked.')
 
 
 if __name__ == '__main__':

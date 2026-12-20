@@ -61,3 +61,38 @@ $$('.presets [data-word]').forEach(b=>b.onclick=()=>setWord(b.dataset.word));
 $$('[data-mode]').forEach(b=>b.onclick=()=>setMode(Number(b.dataset.mode)));
 $('#random').onclick=()=>setWord(Array.from({length:6},()=>who(1+Math.floor(Math.random()*3))).join(''));
 setMode(0);
+
+// A separate experiment on the 24 orders accepted under positive Borda.
+(()=>{
+  const orders=Object.keys(DRAFTS[0].words).filter(k=>!DRAFTS[0].words[k]);
+  const range=$('#bonuspoints');
+  let chosen='ABCCAB';
+  const limit=k=>k[0]==='B'?Infinity:10*(6-k.indexOf('B')-k.lastIndexOf('B'));
+  for(const k of orders){
+    const b=textNode('button','');b.dataset.order=k;
+    b.append(textNode('span',k),textNode('span',''));
+    b.onclick=()=>{chosen=k;paint()};$('#bonusorders').append(b);
+  }
+  function paint(){
+    const more=Number(range.value),first=(60+more)/10;
+    $('#stars').textContent=first.toFixed(1);
+    $('#survivors').textContent=orders.filter(k=>limit(k)>=more).length;
+    $$('[data-plus]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.plus)===more));
+    $$('[data-order]').forEach(b=>{
+      const k=b.dataset.order,pass=limit(k)>=more;
+      b.setAttribute('aria-pressed',k===chosen);
+      b.setAttribute('aria-label',k+(pass?t('，通过',', works'):t('，不再保证公平',', fails')));
+      b.classList.toggle('stable',pass);
+      b.lastChild.textContent=pass?'✓':'×';
+    });
+    const m=limit(chosen),ok=m>=more;
+    const own=6+m/10;
+    const msg=m===Infinity?t('B 第一个选，必然拿到自己的第一名。再怎么加分，这个顺序都能通过。','B goes first and gets the top ticket. Any nonnegative bonus works here.'):
+      ok?t('B 两次合计至少 '+own+' 分，能抵住 '+first+' 分的第一名。若超过 '+own+' 分，就能构造反例。','B gets at least '+own+' points. The top ticket is worth '+first+'. Anything above '+own+' points would break the guarantee.'):
+        t('若三人排序相同，B 只拿到 '+own+' 分。让第一位选票的人留下第一张票，B 会给它 '+first+' 分。','With identical rankings B gets '+own+' points. Let the first picker keep the top ticket. B values it at '+first+'.');
+    $('#margin').replaceChildren(textNode('strong',chosen+'  '+(ok?'✓':'×')),textNode('p',msg));
+  }
+  range.oninput=paint;
+  $$('[data-plus]').forEach(b=>b.onclick=()=>{range.value=b.dataset.plus;paint()});
+  paint();
+})();

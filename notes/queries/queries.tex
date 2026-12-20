@@ -1,0 +1,1072 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,booktabs}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scaled=.92]{helvet}
+\usepackage{microtype}
+\usepackage[hmargin=24mm,top=24mm,bottom=24mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,needspace,tikz}
+\definecolor{ink}{HTML}{183447}
+\definecolor{teal}{HTML}{006D68}
+\definecolor{ochre}{HTML}{98460F}
+\definecolor{mist}{HTML}{E7F3F1}
+\definecolor{rulegray}{HTML}{ADBECA}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={How many questions can adaptivity save?},
+ pdfauthor={What Follows? project},
+ pdfsubject={Peak sums in two-row tables with known margins. AI-assisted working paper for independent review.},
+ pdfkeywords={deterministic query complexity, certificates, adaptive queries, peak sums, contingency tables},
+ pdflang={en}}
+\urlstyle{same}
+\newcommand{\version}{0.1}
+\newcommand{\issued}{20 December 2026}
+\newcommand{\project}{What Follows? project}
+\newcommand{\licence}{\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\newcommand{\repo}{\href{https://github.com/VelVet8418/what-follows}{What Follows?}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}How many questions can adaptivity save?}
+\fancyhead[R]{\sffamily\small\color{teal}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyfoot[L]{\sffamily\small\color{ink}\project\quad/\quad\issued\quad/\quad v\version}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{teal}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{\textcolor{teal}{\thesubsection}}{.6em}{}
+\titlespacing*{\section}{0pt}{1.8ex plus .5ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .5ex}{.6ex}
+\newtheoremstyle{paper}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\lead}[1]{\par\medskip\noindent{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\accented}[1]{{\color{teal}\bfseries #1}}
+\newcommand{\colhead}[1]{\textsf{\textbf{\color{ink}#1}}}
+\newcommand{\cod}[1]{{\small\texttt{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\Cmax}{C_{\max}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\fail}{\textsf{\textcolor{ochre}{no}}}
+\newcommand{\pass}{\textsf{\textcolor{teal}{yes}}}
+\newcommand{\shift}{\mathbin{\longrightarrow}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\begin{document}
+\thispagestyle{opening}
+\pdfbookmark[0]{How many questions can adaptivity save?}{opening}
+\begingroup\raggedright
+{\sffamily\small\bfseries\color{teal}WORKING PAPER\quad/\quad VERSION \version\par}
+\vspace{8pt}
+{\fontsize{24}{27}\selectfont\bfseries\color{ink}How many questions can adaptivity save?\par}
+\vspace{3pt}
+{\Large\color{ink}Peak sums in two-row tables with known margins\par}
+\vspace{10pt}
+{\sffamily\bfseries\project\quad\normalfont\sffamily\issued\quad/\quad\licence\par}
+{\small AI-assisted research for independent review. No claim of priority. Not peer reviewed.\par}
+\vspace{7pt}{\color{teal}\hrule height .8pt}\vspace{10pt}
+\endgroup
+\noindent\colhead{Abstract}\enspace
+A question reveals one column of a nonnegative integer table with two
+rows and prescribed margins. Does each row's sum of its largest entries
+exceed its own cap? For peak lengths $h_x,h_y\ge2$, a fixed list needs at
+most $\max(h_x,h_y)$ more questions than an optimal deterministic decision
+tree in the worst case. Even a prefix in decreasing order of column total
+meets this bound. We prove sharpness for every pair of lengths and give
+instances where two batches cost strictly more than full adaptivity.
+A public tourism table illustrates a separate issue. The number of
+observations that certify a known answer can be much smaller than the
+cost of finding that answer.
+
+\section{Three months or eleven?}
+In Saarland, the two busiest months accounted for a slightly smaller
+share of annual guest-nights in 2025 than in 2024. Yet the share
+\emph{rose} both for domestic residents and for visitors from abroad.
+June matters to one group, July to the other. August matters to both.
+The statistic follows Eurostat's regional seasonality measure \cite{euro}.
+The comparisons by residence and the experiment below are our own.
+
+Now cover up the 2025 breakdown. Keep the total for each month, each
+group's annual total and the earlier year's table. Someone who has seen the
+answers can point to three months and prove both rises. Someone who must
+judge every possible table may have to ask about eleven months, even
+when choosing one month at a time.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\colhead{Instance} & \colhead{Evidence} & \colhead{Adaptive} & \colhead{Two batches} & \colhead{Fixed}\\
+\midrule
+Saarland, published table & $C(x)=3$ & 11 & 11 & 11\\
+Seven months, synthetic & $\Cmax=2$ & 3 & 3 & 5\\
+Five months, synthetic & $\Cmax=2$ & 3 & 4 & 4\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+The evidence column gives the minimum for the published table, or the
+largest such minimum over all feasible tables in a synthetic instance. The other three are worst-case costs before the table is known.
+Subtracting the adaptive cost from the fixed cost measures the value
+of adaptation. For two peak months per row, the seven-month example
+attains the largest possible saving.
+
+\lead{Reading guide.}
+Sections \ref{sec:saar} and \ref{sec:seven} give the examples.
+Section \ref{sec:family} proves sharpness. Sections \ref{sec:setup}--\ref{sec:joint}
+prove the upper bound. Section \ref{sec:batches} asks whether two batches
+can ever lose both questions. Appendix \ref{sec:compute} explains how to
+check candidate instances.
+
+\newpage
+\section{Decisions and fixed lists}\label{sec:model}
+There are $m$ columns, indexed by $[m]=\{1,\ldots,m\}$, with known
+positive integer totals $c_i$, called capacities. For a vector $z$ write
+$z(I)=\sum_{i\in I}z_i$. Fix an integer $0<R<c([m])$.
+Every table of the following form is allowed.
+\[
+ x\in\Z^m,\qquad 0\le x_i\le c_i,\qquad x([m])=R,\qquad y=c-x .
+\]
+Let $T_h(z)=\max_{|I|=h}z(I)$. Fix $2\le h_x,h_y<m$ and any integers
+$u,v$, possibly negative. The decision is
+\begin{equation}\label{eq:vote}
+ f(x)=[T_{h_x}(x)>u]\ \land\ [T_{h_y}(y)>v].
+\end{equation}
+A tie at a cap fails. Maximizing sets can differ and need not be
+consecutive. A query costs one and reports $x_i$, hence also $y_i$.
+Remove any zero-total columns before applying the model. If a rank
+then reaches or exceeds the number of columns left, its sum is the
+known row total. We state the theorem for two ranks in the range above.
+
+\lead{Budgets.}
+A certificate for $x$ is a set of answers from $x$ on which every
+feasible completion agrees in decision. Let $C(x)$ be the fewest such
+answers and $\Cmax=\max_x C(x)$. Let $D$ minimize the worst-case depth
+of a correct deterministic decision tree on feasible inputs. Let $F$ be
+the length of a shortest list chosen in advance that certifies every
+input using its respective answers. Let $P$ be the length of the shortest
+such prefix when columns are ordered by nonincreasing capacity, with any
+fixed tie order. Repeated queries are charged and can be discarded.
+A leaf supplies a certificate, a fixed list gives a tree and the last
+answer follows from the total. Thus
+\[
+ \Cmax\le D\le F\le P\le m-1.
+\]
+\begin{theorem}[Sharp additive bound]\label{thm:main}
+With $p=\max(h_x,h_y)$, we have $P\le D+p$. For every fixed pair of
+ranks, $F-D=p$ occurs at every size $m\ge 3p+1$.
+\end{theorem}
+
+\begin{lemma}[Transfer graph]\label{lem:transfer}
+For any Boolean decision on this domain, join $i,j$ when moving one
+unit of $x$ between them changes a feasible table's decision and stays
+feasible. Nonadjacency, including equality, is an equivalence relation.
+A list works exactly when its complement lies in one class. Hence
+$F=m-\max_L|L|$, over classes $L$.
+\end{lemma}
+\begin{proof}
+A missed edge gives identical observations and opposite decisions. Conversely, between
+two completions with the same observations, repeatedly move one unit from
+an entry above its target to one below. Only hidden entries change, the
+bounds hold and the total surplus decreases. Opposite decisions require a
+missed edge on this path.
+
+If neither $ij$ nor $jk$ is an edge, route a feasible move $i\to k$
+through $j$. For $x_j<c_j$ move $i\to j$ first. Otherwise $x_j=c_j>0$,
+so move $j\to k$ first. Neither step changes the decision. This proves
+transitivity for distinct indices. Symmetry and reflexivity are immediate.
+The largest set containing no edge is therefore a largest class.
+\end{proof}
+
+\lead{Why keep $P$ separate?}
+Take $c=(3,2,2,1)$, $R=3$, $u=2$, $v=3$ and both ranks two.
+The passing first rows, written as strings, are
+$0021,0120,0201,0210,1020,1200,2001,3000$.
+Checking their feasible unit moves gives classes $\{1,4\},\{2\},\{3\}$.
+Thus $F=2$ by observing columns two and three, yet $P=3$.
+A depth-one tree would itself be fixed, so $D=2$.
+
+\newpage
+\section{The Saarland experiment}\label{sec:saar}
+We treat published guest-night counts as exact integers \cite{data}.
+The 2024 row $b$ and current total $r$ give the strict-increase test
+$T_2(z)>\lfloor rT_2(b)/b([12])\rfloor$. The months may change between
+years. Changes below are in percentage points, rounded after comparison.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{\colhead{2024}} & \multicolumn{2}{c}{\colhead{2025}} & & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Residence & Annual & Peak & Annual & Peak & Cap & Change\\
+\midrule
+Domestic & 1,898,157 & 418,966 & 2,007,241 & 450,757 & 443,043 & $+0.384294$\\
+Foreign & 492,134 & 128,259 & 529,019 & 149,521 & 137,871 & $+2.202020$\\
+Combined & 2,390,291 & 547,225 & 2,536,260 & 579,545 & --- & $-0.043278$\\
+\bottomrule
+\end{tabular*}
+
+\medskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrlrrr@{}}
+\toprule
+2025 & Total & Domestic & Foreign & 2025 & Total & Domestic & Foreign\\
+\midrule
+Jan & 125,758 & 103,772 & 21,986 & Jul & 277,713 & 201,006 & \accented{76,707}\\
+Feb & 138,218 & 96,333 & 41,885 & Aug & 301,832 & \accented{229,018} & \accented{72,814}\\
+Mar & 171,700 & 143,499 & 28,201 & Sep & 233,229 & 191,062 & 42,167\\
+Apr & 205,146 & 161,546 & 43,600 & Oct & 238,441 & 197,506 & 40,935\\
+May & 243,140 & 195,133 & 48,007 & Nov & 173,495 & 138,467 & 35,028\\
+Jun & 264,575 & \accented{221,739} & 42,836 & Dec & 163,013 & 128,160 & 34,853\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\begin{proposition}\label{prop:saar}
+A set of published 2025 columns certifies both rises exactly when it
+contains June, July and August or has size at least eleven.
+For these margins $D=F=11$.
+\end{proposition}
+\begin{proof}
+The highlighted pairs prove sufficiency, as does knowing all but one
+month. Conversely, suppose at least two months are hidden and one is
+in the triple. Its membership in the domestic and foreign peak pairs
+is unique among the twelve months. Thus two hidden months lie on
+opposite sides of at least one peak pair.
+
+In that row, move the excess above its cap from the hidden peak month
+to the hidden month outside the pair. For domestic residents this moves
+$7{,}714$ nights. The smaller entry in the pair stays at least $214{,}025$
+and every outside entry is at most $208{,}720$. For foreign residents
+the move is $11{,}650$, with bounds $61{,}164$ and $59{,}657$.
+Subtract the same amount in reverse in the other row, whose entries
+all exceed the amount moved. The changed peak equals its cap.
+
+For the worst case, answer $69{,}000$ foreign nights at the first
+distinct query and $39{,}115$ at each of the next nine. Name the
+remaining months $J,K$ so the first month and $J$ are not July and
+August together. Complete the foreign counts in order $J,K$ by
+\[
+ (68{,}871,\ 39{,}113)\qquad\text{or}\qquad (68{,}872,\ 39{,}112).
+\]
+Both foreign rows sum to $529{,}019$ and fit every column. The
+foreign peaks are $137{,}871$ and $137{,}872$. July and August have at
+least $579{,}545-69{,}000-39{,}115=471{,}430$ domestic nights in either
+case. Every shorter history extends to such a pair. Thus ten queries
+cannot suffice.
+\end{proof}
+\noindent
+There are $2^9+3=515$ certifying sets. The inclusion-minimal ones are
+the triple and the three eleven-month sets each omitting one of its months.
+
+
+\newpage
+\section{A seven-month decision tree}\label{sec:seven}
+Consider seven synthetic months $A,B,C,G_1,G_2,U,V$, with totals
+$4,3,3,2,2,1,1$. Take $R=6$, $h_x=h_y=2$ and $u=v=5$.
+Exactly three first rows give a positive decision.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrrrrrl@{}}
+\toprule
+ & $A$ & $B$ & $C$ & $G_1$ & $G_2$ & $U$ & $V$ & A passing pair in $y$\\
+\midrule
+$x^{(1)}$ & 0 & \accented{3} & \accented{3} & 0 & 0 & 0 & 0 & $A,G_1$\\
+$x^{(2)}$ & \accented{4} & 0 & 0 & \accented{2} & 0 & 0 & 0 & $B,C$\\
+$x^{(3)}$ & \accented{4} & 0 & 0 & 0 & \accented{2} & 0 & 0 & $B,C$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, a pair in $x$ must carry all six units. The only other possible
+support is $A$ with $B$ or $C$. Either allocation $(3,3)$ or $(4,2)$
+there leaves at most $3+2$ in any pair of $y$.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small, x=1cm,y=1cm,
+ ask/.style={draw=teal,line width=.65pt,fill=mist,inner sep=6pt,rounded corners=2pt,align=center},
+ label/.style={fill=white,inner sep=2pt, text=ink},
+ branch/.style={draw=ink,line width=.7pt,->,>=stealth}]
+\node[ask] (root) at (0,0) {\textbf{Ask $A$}};
+\node[ask] (l) at (-4.65,-1.53) {Ask $B,C$};
+\node[ask] (r) at (4.65,-1.53) {Ask $G_1,G_2$};
+\node[text=ochre] (m) at (0,-1.53) {\textbf{Stop. Answer no.}};
+\draw[branch] (root.west) -| (l.north) node[pos=.24,label] {$x_A=0$};
+\draw[branch] (root.east) -| (r.north) node[pos=.24,label] {$x_A=4$};
+\draw[branch] (root.south) -- (m.north) node[midway,label] {$1,2,3$};
+\node[align=center] at (-4.65,-2.32) {\pass\ iff both are three};
+\node[align=center] at (4.65,-2.32) {\pass\ iff either is two};
+\end{tikzpicture}
+\end{center}
+
+\lead{Why five fixed questions?}
+The five nonunit columns suffice. A shorter list hides at least three
+columns. One of these is positive on some passing row. Another hidden
+column is empty there. Moving one unit from the former to the latter
+leaves three positive entries and makes the decision negative.
+Thus $F=P=5$.
+
+\lead{Why three adaptive questions?}
+The diagram gives an upper bound using two batches.
+Answer four at $A$ and zero elsewhere for at most two queries.
+If a candidate $G_i$ remains hidden, use the passing row filling it
+and $A$. If both candidates were queried, use the first passing row.
+Either way a hidden positive and a hidden zero remain, so the same
+transfer defeats any proposed decision. Thus $D=3$.
+
+\lead{Why two observations in hindsight?}
+Every feasible row has at least two positive entries. Reveal any two.
+If they sum to six the whole row is determined, including the other
+row's peak test. If they sum to less, a third entry must be positive,
+so the decision is negative. One observation on a passing row always
+leaves the transfer above available. Hence $\Cmax=2$. Direct enumeration
+gives 334 feasible rows, of which 331 need only one observation.
+
+\lead{A comparison with a baseline.}
+Take earlier rows $(3,2,1,0,0,0,0)$ and $(3,2,1,2,2,0,0)$.
+Their annual totals agree with the current ones and each peak is five.
+The combined peak drops from ten to seven out of sixteen.
+All 334 feasible tables share that decline.
+
+\newpage
+\section{Sharpness at any pair of ranks}\label{sec:family}
+Interchange the rows if necessary to have $a=h_x\le h_y=p$.
+Fix $q\ge p$ and take the following columns.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & Distinguished $A$ & Block $M$ & Candidates $G$ & Unit columns $I$\\
+\midrule
+Number & $1$ & $p$ & $q$ & $p$\\
+Capacity each & $2a$ & $a+1$ & $a$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Set $R=a(a+1)$, $u=R-1$ and $v=p(a+1)-1$.
+Write $B_2$ for the least worst-case number of queries in two batches,
+where the second list can depend on the first answers.
+
+\begin{proposition}\label{prop:family}
+For these margins,
+\[
+ \Cmax=a,\qquad D=B_2=q+1,\qquad F=P=q+p+1 .
+\]
+\end{proposition}
+\begin{proof}
+Any $a-1$ columns have capacity at most
+$2a+(a-2)(a+1)=R-2$. A passing row $x$ must therefore have
+exactly $a$ positive entries. There are two possibilities.
+
+\smallskip
+\noindent\textit{Type I.} If $x_A=0$, then $x$ fills $a$ members of $M$.
+The complement passes using $A$, the $p-a$ unused members of $M$
+and $a-1$ candidates, with sum
+$2a+(p-a)(a+1)+(a-1)a=p(a+1)$.
+
+\smallskip
+\noindent\textit{Type II.} If $x_A>0$, then
+$x_A\ge R-(a-1)(a+1)=a+1$. Thus $y_A\le a-1$.
+To reach $p(a+1)$, row $y$ must fill all of $M$. Now $x$ can reach
+$R$ only by filling $A$ and $a-1$ candidates. This works.
+
+\smallskip
+Revealing any $a$ positive entries of $x$ decides the test. If they sum
+to $R$, the remaining entries are zero and $y$ is determined. Otherwise
+$x$ has too many positive entries. On a passing row, fewer disclosures
+leave a positive entry and a zero hidden. Moving one unit between them
+creates an $(a+1)$st positive entry, proving the certificate lower bound.
+
+All nonunit columns form a sufficient prefix. A shorter fixed list
+hides at least $p+1$ columns. Choose one hidden nonunit column and a
+passing row filling it. Since $a\le p$, a hidden zero remains. The same
+move proves the fixed lower bound.
+
+Ask $A$ first. On zero inspect $M$ for $a$ full columns. On $2a$ inspect
+$G$ for $a-1$ full columns. The row total then forces all other entries
+to zero. All other replies fail. This uses at most $1+q$ queries in two
+batches.
+
+For a direct lower bound, answer $2a$ at $A$, zero on the first
+$q-a+1$ distinct candidate queries, and $a$ on later candidates.
+Answer zero elsewhere. After at most $q$ queries, finish in any order
+to obtain Type II. At least one of its positive entries remains hidden,
+since seeing $A$ and the last candidate takes $q+1$ queries. Among at
+least $2p+1$ hidden positions there is also a zero. The transfer again
+gives the opposite decision.
+\end{proof}
+\noindent
+Here $m=1+2p+q$. Varying $q$ proves the sharpness assertion of
+Theorem~\ref{thm:main}, independently of its upper bound.
+
+\newpage
+\section{How to force a long path}\label{sec:setup}
+We prove the remaining inequality $D\ge P-p$. The key is to start from
+a single transfer near the end of the shortest sufficient prefix.
+The large columns earlier in the order can take the place of its two
+endpoints. Their replies can be assigned in the order questions arrive.
+The proof counts how many of the earlier columns can be used this way.
+
+\subsection{A transfer across a threshold}
+Assume $P>p$, since otherwise there is nothing to prove.
+Sort so $c_1\ge\cdots\ge c_m$ and put $E=[P-1]$. By
+Lemma~\ref{lem:transfer}, the columns strictly after $P$ are in one
+class. Column $P$ is outside it by minimality, and $P\le m-1$.
+In particular columns $P,P+1$ admit a transfer changing the decision.
+
+Write $(x,y)$ for the failing table. Name a failing row $x$,
+interchanging ranks, caps and totals together if needed. For the
+passing table write
+\begin{equation}\label{eq:transfer}
+ x^+=x+e_i-e_j,\qquad y^+=y-e_i+e_j,\qquad \{i,j\}=\{P,P+1\},
+\end{equation}
+where $e_k$ is the $k$th unit vector. Each column of $E$ has capacity
+at least $\max(c_i,c_j)$. Every column after both endpoints has capacity
+at most $\min(c_i,c_j)$. The latter fact will matter in
+Section~\ref{sec:small}.
+
+A set of $h_x$ entries exceeding $u$ in $x^+$ must contain $i$ and
+omit $j$. Write it as $X=A\cup\{i\}$. Its old sum must be exactly
+$u$ because it increased by one. Put
+\[
+ t_x=x_i,\quad d_x=x_j,\quad s_x=\min_{\ell\in X}x_\ell .
+\]
+An outside entry larger than $s_x$ could replace a smallest entry and
+violate the old cap. Consequently
+\begin{equation}\label{eq:bounds}
+ x(X)=u,\quad x_\ell\le s_x\ \ (\ell\notin X),\qquad
+ 1\le d_x\le s_x\le t_x<c_i .
+\end{equation}
+
+\subsection{The reply convention}
+To force $k$ questions, keep two feasible completions of opposite
+decisions after $k-1$ distinct queries in every order. Shorter histories
+extend to that length, and a repeat gets its original reply. A deterministic
+tree cannot stop at any such history. Each new answer must be fixed
+without knowing which column comes next.
+
+Unless varied explicitly, columns keep their original values. When a rule
+reserves two places in a set, it serves a fixed list of values on
+successive distinct queries there until two places remain. The roles of
+the last two can then be assigned according to their capacities. To
+\emph{commit} at the next query in the set means to choose the stated
+completion before giving that reply and to use its values thereafter.
+Earlier replies never change. When a rule specifies $y$ instead of $x$,
+the reply in $x$ is obtained by subtraction.
+
+\lead{Plan of the proof.}
+If $y$ already passes, one must protect an existing witness for $y$.
+If both rows fail, one must raise two sums at once. In each case the
+columns in $E$ outside the witnesses give a first lower bound. Columns
+belonging to just one witness will supply the missing questions.
+
+
+\newpage
+\section{Case I. One row fails}\label{sec:solo}
+Suppose $T_{h_y}(y)>v$. Choose a maximizing $h_y$-set $Y$ omitting
+$i$ if possible. Partition the relevant part of $E$ by
+\[
+ G=E\setminus(A\cup Y),\qquad U=E\cap(A\setminus Y),\qquad
+ W=E\cap(Y\setminus A).
+\]
+Put $B=G\cup\{i\}$, $b=|G|+1$ and $T=B\cup\{j\}$. The target is $b+\delta$,
+where
+\begin{equation}\label{eq:delta1}
+ \delta=P-p-b=|E\cap(A\cup Y)|-p\le\min(|U|,|W|-1).
+\end{equation}
+The inequalities use $|Y|\le p$ and $|A|\le p-1$.
+
+\lead{A witness to keep.}
+There is a passing witness $Y^+$ for $y^+$ with
+$W\subseteq Y^+\subseteq Y\cup\{j\}$. If $i\notin Y$, take $Y^+=Y$.
+Otherwise $i$ belongs to every maximizing set and all entries outside
+$Y$ are strictly below $y_i$. For $\ell\in E\setminus A$ we have
+$y_\ell=c_\ell-x_\ell\ge c_i-t_x=y_i$. Thus $G$ is empty and $b=1$.
+If $j\in Y$, the sum on $Y$ is unchanged by \eqref{eq:transfer}.
+If $j\notin Y$, the only new entrant needed in a maximizing set
+for $y^+$ is possibly $j$. Indeed every other outside entry is at
+most $y_i-1$ and no greater than any unchanged member of $Y$.
+Every member of $W$ now exceeds $y_i-1$. We may therefore choose a
+maximizer retaining $W$, even if $j$ displaces a member other than $i$.
+
+\subsection{Forcing the first \texorpdfstring{$b$}{b} questions in \texorpdfstring{$T$}{T}}\label{sec:start}
+When $b=1$ use the two original tables. Otherwise $i\notin Y$.
+List the $x$-values on $G$, putting a positive one last if there is
+one. Answer successive queries in $B$ from the list. If $j$ is queried,
+answer $d_x$ when the list has a positive entry, and $d_x-1$ otherwise.
+After $b-1$ queries in $T$, two places are free. Use these first-row
+values, putting $j$ second when it is free.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\colhead{Status at that time} & \colhead{Failing completion} & \colhead{Passing completion}\\
+\midrule
+$j$ hidden & $(t_x,d_x)$ & $(t_x+1,d_x-1)$\\
+$j$ queried, last list value $a>0$ & $(t_x,a)$ & $(t_x+1,a-1)$\\
+$j$ queried, all list values zero & $(t_x,1)$ & $(t_x+1,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every column of $B$ fits $t_x+1$. All other assigned values in $B$
+are at most $s_x$, including the one borrowed from $j$ in the last
+line. Each pair gives the correct total. In the failing completion the
+entries on $A$ and the place receiving $t_x$ attain the maximum $u$.
+The passing one increases this sum by one and does not decrease the
+second-row sum on $Y$.
+
+For example, let $t_x=3$, $d_x=2$ and let the list be $(0,0)$.
+If $j$ comes first, its reply is one. After the next query receives
+zero, the last two places can hold $(3,1)$ or $(4,0)$. If $j$ is
+still hidden after both zeros, the choices are $(3,2)$ or $(4,1)$.
+The rule has used no information about the future order.
+
+If $\delta\le0$ we are done. Assume $\delta>0$ henceforth.
+
+\newpage
+\subsection{When \texorpdfstring{$x(W)>s_x$}{W has more than the threshold}}
+Redistribute the same total $x(W)$ in $[0,s_x]$, reserving $s_x$ and
+some $a\ge1$ for the last two places. This is possible since
+$s_x+1\le x(W)\le |W|s_x$. All capacities here are at least $t_x+1$.
+
+Run this rule independently of the rule on $T$. At the $(|W|-1)$st
+query in $W$ commit to $(s_x,a)$. At the $b$th in $T$ commit to the
+failing completion there. As long as $T$ has fewer than $b$ queries,
+its opposite alternatives work with the chosen distribution in $W$.
+Both $Y$ and $Y^+$ contain all of $W$, so the relevant second-row sums
+are preserved. This includes the case $b=1$.
+
+As long as $W$ has fewer than $|W|-1$ queries, use the failing
+completion in $T$. Complete the two reserved places in $W$ by
+$(s_x,a)$ or $(s_x+1,a-1)$. The latter raises the first-row peak
+by replacing a smallest entry. The second row passes on $Y$ for this
+choice because its sum there is unchanged by the move within $W$.
+Thus we force $b+|W|-1\ge b+\delta$ queries.
+
+\subsection{When \texorpdfstring{$x(W)\le s_x$}{W has at most the threshold}}
+Since $s_x\ge1$, at most one member of $W$ can have value $s_x$.
+At least $\delta$ members have value below $s_x$.
+Partition the first-row companions in $U$ as
+\[
+ K=\{a\in U:x_a\le t_x+1\},\qquad L=U\setminus K,\qquad k=|K|.
+\]
+Enlarge $B$ to $B'=B\cup K$. All positions there can hold $t_x+1$.
+
+\lead{If $b\ge2$.}
+On the first $k$ queries in $B'$, give the old $x$-values of $K$
+in any fixed order. These positions now play the roles of $K$ in
+the peak. Use the rule of Section~\ref{sec:start} on the remaining
+$b$ positions and $j$, with the original list on $G$. The answer for
+$j$ is independent of its query time. After $b+k-1$ queries in
+$B'\cup\{j\}$ at least $k$ positions of $B'$ have been queried.
+The earlier ambiguity applies because $Y$ avoids $B'$. This forces
+$b+k$ queries there and suffices if $k\ge\delta$.
+
+If $k<\delta$, commit to the passing completion on the $(b+k)$th
+query in the enlarged set. With at most $b+\delta-1$ queries overall,
+at most $\delta-k-1$ are outside it. Some member of $L$ is unasked,
+as $|L|\ge\delta-k$. So is a member of $W$ with value below $s_x$.
+Move one unit of $x$ from the former to the latter. The donor
+remains at least $t_x+1$ and the recipient reaches at most $s_x$.
+The selected peak remains maximal and falls from $u+1$ to $u$,
+giving the opposite completion.
+
+\lead{If $b=1$.}
+Use a passing completion from the start. Give the $k$ companion values
+first in $B'=K\cup\{i\}$, reserving $t_x+1$ for last. Give $d_x-1$
+at $j$. If $Y^+$ uses $i$, move that role to the position receiving
+$t_x+1$. Its capacity is at least $c_i$ and $Y^+$ avoids $K$,
+so the witness passes.
+
+After at most $\delta$ queries, if none was in $B'\cup\{j\}$, the
+original two tables still work. Otherwise some member of $W$ below
+$s_x$ remains hidden. If a position of $B'$ is hidden, complete the
+order and move one unit from its last position to that member of $W$.
+If all of $B'$ was queried, fewer than $\delta-k$ queries were outside
+$B'$, so an unasked member of $L$ can donate instead. In either case
+the first-row peak falls to $u$. This forces $1+\delta$ queries and
+completes Case I.
+
+\newpage
+\section{Case II. Both rows fail}\label{sec:joint}
+Suppose $T_{h_y}(y)\le v$. By the symmetric version of
+\eqref{eq:bounds}, a witness for $y^+$ has the form $Y=H\cup\{j\}$
+with $i\notin Y$. Put
+\[
+ t_y=y_j,\qquad d_y=y_i,\qquad s_y=\min_{\ell\in Y}y_\ell.
+\]
+We have $y(Y)=v$, $1\le d_y\le s_y\le t_y$, and $y_\ell\le s_y$
+outside $Y$. Also $c_i=t_x+d_y$ and $c_j=t_y+d_x$. Now set
+\[
+ G=E\setminus(A\cup H),\quad U=E\cap(A\setminus H),\quad
+ W=E\cap(H\setminus A),\quad B=G\cup\{i,j\}.
+\]
+To keep the count uniform across cases, write $b=|G|+1=|B|-1$.
+Our target is again $b+\delta$, with
+\begin{equation}\label{eq:delta2}
+ \delta=P-p-b=|E\cap(A\cup H)|-p\le\min(|U|-1,|W|-1).
+\end{equation}
+Here both companion sets have size at most $p-1$.
+
+\subsection{The first \texorpdfstring{$b$}{b} queries and a source of extra moves}
+For the initial rule name the rows so $c_i\le c_j$. Answer the first
+$|G|$ queries in $B$ with the $x$-values from $G$ in a fixed order.
+All fit since they are at most $s_x<c_i$. The two remaining places
+can be labelled $i',j'$ with capacities at least $c_i,c_j$
+respectively. Only the original $i$ can be too small for $j'$.
+Complete them with
+\[
+ (t_x,d_x)\quad\text{or}\quad(t_x+1,d_x-1).
+\]
+The first permutes $x$ and fails. The second passes on $A\cup\{i'\}$
+and $H\cup\{j'\}$ since $y_{j'}\ge c_j-d_x+1=t_y+1$ there.
+This forces $b$ queries. Assume $\delta>0$ from now on.
+
+Write $N_U=y(U)$ and $N_W=x(W)$. One may redistribute these totals
+separately within the following bounds.
+\[
+ 0\le y_a\le\min(s_y,c_a-s_x)\quad(a\in U),\qquad
+ 0\le x_w\le\min(s_x,c_w-s_y)\quad(w\in W).
+\]
+The original entries satisfy them. Each upper bound is at least one
+by the capacities in $E$. Both witness sums and the separation of
+inside from outside entries are preserved.
+
+\lead{If $N_U,N_W\ge\delta$.}
+Give at least $\delta$ places in each part positive mass of the
+specified row. Place a unit at each of $\delta$ places and fill the
+rest up to the stated bounds. Run the initial rule and commit to its
+failing completion at the $b$th query in $B$. Until then the two
+alternatives on $B$ suffice, however many outside queries were made.
+
+After commitment the first witness sum is $u$ and the second is at
+least $v$. Fewer than $b+\delta$ total queries leave unasked
+$a\in U,w\in W$ with $y_a>0,x_w>0$. Move one unit of $x$ from $w$
+to $a$. Both witness sums increase by one. This gives the required
+ambiguity.
+
+\newpage
+\subsection{When one side holds little mass}\label{sec:small}
+By symmetry we can assume $N_U<\delta$. Choose this orientation
+\emph{before} giving any replies. We no longer assume $c_i\le c_j$.
+If $s_y\ge2$, spread $N_U$ as zeros and ones across $U$, so every
+$y_a<s_y$ there. If $s_y=1$ and $N_U\le1$, at least
+$|U|-1\ge\delta$ members of $U$ satisfy $y_a<s_y$. Treat these two
+situations first. Let $W_0=\{w\in W:y_w=s_y\}$ and $k=|W_0|$.
+
+\lead{If $c_i\ge s_y$.}
+Use the second row on $B\cup W_0$. Give $s_y$ to the first $k$
+positions, which now stand for $W_0$ in $H$. Then give the old
+$y$-values on $G$. All fit since $s_y\le\min(c_i,c_j)$. The last
+two positions admit roles $i',j'$ with capacities at least $c_i,c_j$.
+Use $(d_y,t_y)$ or $(d_y-1,t_y+1)$ in row $y$. The first is a
+permutation and fails. The second passes with the reassigned companions
+and with $x_{i'}\ge c_i-d_y+1=t_x+1$.
+
+This forces $b+k$ queries in the enlarged set. If $k<\delta$, commit to
+the passing completion at that query. Fewer than $\delta-k$ outside
+queries leave unasked $w\in W\setminus W_0$ and $a\in U$ with $y_a<s_y$.
+Move one unit of $y$ from $w$ to $a$. The donor stays at least $s_y$,
+the recipient reaches at most $s_y$, and the second peak falls to $v$.
+
+\lead{If $c_i<s_y$ and $G$ is empty.}
+We have $2\le c_i<s_y<c_j$, so every $y_a$ in $U$ is at most one
+after redistribution. Answer with the original passing completion
+after this redistribution. Outside $Y$ all second-row values are
+below $s_y$. In $E$ these columns belong to $U$, and outside $E$
+they have capacity at most $c_i$ by the choice of endpoints.
+Here $b=1$. At most $\delta$ queries leave unasked $w\in W,a\in U$.
+Move one unit of $y$ from $w$ to $a$. Every inside entry remains at
+least $s_y-1$ and every outside entry is at most $s_y-1$, using
+$y_a+1\le2\le s_y-1$. The peak falls to $v$.
+
+\lead{If $c_i<s_y$ and $G$ is nonempty.}
+We must keep the small column $i$ out of the reply list. Choose
+$g\in G$ and set $\ell=c_g-c_j\ge0$. Since $y_g\le s_y\le t_y$,
+we have $d_x+\ell\le x_g\le s_x$. Change the failing table at three
+positions, using old values on the right.
+\begin{equation}\label{eq:rotate}
+ \widetilde x_i=x_g-\ell,\qquad \widetilde x_j=t_x,\qquad
+ \widetilde x_g=d_x+\ell .
+\end{equation}
+This preserves the total. The set $A\cup\{j\}$ attains $u$ with
+outside entries at most $s_x$. The set $H\cup\{g\}$ attains $v$ since
+$\widetilde y_g=t_y$. We have $\widetilde y_i\le c_i<s_y$ and
+\[
+ 1\le\widetilde y_j=c_j-t_x\le c_g-x_g\le s_y,
+\]
+using $t_x<c_i<c_j$ and $x_g\le t_x$. All new entries fit.
+The new passing transfer moves one unit of $x$ from $g$ to $j$.
+
+\lead{A numerical check of the change.}
+Take $h_x=h_y=4$ and $u=v=18$. Each entry below is a pair $(x,y)$.
+Sort the first eight by capacity, with $j$ before $i$ at the end.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$U=A$ & $W=H$ & $G$ & $i$ & $j$\\
+\midrule
+$(6,0),(5,1),(5,0)$ & $(1,4),(0,5),(1,5)$ & $(2,4),(1,4)$ & $(2,1)$ & $(1,4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $s_y=4>c_i=3$. Choose the column $g$ with entries $(2,4)$, so $\ell=1$.
+In the order $i,j,g$ the first row changes from $(2,1,2)$ to $(1,2,2)$.
+Both peaks are still 18. Transferring from $g$ to $j$ now raises both
+to 19, with $i$ fixed.
+
+\newpage
+\noindent
+Returning to the general argument, fix $i$ at its new value and use the set
+$G\cup\{j\}\cup W_0$, of size $b+k$. Its capacities are at least $c_j$.
+Serve $k$ copies of $s_y$ and then the old $y$-values on
+$G\setminus\{g\}$. The last two positions take
+\[
+ (c_j-t_x,t_y)\quad\text{or}\quad(c_j-t_x-1,t_y+1)
+\]
+in row $y$. The first choice permutes the modified second row and
+fails. The second fits because $d_x\ge1$, passes the second-row
+test and gives at least $t_x+1$ in the first position of row $x$.
+
+We have forced $b+k-1$ queries. If $k<\delta+1$, commit to the passing
+completion at that query. Fewer than $\delta+1-k$ outside queries leave
+an unasked member of $W\setminus W_0$ and one of $U$, since both
+$|U|,|W|\ge\delta+1$ and every member of $U$ lies below $s_y$ in
+row $y$. Move a unit of that row from the former to the latter.
+The second peak again falls to $v$. This recovers the query lost by
+fixing $i$ in \eqref{eq:rotate}.
+
+\subsection{The last case, \texorpdfstring{$s_y=1$}{a unit threshold} and
+\texorpdfstring{$2\le N_U<\delta$}{at least two units}}
+If some $a\in U$ has $c_a\ge s_x+2$, concentrate two units of $y$
+there, reducing other entries in $U$ accordingly. Row $x$ still
+fails because the sum on $X$ is unchanged and $x_a\ge s_x$.
+Row $y$ now passes because a two replaces a smallest one on $Y$.
+The original transfer still gives both passing witnesses. We have
+reduced to Case I, which applies to this new pair of tables.
+
+Otherwise, every $a\in U$ has $c_a=s_x+1$, since
+$c_a\ge c_i=t_x+d_y\ge s_x+1$. Hence $c_i=s_x+1$ and $t_x=s_x$.
+Every $g\in G$ satisfies $c_g=s_x+1$, $x_g=s_x$, $y_g=1$, by
+$x_g\le s_x$, $y_g\le1$ and the lower bound on $c_g$.
+Thus the set
+\[
+ V=U\cup\{i\}\cup G
+\]
+has one common capacity and size at least $|G|+\delta+2$.
+Permutations there preserve both row multisets. Its first-row values
+are $s_x$ or $s_x+1$, with at least two copies of $s_x$.
+
+\lead{An outside tie.}
+If some entry outside $X$ equals $s_x$, serve the failing multiset on
+$V$ with two copies of $s_x$ last. After at most $|G|+\delta$ queries
+both are hidden. Move one unit between them. At the original peak there
+were at least two copies of $s_x$ inside $X$ (already from $U$)
+and another outside. Hence replacing two copies by $s_x-1,s_x+1$
+raises the peak by one. In $y$ two ones become zero and two.
+The two replaces a smallest one on $Y$, disjoint from $V$. Both rows pass.
+
+\lead{No outside tie.}
+Now $G$ is empty. Serve the passing multiset on $V\subseteq X$,
+reserving a full position for last, available from $x_i^+=s_x+1$.
+After at most $\delta$ queries that position and some $w\in W$ remain
+hidden. Move one first-row unit from the former to $w$. The donor
+remains at least $s_x$ and the recipient reaches at most $s_x$.
+The peak falls to $u$. Both alternatives force $|G|+1+\delta=P-p$
+queries, completing Theorem~\ref{thm:main}.\hfill$\square$
+
+
+\newpage
+\section{Can two batches lose both questions?}\label{sec:batches}
+A provider may accept a single follow-up list. The first list $S$ is
+fixed. After all its answers $\alpha$ have arrived, choose a final list.
+Either may be empty. Every column costs one, even when a batch makes
+some of its own answers redundant.
+
+For the two-peak problem $h_x=h_y=2$,
+\[
+ D\le B_2\le F\le D+2 .
+\]
+The family in Section~\ref{sec:family} has $B_2=D$. The next family
+has $B_2=D+1$. This leaves the following question for review.
+
+\begin{center}
+\begin{minipage}{.93\linewidth}
+{\color{teal}\hrule height .7pt}\smallskip
+\noindent\colhead{Question.}
+For two peak months per row, does every instance satisfy
+$B_2\le D+1$? Equivalently, if a tree saves two questions over a fixed
+list, must some two-batch plan save at least one?
+\smallskip\par{\color{teal}\hrule height .7pt}
+\end{minipage}
+\end{center}
+
+\subsection{A family needing a third batch}
+Let $A,B,C$ have capacities $4,3,3$, let $G$ consist of $q\ge1$
+candidates of capacity two and let $E$ be one unit column. Take
+$R=5,u=4,v=5$. We now use letters such as $A$ for both a column and,
+in tests like $A=4$, its first-row reply.
+
+\begin{proposition}\label{prop:batches}
+Here $m=q+4$, $D=q+2$ and $B_2=F=q+3$.
+Three batches attain $D$.
+\end{proposition}
+
+\noindent
+First, the possible passing rows have the following two positive
+positions. All others are zero.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\colhead{Positions in order} & \colhead{Counts}\\
+\midrule
+$B,C$ & $(2,3)$ or $(3,2)$\\
+One of $A,B,C$ and a member of $G$ & $(3,2)$\\
+$A$ and a member of $G\cup\{E\}$ & $(4,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, $x$ needs all five units in a pair. Using $A$ with $B$ or $C$
+leaves at most $3+2$ in any complementary pair. The displayed patterns
+all work by taking a complementary pair among the unused columns.
+
+\lead{Three batches.}
+First ask $B$ and $q-1$ candidates, leaving candidate $J$. If two
+queried candidates are positive, stop with failure. A single positive
+candidate of value one requires $A=4$, and one of value two requires
+some member of $\{A,B,C\}$ to hold three. Since $B$ is known, each
+check takes at most two further queries.
+
+If all queried candidates are zero, use these tests from the table
+and the total five. The worst-case cost is $q+2$.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}cl@{}}
+\toprule
+\colhead{First reply} & \colhead{How to finish}\\
+\midrule
+$B=0$ & Ask $A$. On $0,3,4$ test $E=0$, $J=2$, $C=0$, respectively.\\
+      & Other replies fail.\\
+$B=1$ & Answer no.\\
+$B=2$ & Test $C=3$.\\
+$B=3$ & Test whether $C=2$ or $J=2$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\lead{A lower bound against trees.}
+Answer three at the last of $A,B,C$ queried and zero at the others.
+Answer two at the last candidate queried and zero at the others.
+Give zero at $E$. After at most $q+1$ queries, extend the order
+arbitrarily to a passing row. Seeing both positive positions would
+require querying all $q+3$ members of the two groups. At least one
+positive position is hidden, and among at least three hidden positions
+there is a zero. Moving a unit between them gives a failure.
+Thus $D=q+2$.
+
+\lead{A lower bound against two batches.}
+If the first batch leaves at most one column hidden, its cost is
+already at least $m-1$. For any hidden set $H$ of size at least two,
+we give one first reply vector for which every pair in $H$ is an edge.
+The passing row witnessing the edge may depend on the pair, but the
+first replies must be common to all pairs. By Lemma~\ref{lem:transfer}
+the second batch must then cost at least $|H|-1$.
+
+Write $r=|H\cap\{A,B,C\}|$ and $s=|H\cap G|$. Give zero at visible
+positions except as specified. Unless indicated, the move is from a
+positive entry of at least two to a zero, creating a third positive.
+
+\smallskip
+\noindent\textit{One group absent.}
+If $r=0$, give three at $A$. Every hidden pair contains a candidate
+that can hold the remaining two. Move a unit to the other member.
+If $s=0$, give two at a visible candidate. Any hidden large column
+can hold three and every pair contains one.
+
+\smallskip
+\noindent\textit{Both groups present and $r+s\ge3$.}
+Put three at a hidden large column and two at a hidden candidate.
+Given a pair, choose these positions to meet it exactly once.
+For a pair spanning the groups, one side has a spare choice.
+Move a unit within the pair.
+
+\smallskip
+\noindent\textit{One in each group.}
+Call the hidden candidate $J$. If the hidden large column is $B$ or
+$C$, give three at the other one. Either the hidden large column or
+$J$ can take two. Every pair contains one of them.
+
+If the hidden large column is $A$ and $E$ is visible, give three at
+$B$. On $A,J$ use $(0,2)$ versus $(1,1)$. If $E$ is hidden, the
+passing triple $(A,J,E)=(3,2,0)$ permits a move from either positive
+entry to $E$. The passing triple $(4,0,1)$ permits a move from $A$
+to $J$. Each move fails.
+
+\smallskip
+Thus every first batch incurs a total cost of at least $m-1$. Querying
+any $m-1$ columns suffices. This proves Proposition~\ref{prop:batches}.
+\hfill$\square$
+
+\lead{The five-column instance.}
+For $q=1$ the seven passing rows above are among 66 feasible first
+rows. Here $\Cmax=2$. Every row has at least two positive entries.
+Reveal any two. If their sum is five the table is determined. If it
+is smaller the row cannot pass. At the passing row supported on $B,C$
+one question leaves both a positive entry and a zero hidden, so a
+transfer proves the lower bound.
+
+\lead{What a counterexample would require.}
+A depth-two tree already uses at most two batches. Hence a counterexample
+would have $D\ge3$, $B_2=F=D+2$ and $m\ge6$. The prefix bound also forces
+$P=F$. The next page gives a test for the remaining two-batch condition.
+We make no claim about whether the question has already been settled
+in the literature.
+
+\newpage
+\appendix
+\section{Checking candidate instances}\label{sec:compute}
+\subsection{The best second list}
+On a branch with first list $S$ and feasible answers $\alpha$, let
+$\lambda(S,\alpha)$ be the largest nonedge class size in the transfer
+graph on the hidden columns, computed with these answers fixed.
+Use zero if nothing is hidden. For any decision on this domain,
+\begin{equation}\label{eq:batchclasses}
+ B_2=m-\max_{S\subseteq[m]}\ \min_{\alpha}\lambda(S,\alpha).
+\end{equation}
+Indeed, the residual domain is again a box with a fixed integer sum.
+The residual function may depend on the disclosed values. By
+Lemma~\ref{lem:transfer}, the cheapest final list has length
+$m-|S|-\lambda(S,\alpha)$. Add $|S|$ and optimize. In particular, when
+$F-D=2$, the instance is a counterexample exactly when
+\emph{every} $S$ of size at most $F-2$ admits a feasible answer vector
+with $\lambda(S,\alpha)\le m-F$. A first list of size $F-1$ already
+has a mixed branch by minimality of $F$.
+
+\subsection{Testing an edge without enumerating counts}
+For fixed ranks, $F$ and $P$ are computable in polynomial time.
+We give the test before disclosures. For a proposed edge try both row
+names and both directions as in \eqref{eq:transfer}. Enumerate witness
+sets $X,Y$ for the passing endpoint with $|X|=h_x$, $|Y|=h_y$,
+$i\in X$ and $j\notin X$. Set $O=[m]\setminus X$, $d=R-u$ and
+$C_k=c_k-[k=i]$, using indicators. By \eqref{eq:bounds} we seek an
+integer $s\ge1$ and a failing row $x$ satisfying
+\[
+\begin{array}{rcll}
+ s &\le x_k\le& C_k & (k\in X),\qquad x(X)=u,\\
+ {[k=j]} &\le x_k\le& \min(c_k,s) & (k\in O),\qquad x(O)=d,
+\end{array}
+\]
+and $x(Y)\le M=c(Y)-v-1-[i\in Y]+[j\in Y]$. These conditions suffice
+because $X$ attains the maximum $u$ and both witnesses pass after the
+move.
+
+Reject $d<1$ or $u>C(X)$. Restrict $s$ to the integer interval from
+one to $\min(\lfloor u/h_x\rfloor,\min_{k\in X} C_k)$, rejecting an
+empty interval. Write $Q_J(s)=\sum_{k\in J}\min(c_k,s)$. For
+$Q_O(s)\ge d$, fill both groups from their lower bounds, preferring
+positions outside $Y$. This minimizes $x(Y)$ and gives
+\[
+ L(s)=\max\{s|X\cap Y|,u-C(X\setminus Y)\}
+     +\max\{[j\in Y],d-Q_{O\setminus Y}(s)\}.
+\]
+Each term is the larger of the mandatory mass and what the unselected
+positions cannot absorb. Thus a witness exists iff
+$\min\{Q_O(s)-d,M-L(s)\}\ge0$ somewhere. This function is concave,
+since each $Q_J$ is concave and $L$ is convex. Binary search on
+successive differences finds an integer maximum. Testing all pairs
+costs $O(m^{h_x+h_y+2}\log(2+\max_k c_k))$ arithmetic operations.
+There are $O(m^2)$ pairs, $O(m^{h_x-1+h_y})$ witness choices per pair
+and linear work per search step. All numbers have polynomial bit length.
+
+\lead{After a first batch.}
+Keep witnesses on the full index set but use hidden transfer endpoints.
+Subtract fixed contributions from both group totals and from $M$ on $Y$.
+Known entries in $X$ bound $s$ above, and those in $O$ bound it below.
+Use only hidden indices in the remaining sums and counts, including the
+divisor in the upper bound on $s$. At least $i$ remains in $X$.
+Enumerating the first replies in \eqref{eq:batchclasses} can still be costly.
+
+
+\newpage
+\section{Scope and checks}\label{sec:checks}
+\lead{Related problems.}
+Dafni et al.\ \cite{dafni} note that on the weight-one Boolean slice,
+a balanced decision can have one-bit certificates and linear tree
+depth. Byramji \cite{byramji} studies deterministic queries with fixed
+Hamming weight. Our domain has a fixed sum too, but each query returns
+a bounded count. When every $c_i=1$, both peak sums here are constant.
+Expanding a column into bits would change the unit cost. For the
+round convention see Canonne and Gur \cite{canonne}, whose $k$ adaptive
+steps give $k+1$ rounds. We use deterministic coordinate queries.
+These comparisons motivate the questions. No priority claim rests on
+this targeted reading.
+
+\lead{Mathematical and formal arguments.}
+The proofs above stand on their own. The \repo{} sources for Lean
+4.37.1 include the following results. In namespace \cod{Transfers},
+\cod{fixed\_list\_minimum} proves the class formula and
+\cod{best\_two\_peak\_constant} gives the optimal constant for two
+peaks at each $m\ge7$. The separate general-rank proof
+\cod{rank\_optima} gives $D\le F\le P\le D+p$ for every valid order.
+Its companion \cod{best\_rank\_constant} proves optimality for $m\ge3p+1$.
+The two-peak family has a certificate proof in
+\cod{Adaptive.family\_exact}. The two parts of Proposition~\ref{prop:saar}
+appear in \cod{Saarland.certifies\_iff} and \cod{Saarland.WorstCase.optimal}.
+We use the paper proofs for the general certificate bound and the
+two-batch results. The formal statements take the numerical data as inputs.
+
+\lead{Finite checks.}
+The accompanying \cod{check\_queries.py} tests all $4{,}096$ Saarland
+subsets and $12\binom{11}{2}=660$ choices of first and final two
+months. Small examples use direct enumeration and minimax on surviving
+rows. Separate project tests cover $50{,}044$ equal-rank and $125{,}078$
+unequal-rank parameter settings, and replay $21{,}584$ terminal query
+orders on eleven examples. The counts refer to different tests.
+Neither finite search resolves the general two-batch question.
+
+\lead{Use and limits.}
+All non-Saarland examples are synthetic. Published counts may be
+revised. Our masking experiment makes no inference about unique
+visitors, congestion, causation or statistical significance. Extra cell
+constraints, noise or different query prices change the problem.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}
+\bibitem{byramji}
+F.~Byramji. Query complexity of Boolean functions on slices.
+\emph{Discrete Mathematics} \textbf{347} (2024), 113954.
+\doi{10.1016/j.disc.2024.113954}. \href{https://arxiv.org/html/2211.16402v1}{Preprint, \S2}.
+
+\bibitem{canonne}
+C.~L.~Canonne and T.~Gur. An adaptivity hierarchy theorem for property testing.
+\emph{CCC} (2017), article 27. \doi{10.4230/LIPIcs.CCC.2017.27}.
+\href{https://arxiv.org/html/1702.05678v1}{Preprint, Definition 4.2}.
+
+\bibitem{dafni}
+N.~Dafni, Y.~Filmus, N.~Lifshitz, N.~Lindzey and M.~Vinyals.
+Complexity measures on the symmetric group and beyond.
+\emph{ITCS} (2021), extended abstract, article 87.
+\doi{10.4230/LIPIcs.ITCS.2021.87}. \href{https://arxiv.org/html/2010.07405v1}{Full preprint, \S3}.
+
+\bibitem{euro}
+Eurostat. \href{https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Tourism_statistics_-_seasonality_at_regional_level}{Tourism statistics -- seasonality at regional level}.
+\emph{Statistics Explained}, definition before Map 1. Accessed \issued.
+
+\bibitem{data}
+Eurostat. Nights spent at tourist accommodation establishments by month and
+NUTS 2 region (from 2020 onwards). \doi{10.2908/TOUR_OCC_NIN2M}.
+DEC0, 2024--25, I551--I553, unit NR. Accessed \issued.
+\end{thebibliography}
+\end{document}

@@ -10,7 +10,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 SITE = Path(__file__).resolve().parents[1]/'docs'
-PAGES = ('index','questions','atlas','field','library','fairness','disclosure','community','read','read-en')
+PAGES = ('index','questions','atlas','windows','field','library','fairness','disclosure','community','read','read-en')
 
 
 def need(value, reason):
@@ -113,6 +113,45 @@ def interactions(page, name, tmp):
         click('#list button')
         click('#nights summary')
         need(len(json.loads(download('#download','nights.json'))['monthly_guest_nights'])==2,'download pair')
+    elif name=='windows':
+        need(loc('#pair option').count()==1137 and text('#proved')=='515','Evidence coverage')
+        need('373,513' in text('#limits') and '117,827' in text('#limits'),'July floors')
+        click('#switch button:nth-child(2)')
+        need('117,827' in text('#explain'),'Foreign witness')
+        click('#ten')
+        need(loc('#months button[aria-pressed=true]').count()==10 and
+             loc('#switch button').count()==0 and loc('#complete').is_visible(),'Ten still ambiguous')
+        click('#july')
+        click('#complete')
+        need(loc('#months button[aria-pressed=true]').count()==3 and
+             not loc('#complete').is_visible() and '450,757' in text('#limits'),'Exact three')
+        report=json.loads(download('#save','result.json'))
+        need(report['certified'] and len(report['all_inclusion_minimal_sets'])==4,'Certificate download')
+        check=json.loads(download('#saveinput','input.json'))
+        need(check['known']==[6,7,8] and check['current'][1][6]==76707,'Python input')
+        click('#clear')
+        loc('#months button').nth(6).click()
+        need('mask=64' in loc('#perma').get_attribute('href'),'Public link')
+        loc('#rank').select_option('12')
+        need(text('#proved')=='0' and loc('#shortest').is_disabled(),'All-month peak')
+        loc('#pair').select_option('FRF1-2023')
+        loc('#rank').select_option('2')
+        click('#shortest')
+        need(json.loads(download('#saveinput','fr.json'))['known']==[7,8,12],'Alsace')
+        click('#pattern')
+        click('#saar')
+        need(text('#proved')=='515' and loc('#ledger tr.kept').count()==3,'Restore Saarland')
+        click('#try-own')
+        loc('#input').fill('{"baseline":123}')
+        click('#apply')
+        need(bool(text('#error')),'Invalid data accepted')
+        click('#example')
+        click('#apply')
+        need(not loc('#perma').is_visible() and 'mask=' not in page.url and 'pair=' not in page.url,
+             'Input must stay local')
+        need(text('#proved')!='0' and loc('#pair').input_value()=='local','Synthetic data')
+        click('#shortest')
+        need(json.loads(download('#save','local.json'))['certified'],'Local evidence')
     elif name=='questions':
         need('334' in text('#state'),'Enumeration')
         click('#hint')
@@ -169,6 +208,17 @@ def interactions(page, name, tmp):
         need('github.com' in loc('#source').get_attribute('href'),'Prior proof link')
         click('#nextnote')
         need('F03' in text('#cat'),'Next note')
+        need(loc('#claimlist button').count()==12,'Claim register size')
+        for code in ('T1','T2','T3','D1','D2','D3','F1','F2','F3','Q1','Q2','Q3'):
+            click('[data-claim='+code+']')
+            need(text('#tag').startswith(code) and loc('#argument p').count()==5,'Claim text')
+            need(loc('#citations p').count()>0 and loc('#claimfiles a').count()>0,'Missing claim references')
+        claim=json.loads(download('#saveclaim','claim.json'))
+        need(claim['claim']['id']=='Q3' and claim['sources'][0]['id']=='X03','Claim export')
+        click('[data-claim=T3]')
+        click('#sources summary')
+        click('#citations p a:last-child')
+        need(text('#cat').startswith('T01'),'Read cited passage')
         click('#counts [data-track=tourism][data-lens=aggregation]')
         need('19' in text('#count'),'Cross filter')
         click('#next')
@@ -191,6 +241,13 @@ def interactions(page, name, tmp):
         need(loc('#words-list button').count()==6 and loc('#outcome.passes').count()==1,'Different scales')
         click('#turns button')
         need(loc('#outcome.fails').count()==1, 'Change turn')
+        for value,n in [('0',24),('1',16),('10',16),('20',10),('30',8)]:
+            click('[data-plus="'+value+'"]')
+            need(int(text('#survivors'))==n and loc('#bonusorders .stable').count()==n,'Bonus threshold')
+        click('[data-order=ABCCAB]')
+        need('×' in text('#margin'),'Small bonus failure')
+        click('[data-order=BACCAB]') if loc('[data-order=BACCAB]').count() else click('#bonusorders .stable')
+        need('✓' in text('#margin'),'B moves first')
     elif name=='disclosure':
         for k,x in [('increase','36,250'),('decrease','34,000'),('unchanged','36,000')]:
             click('[data-world='+k+']')

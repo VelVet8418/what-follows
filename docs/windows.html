@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="The months we can hide · What Follows?">藏起九个月 · 推得出吗？ What Follows?</title>
+<meta name="theme-color" content="#081931"><meta name="description" content="藏起九个月 · The months we can hide. What Follows? 开放管理科学研究计划。">
+<link rel="icon" href="mark.svg"><script src="init.js"></script>
+<link rel="stylesheet" href="common.css"><link rel="stylesheet" href="windows.css">
+<script defer src="assets/atlas.js"></script><script defer src="common.js"></script><script defer src="certify.js"></script><script defer src="windows.js"></script>
+</head>
+<body><a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
+<header id="masthead"></header>
+<main id="main">
+ <section class="dusk">
+   <figure>
+    <img src="photos/st-wendel-dusk.webp" width="1920" height="1280" alt="2007 年暮色中的圣文德尔" data-en-alt="St. Wendel at dusk in 2007" fetchpriority="high">
+    <figcaption><span data-en="St. Wendel · 15 Feb 2007 · cropped view">圣文德尔 · 2007.02.15 · 局部</span>　<a href="https://commons.wikimedia.org/wiki/File:St_Wendel_am_Abend.JPG" title="St Wendel am Abend">FrankBothe</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
+   </figure>
+   <div class="wrap">
+    <a href="index.html#ask" data-en="← Back to the July question">← 回到七月之问</a>
+    <h1 data-en="Hide nine months.">藏起九个月。</h1>
+    <p class="lede" data-en="In Saarland, three months of published answers can prove both groups’ peak shares rose. Ten months, poorly chosen, can leave room for doubt.">萨尔州的账本，只看三个月就能证明两组旅客的旺季占比都上升了。选错了，给你看十个月也不够。</p>
+    <div class="actionrow"><a href="#desk" class="goldbtn" data-en="Choose your months ↓">亲自挑选 ↓</a><a href="#local" id="try-own" data-en="Try your own table">用自己的表试试</a></div>
+   </div>
+ </section>
+ <section class="wrap bench" id="desk">
+  <div class="location">
+    <div><p class="fine" id="context"></p><h2 id="where"></h2></div>
+    <div class="settings">
+     <label><span data-en="Source and years">地区与年份</span><select id="pair"></select></label>
+     <label><span data-en="Peak months per group">每组选最旺的</span><select id="rank"></select></label>
+    </div>
+  </div>
+  <p class="lede" id="claim"></p>
+  <p class="fine" data-en="Keep the entire first year, the new monthly totals and each group’s new annual total. Each month you reveal adds its actual breakdown. We consider all nonnegative integer tables that match these facts.">保留基期全表、新一年各月合计、两组全年总数。每选一个月，就再公开它的分组明细。所有符合这些条件的非负整数表都算可能。</p>
+  <div class="board">
+   <div class="try">
+    <div class="sub"><span id="selected"></span><button id="clear" data-en="Hide all">全部盖住</button></div>
+    <div id="months" role="group" aria-label="公开哪些月份" data-en-label="Months to reveal"></div>
+    <div class="shortcuts"><button id="july" data-en="July alone">只看七月</button><button id="ten" data-en="Ten months">试试十个月</button><button id="shortest" data-en="A shortest proof">看最短证据</button></div>
+    <div id="diagnosis" role="status"><h3 id="verdict"></h3><p id="reason"></p></div>
+    <div id="limits"></div>
+    <div class="actionrow"><button id="complete" class="goldbtn"></button><a id="see" href="#evidence"></a></div>
+   </div>
+   <div class="pane">
+    <div class="sub"><span data-en="Each point is a choice of months">每一点是一种选法</span><span id="plotindex"></span></div>
+    <div class="glass"><canvas id="pattern" width="800" height="800" role="img" aria-describedby="legend" aria-label="4096 种选法的分布" data-en-label="All 4,096 choices"></canvas></div>
+    <div class="result"><span class="gold" id="proved"></span><span data-en="sufficient sets out of 4,096">种选法足够　共 4,096 种</span></div>
+    <p class="fine" id="legend" data-en="Gold diamonds suffice. Blue dots leave a counterexample. The white ring marks your choice. Click a point or use the month buttons.">金色菱形能证明，蓝点仍有反例。白圈是你的选择。可直接点图，也能用月份按钮选到每一点。</p>
+   </div>
+  </div>
+  <div class="smallactions"><a id="perma" href="#desk" data-en="Link to this selection">这次选择的链接</a><button id="save" data-en="Save audit · JSON ↓">保存核验记录 JSON ↓</button><button id="saveinput" data-en="Save Python input ↓">下载 Python 输入 ↓</button></div>
+  <p class="fine" id="privacy" hidden data-en="This is a local input. Both downloads include all your counts. Reloading or switching languages clears the local table.">当前是本地输入。两种下载都含完整数据。刷新或切换语言会清除本地表。</p>
+  <details>
+    <summary data-en="How do the 4,096 points line up?">4,096 个点是怎样排的？</summary>
+    <p data-en="Columns encode the 64 choices for January to June. Rows encode the 64 for July to December. Adjacent points differ by exactly one month along either axis, using reflected binary Gray code. Every subset appears once, including the empty set. The pattern records logic, not the geography or time of the photograph.">横轴是 1 至 6 月的 64 种选法，纵轴是 7 至 12 月的 64 种选法。按反射格雷码排列，水平或竖直相邻两点都只差一个月。空集和全集也各占一点。灯光图只表示推理结果，和照片的时间、地理位置没有对应关系。</p>
+    <div class="stats" tabindex="0"><table id="dist"></table></div>
+  </details>
+  <details>
+   <summary data-en="What is the shortest extra evidence?">还要多看哪几个月？</summary><p id="extras"></p><div class="shortcuts" id="suggestions"></div>
+   <p class="fine" data-en="We choose these additions after seeing the actual table. A strategy chosen before any reply may need more questions.">这里先看到实际答案，再挑证据。事前不知道回答的策略，最坏需要问得更多。</p>
+  </details>
+ </section>
+ <section id="evidence">
+  <div class="wrap">
+   <div class="linehead"><h2 id="caption"></h2><a href="#desk" data-en="↑ Choose again">↑ 换几个月试试</a></div>
+   <p id="explain" class="lede"></p>
+   <div class="shortcuts" id="switch"></div>
+   <p class="fine" id="exhibit"></p>
+   <div class="stats" tabindex="0"><table id="ledger"></table></div>
+   <p class="fine" id="ledgernote"></p>
+   <div class="actionrow"><a href="#desk" class="ghostbtn" data-en="Back to the experiment ↑">回到选月实验 ↑</a><a href="atlas.html" id="map" data-en="See this pair in the atlas →">在星图里看这组比较 →</a></div>
+  </div>
+ </section>
+ <section class="wrap rule">
+  <h2 data-en="Why 515 in Saarland?">萨尔州，为什么是 515？</h2>
+  <div>
+    <p data-en="In the 2024–25 comparison, the top two months in 2025 were June and August for domestic residents, July and August for those living abroad. Reveal all three. Any of the other nine months can be hidden or shown. That gives 512 choices.">只看萨尔州 2024 到 2025 年的最旺两月占比。境内组 2025 年的峰值在 6、8 月，境外组在 7、8 月。三个关键月都看见，另外九个月可看可不看，已经有 512 种选法。</p>
+    <p data-en="Hide exactly one of the three and reveal all eleven others. Subtraction recovers the missing column. Those are three more choices.">还有三种。只藏住三个关键月里的一个，其他十一个月必须全看。缺的那一列，可以从年合计里减出来。</p>
+    <p data-en="Hide a key month and any second month. One group must have one hidden peak month and one hidden nonpeak month. Moving 7,714 domestic nights or 11,650 foreign nights from the former to the latter, with the opposite adjustment to the other group, can erase that group’s rise. Every disclosed number survives.">如果藏住一个关键月，还藏了任意另一个月，总能找到一组，两个隐藏月恰好一旺一淡。在这组里从旺月往淡月移 7,714 夜境内住宿或 11,650 夜境外住宿，另一组反向补回。这组的上升就能消失，公开过的数字全部保留。</p>
+    <div class="actionrow"><button class="ghostbtn" id="saar" data-en="Load Saarland again ↑">重看萨尔州 ↑</button><a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/CERTIFICATES.md" data-en="Proof for all subsets ↗">核对全部选法的证明 ↗</a></div>
+  </div>
+ </section>
+ <section class="wrap methods">
+   <details id="local"><summary data-en="Try an anonymous table on this device">在本机试一张匿名表</summary>
+     <p data-en="Paste two 2 × 12 tables in the same row order. Each row must have a positive total. Use whole counts from 0 to one trillion. The optional h is the number of peak months from 1 to 12. The optional known array lists distinct month numbers from 1 to 12.">粘贴两个 2 行 12 列的表，前后两年的分组顺序相同。每行总数为正，每格填 0 到 1 万亿之间的整数。h 指各组取最旺的几个月，known 列出已公开的月份，不重复。两项可省略，默认取两个月，未公开任何列。</p>
+     <p data-en="Use anonymous public counts only. Processing runs in this tab. The site neither uploads nor saves the entries. Use the offline copy for a disconnected session.">只放匿名公开计数。运算在当前页完成，网站不会上传或保存输入。如需断网使用，可以下载仓库后本地打开。</p>
+     <label for="input" data-en="Input in JSON · starts with a synthetic example">输入 JSON · 初始为虚构例子</label>
+     <textarea id="input" rows="7" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="16384"></textarea>
+     <div class="actionrow"><button id="apply" class="goldbtn" data-en="Test this table ↑">用这张表核验 ↑</button><button id="example" data-en="Restore synthetic example">还原虚构例子</button><button id="frompublic" data-en="Copy the public data here">填入所选公开表</button></div>
+     <p id="error" role="alert"></p>
+   </details>
+   <details><summary data-en="Which calculations support each answer?">逐项核验计算过程</summary>
+     <p data-en="A group’s cap is its new annual total times its old peak share, rounded down. A higher peak count is exactly a strict share increase. The browser uses integer products for the caps.">今年的组内总量乘以这组去年的旺季占比，向下取整，得到占比不升时的旺季夜数上限。严格超过才算上升。网页用整数运算求门槛。</p>
+     <p data-en="For each row in turn, distribute its undisclosed nights as evenly as possible, respecting each hidden month’s total. This minimizes the peak sum. The second row fills the remaining space. Both minima must exceed their respective caps. The two minima may occur in different tables.">依次看每个组。把这个组未公开的住宿夜数尽可能均匀地分配，不能超过各月合计。这样得到旺季夜数的最低值。另一组补足每月剩下的量。两个最低值都高于各自上限，才算证据足够。两个最低值可以来自两张不同的表。</p>
+     <p data-en="Download the Python input, rename it input.json and run the following from the repository root. The audit download also includes every inclusion-minimal set, exact bounds and any hypothetical counterexamples.">下载 Python 输入，改名为 input.json，放在仓库根目录，运行下面的命令。另一份核验记录还包含所有不能再删的充分组合、精确界和可用的假设反例。</p>
+     <pre>python -B tourism/questions.py --input input.json</pre>
+     <p><a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/QUESTIONS.md" data-en="Mathematical derivation ↗">计算原理与证明 ↗</a> · <a href="questions.html" data-en="Try the seven-month experiment">试试七个月实验</a></p>
+   </details>
+   <p class="fine" data-en="Public counts from Eurostat TOUR_OCC_NIN2M, retrieved 20 December 2026. Our selection, calculations and hypothetical tables. Eurostat is not responsible for the results. This exercise assumes truthful exact counts, known margins and no extra restrictions. It cannot establish the effect of a policy.">公开数据来自欧盟统计局 TOUR_OCC_NIN2M，2026 年 12 月 20 日提取。筛选、推算与假设表由本项目制作，欧盟统计局不对结果负责。这里假定合计已知、答案精确且没有额外限制。不能据此判断政策效果。</p>
+   <p class="fine"><a href="https://doi.org/10.2908/TOUR_OCC_NIN2M">Eurostat ↗</a> · <a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/eu27.csv" data-en="Source snapshot">冻结数据</a> · <a href="field.html" data-en="Photography and credits">实景与许可</a></p>
+ </section>
+ <noscript><p class="wrap"><a href="read.html">阅读静态版 · Read the text edition</a></p></noscript>
+</main><footer id="credits"></footer></body></html>

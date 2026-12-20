@@ -73,6 +73,7 @@
  <p data-en="June and August together recorded 566,407 nights. After removing those two allowances, at least 444,079 must be domestic. That exceeds the domestic cap.">6 月和 8 月全州合计 566,407 夜。减去两份境外上限，至少剩下 444,079 夜属于境内组，已经超过境内上限。</p>
  <div class="equation">566,407 − 2 × (137,871 − 76,707)<br>= 444,079 &gt; 443,043</div>
  <p data-en="So at least one group rose. We still cannot name it. July is the only single month whose published answer settles that much. To prove both rose, the unique shortest set is June, July and August. Every other choice of at most three months admits a counterexample.">所以至少一组上升，但还不能点名。拿公布值作答，只有 7 月能单独证明到这一步。要证明两组都升，唯一最短组合是 6、7、8 月。其余 298 种不超过三个月的问法，每一种都能造出反例。</p>
+ <p data-en="Of the 4,096 possible sets, 512 include those three months. Three further sets hide just one of the three and reveal all eleven others. Exactly those 515 choices suffice. The counterexamples and the worst case of eleven questions are both verified in Lean.">全部 4,096 种选法里，有 512 种包含这三个月。还有 3 种各藏住其中一个月，公开其余十一个月。恰好这 515 种足够。所有其他选法都有反例。这个判据和事前最坏需要十一问的结论都通过了 Lean 核验。</p>
  <p data-en="Knowing which answers are sufficient after seeing the table is different from promising to decide for every possible table. If the latter is required, even choosing each question based on earlier answers can cost eleven months in the worst case for a deterministic rule.">看过答案后挑出最少证据，和事先保证每张可能的表都能判对，是两道不同的问题。若做后一种保证，确定性策略即使根据先前答案再决定问什么，最坏也要问十一个月。</p>
 </section>
 <section class="quiet">
@@ -86,6 +87,7 @@
  <p data-en="Source · Eurostat tour_occ_nin2m, Saarland (DEC0), rented accommodation I551–I553, measured in guest-nights by country of residence. Accessed 20 December 2026. We extracted EU27 rows and retained complete, unflagged comparisons with consistent monthly and annual sums. All ratios and alternative tables are our work. Eurostat is not responsible for our interpretations or transformations.">来源为欧盟统计局 tour_occ_nin2m，萨尔州 DEC0，住宿范围 I551 至 I553，单位为住宿夜，按常住国分组。2026 年 12 月 20 日访问。选取欧盟 27 国，保留完整、无标记、按月及按年加总一致的比较。占比重算和假设表由项目完成。欧盟统计局不对改编与解读负责。</p>
  <ul><li><a href="https://doi.org/10.2908/TOUR_OCC_NIN2M">Eurostat · tour_occ_nin2m</a></li>
  <li><a href="atlas.html" data-en="All 1,136 comparisons and nine measures">1,136 组比较和九种指标</a></li>
+ <li><a href="assets/adaptive-questions.pdf" data-en="Adaptive questions and the 515 sets (PDF)">提问策略与 515 种选法 PDF</a></li>
  <li><a href="assets/aggregate-peaks.pdf" data-en="Working note in English (PDF)">英文研究稿 PDF</a></li>
  <li><a href="https://github.com/VelVet8418/what-follows/tree/main/tourism" data-en="Frozen sample, scripts and Lean proofs">冻结样本、复算程序和 Lean 证明</a></li>
  <li><a href="field.html" data-en="The real streets, river and station">真正的街道、河流和站台</a></li>

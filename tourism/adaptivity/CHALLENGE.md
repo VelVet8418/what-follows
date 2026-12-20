@@ -1,5 +1,7 @@
 # Can two batches cost two extra questions?
 
+> **Update, 20 December 2026.** This page records the starting question and a family giving a one-question loss. A [subsequent proof draft](batches/) gives a one-question upper bound in the stated model. Retest it, check the [order of the replies](batches/REPLAY.md) or [join the discussion](https://github.com/VelVet8418/what-follows/discussions/7). The following question is retained as originally posed.
+
 In Saarland three disclosed months [certify the published result](../QUESTIONS.md). In the [worst case](../WORST_CASE.md), eleven questions are necessary whether or not each choice can depend on earlier replies. Suppose the data provider accepts only two requests, each containing a list of months. How much can that limit cost?
 
 | Instance | Fixed list $F$ | Two batches $B_2$ | Fully adaptive $D$ |

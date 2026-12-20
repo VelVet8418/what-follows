@@ -196,6 +196,9 @@ function mini(){
 }
 function showDetails(){
   const p=selected;
+  const length=rule===1?1:rule===2?3:2;
+  $('#certify').href='windows.html?pair='+shortCode(p)+'&h='+length+(en?'&lang=en':'')+'#desk';
+  $('#certify').textContent=t('核验最旺'+['','一','两','三'][length]+'月需要哪些明细 →','Test the evidence for the top '+length+(length===1?' month →':' months →'));
   const [a,b,c]=p[2][rule];
   $('#geo').textContent=p[0]+' · '+displayYears(p);$('#place').textContent=locationName(p);
   $('#caption').textContent=star(p)?t('总体下降，两组都上升。','Total fell, both groups rose.'):

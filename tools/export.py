@@ -102,6 +102,8 @@ def main(check):
     archive['warnings'] = watch
     with (ROOT/'evidence/audit/decisions.csv').open(encoding='utf8',newline='') as f:
         archive['sample'] = {r['id']:r['label'] for r in csv.DictReader(f)}
+    for item in ('claims','references'):
+        archive[item] = json.loads((ROOT/'evidence/claims'/(item+'.json')).read_bytes())
     emit(OUT/'papers.js', 'LIBRARY', archive, check)
     scores = [(6, 5, 4, 3, 2, 1)]*3
     unusual = [(100, 64, 40, 30, 20, 10)]*2 + [(10, 9, 8, 7, 6, 5)]

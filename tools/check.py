@@ -13,7 +13,7 @@ import time
 ROOT = Path(__file__).resolve().parent.parent
 TRACKS = ['tourism', 'proofs', 'fairness', 'disclosure', 'evidence']
 FORMAL = {
-    'tourism': ['tourism/Saarland.lean'],
+    'tourism': ['tourism/Saarland.lean', 'tourism/Certificates.lean', 'tourism/WorstCase.lean'],
     'proofs': [
         'tourism/adaptivity/'+name+'.lean' for name in (
             'Transfers Adaptive TreeFacts Peaks Selection Witness '
@@ -22,6 +22,12 @@ FORMAL = {
     'fairness': ['fairness/FairDraft.lean'],
     'disclosure': ['disclosure/Disclosure.lean', 'disclosure/Minimum.lean']
 }
+# The general proof shares seven modules with the two-peak development.
+MODULES = ROOT/'tourism/adaptivity/general/MODULES.txt'
+for module in MODULES.read_text(encoding='utf8').splitlines():
+    rel = 'tourism/adaptivity/'+module
+    if rel not in FORMAL['proofs']:
+        FORMAL['proofs'].append(rel)
 ENV = dict(os.environ, PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1')
 ENV.pop('PYTHONOPTIMIZE', None)
 
@@ -61,9 +67,13 @@ def proofs(binary, tracks):
     require(f'version {version},' in status, f'Expected Lean {version} from lean-toolchain')
     with tempfile.TemporaryDirectory(prefix='wf-check-') as tmp:
         env = dict(ENV, LEAN_PATH=tmp)
+        names = set()
         for track in tracks:
             for rel in FORMAL.get(track, []):
                 file = ROOT/rel
+                require(file.suffix == '.lean' and file.resolve().is_relative_to(ROOT)
+                        and file.stem not in names, f'Module name or path: {rel}')
+                names.add(file.stem)
                 src = file.read_text(encoding='utf8')
                 require(not re.search(r'\b(?:sorry|admit|native_decide|sorryAx)\b|^\s*axiom\s', src, re.M),
                         f'Unexpected proof escape or axiom declaration in {rel}')
@@ -98,6 +108,12 @@ def tourism(full):
 
 def questions(full):
     folder = 'tourism/adaptivity'
+    draft = ROOT/folder/'batches'
+    for name, digest in [
+        ('BATCH_PROOF.md','4f8603ec30e6fe6bd420d55ddab8e5c511c6263992fff9fb19c0b380df720521'),
+        ('review/BATCH_PROOF.received.md','dc808e9add000ad8468fe8b847071dac834661bdaca033699ef00e9c3b7dfd7b')
+    ]:
+        require(hashlib.sha256((draft/name).read_bytes()).hexdigest()==digest, 'Check proof revision: '+name)
     first = json.loads(python(folder,'frontier.py'))
     require((first['F'],first['D'],first['C'],first['optimal_first_months']) == (5,3,2,[1]),
             'Seven-month costs')
@@ -107,9 +123,16 @@ def questions(full):
     require((small['F'],small['B2'],small['D']) == (4,4,3), 'Five-month batches')
     python(folder,'test_frontier.py')
     if full:
+        python('notes/queries','check_queries.py',show=True)
         python(folder,'verify_queries.py',show=True)
         python(folder,'verify_replies.py',show=True)
         python(folder,'verify_sharp_replies.py',show=True)
+        batches = folder+'/batches'
+        python(batches,'check_replies.py',show=True)
+        for args in ((6,7,5), (7,6,5), (7,5,6), (8,5,6)):
+            python(batches,'check_structural.py',*map(str, args),show=True)
+        python(batches+'/review','check_orders.py',show=True)
+        python(batches+'/review','check_timing.py',show=True)
 
 
 def fairness(full):
@@ -129,6 +152,7 @@ def disclosure(full):
 def evidence(full):
     python('evidence','scan.py')
     python('evidence','audit/sample.py',show=full)
+    python('evidence/claims','check.py',show=full)
     data = json.loads((ROOT/'evidence/review.json').read_bytes())
     require(len(data)==20 and len({r['id'] for r in data})==20, 'Review IDs')
     require(sum(r['level']=='full' for r in data)==17, 'Review counts')

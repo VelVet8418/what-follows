@@ -1,0 +1,393 @@
+[
+  {
+    "id": "T1",
+    "track": "tourism",
+    "kind": "empirical",
+    "level": "reproduction",
+    "sources": [
+      "T01",
+      "T03"
+    ],
+    "paths": [
+      "tourism/sensitivity/RULES.md",
+      "tourism/eu27.csv",
+      "tourism/sensitivity/reversals.csv",
+      "tourism/sensitivity/summary.csv"
+    ],
+    "issue": 1,
+    "zh": {
+      "title": "旺季必须相邻，反转还在吗？",
+      "claim": "欧盟 2020–2025 年有 1,136 对合格的同区相邻年份。各序列各年重选两月，合计过夜量的旺季份额降、境内外两组都升的有 5 对。改取年内连续两月有 3 对，与前 5 对无重合。",
+      "known": "T01 用最旺两月的过夜量占比绘图。T03 指出总体平缓时局部可加剧，比较的是西班牙到访量的基尼系数。",
+      "scope": "项目按常住国分组，只用月年总数吻合、两组相加等于合计且无标记的完整记录。5 对中没有一对的三项变化都超过 0.05 个百分点。该筛查不能识别政策效果。",
+      "next": "挑一个冬季目的地，列出完整月份，分别按自然年和 7 月至次年 6 月计算连续两月占比，报告分母、峰月和方向。",
+      "falsifier": "用冻结表、同一筛选规则和未舍入的比值，找出一个同时满足两种反转的地区年份对，或复算出不同计数。"
+    },
+    "en": {
+      "title": "What changes if peak months must touch?",
+      "claim": "Among 1,136 eligible same-region year pairs in the 2020–25 EU extract, the top-two share of nights fell overall and rose in both residence groups in five pairs. Reselecting adjacent months within each year gives three pairs, with no overlap.",
+      "known": "T01 maps the two busiest months’ share of nights. T03 warns of local intensification amid aggregate smoothing using Gini coefficients for arrivals in Spain.",
+      "scope": "We reselect months per series and year. Unflagged, complete monthly counts must reconcile annually and add across residence groups. In none of the five do all changes exceed 0.05 percentage points in magnitude. No policy effect follows.",
+      "next": "For one winter destination, compare consecutive peaks in calendar years and July–June years. List complete months, denominators, peaks and directions.",
+      "falsifier": "With the frozen file, same filters and unrounded ratios, find one region and year pair meeting both reversal definitions or reproduce a different count."
+    }
+  },
+  {
+    "id": "T2",
+    "track": "tourism",
+    "kind": "theory",
+    "level": "argument",
+    "sources": [
+      "M03",
+      "T03"
+    ],
+    "paths": [
+      "tourism/peak.md",
+      "notes/peak/peak.tex"
+    ],
+    "issue": null,
+    "zh": {
+      "title": "何时至少有一地的单月峰值必升？",
+      "claim": "给定可加的非负整数行列和、各地正年总量 rᵢ 和基期最旺单月占比 qᵢ，令 Cₖ 为合计最高的 k 个月之和。所有相容表中都至少一地上升，当且仅当某个 k 满足 Cₖ > Σᵢ min(rᵢ, k⌊rᵢqᵢ⌋)。",
+      "known": "M03 以所有节点子集的容量不等式判定网络流可行。T03 的空间补偿现象给出应用背景。",
+      "scope": "项目把每地各月设成相同上限，按月数取最紧的割，再用整数流。这个条件不一定能点名哪一地上升，也不适用于任意停业限制。",
+      "next": "给一个地区加一个停业月。比较按月总量排序的前缀与所有月份子集的割，交出漏判例子或说明何时仍等价。",
+      "falsifier": "在原假设下，给出违反某个前缀却各地都不升的整数表，或给出通过全部前缀但穷举无此表的边际。"
+    },
+    "en": {
+      "title": "When must a local one-month peak rise?",
+      "claim": "Fix consistent nonnegative integer margins, positive annual row totals rᵢ and baseline peak shares qᵢ. Let Cₖ sum the k largest monthly totals. Every completion has some local rise iff Cₖ > Σᵢ min(rᵢ, k⌊rᵢqᵢ⌋) for some k.",
+      "known": "M03 gives network feasibility inequalities over all node subsets. T03 supplies context on spatial compensation.",
+      "scope": "Our reduction uses one constant monthly cap per row, the tightest cut at each size, and integral flow. It need not name the rising row. Arbitrary closures change the cuts.",
+      "next": "Close one region for one month. Compare the sorted prefixes with cuts for every month subset. Supply a missed obstruction or conditions for equivalence.",
+      "falsifier": "Under the original assumptions, exhibit a failed prefix with a no-rise integer table, or margins passing all prefixes for which exhaustive enumeration excludes such a table."
+    }
+  },
+  {
+    "id": "T3",
+    "track": "tourism",
+    "kind": "theory",
+    "level": "lean",
+    "sources": [
+      "T01",
+      "T02"
+    ],
+    "paths": [
+      "tourism/CERTIFICATES.md",
+      "tourism/Certificates.lean",
+      "tourism/saarland.json",
+      "tourism/eu27.csv"
+    ],
+    "issue": null,
+    "zh": {
+      "title": "哪些月份能证实萨尔州两组都升？",
+      "claim": "给定 2024 全表和 2025 月合计、两组年合计。按公布值揭示一组月份，能保证两组各自最旺两月占比都升，当且仅当含 6、7、8 月，或至多漏一个月。共 515 种。",
+      "known": "T01 定义最旺两月占比。T02 说明地区月度过夜量的报送方式。证据集来自项目对 DEC0 数据的遮蔽实验。",
+      "scope": "允许所有相容非负整数表。Lean 的 certifies_iff 核验充要条件。515 是组合计数，512 个含三个月的集合另加 3 个只漏其中一月的集合。",
+      "next": "从原表重算各组不升的整数上限。对 4,096 个集合各自求两行可达的最小峰值，记录四个按包含关系最小的证据集。",
+      "falsifier": "在满足条件的集合下构造一张相容表使一组不升，或证明某个不满足条件的集合也能迫使两组都升。"
+    },
+    "en": {
+      "title": "Which months certify both Saarland rises?",
+      "claim": "Given the 2024 table and 2025 monthly and annual group totals, a set of published 2025 answers forces both groups’ top-two shares to rise iff it contains June, July and August or omits at most one month. Exactly 515 sets qualify.",
+      "known": "T01 defines the top-two share. T02 explains regional reporting of monthly nights. The masking experiment uses the project’s DEC0 extract.",
+      "scope": "All nonnegative integer completions are allowed. Lean checks the equivalence in certifies_iff. Counting gives 512 supersets of the triple plus three sets omitting just one summer month.",
+      "next": "Recompute the integer no-rise caps. Minimize each row’s peak separately for all 4,096 sets. List the four inclusion-minimal certificates.",
+      "falsifier": "Give a qualifying set with a compatible completion in which one group fails to rise, or prove that an excluded set also forces both rises."
+    }
+  },
+  {
+    "id": "Q1",
+    "track": "method",
+    "kind": "theory",
+    "level": "lean",
+    "sources": [
+      "X01",
+      "T01"
+    ],
+    "paths": [
+      "tourism/WORST_CASE.md",
+      "tourism/WorstCase.lean",
+      "tourism/saarland.json",
+      "tourism/adaptivity/CHALLENGE.md"
+    ],
+    "issue": null,
+    "zh": {
+      "title": "已知答案只需三个月，事前呢？",
+      "claim": "沿用萨尔州 2024 全表和 2025 边际，允许任意相容非负整数表。每问得到一个月两组过夜量，要判准两组各自最旺两月占比是否都升，固定清单和确定性自适应策略的最少最坏提问数都是 11。",
+      "known": "X01 已在恰有一个 1 的布尔串上区分单坐标证据和线性最坏深度。T01 给出旺季指标。",
+      "scope": "Lean 的 WorstCase.optimal 允许根据已答值选下一月。问 11 个月可补出最后一列。只问 10 个月时，存在答案相同、结论相反的两张构造表。",
+      "next": "枚举首问月和两个月的未问组合。检查境外组峰值 137,871 与 137,872 的两种补表，核对境内组都过线。",
+      "falsifier": "给出最坏至多问 10 次的确定性树，逐叶证明所有满足该路径和边际的表结论一致。"
+    },
+    "en": {
+      "title": "Three known answers suffice. What about planning ahead?",
+      "claim": "For every nonnegative integer table matching Saarland’s 2025 margins, decide whether both groups’ top-two shares rose from the known 2024 table. One question reveals a whole month. Fixed and adaptive deterministic worst-case optima are both 11.",
+      "known": "X01 already separates one-coordinate certificates from linear worst-case depth on Boolean strings of weight one. T01 defines the peak measure.",
+      "scope": "Lean’s WorstCase.optimal permits answer-dependent choices. Eleven replies determine the last month. Against any ten-question plan two synthetic completions can agree on the replies and disagree on the decision.",
+      "next": "Enumerate each first month and pair left hidden. Check the foreign peaks of 137,871 and 137,872 in the two completions and the domestic rise in both.",
+      "falsifier": "Give a deterministic depth-ten tree and prove at each leaf that every table consistent with that path and the margins has the same decision."
+    }
+  },
+  {
+    "id": "Q2",
+    "track": "method",
+    "kind": "theory",
+    "level": "lean",
+    "sources": [
+      "X02"
+    ],
+    "paths": [
+      "tourism/adaptivity/SHARP_BOUND.md",
+      "tourism/adaptivity/general/RankBound.lean",
+      "tourism/adaptivity/general/RankSharp.lean",
+      "tourism/adaptivity/CHALLENGE.md"
+    ],
+    "issue": 2,
+    "zh": {
+      "title": "两组旺季长短不同，最多能省几问？",
+      "claim": "两行非负整数表的行列和已知且为正，m 列。判断各行最大的 h、k 项之和是否都严格超过各自整数阈值，2 ≤ h,k < m。令 p = max(h,k)。固定清单比自适应策略最多多问 p 列，每个 m ≥ 3p+1 都有达到此差距的例子。",
+      "known": "X02 研究固定 1 的个数、逐位读取布尔串。若本模型各列和均为 1，两个峰值都已固定。把一列拆成若干位会改变每问读到的信息。",
+      "scope": "允许所有相容表，按确定性策略的最坏整列数计费。rank_optima 给上界，best_rank_constant 给逐维最优常数。两行证明依赖第二行可由第一行相减得到。",
+      "next": "扩到三行，固定三组年总量和各列总量。先找两种最坏成本不同的小例，提交逐枝可重放的树和排除更浅树的证据。",
+      "falsifier": "在两行原模型中给出固定最少问 F 列的下界和深度小于 F−p 的正确树，或推翻某个达界构造的成本。"
+    },
+    "en": {
+      "title": "How much can unequal peak lengths save?",
+      "claim": "Take two nonnegative integer rows with known positive margins and m columns. Test whether both top sums, of lengths 2 ≤ h,k < m, strictly beat their own integer caps. For p = max(h,k), a fixed list costs at most p more than adaptive queries. Each m ≥ 3p+1 admits equality.",
+      "known": "X02 studies bit queries at fixed Hamming weight. Unit column totals here make both peak sums constant. Splitting a count into bits changes what one query returns.",
+      "scope": "All completions are allowed. Cost counts whole columns in the deterministic worst case. rank_optima bounds the gap and best_rank_constant proves sharpness by dimension. Subtraction recovers the second row.",
+      "next": "Try three rows with all margins fixed. Give a small instance with different worst-case costs, a replayable tree and evidence excluding every shallower tree.",
+      "falsifier": "For two rows, certify a fixed-list lower bound F and a correct tree of depth below F−p, or invalidate a claimed cost in a matching construction."
+    }
+  },
+  {
+    "id": "Q3",
+    "track": "method",
+    "kind": "synthetic",
+    "level": "argument",
+    "sources": [
+      "X03",
+      "X02"
+    ],
+    "paths": [
+      "tourism/adaptivity/CHALLENGE.md",
+      "tourism/adaptivity/batches/BATCH_PROOF.md",
+      "tourism/adaptivity/five.json",
+      "tourism/adaptivity/frontier.py",
+      "tourism/adaptivity/FRONTIER_METHODS.md"
+    ],
+    "issue": null,
+    "zh": {
+      "title": "只许分两批提问，会多花几列？",
+      "claim": "合成两行表的列和为 4、3、3、2、1，首行和为 5。判断两行最大两项之和是否分别严格超过 4、5。在全部非负整数补表中，最优确定性策略最坏逐问要 3 列，限两批要 4 列，固定也要 4 列。",
+      "known": "X03 定义分轮决策树，允许 k 次调整对应 k+1 轮。X02 的单次读数是一个比特。",
+      "scope": "逐列收费，同批同时返回。一个例族说明两批可能多花一列。另有一份证明稿给出两行都取最旺两个月时的通用上界，最多多花一列。",
+      "next": "复查两批上界证明的第 3、4 节，核对对手的回答是否只依赖已发生的提问。再把两组都改成最旺三月，测试两批和逐问的差。",
+      "falsifier": "在这 66 张可行表上，给出最坏只读 3 列的两批策略，或证明逐问深度 3 不够。"
+    },
+    "en": {
+      "title": "Does a two-batch limit cost an extra column?",
+      "claim": "Synthetic two-row totals by column are 4,3,3,2,1. The first row sums to 5. Test whether the two largest entries in each row sum to more than 4 and 5 respectively. Over all nonnegative integer completions, deterministic worst-case costs are 3 sequentially, 4 in two batches and 4 on a fixed list.",
+      "known": "X03 defines round-adaptive trees with k adaptations over k+1 rounds. X02 reads one bit per query.",
+      "scope": "Each column costs one and each batch returns together. A family has a one-column penalty. A separate proof draft gives a matching universal upper bound for two rows with two peak months each.",
+      "next": "Check that the replies in Sections 3 and 4 use only the history so far. Then try three peak months in both rows and compare two batches with sequential play.",
+      "falsifier": "On these 66 feasible tables, give a two-batch plan costing at most three columns, or prove that sequential depth three cannot suffice."
+    }
+  },
+  {
+    "id": "D1",
+    "track": "disclosure",
+    "kind": "theory",
+    "level": "lean",
+    "sources": [
+      "D01",
+      "M01"
+    ],
+    "paths": [
+      "disclosure/README.md",
+      "disclosure/Disclosure.lean",
+      "disclosure/apple.json"
+    ],
+    "issue": 4,
+    "zh": {
+      "title": "苹果年报哪一句决定了升降？",
+      "claim": "遮住管理层说明，只取苹果 2024、2025 财年 5 类产品和 5 个分部净销售额合计。按非负整数百万美元建表，大中华区 iPhone 净销售额同比变化最小为 −66,952，最大为 +64,377，持平也可行。",
+      "known": "D01 的 Item 7 第 22 页已说明当地 iPhone 净销售额下降。M01 仅据摘要，讨论固定边际下的单元格界。",
+      "scope": "假设两表划分同一收入，且公布值按百万美元精确。published_bounds 限定变化范围，合成表达到端点。它们无法估计账簿中的交叉金额。",
+      "next": "换一家同时披露两年产品和区域合计的企业，先核对口径及舍入，再交出端点表和可补充方向的原句、页码。",
+      "falsifier": "给出满足这些边际却越界的两张年表，或证明某一端点不可达。若原表口径不一致，应撤回对该公司的应用。"
+    },
+    "en": {
+      "title": "Which line of Apple’s report settles the sign?",
+      "claim": "With the narrative withheld, use only Apple’s five category and five segment net sales totals for FY2024 and FY2025. In nonnegative integer USD millions, the change in Greater China iPhone sales has minimum −66,952 and maximum +64,377. A tie is feasible.",
+      "known": "D01, Item 7, p. 22 reports a local iPhone decline. M01 discusses cell bounds under fixed margins, based here on its abstract alone.",
+      "scope": "We assume both tables partition the same sales and take printed millions as exact. published_bounds limits the change and synthetic tables attain both ends. These give no ledger estimate.",
+      "next": "For another issuer, reconcile two years of product and region totals and check rounding. Give endpoint tables and locate any sentence adding the direction.",
+      "falsifier": "Exhibit a matching pair outside the bounds or show an endpoint is unattainable. Inconsistent revenue definitions would invalidate the application to the issuer."
+    }
+  },
+  {
+    "id": "D2",
+    "track": "disclosure",
+    "kind": "synthetic",
+    "level": "lean",
+    "sources": [
+      "D01"
+    ],
+    "paths": [
+      "disclosure/README.md",
+      "disclosure/Disclosure.lean",
+      "disclosure/apple.json",
+      "disclosure/verify.py"
+    ],
+    "issue": null,
+    "zh": {
+      "title": "“略高”多一个百分点，会改变结论吗？",
+      "claim": "在苹果 2024–25 财年的假设模型中，令大中华区 iPhone 占比高出全球 2 至 6 个百分点，目标净销售额同比变化的最大值是 +498 百万美元。把上限改成 5 个百分点，最大值变为 −146 百万美元。",
+      "known": "D01 附注 2 称当地 iPhone 占比较高，没有给出数值区间。Item 7 已披露下降方向，实验暂时遮住这条信息。",
+      "scope": "Scenario 固定公布合计，要求正整数百万美元、另 12 格上升、其余 24 格占比与全球相差至多 2 个百分点，且目标占比高于其他分部。Lean 检查两个上界与合成端点。",
+      "next": "把整数假设改成每项公布合计允许半个百万美元的舍入误差，写明端点取舍和升幅下限，复核 5 点上限是否仍强制下降。",
+      "falsifier": "在原 Scenario 下构造 5 点上限时变化大于 −146 或 6 点上限时大于 +498 的相容表，或证明给定最大值不可达。"
+    },
+    "en": {
+      "title": "Can one percentage point change the answer?",
+      "claim": "In the synthetic FY2024–25 Apple model, requiring Greater China’s iPhone share to exceed the worldwide share by 2–6 percentage points allows at most +498 million USD in local iPhone sales change. A five-point ceiling lowers that maximum to −146 million.",
+      "known": "D01, Note 2, describes a higher share without numerical cutoffs. We withhold Item 7’s explicit direction.",
+      "scope": "Scenario fixes margins, positive integer millions and 12 other increases. Each other share must lie within two points of its worldwide benchmark. The target share must beat every other segment’s. Lean checks both bounds and attaining tables.",
+      "next": "Allow half a million of rounding error per printed total. Specify endpoints and minimum growth units, then check whether a five-point cap still forces a fall.",
+      "falsifier": "Under Scenario, give a change above −146 at five points or above +498 at six points, or prove a stated maximum unattainable."
+    }
+  },
+  {
+    "id": "D3",
+    "track": "disclosure",
+    "kind": "synthetic",
+    "level": "lean",
+    "sources": [
+      "M02",
+      "D01"
+    ],
+    "paths": [
+      "disclosure/MINIMAL.md",
+      "disclosure/Minimum.lean",
+      "disclosure/Disclosure.lean",
+      "disclosure/CUTS.md"
+    ],
+    "issue": null,
+    "zh": {
+      "title": "要补报四个数，还是八个？",
+      "claim": "在苹果 2024–25 财年的 Scenario 6 假设下，遮住大中华区 iPhone 净销售额方向。固定清单须对每对可行表分清升、平、降。只报其他单格的精确同比差额最少 4 个，只报其他单格的单年金额最少 8 个。",
+      "known": "M02 摘要将二维表的单元格保护与图连通性相联。D01 提供边际和文字，实际读者可直接从 Item 7 知道方向。",
+      "scope": "两种菜单分开计费，禁止询问目标格或组合值。Lean 的 minimum_changes 与 minimum_levels 核验固定清单。自适应推广另见 CUTS.md 的文字论证。",
+      "next": "允许单年金额和同比差额混用，找出总数最少且含至少一个单年金额的清单。给出相减公式及击败所有更短清单的成对表。",
+      "falsifier": "在原菜单中给出对所有可行表都有效的 3 个差额或 7 个年值，或找出答案完全相同而结论不同的两组表击败所列充分清单。"
+    },
+    "en": {
+      "title": "Do four extra figures suffice, or eight?",
+      "claim": "In the synthetic FY2024–25 Apple Scenario 6, withhold the Greater China iPhone direction. A fixed list must distinguish rise, tie and fall on every feasible pair. The minimum is four exact changes at other cells or eight single-year amounts at other cells.",
+      "known": "M02’s abstract relates cell protection in two-dimensional tables to connectivity. D01 supplies margins and text. Item 7 already tells readers the direction.",
+      "scope": "Each menu applies separately. The target and combinations are excluded. Lean’s minimum_changes and minimum_levels cover fixed lists. CUTS.md gives a separate written argument for adaptation.",
+      "next": "Mix the menus and require at least one annual amount. Find a shortest list, give its subtraction identity and exhibit pairs that defeat every shorter list.",
+      "falsifier": "Give a universally sufficient list of three changes or seven annual amounts under the original rules, or defeat a stated sufficient list with identical replies and different signs."
+    }
+  },
+  {
+    "id": "F1",
+    "track": "fairness",
+    "kind": "theory",
+    "level": "lean",
+    "sources": [
+      "F01",
+      "F02"
+    ],
+    "paths": [
+      "fairness/sources.md",
+      "fairness/FORMAL.md",
+      "fairness/FairDraft.lean",
+      "fairness/checks/check.py"
+    ],
+    "issue": null,
+    "zh": {
+      "title": "初稿的两个博尔达猜想，后来怎样了？",
+      "claim": "n ≥ 3 人按正博尔达 m 至 1 分诚实轮选，排名严格、每对都比较。以下恰为对所有排名均满足 EFX 的顺序，轮次从 0 起。m = 2n 时每人两半各取一次，轮次和 ≤ m。m = 2n−1 时首人只取一次，其余人各取两次，轮次和为 m。",
+      "known": "F01 猜想 4.4 提出完整分类。F02 的公开证明已覆盖两个长度，带姓名顺序分别有 n!·2ⁿ⁻¹ 和 n! 种。",
+      "scope": "EFX 要求从他人份额删去任一件后，自己都不嫉妒。项目在 Lean 中重建 Borda.even 和 Borda.odd 的结构判别。一般计数另需论证。",
+      "next": "逐项对照 F02 的位置约束和 Lean 的零起点下标。独立枚举三人、五件和六件时的观察者排名，比较完整顺序集合。",
+      "falsifier": "给出合格顺序、严格排名、诚实取物过程及删去一件后的嫉妒，或给出违反位置条件而对全部排名都成立的顺序。"
+    },
+    "en": {
+      "title": "What became of the Borda conjecture?",
+      "claim": "For n ≥ 3 sincere pickers, scores m down to 1, strict rankings and all pairwise comparisons, universal EFX holds exactly as follows. Index turns from zero. At m = 2n each picks once per half with turn sum ≤ m. At m = 2n−1 the first picks only once and all others twice with turn sum m.",
+      "known": "F01, Conjecture 4.4, proposed completeness. F02 gives a public proof for both lengths, with n!·2ⁿ⁻¹ and n! labelled orders respectively.",
+      "scope": "EFX rules out envy after any single deletion from the other bundle. Lean’s Borda.even and Borda.odd rederive the structural tests. General counts need separate reasoning.",
+      "next": "Translate F02’s positions into zero-based Lean indices. Independently enumerate observer rankings for three agents and five or six goods, then compare entire sets of orders.",
+      "falsifier": "Give a passing order with a strict profile, sincere run and deletion leaving envy, or prove that a rejected order works for every profile."
+    }
+  },
+  {
+    "id": "F2",
+    "track": "fairness",
+    "kind": "synthetic",
+    "level": "lean",
+    "sources": [
+      "F01",
+      "F02"
+    ],
+    "paths": [
+      "fairness/FORMAL.md",
+      "fairness/FairDraft.lean",
+      "fairness/README.md"
+    ],
+    "issue": 3,
+    "zh": {
+      "title": "有六个公平顺序，为何排不出两轮？",
+      "claim": "六件物品，A、B 用分值 (100,64,40,30,20,10)，C 用 (10,9,8,7,6,5)。三人诚实选择，对任意独立严格排名和所有有序对都满足 EFX 的顺序恰有 6 个。没有一个能让每人在前三次和后三次各取一次。",
+      "known": "F01、F02 的两段分类使用共同的正博尔达分值。固定每人各自的计分表再遍历排名，改变了允许的偏好范围。",
+      "scope": "合成例中，Lean 的 Three.classification 和 Three.no_two_rounds 给出完整清单并排除两轮。该论证要求严格排名。",
+      "next": "让 C 前两名都得 10 分，允许任一并列最优物品被取走。按并列分值检验 EFX，比较全部合格顺序并提交差异见证。",
+      "falsifier": "在原分值下找出第七个通用顺序、一个每人每轮一次的通用顺序，或给出能击败清单中某个顺序的排名和删物。"
+    },
+    "en": {
+      "title": "Six fair orders, yet no two rounds?",
+      "claim": "For six goods let A and B score (100,64,40,30,20,10) and C score (10,9,8,7,6,5). With sincere picks and all ordered pairs compared, exactly six orders guarantee EFX for every independent strict profile. None gives each person one turn in each half.",
+      "known": "F01 and F02 use common positive Borda scores for these classifications. Fixing agent-specific scores changes the domain over which rankings vary.",
+      "scope": "In this synthetic example Lean’s Three.classification lists all six orders and Three.no_two_rounds excludes two rounds. The argument requires strict rankings.",
+      "next": "Tie C’s first two scores at 10 and allow either best remaining good. Evaluate EFX at the tied values, compare the full accepted sets and give a witness for any difference.",
+      "falsifier": "With the original scores, produce a seventh universal order, a universal two-round order, or a ranking and deletion defeating a listed order."
+    }
+  },
+  {
+    "id": "F3",
+    "track": "fairness",
+    "kind": "synthetic",
+    "level": "argument",
+    "sources": [
+      "F02",
+      "F01"
+    ],
+    "paths": [
+      "evidence/claims/README.md",
+      "evidence/claims/check.py",
+      "fairness/FORMAL.md",
+      "fairness/FairDraft.lean"
+    ],
+    "issue": null,
+    "zh": {
+      "title": "只给一人的第一名加分，需要加多少？",
+      "claim": "三人六件，诚实轮选、严格排名、所有人互比。共同分值为 6 至 1 时 ABCCAB 对所有排名满足 EFX。只把 B 的第一名改成 6+δ，任意 δ > 0 都让它失效。失效增幅的下确界是 0。",
+      "known": "F02 给出原分值的分类。加分问题来自项目的 F02 阅读笔记，以下反例是项目推论。",
+      "scope": "原顺序三对轮次从 0 起的和为 4、6、5。全员同序时 B 得第 2、6 件，共 6 分。删去 A 的第 5 件，B 仍给 A 留下的第 1 件打 6+δ 分。",
+      "next": "独立复核 README 对原 24 个顺序的分组。再换成五件，第一位只拿一件，检查能否仍用同序排名找出每个失效门槛。",
+      "falsifier": "在原博尔达分值下使 ABCCAB 违反 EFX，或给出 δ > 0 使上述同序、同一删物下 B 不嫉妒。"
+    },
+    "en": {
+      "title": "How much more must one person value first place?",
+      "claim": "Three people pick six goods sincerely with strict rankings and all pairs compared. With scores 6 to 1, ABCCAB guarantees EFX. Raise only B’s first score to 6+δ. Every δ > 0 breaks the guarantee. The infimum is zero.",
+      "known": "F02 classifies the original scores. The perturbation question comes from our F02 reading note. The counterexample is a project deduction.",
+      "scope": "The original zero-based turn sums are 4, 6 and 5. Under one common ranking B receives ranks 2 and 6 worth 6. Delete A’s rank 5. B still values A’s rank 1 at 6+δ.",
+      "next": "Check the README’s grouping of the original 24 orders independently. With five goods the first picker takes only one. Can identical rankings still witness every threshold?",
+      "falsifier": "Defeat ABCCAB under the original Borda scores, or give a positive δ for which B has no envy in that common ranking after that deletion."
+    }
+  }
+]

@@ -14,7 +14,9 @@
 
 **一道可以不断扩展的研究题**　哪些判断仅凭汇总表就成立？若不够，事后最短证据有多短，事前保证正确又要问几次？把对象从客源换成目的地、产品和营业区域，哪些证明仍然适用？
 
-[看原表与反例](https://velvet8418.github.io/what-follows/read.html) · [换九种指标](https://velvet8418.github.io/what-follows/atlas.html) · [核对 29 张实景摄影的出处](docs/photos/README.md) · [检索文献](https://velvet8418.github.io/what-follows/library.html)
+[亲手藏起九个月](https://velvet8418.github.io/what-follows/windows.html)　每个点代表一种披露方式。在萨尔州的 4,096 种选法里，恰好 515 种能证明两组都升。换一个地区，换一段旺季，或者只在自己的浏览器里试一份匿名表。选得不够，程序就能给出相容的反例。
+
+[看原表与反例](https://velvet8418.github.io/what-follows/read.html) · [换九种指标](https://velvet8418.github.io/what-follows/atlas.html) · [核对 29 张实景摄影的出处](docs/photos/README.md) · [检索文献](https://velvet8418.github.io/what-follows/library.html) · [逐条对照 12 个命题与原文](evidence/claims/)
 
 欢迎拿一条更早的文献、一份不同的公开报表、一段独立程序或一个能推翻结论的例子来。提交不要求论文或学术身份。请注明来源、假设和复现步骤。
 
@@ -29,7 +31,9 @@
 
 A small decision problem connects the experiments. [Seven months](https://velvet8418.github.io/what-follows/questions.html?lang=en) suffice to exhibit three different numbers. **Two** observations can certify each individual table, **three** suffice for an optimal adaptive plan, and **five** are necessary for a fixed plan. [The mathematical note](tourism/adaptivity/ADAPTIVITY.md) studies how far the gap can grow. The seven-month data are synthetic. For two groups and two peak months, at every size from seven months on, **two** is the largest possible saving in the specified model. [Lean theorem and proof map](tourism/adaptivity/SHARPNESS.md). The [Saarland worst case](tourism/WORST_CASE.md) uses a different instance.
 
-**What if the provider accepts just two requests?** Each request can ask about several months, and each month costs one unit. In the seven-month example two requests suffice to achieve the adaptive optimum. In [a smaller example](tourism/adaptivity/CHALLENGE.md) a third request can save a question. Try the [solver](tourism/adaptivity/FRONTIER_METHODS.md) and [positive-count example](tourism/adaptivity/POSITIVE_GAP.md).
+**Different peak lengths.** Let the two rows take their largest $h$ and $k$ counts, each rank at least two, and put $p=\max(h,k)$. For positive column totals and full-column queries, even a prefix in decreasing order of the totals needs at most $D+p$ questions, where $D$ is the optimal deterministic worst case. A fixed list can cost exactly $p$ more than the adaptive plan at every size $m\ge3p+1$. In those examples the worst table-specific certificate has size $\min(h,k)$. [Formal statements](tourism/adaptivity/general/) · [Paper](docs/assets/adaptive-questions.pdf).
+
+**What if the provider accepts just two requests?** Each request can ask about several months, and each month costs one unit. In the seven-month example two requests suffice to achieve the adaptive optimum. In [a smaller example](tourism/adaptivity/CHALLENGE.md) a third request can save a question. [A new proof draft](tourism/adaptivity/batches/) bounds the cost of this restriction by a single extra column for two rows and two peak months each. [Discuss the two batches](https://github.com/VelVet8418/what-follows/discussions/7). Try the [solver](tourism/adaptivity/FRONTIER_METHODS.md) and [positive-count example](tourism/adaptivity/POSITIVE_GAP.md).
 
 ## Check it yourself
 
@@ -50,6 +54,7 @@ Open [docs/index.html](docs/index.html) locally after cloning. The interactive s
 
 ## Working notes for independent review
 
+* [How many questions can adaptivity save?](docs/assets/adaptive-questions.pdf) · [LaTeX, examples and independent checks](notes/queries/)
 * [What do aggregate peaks force locally?](docs/assets/aggregate-peaks.pdf) · [LaTeX, examples and discrete checks](notes/peak/)
 * [Universal EFX drafts with agent-specific rank scores](docs/assets/fair-drafts.pdf) · [LaTeX](notes/draft/drafts.tex) · [proof map](fairness/FORMAL.md)
 
