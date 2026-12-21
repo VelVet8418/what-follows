@@ -56,7 +56,7 @@ theorem accepted {x : Row 9} (h : x ∈ sample) : OK x ∧ result x = true := by
   have ok : OK x := ⟨fun i => b i (List.mem_finRange i),t⟩
   exact ⟨ok,(result_eq ok).trans yes⟩
 
-/- All 466 first sets of at most six positions admit a defeating reply.
+/- Each of the 466 first sets of size at most six has a defeating reply.
 The finite calculation is reduced by the Lean kernel. -/
 set_option maxHeartbeats 8000000 in
 theorem coverage : ∀ k ∈ List.range 7, ∀ s ∈ choose k (List.finRange 9), wins s = true := by

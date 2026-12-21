@@ -17,7 +17,7 @@ At the repository root with Python 3.10+:
 | `python -B tools/relay.py --list` | List the [five open proof targets](PROOFS.md). Run `python -B tools/relay.py P01 --fresh` to compile a statement. Supply `--check FILE` for a trusted proof submission. |
 | `python -B tests/relay.py --lean lean` | Exercise the CLI in a temporary copy with a toy proposition. This test proves no research claim. |
 
-The base checks use the standard library. On Windows, `py -3` can replace `python`. Lean 4.37.1 is pinned in [lean-toolchain](lean-toolchain). If you use elan, install the pinned release before an offline run. Proof checks use only the Lean distribution and local modules. They write intermediate files to a temporary directory. A separate matching comparison, `python -B fairness/checks/two_types.py --networkx`, can use NetworkX 3.4.2.
+The base checks use the standard library. The source check scans each selected Lean file, including comments, for proof placeholders, native decisions and axiom declarations before running the computations. Only a run with Lean compiles the proofs. On Windows, `py -3` can replace `python`. Lean 4.37.1 is pinned in [lean-toolchain](lean-toolchain). If you use elan, install the pinned release before an offline run. Proof checks use only the Lean distribution and local modules. They write intermediate files to a temporary directory. A separate matching comparison, `python -B fairness/checks/two_types.py --networkx`, can use NetworkX 3.4.2.
 
 ## What is proved and what is measured
 

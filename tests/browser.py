@@ -639,9 +639,10 @@ def interactions(page, name, tmp):
         need(lights()==(3,3,2,3) and totals()==[8]*3, 'Unique repair')
         url=loc('#share').get_attribute('href')
         need('book=3323' in url and 'sat=3' in url and 'slips=3' in url, 'Inn link')
-        # A delayed replaceState can turn a direct visit into a fragment jump.
-        # Leave the current document so the saved link must rebuild the ledger.
-        page.goto('about:blank')
+        # Reject an invalid book first. The valid URL must then load another
+        # document even if the initial address update has already taken place.
+        page.goto(url.replace('book=3323','book=4444'))
+        need(lights()==(3,1,3,3), 'Out-of-range link')
         page.goto(url)
         need(totals()==[8]*3 and loc('#spare').is_checked(), 'Restore joint ledger')
         click('#spare')
@@ -652,8 +653,9 @@ def interactions(page, name, tmp):
         need(totals()==[8,8], 'Pair example')
         click('#reset')
         need(totals()==[7,7] and lights()==(3,1,3,3), 'Reset inn')
-        page.goto(url.replace('book=3323','book=4444'))
-        need(lights()==(3,1,3,3), 'Out-of-range link')
+        click('#third')
+        click('#spare')
+        need(loc('#solution').is_visible() and totals()==[7,7,9], 'Prepare rapid edits')
         # Exercise rapid edits and change language before the address bar catches up.
         before=loc('html').get_attribute('lang')
         page.evaluate("""() => {

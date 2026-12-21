@@ -64,6 +64,26 @@ def python(folder, file, *args, show=False):
     return out
 
 
+def check_source(rel):
+    """Screen the entire module, including comments, without running Lean."""
+    file = ROOT/rel
+    require(file.suffix == '.lean' and file.resolve().is_relative_to(ROOT),
+            f'Unexpected module path: {rel}')
+    src = file.read_text(encoding='utf8')
+    require(not re.search(r'\b(?:sorry|admit|native_decide|sorryAx)\b|^\s*axiom\s', src, re.M),
+            f'Unexpected proof escape or axiom declaration in {rel}')
+
+
+def preflight(tracks):
+    """Report manifest or source errors before the long enumerations."""
+    if 'proofs' in tracks:
+        expected = {file.relative_to(ROOT).as_posix() for file in ADAPT.rglob('*.lean')}
+        require(expected == set(FORMAL['proofs']), 'Check decision tree module manifests')
+    for track in tracks:
+        for rel in FORMAL.get(track, []):
+            check_source(rel)
+
+
 def proofs(binary, tracks):
     """Build each source with the pinned toolchain, outside the working tree."""
     lean = str(Path(binary).resolve()) if Path(binary).is_file() else binary
@@ -74,9 +94,6 @@ def proofs(binary, tracks):
         raise SystemExit('Lean not found. Use --lean PATH_TO_LEAN or run without --lean.')
     print(status, flush=True)
     require(f'version {version},' in status, f'Expected Lean {version} from lean-toolchain')
-    if 'proofs' in tracks:
-        expected = {file.relative_to(ROOT).as_posix() for file in ADAPT.rglob('*.lean')}
-        require(expected == set(FORMAL['proofs']), 'Check decision tree module manifests')
     with tempfile.TemporaryDirectory(prefix='wf-check-') as tmp:
         env = dict(ENV, LEAN_PATH=tmp)
         names = set()
@@ -86,9 +103,7 @@ def proofs(binary, tracks):
                 require(file.suffix == '.lean' and file.resolve().is_relative_to(ROOT)
                         and file.stem not in names, f'Module name or path: {rel}')
                 names.add(file.stem)
-                src = file.read_text(encoding='utf8')
-                require(not re.search(r'\b(?:sorry|admit|native_decide|sorryAx)\b|^\s*axiom\s', src, re.M),
-                        f'Unexpected proof escape or axiom declaration in {rel}')
+                check_source(rel)
                 cmd = [lean, '-j1', '-t0', '-DwarningAsError=true', '-o', str(Path(tmp)/(file.stem+'.olean')), file.name]
                 out, sec = run(cmd, file.parent, env=env)
                 if out:
@@ -225,6 +240,7 @@ def main():
     cli.add_argument('--proofs-only',action='store_true',help='skip the Python checks and run Lean only')
     args = cli.parse_args()
     tracks = args.track or TRACKS
+    preflight(tracks)
     checks = {'tourism':tourism,'proofs':questions,'fairness':fairness,'disclosure':disclosure,'evidence':evidence}
     if not args.proofs_only:
         for name in tracks:
