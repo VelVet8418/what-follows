@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import threading
+from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright
 
 SITE = Path(__file__).resolve().parents[1]/'docs'
@@ -54,6 +55,16 @@ def inspect(page, name, width, lang):
             need(not page.locator('#nav').is_visible(),'Menu failed to close')
     need(page.evaluate('''() => [...document.querySelectorAll("a[href]")].every(a=>
         !a.href.includes("?lang=en?")&&!a.href.includes("undefined"))'''),'Malformed link')
+
+
+def check_language_switch(page, before):
+    # The old document can disappear before the new <html> exists.
+    # Wait for the requested destination, then check the language it rendered.
+    target = 'zh' if before == 'en' else 'en'
+    expected = 'zh-CN' if target == 'zh' else 'en'
+    page.wait_for_url(lambda url: parse_qs(urlsplit(url).query).get('lang') == [target],
+                      wait_until='load')
+    need(page.locator('html').get_attribute('lang') == expected, 'Language switch failed')
 
 
 def interactions(page, name, tmp):
@@ -387,6 +398,8 @@ def interactions(page, name, tmp):
                 click('#post-send')
                 need(loc('#post-proof table').count()==0 and '2' in text('#post-fee'),'Second stamp failed')
     elif name=='six':
+        need(loc('a[href$="/tourism/adaptivity/batches/triple/nine"]').count()==1,
+             'Nine-column proof link')
         need(loc('#columns button').count()==10 and loc('#marks button').count()==848,'Ten-column inputs')
         need(loc('#marks [data-n="7"]').count()==166 and loc('#marks [data-n="9"]').count()==106,'Complete census')
         click('#suggest')
@@ -450,7 +463,11 @@ def interactions(page, name, tmp):
         loc('#view').wait_for(state='hidden',timeout=5000)
         need(loc('#view').get_attribute('open') is None,'Close image')
         need(page.evaluate('''async()=>{const images=[...document.querySelectorAll('#gallery img')];
-             for(const i of images){i.loading='eager';await i.decode()}
+             for(const i of images){
+               i.loading='eager';
+               try { await i.decode() }
+               catch (e) { throw new Error('Cannot decode '+i.getAttribute('src')+' ('+e.name+')') }
+             }
              return images.every(i=>i.naturalWidth===Number(i.getAttribute('width')))}'''),'Image dimensions')
     elif name=='library':
         need(loc('#bookmarks button').count()==20,'Notes')
@@ -622,6 +639,9 @@ def interactions(page, name, tmp):
         need(lights()==(3,3,2,3) and totals()==[8]*3, 'Unique repair')
         url=loc('#share').get_attribute('href')
         need('book=3323' in url and 'sat=3' in url and 'slips=3' in url, 'Inn link')
+        # A delayed replaceState can turn a direct visit into a fragment jump.
+        # Leave the current document so the saved link must rebuild the ledger.
+        page.goto('about:blank')
         page.goto(url)
         need(totals()==[8]*3 and loc('#spare').is_checked(), 'Restore joint ledger')
         click('#spare')
@@ -642,13 +662,14 @@ def interactions(page, name, tmp):
             document.querySelector('#solution').click();
             document.querySelector('#lang').click();
         }""")
-        page.wait_for_function("old => document.documentElement.lang !== old",arg=before)
-        page.wait_for_load_state('load')
+        check_language_switch(page, before)
         need(lights()==(3,3,2,3) and totals()==[8]*3 and loc('#spare').is_checked(),
              'Language switch lost the latest ledger')
     elif name=='community':
         need(loc('#proofs a[href*="inn.html"]').count()==2 and
-             loc('#proofs a[href$="PROOFS.md"]').count()==1,'Proof relay links')
+             loc('#proofs a[href$="PROOFS.md"]').count()==1 and
+             loc('#proofs a[href="https://github.com/VelVet8418/what-follows/issues/9"]').count()==1,
+             'Proof relay links')
         need(loc('#stops button').count()==5,'Tasks')
         for code in ('Q01','F01','D01','L01','T01'):
             click('[data-ticket='+code+']')
@@ -683,15 +704,18 @@ def main():
                 errors=[]
                 page.on('pageerror',lambda e:errors.append(str(e)))
                 page.on('response',lambda r:errors.append((r.status,r.url)) if r.status>=400 else None)
+                failed=[]
+                page.on('requestfailed',lambda r:failed.append((r.resource_type,Path(urlsplit(r.url).path).name,r.failure)))
                 page.goto(base+name+'.html?lang='+lang,wait_until='load',timeout=150000)
+                need(not errors and not any(t=='script' for t,_,_ in failed),
+                     f'{name} load errors {errors} {failed}')
                 inspect(page,name,int(w),lang)
                 if not args.layout_only:
                     interactions(page,name,Path(tmp))
                     if name=='index':
-                        click=page.locator('#lang')
-                        click.click()
-                        expected='en' if lang=='zh' else 'zh-CN'
-                        page.wait_for_function("v=>document.documentElement.lang===v",arg=expected)
+                        before=page.locator('html').get_attribute('lang')
+                        page.locator('#lang').click()
+                        check_language_switch(page, before)
                 need(not errors, f'{name} {errors}')
                 page.close()
                 print(f'OK  {args.engine}  {size}  {name}',flush=True)
