@@ -61,6 +61,8 @@ For the two-sided decisions run `node tests/both.js --full` to compare 4,653,056
 
 The [ten-column supplement](notes/sharp/) includes an independent projection checker. Run `node tests/ten.js` for 24,452 rows, all 1,024 first lists, and 59,049 disjoint first/second list choices using the hardest first reply. The browser shows the 848 first lists of size at most six. The script also checks which entries the sequential strategy reads.
 
+The [seven- to nine-column deletion grids](tourism/adaptivity/batches/extensions/CHECKS.md#can-we-simply-delete-a-month) vary the margins and thresholds on submultisets of the synthetic ten-column example. The full run checks both the transfer-based search and a separate replay by explicit reply partitions. The larger capacity grids have their own commands in the linked note. The minimum dimension remains open here.
+
 The optional [browser suite](tests/browser.py) uses Playwright for Python and its browser binaries. After installing Playwright and the desired browsers, run `python -B tests/browser.py` for a temporary loopback server. Use `--motion --pages index` to exercise the train ride, `--engine webkit` or `--engine firefox` for another rendering engine, and `--sizes 390:844:zh 1280:800:en` for specific viewports and languages. `--base https://velvet8418.github.io/what-follows/` tests the published site over the network. Browser tests avoid posting anything to external services.
 
 For integration work, check the website in both languages with keyboard navigation, on a narrow viewport and with reduced motion. Run the visitor experiments at the stated boundary values. No step in the offline mathematical checks submits data, publishes a result or contacts a web service.

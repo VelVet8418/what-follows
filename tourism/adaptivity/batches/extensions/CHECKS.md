@@ -82,6 +82,14 @@ Deleting a column of capacity three, five or six leaves no passing row. The [pro
 | 8 | 14 | 46,008 | 65 | 4 | 51 | 10 | 0 |
 | 9 | 5 | 19,801 | 39 | 0 | 29 | 10 | 0 |
 
+**Separate replay using reply partitions.** Run `python -B check_partitions.py` in this directory. This [second checker](check_partitions.py) imports no project modules. It enumerates 187,424, 308,349 and 365,715 feasible first rows respectively across the vectors and retained row totals, before applying thresholds. Each row carries a bit for every threshold pair it satisfies.
+
+* In lexicographic order, rows with a common prefix form one interval. If both decisions occur in that interval, an adjacent pair changes the decision. The longest common prefix of any adjacent pair of opposite labels therefore has length $P-1$ for a nonconstant decision.
+* A depth budget fails on a mixed group of rows if it is zero or every next column admits a reply defeating the remaining budget. The checker partitions the explicit rows by each possible next reply, testing budgets from $P-2$ downward when $P\ge5$.
+* For a first list $S$, consider each total queried set $Q$ of size $D+1$ that contains $S$. Collect the replies on $S$ for which two rows with opposite decisions agree on $Q$. The intersection of these collections is empty exactly when the provider can be asked a sufficient follow-up on every first reply. Shorter lists may be padded. This uses direct agreement of rows without the transfer criterion.
+
+Both programs recover the ten-column control and agree on all three rows of the deletion table. This is a computational cross-check within the project.
+
 These deletion grids overlap the capacity grids. The checks exclude a loss of two only within the stated ranges. They leave [the minimum dimension question](https://github.com/VelVet8418/what-follows/discussions/7) open here. The added calculations are AI-assisted finite tests. Independent human replication is welcome.
 
 ## Smaller sharpness examples

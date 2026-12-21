@@ -446,7 +446,9 @@ def interactions(page, name, tmp):
         page.keyboard.press('ArrowRight')
         need('1 / 29' in text('#count'),'First photo')
         page.keyboard.press('Escape')
-        need(not loc('#view').is_visible(),'Close image')
+        # WebKit can dispatch the native dialog cancellation after keyup.
+        loc('#view').wait_for(state='hidden',timeout=5000)
+        need(loc('#view').get_attribute('open') is None,'Close image')
         need(page.evaluate('''async()=>{const images=[...document.querySelectorAll('#gallery img')];
              for(const i of images){i.loading='eager';await i.decode()}
              return images.every(i=>i.naturalWidth===Number(i.getAttribute('width')))}'''),'Image dimensions')
