@@ -155,6 +155,7 @@ def questions(full):
     python(folder+'/batches/gap','check_gap.py',show=True)
     ext = folder+'/batches/extensions'
     python(ext+'/review','five.py')
+    python(ext,'check_nine.py',show=True)
     if full:
         python('notes/queries','check_queries.py',show=True)
         python(folder,'verify_queries.py',show=True)

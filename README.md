@@ -20,6 +20,8 @@
 
 [夜间邮局 · 六枚邮票够吗？](https://velvet8418.github.io/what-follows/six.html)　两组各取最旺三月。一本十列的虚构账，逐次问五次总能判准。分成两封信，六枚邮票却怎么也不够。选一封信，程序会给你两张回信一样、结论相反的账。试对换一夜，看看哪一个门槛变了。
 
+[九列也能难住两封信](tourism/adaptivity/batches/triple/nine/)　换一本合成账，11,234 种填法里只有 17 种达标。逐次问五列总能判准，分两次写信至少要问七列。能再少一列吗？
+
 [雪夜小旅店](https://velvet8418.github.io/what-follows/inn.html)　雪地里只有一串脚印。柜台上两张报表，每张都记了三晚八间夜。点亮四晚的窗，两张表能不能共用一本账？再翻开第三张。旅店是原创插画，账本是合成例子。[接力证明 P01](PROOFS.md) · [三张表与 1977 年的布尔函数判据](tourism/adaptivity/batches/higher/inn/)
 
 [八月，只有一个](https://velvet8418.github.io/what-follows/august.html)　比利时卢森堡省，只看真实的七月记录就能排除两组都升。单看每一组，它又都可能升。两边的需求加起来，八月还少 **236,051** 夜。换成任何账本都必须判断正确，问满十次还能有两张表只差一次对换，答案却相反。[核验这段推理](tourism/portfolio/ADAPTIVE.md)
@@ -53,7 +55,7 @@ A small decision problem connects the experiments. [Seven months](https://velvet
 
 **What if the provider accepts just two requests?** Each request can ask about several months. Each month costs one unit. In the seven-month example two requests achieve the adaptive optimum. In [a smaller example](tourism/adaptivity/CHALLENGE.md) a third request can save a question. For two peak months in each row, the maximum penalty is zero up to four columns and **one at every larger size**. [Lean upper bound](tourism/adaptivity/batches/formal/FORMAL.md) · [Matching family](tourism/adaptivity/batches/formal/SHARP.md) · [Choose the lists](tourism/adaptivity/batches/BATCH_PLAN.md) · [Discuss the result](https://github.com/VelVet8418/what-follows/discussions/7) · [Solver](tourism/adaptivity/FRONTIER_METHODS.md).
 
-**Three busiest months per row.** The upper bound becomes $B_2\le D+2$. In a ten-column example the optimum is five questions sequentially and seven in two batches. The example has 24,452 feasible rows and just 13 pass. [Lean upper bound](tourism/adaptivity/batches/triple/FORMAL.md) · [Lean proof of sharpness for every size from ten on](tourism/adaptivity/batches/triple/lower/FORMAL.md) · [Example and verification](tourism/adaptivity/batches/gap/GAP_TWO.md) · [What is known at other ranks](tourism/adaptivity/README.md).
+**Three busiest months per row.** The upper bound becomes $B_2\le D+2$. A [nine-column synthetic ledger](tourism/adaptivity/batches/triple/nine/) needs five questions sequentially and seven in two batches. Just 17 of 11,234 rows pass. The earlier ten-column example has 24,452 feasible rows and 13 pass. [Lean upper bound](tourism/adaptivity/batches/triple/FORMAL.md) · [Lean proof of sharpness for every size from ten on](tourism/adaptivity/batches/triple/lower/FORMAL.md) · [Example and verification](tourism/adaptivity/batches/gap/GAP_TWO.md) · [What is known at other ranks](tourism/adaptivity/README.md).
 
 ## Check it yourself
 

@@ -51,14 +51,20 @@ For $d=D\ge3$ use budget $d+1$. The program computes every changing single-unit 
 | 7 | 6 | 792 | 3,890 | 28 | 3,501 | 361 | 0 |
 | 8 | 5 | 495 | 1,967 | 7 | 1,752 | 208 | 0 |
 | 9 | 5 | 715 | 3,435 | 7 | 3,039 | 389 | 0 |
+| 8 | 6 | 1,287 | 10,192 | 28 | 9,067 | 1,097 | 0 |
+| 9 | 6 | 2,002 | 19,306 | 28 | 16,987 | 2,290 | 1 |
 
-The last three rows cover 9,292 selected settings. The seven-column limit of six includes the earlier limit of five. Run the three extended grids separately from this directory. They are slower than the default suite.
+At each dimension the larger capacity grid includes the smaller one. Keep the counts separate. The two new grids have 4,218,425 and 7,639,779 raw settings respectively, counting $\lfloor\sum_i c_i/2\rfloor a^2$ per vector before filtering. We split the same calculation by capacity vector for a parallel run. The commands below replay the grids serially. These larger searches run separately from the default suite.
 
 ~~~sh
 python -B search_two.py 7 6
 python -B search_two.py 8 5
 python -B search_two.py 9 5
+python -B search_two.py 8 6
+python -B search_two.py 9 6
 ~~~
+
+The one [nine-column witness](../triple/nine/) has capacities $(6,5,5,3,3,2,2,1,1)$, first total 11 and inclusive thresholds 11 and 12. Run `python -B check_nine.py` here to replay that setting alone. The costs are $D=5$ and $B_2=F=P=7$. The additional column of capacity three explains why deleting a column of the ten-column example cannot yield this vector.
 
 ### Can we simply delete a month?
 
