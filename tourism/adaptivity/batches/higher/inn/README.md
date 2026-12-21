@@ -44,11 +44,11 @@ $$
 
 The minterms are precisely the reports. The maxterms, viewed as minimal sets of positions forced to zero to make $f$ false, are precisely the minimal transversals. **Gurvich's criterion** now identifies exact intersection with a formula built from AND and OR using each variable once. This describes the report pattern. It gives no query budget for a decision tree. With containments, dropping a redundant Boolean term could remove a required equality, so keep the no-containment condition for this translation.
 
-* V. A. Gurvich, [On repetition-free Boolean functions](https://www.mathnet.ru/php/getFT.phtml?jrnid=rm&option_lang=rus&paperid=3055&what=fullt), *Uspekhi Mat. Nauk* 32(1), 1977, 183–184, in Russian. [Zbl 0349.94046](https://zbmath.org/3545568) indexes the paper as *Unrepeated Boolean functions*. The Boolean criterion can also be checked in the two sources below if the journal scan is unavailable.
+* V. A. Gurvich, [Unrepeated Boolean functions](https://zbmath.org/3545568), *Uspekhi Mat. Nauk* 32, issue 1 (193), 1977, 183–184, in Russian. This English title follows the bibliographic record Zbl 0349.94046. The paper is also cited as *On repetition-free Boolean functions*. The next two full texts give the criterion in English.
 * M. Karchmer, N. Linial, I. Newman, M. Saks and A. Wigderson, [Combinatorial characterization of read-once formulae](https://www.cs.huji.ac.il/~nati/PAPERS/read_once.pdf), *Discrete Mathematics* 114 (1993), 275–282. Theorem 1.1 gives another proof and explicitly restricts attention to essential variables. Claim 2.4 identifies the blocker with the maxterms. See also Theorem 2.6.
 * A. Kozachinskiy, [Recognizing Read-Once Functions from Depth-Three Formulas](https://arxiv.org/abs/1802.03815v2), 2018, Theorem 1 on p. 2 and reference 5. See Section 2 for the minterm and maxterm convention.
 
-Checked on 21 December 2026. The cited result is the Boolean characterization. The short integer argument above supplies the link to one shared ledger. We have not established the earliest source for that formulation. Earlier equivalent formulations are welcome. This AI-assisted note has no independent human review on record.
+On 21 December 2026 we checked the 1977 bibliographic record and the statements in the 1993 and 2018 texts. The cited result is the Boolean characterization. The short integer argument above supplies the link to one shared ledger. We have not established the earliest source for that formulation. Earlier equivalent formulations are welcome. This AI-assisted note has no independent human review on record.
 
 ## What was checked
 

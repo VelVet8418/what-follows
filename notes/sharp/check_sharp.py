@@ -172,6 +172,31 @@ def ten():
     report("Gate reply and total cost on branches admitting success", gate_cost, {0: 7, 3: 5})
 
 
+def drop_one():
+    """Post-draft finite check. Retain the first total and both thresholds."""
+    base = (6, 6, 5, 5, 3, 2, 2, 1, 1, 1)
+    for value in sorted(set(base)):
+        i = base.index(value)
+        c = base[:i] + base[i+1:]
+        passed, failed = split(c, 11, 3, 3, 11, 15)
+        if value >= 3:
+            check(not passed and failed, f"Decision must be constant after dropping {value}")
+            continue
+        costs, totals, groups, conflict = measure(c, passed, failed)
+        expected = ((13906, 12, (3, 5, 6, 7, 7)) if value == 1
+                    else (10430, 8, (3, 5, 6, 6, 6)))
+        report(f"Delete one capacity {value}", (len(passed) + len(failed), len(passed), costs), expected)
+        if value == 1:
+            first = bits((2,))
+            check(totals[first] == 6, "First ask C")
+            second = {(0,): (0, 1, 4, 5, 6), (4,): (3, 5, 6), (5,): (3, 5, 6, 7, 8)}
+            check(groups[first].keys() == second.keys(), "Unexpected C value on a passing row")
+            for reply, extra in second.items():
+                queries = first | bits(extra)
+                check(queries.bit_count() <= 6 and not (groups[first][reply] & conflict[queries]),
+                      f"Bad follow-up after C={reply[0]}")
+
+
 def check_boundary(totals, groups, conflict):
     # One-based column 3 is held back. Columns 1, 2, 4, 5 are read first.
     first = bits((0, 1, 3, 4))
@@ -268,6 +293,7 @@ def larger_rank(r, expected):
 if __name__ == "__main__":
     print("Full checks give feasible and passing counts, then (Cmax, D, B2, F, P)")
     ten()
+    drop_one()
     prefix()
     compact(2, 2, 1, 174)
     compact(2, 3, 1, 1084)

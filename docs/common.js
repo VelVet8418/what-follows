@@ -41,6 +41,7 @@ if (head) {
     const l = t('en','zh');
     pref('lang',l);
     const u = new URL(location.href);
+    if ($('#lang').dataset.search) u.search = $('#lang').dataset.search;
     u.searchParams.set('lang',l);
     location.href = u;
   };

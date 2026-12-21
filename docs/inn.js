@@ -86,6 +86,7 @@
       (third && misses.length === 1 && !spare ?
         t('试着换一对，看哪张会落单。','Try a different pair and watch the other slip.') : '');
   }
+  let addressTimer;
   function writeLink() {
     const u = new URL(location.href);
     u.search = '';
@@ -95,9 +96,16 @@
     if (spare) u.searchParams.set('sat','3');
     u.hash = 'desk';
     $('#share').href = u.href;
-    const here = new URL(location.href);
-    u.hash = here.hash;
-    try { history.replaceState(null,'',u.href) } catch {}
+    // Keep both links current even when file URLs cannot be rewritten.
+    $('#lang').dataset.search = u.search;
+    clearTimeout(addressTimer);
+    // A held key can otherwise exhaust the browser's history update limit.
+    addressTimer = setTimeout(() => {
+      const here = new URL(location.href);
+      if (here.search === u.search) return;
+      here.search = u.search;
+      try { history.replaceState(null,'',here.href) } catch {}
+    },400);
   }
   function render() {
     const caps = limits();

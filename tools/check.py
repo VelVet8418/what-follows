@@ -181,6 +181,7 @@ def questions(full):
             python(ext,'check_rank_three.py',*map(str,args),show=True)
         for args in ((6,7), (7,5)):
             python(ext,'search_two.py',*map(str,args),show=True)
+        python(ext,'search_deletions.py',show=True)
         for name in ('check_timing.py','check_review.py'):
             python(ext+'/review',name,show=True)
 

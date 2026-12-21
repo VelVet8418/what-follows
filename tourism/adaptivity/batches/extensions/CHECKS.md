@@ -48,8 +48,41 @@ For $d=D\ge3$ use budget $d+1$. The program computes every changing single-unit 
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 6 | 7 | 924 | 1,194 | 84 | 1,083 | 27 | 0 |
 | 7 | 5 | 330 | 801 | 7 | 721 | 73 | 0 |
+| 7 | 6 | 792 | 3,890 | 28 | 3,501 | 361 | 0 |
+| 8 | 5 | 495 | 1,967 | 7 | 1,752 | 208 | 0 |
+| 9 | 5 | 715 | 3,435 | 7 | 3,039 | 389 | 0 |
 
-Consequently the search excludes a two-question loss for all positive capacities and admissible totals and caps **within these two size and capacity limits**. The two-question loss remains a possibility beyond the checked ranges.
+The last three rows cover 9,292 selected settings. The seven-column limit of six includes the earlier limit of five. Run the three extended grids separately from this directory. They are slower than the default suite.
+
+~~~sh
+python -B search_two.py 7 6
+python -B search_two.py 8 5
+python -B search_two.py 9 5
+~~~
+
+### Can we simply delete a month?
+
+Take the synthetic [ten-column example](../gap/GAP_TWO.md) with capacities $(6,6,5,5,3,2,2,1,1,1)$. Hold the first total at 11 and the inclusive thresholds at 11 and 15. The second total follows from the remaining capacities.
+
+| Deleted capacity | Feasible rows | Passing rows | Sequential $D$ | Two lists $B_2$ | Fixed $F$ |
+|---|---:|---:|---:|---:|---:|
+| None | 24,452 | 13 | 5 | 7 | 7 |
+| One unit column | 13,906 | 12 | 5 | 6 | 7 |
+| One column of capacity two | 10,430 | 8 | 5 | 6 | 6 |
+
+Deleting a column of capacity three, five or six leaves no passing row. The [projection checker](../../../../notes/sharp/check_sharp.py) uses equality of replies and separate minimax calculations. Run `python -B notes/sharp/check_sharp.py` from the repository root. The deletion test was added after the working paper.
+
+**Try the first deletion.** Label the remaining nine columns A through I in decreasing order of capacity. Ask C. After a reply of 0 ask A, B, E, F, G. After 4 ask D, F, G. After 5 ask D, F, G, H, I. Any other first reply implies failure. The checker verifies that every resulting transcript determines the decision and that no two lists costing five suffice.
+
+**What if the totals and thresholds change too?** Run `python -B search_deletions.py` from this directory. The [script](search_deletions.py) checks the ten-column positive control, then considers every distinct sorted capacity vector retaining seven, eight or nine columns. For each vector the raw grid has $\lfloor\sum_i c_i/2\rfloor a^2$ choices of total and strict caps, including constant decisions. It applies the same prefix and depth tests as above.
+
+| Columns retained | Vectors | Raw grid | Selected | $D\le2$ | Fixed suffices | Follow-up needed | Gap of two or more |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 7 | 27 | 70,755 | 79 | 4 | 68 | 7 | 0 |
+| 8 | 14 | 46,008 | 65 | 4 | 51 | 10 | 0 |
+| 9 | 5 | 19,801 | 39 | 0 | 29 | 10 | 0 |
+
+These deletion grids overlap the capacity grids. The checks exclude a loss of two only within the stated ranges. They leave [the minimum dimension question](https://github.com/VelVet8418/what-follows/discussions/7) open here. The added calculations are AI-assisted finite tests. Independent human replication is welcome.
 
 ## Smaller sharpness examples
 

@@ -58,8 +58,37 @@ def inspect(page, name, width, lang):
 
 def interactions(page, name, tmp):
     loc=page.locator
+    moving=not page.evaluate("document.documentElement.classList.contains('still')")
+    def press_button(target):
+        if not moving:
+            target.click()
+            return
+        # Aim once the previous scroll and any movement of the test target end.
+        # An extra automatic scroll on pointer down can miss the control in WebKit.
+        target.wait_for(state='visible')
+        target.evaluate("""el => {
+            const r = el.getBoundingClientRect();
+            if (r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth)
+                el.scrollIntoView({behavior:'instant', block:'center', inline:'nearest'});
+        }""")
+        point=target.evaluate("""el => new Promise((resolve,reject) => {
+            const start = performance.now();
+            let prev, changed = start;
+            function frame(now) {
+                const box = el.getBoundingClientRect();
+                const x = box.left + box.width/2, y = box.top + box.height/2;
+                if (!prev || x !== prev.x || y !== prev.y) { prev = {x,y}; changed = now }
+                if (now - changed > 120 && !el.matches(':disabled') &&
+                    el.contains(document.elementFromPoint(x,y))) return resolve(prev);
+                if (now - start > 5000) return reject(new Error('Button did not settle '+el.outerHTML.slice(0,100)));
+                if (now - changed > 400) el.scrollIntoView({behavior:'instant', block:'center'});
+                requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+        })""")
+        page.mouse.click(point['x'],point['y'])
     def click(q):
-        loc(q).first.click()
+        press_button(loc(q).first)
     def text(q):
         return loc(q).first.inner_text()
     def download(q,filename):
@@ -86,7 +115,7 @@ def interactions(page, name, tmp):
         click('[data-set="0"]')
         need(loc('#doors button').count()==12,'Missing months')
         for i in (0,5,6,11):
-            loc('#doors button').nth(i).click()
+            press_button(loc('#doors button').nth(i))
             click('#clue button')
             if i==6:
                 need(loc('#bound').get_attribute('open') is not None and '76,707' in text('#clue'),'July proof')
@@ -147,7 +176,7 @@ def interactions(page, name, tmp):
         check=json.loads(download('#saveinput','input.json'))
         need(check['known']==[6,7,8] and check['current'][1][6]==76707,'Python input')
         click('#clear')
-        loc('#months button').nth(6).click()
+        press_button(loc('#months button').nth(6))
         need('mask=64' in loc('#perma').get_attribute('href'),'Public link')
         loc('#rank').select_option('12')
         need(text('#proved')=='0' and loc('#shortest').is_disabled(),'All-month peak')
@@ -180,7 +209,7 @@ def interactions(page, name, tmp):
         loc('#allocation').press('ArrowLeft')
         need(text('#west')=='280,856','August keyboard')
         for j in (11,0,6,5,4,8,2,1,3,7):
-            loc('#months button').nth(j).click()
+            press_button(loc('#months button').nth(j))
         need(loc('#twins').is_visible() and loc('#months .secret').count()==2,'Ten letters')
         for j,k in enumerate(['629,303','629,304']):
             need(k in loc('#twins table .peakrow').nth(j).inner_text(),'One guest-night apart')
@@ -212,7 +241,7 @@ def interactions(page, name, tmp):
         click('#none')
         decision('open',0)
         need(loc('[data-view=both]').count()==loc('[data-view=fail]').count()==1,'Constructed examples')
-        loc('#months button').nth(6).click()
+        press_button(loc('#months button').nth(6))
         decision('joint',1)
         obj=json.loads(download('#download','evidence.json'))
         need(obj['mask']==64 and obj['answers'][0][6]==347313 and obj['answers'][0].count(None)==11,'Partial export')
@@ -301,25 +330,25 @@ def interactions(page, name, tmp):
                 break
             click('#hint')
             index=page.evaluate("solve(remaining).opts[0]")
-            loc('#columns button').nth(index).click()
+            press_button(loc('#columns button').nth(index))
         need(loc('#compare table').count()==1,'No optimum completion')
         click('#undo')
         click('#reset')
         loc('#reply').select_option('manual')
         click('#columns button')
-        loc('#branch button').nth(1).click()
+        press_button(loc('#branch button').nth(1))
         need(loc('#hint').is_disabled(),'A=1 should decide')
         click('[data-play=fixed]')
         for i in range(4):
-            loc('#columns button').nth(i).click()
+            press_button(loc('#columns button').nth(i))
         click('#inspect')
         need(loc('#compare table').count()==2,'No fixed-list counterexample')
-        loc('#columns button').nth(4).click()
+        press_button(loc('#columns button').nth(4))
         click('#inspect')
         need('334' in text('#state') and loc('#compare table').count()==0,'Fixed five should pass')
         click('[data-play=cert]')
         for i in [0,4]:
-            loc('#columns button').nth(i).click()
+            press_button(loc('#columns button').nth(i))
         click('#inspect')
         need(loc('#compare table').count()==0,'Positive pair failed')
         for i in range(4):
@@ -382,7 +411,7 @@ def interactions(page, name, tmp):
         click('#edit')
         click('#restart')
         for i in range(6):
-            loc('#columns button').nth(i).click()
+            press_button(loc('#columns button').nth(i))
         click('#send')
         need(loc('#columns button:enabled').count()==0,'No stamps left')
         click('#send')
@@ -398,7 +427,7 @@ def interactions(page, name, tmp):
         click('#random')
         click('#openbook summary')
         need(loc('#fulltable tbody tr').count()==10,'An entire ledger')
-        loc('#marks button').first.click()
+        press_button(loc('#marks button').first)
         page.keyboard.press('ArrowRight')
         need(loc('#marks button').nth(1).get_attribute('aria-pressed')=='true','Keyboard letter')
         click('#next-mark')
@@ -551,7 +580,7 @@ def interactions(page, name, tmp):
         need(ex['model_count']==1 and ex['displayed']['elimination']==[0,30,19]
              and ex['all_possible_changes_from_2024_by_row']==[[0,0],[0,0],[19,19]],'Hotel export')
         click('[data-model="0"]')
-        loc('#building .pane').last.click()
+        press_button(loc('#building .pane').last)
         need(text('#val-i')=='19' and text('#val-f')=='26','Last window')
         loc('#incentive').press('Home')
         need(text('#val-i')=='0','Window keyboard')
@@ -603,6 +632,18 @@ def interactions(page, name, tmp):
         need(totals()==[7,7] and lights()==(3,1,3,3), 'Reset inn')
         page.goto(url.replace('book=3323','book=4444'))
         need(lights()==(3,1,3,3), 'Out-of-range link')
+        # Exercise rapid edits and change language before the address bar catches up.
+        before=loc('html').get_attribute('lang')
+        page.evaluate("""() => {
+            const [minus,plus] = document.querySelectorAll('.night:first-child button');
+            for (let i=0;i<120;i++) { plus.click(); minus.click() }
+            document.querySelector('#solution').click();
+            document.querySelector('#lang').click();
+        }""")
+        page.wait_for_function("old => document.documentElement.lang !== old",arg=before)
+        page.wait_for_load_state('load')
+        need(lights()==(3,3,2,3) and totals()==[8]*3 and loc('#spare').is_checked(),
+             'Language switch lost the latest ledger')
     elif name=='community':
         need(loc('#proofs a[href*="inn.html"]').count()==2 and
              loc('#proofs a[href$="PROOFS.md"]').count()==1,'Proof relay links')
@@ -655,7 +696,7 @@ def main():
         if 'read' in args.pages:
             page=browser.new_page(java_script_enabled=False)
             for name in ('read','read-en'):
-                page.goto(base+name+'.html',timeout=120000)
+                page.goto(base+name+'.html',wait_until='networkidle',timeout=120000)
                 need('444,079' in page.locator('.equation').inner_text(),'No-script text')
             page.close()
             print('OK  both text editions without JavaScript')
