@@ -10,7 +10,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 SITE = Path(__file__).resolve().parents[1]/'docs'
-PAGES = ('index','questions','six','atlas','windows','august','records','calendar','field','library','review','fairness','disclosure','hotel','community','read','read-en')
+PAGES = ('index','questions','six','inn','atlas','windows','august','records','calendar','field','library','review','fairness','disclosure','hotel','community','read','read-en')
 
 
 def need(value, reason):
@@ -563,7 +563,49 @@ def interactions(page, name, tmp):
         need('2024' in text('#print-place'),'Last print')
         loc('#prev-print').press('ArrowRight')
         need('2010' in text('#print-place') and 'Daniel Schwen' in text('#print-author'),'Photo credit')
+    elif name=='inn':
+        def totals():
+            return [int(v) for v in loc('#slips tbody td:last-child').all_text_contents()]
+        def lights():
+            return tuple(loc('.night').nth(i).locator('.window.on').count() for i in range(4))
+        need(loc('#print').evaluate('e => e.naturalWidth > 0'), 'Inn illustration')
+        click('#cat')
+        need(loc('#whiskers').is_visible(), 'Doorway hint')
+        page.keyboard.press('Escape')
+        need(loc('#whiskers').is_hidden(), 'Dismiss hint')
+        click('#enter')
+        need(totals()==[7,7] and lights()==(3,1,3,3), 'Arrival')
+        sat=loc('.night').nth(1).locator('button')
+        sat.last.press('Enter')
+        need(totals()==[8,8] and sat.last.is_disabled(), 'Shared Saturday')
+        click('#third')
+        need(totals()==[8,8,9] and loc('#third-act').is_visible(), 'Unfold C')
+        for pair, matched in enumerate(((0,1),(0,2),(1,2))):
+            click(f'[data-pair="{pair}"]')
+            need(tuple(j for j,v in enumerate(totals()) if v==8)==matched,'Pair switch')
+        click('#why summary')
+        need('96' in text('#count') and '3 / 3 / 3' in text('#count'), 'Count 96 books')
+        click('#spare')
+        need('144' in text('#count') and '6 / 6 / 6' in text('#count'), 'Count 144 books')
+        click('#solution')
+        need(lights()==(3,3,2,3) and totals()==[8]*3, 'Unique repair')
+        url=loc('#share').get_attribute('href')
+        need('book=3323' in url and 'sat=3' in url and 'slips=3' in url, 'Inn link')
+        page.goto(url)
+        need(totals()==[8]*3 and loc('#spare').is_checked(), 'Restore joint ledger')
+        click('#spare')
+        need(lights()==(3,2,2,3) and totals()==[7,7,8], 'Restore Saturday limit')
+        click('#third')
+        need(len(totals())==2 and loc('#third-act').is_hidden(), 'Fold C')
+        click('#example')
+        need(totals()==[8,8], 'Pair example')
+        click('#reset')
+        need(totals()==[7,7] and lights()==(3,1,3,3), 'Reset inn')
+        page.goto(url.replace('book=3323','book=4444'))
+        need(lights()==(3,1,3,3), 'Out-of-range link')
     elif name=='community':
+        need(loc('#proofs a[href*="inn.html"]').count()==2 and
+             loc('#proofs a[href$="PROOFS.md"]').count()==1,'Proof relay links')
         need(loc('#stops button').count()==5,'Tasks')
         for code in ('Q01','F01','D01','L01','T01'):
             click('[data-ticket='+code+']')

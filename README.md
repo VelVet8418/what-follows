@@ -20,6 +20,8 @@
 
 [夜间邮局 · 六枚邮票够吗？](https://velvet8418.github.io/what-follows/six.html)　两组各取最旺三月。一本十列的虚构账，逐次问五次总能判准。分成两封信，六枚邮票却怎么也不够。选一封信，程序会给你两张回信一样、结论相反的账。试对换一夜，看看哪一个门槛变了。
 
+[雪夜小旅店](https://velvet8418.github.io/what-follows/inn.html)　雪地里只有一串脚印。柜台上两张报表，每张都记了三晚八间夜。点亮四晚的窗，两张表能不能共用一本账？再翻开第三张。旅店是原创插画，账本是合成例子。[接力证明 P01](PROOFS.md) · [三张表与 1977 年的布尔函数判据](tourism/adaptivity/batches/higher/inn/)
+
 [八月，只有一个](https://velvet8418.github.io/what-follows/august.html)　比利时卢森堡省，只看真实的七月记录就能排除两组都升。单看每一组，它又都可能升。两边的需求加起来，八月还少 **236,051** 夜。换成任何账本都必须判断正确，问满十次还能有两张表只差一次对换，答案却相反。[核验这段推理](tourism/portfolio/ADAPTIVE.md)
 
 [1,136 盏灯，1,136 次比较](https://velvet8418.github.io/what-follows/records.html)　1,004 个否定答案中，有 81 个必须合看两组才能给出最短证据。试试选择不同的月份，下载真实回答和相容的假想账本。[核对样本和年份](tourism/portfolio/review/REVIEW.md)
@@ -54,6 +56,8 @@ A small decision problem connects the experiments. [Seven months](https://velvet
 **Three busiest months per row.** The upper bound becomes $B_2\le D+2$. In a ten-column example the optimum is five questions sequentially and seven in two batches. The example has 24,452 feasible rows and just 13 pass. [Lean upper bound](tourism/adaptivity/batches/triple/FORMAL.md) · [Lean proof of sharpness for every size from ten on](tourism/adaptivity/batches/triple/lower/FORMAL.md) · [Example and verification](tourism/adaptivity/batches/gap/GAP_TWO.md) · [What is known at other ranks](tourism/adaptivity/README.md).
 
 ## Check it yourself
+
+[The snowbound inn](https://velvet8418.github.io/what-follows/inn.html?lang=en) leads to [five Lean proof tasks](PROOFS.md). Try the synthetic ledger first. The [allocation criterion](tourism/adaptivity/batches/higher/inn/) and the short-prefix theorem have Lean proofs. The general long-prefix bound has a written argument and internal AI checks. All five named targets are open for formal contributions here.
 
 Use Python 3.10 or later. The default checks use only the standard library, the files in this checkout and no network access.
 

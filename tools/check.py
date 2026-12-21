@@ -31,7 +31,7 @@ for listing in ['general/MODULES.txt', 'batches/formal/MODULES.txt', 'batches/fo
                 'batches/dimension/formal/MODULES.txt', 'batches/dimension/prefix/MODULES.txt',
                 'batches/ordered/MODULES.txt', 'batches/higher/formal/MODULES.txt',
                 'batches/higher/formal/community/ALLOCATION_MODULES.txt',
-                'batches/higher/formal/community/MODULES.txt']:
+                'batches/higher/formal/community/MODULES.txt', 'batches/higher/inn/MODULES.txt']:
     for module in (ADAPT/listing).read_text(encoding='utf8').splitlines():
         rel = 'tourism/adaptivity/'+module
         if rel not in FORMAL['proofs']:
@@ -130,6 +130,8 @@ def tourism(full):
 
 def questions(full):
     folder = 'tourism/adaptivity'
+    python(folder+'/batches/higher/inn','check_inn.py',*(['--full'] if full else []),show=True)
+    python('tests','relay.py')
     draft = ROOT/folder/'batches'
     for name, digest in [
         ('BATCH_PROOF.md','4f8603ec30e6fe6bd420d55ddab8e5c511c6263992fff9fb19c0b380df720521'),
@@ -231,6 +233,10 @@ def main():
     if args.lean or args.proofs_only:
         require(any(t in FORMAL for t in tracks), 'No Lean modules in the selected tracks.')
         proofs(args.lean or 'lean',tracks)
+        if 'proofs' in tracks:
+            binary = args.lean or 'lean'
+            binary = str(Path(binary).resolve()) if Path(binary).is_file() else binary
+            python('tests','relay.py','--lean',binary,show=True)
     print('All selected checks passed.')
 
 

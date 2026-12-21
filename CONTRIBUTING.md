@@ -8,6 +8,8 @@
 
 ## What belongs in a contribution
 
+[证明接力 · Proof relay](PROOFS.md)　从 [雪夜小旅店](https://velvet8418.github.io/what-follows/inn.html) 或五道 Lean 题开始。在[已有接力任务](https://github.com/VelVet8418/what-follows/issues?q=is%3Aissue%20label%3Aproof-relay)下留言认领一步。Use `python -B tools/relay.py --list` for the task names. Distinguish a checked statement, a written argument, a Lean proof and an independent human review.
+
 1. **A precise statement.** Name the decision, unit, population, period and observer. Mark synthetic values where they first appear. State exactly which observations are available.
 2. **A reason to believe or reject it.** Give a small counterexample, a proof, or a reproducible comparison. For a counterexample show every promised constraint and the conclusion that fails. For empirical work distinguish calculation, association and any causal identification assumptions.
 3. **A way to retrace it.** Link original material and a section, table, theorem or page. Record the date, version, licence, transformations and command. If only an abstract is accessible, say so. Link a lawful copy instead of attaching copyrighted full text.

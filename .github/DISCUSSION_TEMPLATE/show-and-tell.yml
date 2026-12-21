@@ -1,0 +1,24 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        有一项复算、反例或证明想分享？中英文均可。认领已有题目请直接回复对应任务。
+        Share a replay, counterexample or proof. For an existing task, please reply in its thread.
+        [Proof relay · 接力题](https://github.com/VelVet8418/what-follows/blob/main/PROOFS.md)
+  - type: textarea
+    id: observation
+    attributes:
+      label: "What did you find? · 你发现了什么？"
+      description: "Include the exact claim and what would change your answer. 请注明命题和边界。"
+    validations:
+      required: true
+  - type: textarea
+    id: replay
+    attributes:
+      label: "How can someone check it? · 怎样复验？"
+      description: "Link a public source, version, example or command. 请勿上传个人资料、内部数据或受限全文。"
+  - type: textarea
+    id: limits
+    attributes:
+      label: "What remains open? · 还有什么没核实？"
+      description: "Label synthetic inputs, finite tests, written proofs, Lean results and AI help separately. 请区分合成输入、有限核对、手证、机器证明和 AI 辅助。"

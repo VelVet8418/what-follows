@@ -4,6 +4,10 @@ The [paper proof](../../LONG_PREFIX.md) gives a two-batch strategy for arbitrary
 
 ## Start with a common allocation
 
+[Try the snowbound inn](https://velvet8418.github.io/what-follows/inn.html?lang=en) · [Claim a step and check a proof](../../../../../../PROOFS.md) · [What changes with three reports](../../inn/README.md)
+
+The separate [integer allocation criterion](../../inn/InnCriterion.lean) proves that exact minimal covers characterize universal sharing. The connection to Gurvich's 1977 Boolean result is explained in the [source note](../../inn/README.md#where-the-1977-criterion-enters). P01 still asks for a proof of the precise two-list statement in its own seven-module environment.
+
 The first suggested theorem is `common_allocation` of type `Transfers.Higher.Community.CommonAllocation` in [AllocationTarget.lean](AllocationTarget.lean). Its proof can be developed independently of the decision-tree arguments. The [seven-file manifest](ALLOCATION_MODULES.txt) includes the target itself.
 
 Take two lists $A,B$ of distinct positions of the same length, allowing arbitrary overlap. Each capacity on their union is at least $t$, and

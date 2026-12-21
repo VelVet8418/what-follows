@@ -59,6 +59,15 @@ def verify_links(file, links, pages):
 def main():
     check((WEB/'.nojekyll').exists(), 'Serve static files verbatim')
     pages = {f:Page(f) for f in WEB.glob('*.html')}
+    check(WEB/'inn.html' in pages and (ROOT/'PROOFS.md').is_file(), 'Missing proof relay')
+    inn = (WEB/'inn.html').read_text(encoding='utf8')
+    for item in ('原创插画','Original illustration','虚构','Fictional','PROOFS.md','inn.js','inn.css'):
+        check(item in inn, 'Inn labels or links: ' + item)
+    for image in ('inn.webp','inn-small.webp'):
+        illustration = WEB/'assets'/'illustrations'/image
+        check(image in inn and illustration.read_bytes()[8:12]==b'WEBP',image)
+    for name in ('index.html','community.html'):
+        check('inn.html' in pages[WEB/name].links, 'Missing inn entrance in ' + name)
     for name,page in pages.items():
         verify_links(name,page.links,pages)
     for file in WEB.glob('*.css'):

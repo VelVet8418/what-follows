@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="The snowbound inn · What Follows?">雪夜小旅店 · 推得出吗？</title>
+<meta name="description" content="四个晚上，三张报表，能共用一本账吗？在虚构的雪夜旅店试着对账。The snowbound inn, a playable puzzle in four nights.">
+<meta name="theme-color" content="#07182d">
+<meta property="og:title" content="雪夜小旅店 · The snowbound inn">
+<meta property="og:description" content="夜车停了。柜台上有两张报表，每张都记了八间夜。Can they share a ledger?">
+<meta property="og:image" content="https://velvet8418.github.io/what-follows/assets/illustrations/inn.webp">
+<link rel="icon" href="mark.svg"><script src="init.js"></script>
+<link rel="stylesheet" href="common.css"><link rel="stylesheet" href="inn.css">
+<script defer src="common.js"></script><script defer src="inn.js"></script>
+</head>
+<body>
+<a class="skip" href="#desk" data-en="Skip to the ledger">跳到柜台</a>
+<header id="masthead" class="overlay"></header>
+<main>
+<section id="lane">
+  <div id="scene">
+    <picture><source media="(max-aspect-ratio: 4/5)" srcset="assets/illustrations/inn-small.webp">
+    <img id="print" fetchpriority="high" width="2600" height="1500" src="assets/illustrations/inn.webp" alt="原创插画。雪地脚印通向一座亮着灯的木屋，门边蹲着一只猫。" data-en-alt="Original illustration. Footprints cross the snow towards a timber inn. A cat sits in the lit doorway."></picture>
+    <button id="cat" aria-label="问问门边的猫" data-en-label="Ask the cat in the doorway" aria-expanded="false" aria-controls="whiskers"></button>
+    <div id="whiskers" hidden role="status" data-en="I slept here on Saturday. Count the room once, even if I appear on two slips.">周六我只睡了一间房。写在两张纸上，也只亮一扇窗。喵。</div>
+  </div>
+  <div class="arrival">
+    <h1 data-en="Snowbound at the inn">雪夜小旅店</h1>
+    <p data-en="Snow has stopped the night train. At the inn, two slips lie beside the keys. Each lists three nights and eight room-nights. Can they come from the same ledger?">大雪拦住了夜车。旅店的钥匙旁，压着两张报表。每张都记了三晚，合计八间夜。它们能出自同一本账吗？</p>
+    <a class="goldbtn" href="#desk" id="enter" data-en="Step inside">推门进去</a>
+  </div>
+  <p class="byline"><a href="https://github.com/VelVet8418/what-follows/blob/main/art/README.md" data-en="Original illustration">原创插画</a><span aria-hidden="true"> · </span><span data-en="Fictional inn and figures">旅店与数据均为虚构</span></p>
+</section>
+<section id="desk" aria-labelledby="heading">
+  <div class="wrap counter">
+    <div class="keeper">
+      <h2 id="heading" tabindex="-1" data-en="One night, one entry.">同一晚，只记一次。</h2>
+      <p data-en="One occupied room for one night counts as one room-night. A covers Friday to Sunday. B covers Saturday to Monday. Change Saturday or Sunday and both slips change.">住一间房一晚，算一间夜。甲表从周五记到周日，乙表从周六记到周一。改动周六或周日，两张表会一起变。</p>
+      <p data-en="At least one room was occupied each night. Light one window per occupied room. Can you make both slips total eight?">每晚至少住了一间。每亮一扇窗，就多住了一间。让两张表都刚好凑够八间夜，试试看。</p>
+    </div>
+    <div class="book">
+      <div class="binding">
+        <span data-en="Night register">夜班登记簿</span>
+        <button id="reset" data-en="Start over">重新记账</button>
+      </div>
+      <div id="nights"></div>
+      <table id="slips">
+        <caption data-en="Each slip must total 8 room-nights">每张报表都要凑够 8 间夜</caption>
+        <thead><tr><th scope="col" data-en="Slip">表</th><th data-en="Fri" scope="col">五</th><th data-en="Sat" scope="col">六</th><th data-en="Sun" scope="col">日</th><th data-en="Mon" scope="col">一</th><th data-en="Sum" scope="col">合计</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div id="reply" role="status" aria-atomic="true"></div>
+      <div class="controls">
+        <button id="example" data-en="Show a matching pair">看一种两表解</button>
+        <button id="third" aria-controls="third-act" aria-expanded="false" data-en="Unfold the third slip">展开第三张报表</button>
+      </div>
+      <noscript><p>需要 JavaScript 才能点亮窗户。两表可填 3、2、3、3。<br>Enable JavaScript to light the windows. Try 3, 2, 3, 3 for A and B.</p></noscript>
+    </div>
+    <div id="third-act" hidden>
+      <p id="arrival-note" data-en="Under the blotter, a third slip. C skips Saturday and keeps Friday, Sunday and Monday. It says eight too.">吸墨纸下还压着一张丙表。它跳过周六，只记周五、周日、周一，合计也是八间夜。</p>
+      <h3 data-en="Which pair would you trust?">先信哪两张？</h3>
+      <p data-en="Pick any pair to load a ledger that fits it. Watch the remaining slip.">选任意两张，柜台会摆出一本符合它们的账。留意剩下那张的合计。</p>
+      <div id="pairs" role="group" aria-label="试一对报表" data-en-label="Try two slips">
+        <button data-pair="0" data-en="A and B">甲和乙</button>
+        <button data-pair="1" data-en="A and C">甲和丙</button>
+        <button data-pair="2" data-en="B and C">乙和丙</button>
+      </div>
+      <details id="why"><summary data-en="Can all three fit? See the arithmetic.">三张能共用吗？看推理</summary>
+        <p data-en="A and B share the weekend, so Friday must equal Monday. A and C share Friday and Sunday, so Saturday must equal Monday. All three nights would then be capped by Saturday’s two rooms. With at most three on Sunday, each slip could reach only 2 + 2 + 3 = 7.">甲乙都记了周末，合计相同，周五就得等于周一。甲丙都记了周五和周日，周六也得等于周一。原来周六最多两间，这三晚就都不能超过两间。周日至多三间，每张表最多只有 2 + 2 + 3 = 7 间夜。</p>
+        <p id="count"></p>
+      </details>
+      <div class="spare">
+        <label><input id="spare" type="checkbox"><span data-en="Open a third room on Saturday">周六多开放一间房</span></label>
+        <p class="fine" data-en="Only Saturday’s limit changes. Adjust the lights again.">只改周六的上限，再试着调一调窗灯。</p>
+        <button id="solution" hidden data-en="Show the joint ledger">看三表共用的账</button>
+      </div>
+    </div>
+    <div class="carry">
+      <a id="share" href="#desk" data-en="Link to this ledger">这本账的链接</a>
+      <a href="#relay" data-en="Why two slips always work">两张为什么总能对上</a>
+    </div>
+  </div>
+</section>
+<section id="relay">
+ <div class="wrap last">
+  <div>
+   <h2 data-en="Before the train leaves">天亮前，留一道题。</h2>
+   <p data-en="For two slips of equal length, suppose the nightly minimum is fixed and each slip can reach the same target on its own. Put the minimum everywhere. Fill the shared nights first, stopping at the target. If anything is left, each side has room for the remainder on its own nights.">两张表记的夜数相同，每晚下限相同，各自都能凑够同一个总数。先给每晚填下限，再把还缺的数尽量填在共同的夜晚。若还差一些，两边各自独有的夜晚就都装得下，而且互不干扰。</p>
+   <p data-en="Can you turn that argument into a Lean proof, including identical slips and empty lists? This is P01. The three-slip example changes the question.">两张表完全相同，或都是空表时，这段话还成立吗？把边界也写进 Lean 证明，就是接力题 P01。三张报表的反例没有推翻这道两表题。</p>
+   <div class="actionrow"><a class="goldbtn" href="https://github.com/VelVet8418/what-follows/blob/main/PROOFS.md" data-en="Try P01 on GitHub">接下 P01</a>
+   <a href="community.html#proofs" data-en="Meet the other four tasks">看其余四道题</a></div>
+  </div>
+  <aside>
+   <h3 data-en="What did we check?">查到了哪一步？</h3>
+   <p data-en="The four nights are synthetic. Lean checks the three-slip conflict, the unique repair and a separate integer allocation criterion. P01 and the general long-prefix proof remain open for formalization here.">四晚数字都是合成的。Lean 已核验三表冲突、修复后的唯一解和另一条整数分配判据。P01 的指定命题和一般长前缀论证仍待社区形式化。</p>
+   <p data-en="For many slips, the pattern of shared nights connects to Gurvich’s 1977 result on Boolean functions. The note separates that source from the allocation argument.">把报表增加到更多张，哪些夜晚重叠就成了关键。这里能接上 Gurvich 1977 年的布尔函数判据。出处和整数分配的推导分开列在笔记中。</p>
+   <a href="https://github.com/VelVet8418/what-follows/tree/main/tourism/adaptivity/batches/higher/inn" data-en="Read the argument, sources and checks">查原文、证明与枚举</a>
+   <a href="six.html" data-en="Continue to the night mail">赶往夜间邮局</a>
+  </aside>
+ </div>
+</section>
+</main>
+<footer id="credits"></footer>
+</body></html>
