@@ -28,7 +28,7 @@ ADAPT = ROOT/'tourism/adaptivity'
 for listing in ['general/MODULES.txt', 'batches/formal/MODULES.txt', 'batches/formal/MODULES_SHARP.txt',
                 'batches/compact/MODULES.txt', 'batches/compact/small/MODULES.txt',
                 'batches/triple/MODULES.txt', 'batches/triple/lower/MODULES.txt',
-                'batches/triple/nine/MODULES.txt',
+                'batches/triple/nine/MODULES.txt', 'batches/gap/gates/MODULES.txt',
                 'batches/dimension/formal/MODULES.txt', 'batches/dimension/prefix/MODULES.txt',
                 'batches/ordered/MODULES.txt', 'batches/higher/formal/MODULES.txt',
                 'batches/higher/formal/community/ALLOCATION_MODULES.txt',

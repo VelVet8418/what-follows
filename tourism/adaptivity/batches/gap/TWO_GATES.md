@@ -1,6 +1,6 @@
 # How many questions does a second letter save?
 
-**合成账本 · 纸面证明与有限计算。** 两组各取最旺四列。每列总数依次为 `7 7 6 6 6 3 3 2 2 2`，再添一至三个容量为 1 的列。第一组总数 19，两组达标门槛分别为 19 和 20，均含等号。第二组总数随列数变化。逐问始终要 7 问，一次写好清单始终要 10 问。只收两封信时，末尾每添一列，恰好多花一问。
+**合成账本 · [Lean 已核验四项最优成本](gates/) · 表数来自有限计算。** 两组各取最旺四列。每列总数依次为 `7 7 6 6 6 3 3 2 2 2`，再添一至三个容量为 1 的列。第一组总数 19，两组达标门槛分别为 19 和 20，均含等号。第二组总数随列数变化。逐问始终要 7 问，一次写好清单始终要 10 问。只收两封信时，末尾每添一列，恰好多花一问。
 
 | Unit columns · 容量为 1 的列 | Feasible · 可行表 | Passing · 达标表 | Sequential $D$ | Two lists $B_2$ | Fixed $F$ |
 |---:|---:|---:|---:|---:|---:|
@@ -8,7 +8,7 @@
 | 2 | 2,158,417 | 30 | 7 | 9 | 10 |
 | 3 | 4,011,983 | 31 | 7 | 10 | 10 |
 
-The counts are finite calculations. Below is an AI-assisted written proof for a family containing the [nine-column ledger](../triple/nine/). That single instance has a Lean proof. The argument for this whole family is open for independent checking.
+The counts are finite calculations. Below is an AI-assisted written proof for a family containing the [nine-column ledger](../triple/nine/). [GatesExact](gates/GatesExact.lean) proves the four cost formulas for the entire family in Lean 4.37.1. The [proof map](gates/) also gives a comparison that holds the number of columns fixed at thirteen. Independent human review remains open.
 
 ## Result and model
 
@@ -33,6 +33,8 @@ D=q+n+1,\qquad B_2=D+\min(n,t),\qquad F=P=D+n.
 $$
 
 Varying $t$ from 1 through $n$ realizes every loss from 1 through $r-1$ while holding $D$ and $F$ fixed. For every $m\ge4r-3$ take $t=r-1$ and $q=m-3r+2$. This gives a loss of $r-1$ in $m$ columns. The [earlier family](EQUAL_RANKS.md) has a [Lean proof](../triple/lower/FORMAL.md) starting at $4r-2$. A matching general upper bound at ranks above three uses the separate [written argument](../higher/README.md). The least possible dimension is a separate question.
+
+**Holding the number of columns fixed.** For $1\le e\le r-1$ and $m\ge3r-2+e$, choose $t=e$ and $q=m-2r+1-e$. Then $q\ge r-1$. The example needs $m-r+1-e$ sequential queries, $m-r+1$ in two lists and $m-e$ in one fixed list or a prefix. This keeps the two-list cost constant as $e$ varies over its allowed range. The capacities and the second-row total change. See [every_loss](gates/GatesExact.lean).
 
 ## 1. Which rows pass?
 
@@ -123,7 +125,7 @@ python -B tourism/adaptivity/batches/gap/check_two_gates.py
 python -B tourism/adaptivity/batches/gap/count_transcripts.py
 ```
 
-* [Transfers](check_two_gates.py) checks 15 synthetic cases at ranks 3–7. It enumerates candidate supports via the disjoint-witness inequality, verifies the five patterns and tests every incident move by direct peak sums. Testing every changing move suffices for the proposed plans. Rows with the same observed answers are connected by unit moves among unasked positions. The path is constant along that connection, so a change in the verdict would include a tested edge. For each first set up to permutations within capacity classes, the script checks the prescribed reply. A bound on nonneighbors rules out every follow-up within the smaller budget.
-* [Reply counts](count_transcripts.py) imports no project modules. It visits rows with at most $r$ positive positions and tests the second peak directly. For a fixed set of questions the number of completions of a reply with residual total $b$ equals the coefficient of $z^b$ in the product of $1+z+\cdots+z^{c_i}$ over the unasked positions. Comparing it with the passing count detects ambiguous replies. Minimax over these partitions recovers all four costs on 12 cases at ranks 3–5. Permuting equally capacitated hidden columns preserves all replies so far. For $r=5,q=t=4$, the calculation counts 2,469,130,258 feasible rows and 49 passing rows. It does not materialize every feasible row.
+* [Transfers](check_two_gates.py) checks 17 synthetic cases at ranks 3–7. It enumerates candidate supports via the disjoint-witness inequality, verifies the five patterns and tests every incident move by direct peak sums. Testing every changing move suffices for the proposed plans. Rows with the same observed answers are connected by unit moves among unasked positions. The path is constant along that connection, so a change in the verdict would include a tested edge. For each first set up to permutations within capacity classes, the script checks the prescribed reply. A bound on nonneighbors rules out every follow-up within the smaller budget.
+* [Reply counts](count_transcripts.py) imports no project modules. It visits rows with at most $r$ positive positions and tests the second peak directly. For a fixed set of questions the number of completions of a reply with residual total $b$ equals the coefficient of $z^b$ in the product of $1+z+\cdots+z^{c_i}$ over the unasked positions. Comparing it with the passing count detects ambiguous replies. Minimax over these partitions recovers all four costs on 14 cases at ranks 3–5. Permuting equally capacitated hidden columns preserves all replies so far. For $r=5,q=t=4$, the calculation counts 2,469,130,258 feasible rows and 49 passing rows. It does not materialize every feasible row.
 
-两套算法都在项目内部完成。一般构造给出 $D=q+r$，$B_2=D+\min(r-1,t)$，$F=P=D+r-1$。取 $t=r-1$ 时，从 $4r-3$ 列起每个规模都能构造出两批多花 $r-1$ 问的合成例子。这里的一般证明仍是纸面论证，九列特例和原有例族另有 Lean 证明。欢迎在[原讨论](https://github.com/VelVet8418/what-follows/discussions/7)核对第 4 节，尤其是刚好剩下 $r$ 列没有询问的情况。
+两套算法都在项目内部完成。一般构造给出 $D=q+r$，$B_2=D+\min(r-1,t)$，$F=P=D+r-1$。取 $t=r-1$ 时，从 $4r-3$ 列起每个规模都能构造出两批多花 $r-1$ 问的合成例子。这组例子的四项最优成本已有 [Lean 证明](gates/GatesExact.lean)。在秩大于三时，对所有账本都成立的相应上界仍依赖一般长前缀的纸面论证。欢迎在[原讨论](https://github.com/VelVet8418/what-follows/discussions/7)核对第 4 节，尤其是刚好剩下 $r$ 列没有询问的情况。

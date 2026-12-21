@@ -22,6 +22,8 @@
 
 [九列也能难住两封信](tourism/adaptivity/batches/triple/nine/)　换一本合成账，11,234 种填法里只有 17 种达标。逐次问五列总能判准，分两次写信至少要问七列。[Lean 已验证](tourism/adaptivity/batches/triple/nine/NineExact.lean)。能再少一列吗？
 
+[同样十三列，只收两封信要多花几问？](tourism/adaptivity/batches/gap/gates/)　三本合成账的总列数和达标门槛相同，每次只把一列的容量从 2 减到 1，第二组总数也随之减少。分两批问，三本都要十问。逐列追问，分别只要九问、八问、七问。
+
 [雪夜小旅店](https://velvet8418.github.io/what-follows/inn.html)　雪地里只有一串脚印。柜台上两张报表，每张都记了三晚八间夜。点亮四晚的窗，两张表能不能共用一本账？再翻开第三张。旅店是原创插画，账本是合成例子。[接力证明 P01](PROOFS.md) · [三张表与 1977 年的布尔函数判据](tourism/adaptivity/batches/higher/inn/)
 
 [八月，只有一个](https://velvet8418.github.io/what-follows/august.html)　比利时卢森堡省，只看真实的七月记录就能排除两组都升。单看每一组，它又都可能升。两边的需求加起来，八月还少 **236,051** 夜。换成任何账本都必须判断正确，问满十次还能有两张表只差一次对换，答案却相反。[核验这段推理](tourism/portfolio/ADAPTIVE.md)
@@ -57,7 +59,7 @@ A small decision problem connects the experiments. [Seven months](https://velvet
 
 **Three busiest months per row.** The upper bound becomes $B_2\le D+2$. A [nine-column synthetic ledger](tourism/adaptivity/batches/triple/nine/) needs five questions sequentially and seven in two batches. Just 17 of 11,234 rows pass. The earlier ten-column example has 24,452 feasible rows and 13 pass. [Lean upper bound](tourism/adaptivity/batches/triple/FORMAL.md) · [Lean proof for every size from nine on](tourism/adaptivity/batches/triple/nine/#lean-4371) · [Family from ten on](tourism/adaptivity/batches/triple/lower/FORMAL.md) · [Example and verification](tourism/adaptivity/batches/gap/GAP_TWO.md) · [What is known at other ranks](tourism/adaptivity/README.md).
 
-**What changes when one small column disappears?** In this [synthetic family](tourism/adaptivity/batches/gap/TWO_GATES.md) with four peaks per row, one, two and three unit columns give two-batch costs of eight, nine and ten. Sequential cost stays at seven and fixed cost at ten. A written argument extends the construction to every common rank $r\ge3$ and attains the loss $r-1$ from $4r-3$ columns on. Two programs check finite examples. The separate Lean result above covers rank three.
+**What changes when one small column disappears?** In this [synthetic family](tourism/adaptivity/batches/gap/TWO_GATES.md) with four peaks per row, one, two and three unit columns give two-batch costs of eight, nine and ten. Sequential cost stays at seven and fixed cost at ten. [Lean verifies the four optima](tourism/adaptivity/batches/gap/gates/) for every common rank $r\ge3$ in this family. A loss of $r-1$ occurs at every size from $4r-3$ on. For a different experiment hold the size at thirteen columns. Three ledgers each need ten queries in two lists, yet their sequential costs range from seven to nine.
 
 ## Check it yourself
 
