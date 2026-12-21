@@ -68,6 +68,10 @@ def main():
         check(image in inn and illustration.read_bytes()[8:12]==b'WEBP',image)
     for name in ('index.html','community.html'):
         check('inn.html' in pages[WEB/name].links, 'Missing inn entrance in ' + name)
+    mail=pages[WEB/'six.html']
+    check({'thirteen','parcels','receipt','ten-plan'}<=mail.ids and
+          {'#thirteen','thirteen.js','nightmail.js',GITHUB+'blob/main/tests/thirteen.js'}<=set(mail.links),
+          'Missing thirteen-column game, proof plan or test')
     for name,page in pages.items():
         verify_links(name,page.links,pages)
     for file in WEB.glob('*.css'):

@@ -447,6 +447,74 @@ def interactions(page, name, tmp):
         need('003' in text('#serial'),'Next list')
         click('#try')
         need(loc('#columns [data-state=revealed]').count()==1,'Try the selected first letter')
+        # A fixed F,G reply in each of three synthetic thirteen-column books.
+        click('.jump-mail')
+        need(loc('#parcels button').count()==13 and
+             loc('#parcels button:disabled').count()==2,'First two replies')
+        need(loc('#parcels button[data-state=revealed] span:last-child').all_text_contents()==['0 / 3']*2,
+             'Zero home counts in F and G')
+        for k,d,f,n,yes in ((1,9,12,'7,621,525',41),(2,8,11,'5,547,784',36),(3,7,10,'4,011,983',31)):
+            click(f'#volumes [data-unit="{k}"]')
+            need(n in text('#census') and str(yes) in text('#census'),'Thirteen-column census')
+            need(loc('#tariffs strong').all_inner_texts()==list(map(str,(d,10,f))) and
+                 loc('#tariffs i').count()==d+10+f,'Stamp counts')
+            need(loc('#tariffs strong').evaluate_all("""els=>els.every(e=>
+                 e.scrollWidth<=e.clientWidth+1 && e.clientHeight<=parseFloat(getComputedStyle(e).lineHeight)+1)"""),
+                 'Broken stamp number')
+            need(text('#parcels [data-column=K] strong')==('1' if k==3 else '2'),'Tail capacity')
+        loc('#parcels [data-column=C]').press('Space')
+        need(loc('#parcels [data-state=chosen]').count()==1,'Keyboard column')
+        click('#clear-letter')
+        click('#sample-letter')
+        need(loc('#parcels [data-state=chosen]').count()==7 and
+             loc('#parcels button:enabled').count()==7,'Nine-stamp limit')
+        click('#post-letter')
+        need(loc('#parcels [data-state=revealed]').count()==9,'Reveal second letter')
+        need(loc('#statement tbody tr').count()==13 and loc('#statement tr.known').count()==9 and
+             loc('#statement tr.flipped').count()==2,'Shared replies and two differences')
+        need(page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),'Wide reply')
+        case=json.loads(download('#download-pair','thirteen.json'))
+        need(case['status'].startswith('Synthetic') and case['model']['row_totals']==[19,28] and
+             case['first']=={'F':[0,3],'G':[0,3]} and len(case['second'])==7 and
+             case['stamps_used']==9 and case['sufficient_followup_for_first_answers']==list('ABHIJKLM'),
+             'Thirteen-column export')
+        asked=case['first']|case['second']
+        need(not set(asked).intersection(case['home_transfer']) and
+             [row['pass'] for row in case['ledgers']]==[True,False],'Hidden swap')
+        for row in case['ledgers']:
+            for column,reply in asked.items():
+                i=ord(column)-65
+                need([row['home'][i],row['abroad'][i]]==reply,'Different transcript')
+        replay=loc('#repeat-letter').get_attribute('href')
+        need('first=' not in replay and 'last=' not in replay and 'units=3' in replay and
+             'letter=ABCDEHI' in replay and replay.endswith('sent=1#thirteen') and
+             case['replay'].startswith('https://velvet8418.github.io/what-follows/six.html?') and
+             urlsplit(replay).query==urlsplit(case['replay']).query,'Isolated replay link')
+        click('#volumes [data-unit="2"]')
+        need(loc('#statement tr.known').count()==9 and 'units=2' in loc('#repeat-letter').get_attribute('href'),
+             'Switch books and keep both lists')
+        click('#rewrite')
+        click('#clear-letter')
+        click('#post-letter')
+        need(loc('#statement tr.known').count()==2 and 'letter=&' in loc('#repeat-letter').get_attribute('href'),
+             'Blank second letter')
+        before=loc('html').get_attribute('lang')
+        click('#lang')
+        check_language_switch(page, before)
+        need(loc('#statement tr.known').count()==2 and loc('#volumes [data-unit="2"][aria-pressed=true]').count()==1
+             and loc('#columns [data-state=revealed]').count()==1,'Keep both games across languages')
+        click('#send')
+        need('units=' not in loc('#share').get_attribute('href') and
+             'letter=' not in loc('#share').get_attribute('href'),'Isolated ten-column replay')
+        page.goto(replay.replace('letter=ABCDEHI','letter=AEF'))
+        need(loc('#receipt').is_hidden() and loc('#parcels button:enabled').count()==11,
+             'Reject a repeated first-round column')
+        page.goto(replay)
+        need(loc('#receipt').is_visible() and loc('#statement tr.known').count()==9 and
+             loc('#volumes [data-unit="3"][aria-pressed=true]').count()==1 and
+             loc('#columns [data-state=revealed]').count()==0,'Replay the thirteen-column letter')
+        click('#ten-plan summary')
+        need(loc('#ten-plan p').first.is_visible(),'Ten-stamp upper bound')
     elif name=='field':
         for mode,n in [('rail',5),('land',12),('city',12),('all',29)]:
             click(f'[data-cat={mode}]')

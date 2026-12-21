@@ -1,5 +1,25 @@
 /* Six stamps, two letters. The HTML is usable as a static explanation.
    The solver and proof do not depend on the interface. */
+// Keep both games on a language change. Each replay link carries only its own state.
+const mailState=(()=>{
+  const url=new URL(location.href);
+  return function(section,values,active=true){
+    const replay=new URL('six.html',location.href);
+    replay.searchParams.set('lang',t('zh','en'));
+    for(const [key,value] of Object.entries(values)){
+      url.searchParams.delete(key);
+      if(value!==null){
+        url.searchParams.set(key,value);
+        replay.searchParams.set(key,value);
+      }
+    }
+    url.hash=active?section:location.hash;
+    replay.hash=section;
+    $('#lang').dataset.search=url.search||'?';
+    if(url.href!==location.href)try{history.replaceState(null,'',url.href)}catch{}
+    return replay;
+  };
+})();
 (()=>{
  'use strict';
  const g=tenColumns(),cols=g.cols[1023],name=i=>g.letters[i];
@@ -44,7 +64,7 @@
    row(foot,[t('至少要','Target'),11,15,'–'],'');
    return table;
  }
- function update(){
+ function update(active=true){
    const before=stage===0,done=stage===2,used=g.size(first|second),room=6-used;
    const plan=g.plan(first);
    pair=done?g.mismatch(first,second):null;
@@ -80,11 +100,7 @@
      const n=g.size(plan.second);
      $('#why').textContent=t('对第一封的这份答复，要保证判对所有相容的账，第二封至少要再问 '+n+' 个月。比如问 '+label(plan.second)+'。两封合计至少花 '+plan.cost+' 枚。','For this first reply a guaranteed decision takes at least '+n+' more '+(n===1?'month':'months')+'. One shortest follow-up is '+label(plan.second)+'. The two letters together need at least '+count(plan.cost)+'.');
    }
-   const url=new URL(location.href);url.searchParams.delete('first');url.searchParams.delete('last');
-   if(!before)url.searchParams.set('first',first);
-   if(done)url.searchParams.set('last',second);
-   try{history.replaceState(null,'',url.href)}catch{}
-   url.hash='counter';$('#share').href=url.href;
+   $('#share').href=mailState('counter',{first:before?null:first,last:done?second:null},active).href;
  }
  function post(){
    stage++;update();
@@ -119,7 +135,7 @@
    first=+a;stage=1;
    if(/^\d{1,4}$/.test(b)&&+b<=1023&&!(first&+b)&&g.size(first|+b)<=6){second=+b;stage=2}
  }
- update();
+ update(false);
 
  const library=$('#book');
  const collection=g.examples.slice();

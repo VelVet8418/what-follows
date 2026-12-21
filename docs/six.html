@@ -7,6 +7,7 @@
 <link rel="icon" href="mark.svg"><script src="init.js"></script>
 <link rel="stylesheet" href="common.css"><link rel="stylesheet" href="six.css">
 <script defer src="common.js"></script><script defer src="ten.js"></script><script defer src="six.js"></script>
+<script defer src="thirteen.js"></script><script defer src="nightmail.js"></script>
 </head>
 <body><a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
 <header id="masthead"></header>
@@ -16,7 +17,8 @@
   <p class="number" data-en="THE NIGHT MAIL　 /　 Nº 03">夜间邮局　 /　 Nº 03</p>
   <h1><span class="zh">六枚邮票，<br>够吗？</span><span class="en">Will six<br>stamps do?</span></h1>
   <p class="lede" data-en="The keeper of a ten-month ledger will answer just two letters. You can ask about several months in each. Every month costs a stamp.">店主有本十个月的账，只肯回两封信。一封能问好几个月。每问一个月，贴一枚邮票。</p>
-  <a class="goldbtn" href="#counter" data-en="Write a letter ↓">写第一封信 ↓</a>
+  <div class="actionrow"><a class="goldbtn" href="#counter" data-en="Write a letter ↓">写第一封信 ↓</a>
+   <a class="jump-mail" href="#thirteen" data-en="Skip to thirteen columns ↓">直达十三列挑战 ↓</a></div>
   <p class="fine" data-en="A fictional ledger and original illustration">虚构账本 · 原创插画</p>
  </div>
  <a href="#counter" class="envelope" aria-label="带六枚邮票的信封，开始选月" data-en-label="An envelope bearing six stamps. Choose the months.">
@@ -110,6 +112,76 @@
    <a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/adaptivity/batches/triple/lower/FORMAL.md" data-en="Lean proof ↗">Lean 证明 ↗</a>
    <a href="https://github.com/VelVet8418/what-follows/blob/main/tests/ten.js" data-en="Independent test ↗">独立检验 ↗</a>
   </div>
+ </div>
+</section>
+<section id="thirteen" class="wrap route" aria-labelledby="last-title">
+ <div class="headnote">
+  <div>
+   <p class="number" data-en="04　/　A THIRTEENTH COLUMN">04　/　十三列账本</p>
+   <h2 id="last-title" data-en="Can you spare the tenth stamp?">第十枚邮票，省得下吗？</h2>
+  </div>
+  <p class="lede" data-en="The last train brings three new ledgers. Each has thirteen columns. Home guests stayed 19 nights. Take the four busiest columns for each group separately. Can home guests reach 19 nights and visitors from abroad reach 20? A tie counts.">末班车又送来三本账，每本十三列。本国客人共住了 19 夜。两组客人各取最忙的四列，本国组能凑够 19 夜，境外组能凑够 20 夜吗？刚好够也算。</p>
+ </div>
+ <div id="dispatch" hidden>
+  <div class="postage">
+   <div>
+    <div id="volumes" role="group" aria-label="选一本合成账" data-en-label="Choose a synthetic ledger">
+     <button data-unit="1" data-en="Book I">甲本</button>
+     <button data-unit="2" data-en="Book II">乙本</button>
+     <button data-unit="3" data-en="Book III">丙本</button>
+    </div>
+    <p id="balance" aria-live="polite" aria-atomic="true"></p>
+    <p class="fine" id="census"></p>
+   </div>
+   <div>
+    <p class="fine" data-en="Fewest stamps to guarantee a correct verdict in the worst case">无论怎样分配都能判对，最少得备几枚？</p>
+    <div id="tariffs"></div>
+   </div>
+  </div>
+  <div class="desk" id="letterbox">
+   <div class="letterhead">
+    <h3 data-en="One letter left">只剩第二封信</h3>
+    <strong id="remaining" role="status" aria-atomic="true"></strong>
+   </div>
+   <p id="postscript" data-en="You brought nine stamps. Two went on F and G. Both replies say zero home nights and three nights from abroad. Spend up to seven more, one per column. A blank letter is fine.">你带了九枚邮票。第一封查 F、G，用了两枚。两列的回信都是本国 0 夜、境外 3 夜。再选最多七列，每列花一枚。空信也能寄。</p>
+   <div id="parcels" role="group" aria-label="第二封信要问的列" data-en-label="Columns for the second letter" aria-describedby="postscript"></div>
+   <div class="keyline"><span data-en="Large number · total nights">大字 · 该列合计</span><span data-en="Reply · home / abroad">回信 · 本国 / 境外</span></div>
+   <div class="mailrow" id="compose">
+    <button class="redbtn" id="post-letter" data-en="Send my letter →">寄出第二封 →</button>
+    <button class="naked" id="sample-letter" data-en="Pick seven for me">帮我挑七列</button>
+    <button class="naked" id="clear-letter" data-en="Clear">清空</button>
+   </div>
+   <div id="receipt" hidden>
+    <div class="edge">
+     <h3 id="same" tabindex="-1" data-en="Same replies. Opposite verdicts.">回信相同，结论相反。</h3>
+     <p id="exchange"></p>
+    </div>
+    <div id="statement"></div>
+    <p id="split"></p>
+    <div class="mailrow">
+     <button class="redbtn" id="rewrite" data-en="Change my letter">改写这封信</button>
+     <a href="#thirteen" id="repeat-letter" data-en="Replay link ↗">重放链接 ↗</a>
+     <button class="naked" id="download-pair" data-en="Save both ledgers · JSON ↓">保存两份账 · JSON ↓</button>
+    </div>
+   </div>
+  </div>
+ </div>
+ <p class="scope" data-en="These are synthetic ledgers. Each time you go from one book to the next, one column total drops from two to one, and the total for guests from abroad falls by one. The worst-case cost of two letters stays at ten. Asking one question at a time takes nine, eight and seven stamps respectively.">三本账都是合成例子。从甲到乙，再到丙，每次把一列合计从 2 改为 1，境外组的总数也少一夜。只收两封信，三本最坏都要十枚。能听完一次回答再问下一列，最坏分别要九枚、八枚、七枚。</p>
+ <details id="ten-plan">
+  <summary data-en="Where should the ten stamps go?">十枚邮票该贴在哪儿？</summary>
+  <p data-en="Ask F and G first. If both home counts are zero, write a new list with A, B and all six columns from H to M. Pass exactly when A and B are both zero and precisely one of H through M has a positive home count.">先问 F、G。两列本国住宿都为零，就把第二封改写成 A、B 和 H 到 M 这八列。要判达标，A、B 的本国住宿都得为零，H 到 M 里也得恰好只有一列有本国客人。满足这些条件就一定达标。</p>
+  <p data-en="That one column holds one or two home nights. C, D and E must then contain 18 or 17. All 19 home nights fit in four columns. A, B, F and G alone give visitors from abroad 7 + 7 + 3 + 3 = 20.">这一列只能住一夜或两夜。于是 C、D、E 合起来就有 18 夜或 17 夜，四列正好包下本国组全部 19 夜。境外组只看 A、B、F、G 就有 7 + 7 + 3 + 3 = 20 夜。</p>
+  <p data-en="For any other first reply, add the two home counts. If the sum is three, ask A, B and all columns with a total of two. Otherwise ask A through E. Check any compatible completion. All completions of a given transcript have the same verdict under this plan.">其他回信要看 F、G 本国住宿之和。合计为 3，就查 A、B 和所有合计为 2 的列。其余情况查 A 到 E。用任何一本符合全部回信的账来判断就行。这套问法下，同一组回信的所有可行分配结论都一致。</p>
+ </details>
+ <details>
+  <summary data-en="What does the game check? What does Lean prove?">游戏能检验什么？Lean 又证明了什么？</summary>
+  <p data-en="Every nonnegative integer split with the stated totals is allowed. Each question reveals a whole column exactly. The game fixes the first letter and its zero home counts. Each book offers 330 ways of choosing seven of the other eleven columns. A program checked all 990 and every shorter list, including the empty one. The ledger counts also come from enumeration.">合计已知，允许所有与合计相符的非负整数分配。每问一列就得到这一列的准确数值。游戏固定第一封问 F、G，且本国组回信为两个零。余下十一列选七列，每本有 330 种选法。程序核对了全部 990 种，也核了所有更短的清单，包括空信。可行表数和达标表数也来自枚举。</p>
+  <p data-en="The Lean proof allows any first list. It verifies the optimal worst-case costs of deterministic sequential, two-letter, fixed-list and prefix strategies for this family. On these books a prefix costs the same as a fixed list. The general upper bound for all ledgers with four peaks still relies on a written argument. Independent human review is open.">Lean 证明允许任意第一封信，核验了这族例子里确定性逐问、两批、固定清单和按顺序查前几列的最优最坏成本。这里按顺序查与固定清单的成本相同。对任意四峰账本的普适上界仍靠纸面论证，尚待独立人工复核。</p>
+ </details>
+ <div class="actionrow">
+  <a class="goldbtn" href="https://github.com/VelVet8418/what-follows/tree/main/tourism/adaptivity/batches/gap/gates" data-en="See the three proofs in Lean ↗">查三本账的 Lean 证明 ↗</a>
+  <a href="https://github.com/VelVet8418/what-follows/blob/main/tests/thirteen.js" data-en="Check the enumeration ↗">复算所有回信 ↗</a>
+  <a href="https://github.com/VelVet8418/what-follows/discussions/7#discussioncomment-20594124" data-en="Discuss the three ledgers ↗">讨论这三本账 ↗</a>
  </div>
 </section>
 <noscript><p class="wrap"><a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/adaptivity/batches/gap/GAP_TWO.md">纸笔推导 · Read the proof</a></p></noscript>

@@ -10,6 +10,8 @@
 
 [Lean 4.37.1](GatesExamples.lean) 核验四项最优成本。[计数程序](../count_transcripts.py)算出可行表和达标表总数。这些是同一列数下的不同问题。若保持容量为 2 的列数不变、依次增加容量为 1 的列，得到[另一组比较](../TWO_GATES.md)。其中逐问和固定成本不变，两批成本逐次增加。
 
+[寄出第二封信](https://velvet8418.github.io/what-follows/six.html#thirteen) · [Try the second letter](https://velvet8418.github.io/what-follows/six.html?lang=en#thirteen). In this game the first letter asks F and G and the home counts are both zero. Every choice of seven more columns leaves a passing and a failing ledger with identical replies. [Replay a pair](https://velvet8418.github.io/what-follows/six.html?units=3&letter=ABCDEHI&sent=1&lang=en#thirteen) or run `node tests/thirteen.js --full` from the repository root. The proof below covers every possible first list.
+
 ## What the proof covers
 
 Fix a common peak length $r\ge3$ and put $n=r-1$. Use $n-1$ columns of capacity $n+4$, then $n$ of capacity $n+3$, two of capacity 3, $q\ge n$ of capacity 2 and $t\ge1$ of capacity 1. The [written proof](../TWO_GATES.md) calls the five blocks $B,A,G,O,L$. The two members of $G$ are the gates.
