@@ -36,6 +36,17 @@ python -B tourism/adaptivity/batches/extensions/check_nine.py
 
 The [projection solver](../../../../../notes/sharp/check_sharp.py) finds $C_{\max}=3$ and costs $(D,B_2,F,P)=(5,7,7,7)$. Of all 512 possible first sets, 207 have optimal total cost 7, 304 cost 8 and one costs 9. ABCDEFG is the only sufficient fixed set of size seven. [Reply partitions](../../extensions/check_partitions.py) check the labels, prefix, depth and batch budgets separately. The [transfer search](../../extensions/search_two.py) also checks budgets six and seven. All 11,234 rows are tested against the proposed tree, including the 17 that pass.
 
-九列的结果来自有限枚举与上述论证。十列及以上已有[一般构造的 Lean 证明](../lower/FORMAL.md)。九列能达到两问差距，最小列数仍待确定。欢迎在[原讨论](https://github.com/VelVet8418/what-follows/discussions/7)提交更小的例子、排除证明或独立复算。
+## Lean 4.37.1
+
+[`Transfers.Nine.nine_columns`](NineExact.lean) proves $D=5$ and $B_2=F=P=7$ in the shared model. [`Transfers.Nine.sharp_from_nine`](NineExact.lean) combines this witness with [the family from ten on](../lower/FORMAL.md) to prove that the **least uniform allowance is two at every size $m\ge9$** for positive capacities and rank three in each row. This theorem gives no minimum dimension.
+
+1. [NineSupports](NineSupports.lean) uses sorted triples and a capacity bound on their union to characterize passing rows by the eleven triples.
+2. [NinePlan](NinePlan.lean) checks the tree, its path length, and the fixed seven-column plan on every feasible row.
+3. [NineReplies](NineReplies.lean) checks the feasibility and verdict of the 17 supplied witnesses and reduces the finite coverage statement in the Lean kernel. The proof needs only a sufficient sample of passing rows.
+4. [NineExact](NineExact.lean) covers arbitrary lists, including repeats, by reducing the first list to a subset and selecting a triple missed by both lists. One move of a unit gives opposite verdicts on the same two transcripts. The sharp rank-three bound supplies the sequential lower bound.
+
+Run `python -B tools/check.py --track proofs --proofs-only` at the repository root. For a targeted build use the [lower-bound list](../lower/MODULES.txt), then the [four additional modules](MODULES.txt) in order. The counts of feasible and passing rows, $C_{\max}$, the cost histogram and uniqueness of the optimal fixed set above come from Python.
+
+Lean 已核验九列的四项最优成本，以及两组各取最旺三列时，从九列起每个规模的最大两批额外成本都恰为两问。可行表与达标表总数、最短证据的最坏成本、首批成本分布及固定清单的唯一性由 Python 复算。最小列数仍待确定。欢迎在[原讨论](https://github.com/VelVet8418/what-follows/discussions/7)提交更小的例子、排除证明或独立复算。
 
 This AI-assisted finite calculation supplements the [ten-column working paper](../../../../../notes/sharp/). The [capacity grids](../../extensions/CHECKS.md#searching-for-a-two-question-loss) have finite limits. A smaller example may exist. Independent human replication is open.

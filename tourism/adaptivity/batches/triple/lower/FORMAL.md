@@ -11,6 +11,8 @@ The ten capacities are **6, 6, 5, 5, 3, 2, 2, 1, 1, 1**. Split each into two non
 
 The Lean theorem [`Transfers.Gap.ten_columns`](GapExact.lean) proves all four numbers using the shared model. [`Transfers.Gap.sharp_three`](GapSharp.lean) combines this family with the [general upper bound](../TriBound.lean). For **every dimension of at least ten**, the smallest uniform additive allowance for two batches over a sequential strategy at common rank three is exactly two. Strategies are deterministic, repeated questions count, and costs are measured on feasible inputs.
 
+The [nine-column proof](../nine/) extends the dimension range at rank three with a separate example. The ten-column construction below continues to apply to the family in the working paper.
+
 ## Why five can suffice
 
 Call columns 1 and 2 the block B, columns 3 and 4 the block A, column 5 the gate, and columns 6 and 7 the block O. The last three columns have capacity one. The [classification](GapClass.lean) permits exactly the following assignments to the first row. Omitted entries are zero.

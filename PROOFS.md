@@ -1,6 +1,6 @@
 # 证明接力 · Proof relay
 
-[雪夜小旅店](https://velvet8418.github.io/what-follows/inn.html) · [Play in English](https://velvet8418.github.io/what-follows/inn.html?lang=en) · [认领与进度 / Claim a step](https://github.com/VelVet8418/what-follows/issues?q=is%3Aissue%20label%3Aproof-relay) · [分节地图 / Proof map](tourism/adaptivity/batches/higher/formal/community/README.md)
+[雪夜小旅店](https://velvet8418.github.io/what-follows/inn.html) · [Play in English](https://velvet8418.github.io/what-follows/inn.html?lang=en) · [认领与进度 / Claim a step · #9](https://github.com/VelVet8418/what-follows/issues/9) · [分节地图 / Proof map](tourism/adaptivity/batches/higher/formal/community/README.md)
 
 两张表各记三晚，重叠的夜晚只能填一个数。能不能让两张表都达到指定总数？用七个 Lean 模块就能开始做这道题。也欢迎只核对一个边界情形、指出纸面论证的缺口或带来更早出处。
 
