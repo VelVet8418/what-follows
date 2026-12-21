@@ -57,6 +57,8 @@ A small decision problem connects the experiments. [Seven months](https://velvet
 
 **Three busiest months per row.** The upper bound becomes $B_2\le D+2$. A [nine-column synthetic ledger](tourism/adaptivity/batches/triple/nine/) needs five questions sequentially and seven in two batches. Just 17 of 11,234 rows pass. The earlier ten-column example has 24,452 feasible rows and 13 pass. [Lean upper bound](tourism/adaptivity/batches/triple/FORMAL.md) · [Lean proof for every size from nine on](tourism/adaptivity/batches/triple/nine/#lean-4371) · [Family from ten on](tourism/adaptivity/batches/triple/lower/FORMAL.md) · [Example and verification](tourism/adaptivity/batches/gap/GAP_TWO.md) · [What is known at other ranks](tourism/adaptivity/README.md).
 
+**What changes when one small column disappears?** In this [synthetic family](tourism/adaptivity/batches/gap/TWO_GATES.md) with four peaks per row, one, two and three unit columns give two-batch costs of eight, nine and ten. Sequential cost stays at seven and fixed cost at ten. A written argument extends the construction to every common rank $r\ge3$ and attains the loss $r-1$ from $4r-3$ columns on. Two programs check finite examples. The separate Lean result above covers rank three.
+
 ## Check it yourself
 
 [The snowbound inn](https://velvet8418.github.io/what-follows/inn.html?lang=en) leads to [five Lean proof tasks](PROOFS.md). Try the synthetic ledger first. The [allocation criterion](tourism/adaptivity/batches/higher/inn/) and the short-prefix theorem have Lean proofs. The general long-prefix bound has a written argument and internal AI checks. All five named targets are open for formal contributions here.

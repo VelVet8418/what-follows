@@ -61,6 +61,8 @@ For the two-sided decisions run `node tests/both.js --full` to compare 4,653,056
 
 The [ten-column supplement](notes/sharp/) includes an independent projection checker. Run `node tests/ten.js` for 24,452 rows, all 1,024 first lists, and 59,049 disjoint first/second list choices using the hardest first reply. The browser shows the 848 first lists of size at most six. The script also checks which entries the sequential strategy reads.
 
+The [family with two columns of capacity three](tourism/adaptivity/batches/gap/TWO_GATES.md) has an AI-assisted written proof. In the full proofs track, [changing transfers](tourism/adaptivity/batches/gap/check_two_gates.py) test 15 cases and [reply counts](tourism/adaptivity/batches/gap/count_transcripts.py) compute all four costs separately for 12 of them. The generalization to $4r-3$ columns at higher equal ranks is outside the earlier Lean proof.
+
 Run `python -B tourism/adaptivity/batches/extensions/check_nine.py` for the synthetic nine-column witness. This is also part of the default proofs track. The check includes the five-query paths on all 11,234 feasible rows and a common defeating reply for each of the 466 first sets of at most six columns.
 
 The [seven- to nine-column deletion grids](tourism/adaptivity/batches/extensions/CHECKS.md#can-we-simply-delete-a-month) vary the margins and thresholds on submultisets of the synthetic ten-column example. The full run checks both the transfer-based search and a separate replay by explicit reply partitions. The larger capacity grids have their own commands in the linked note. The minimum dimension remains open here.

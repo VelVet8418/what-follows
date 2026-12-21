@@ -187,6 +187,8 @@ def questions(full):
         python(ext,'check_small_sharpness.py',show=True)
         python(ext,'check_depth_two.py',show=True)
         python(batches+'/gap','check_equal.py',show=True)
+        python(batches+'/gap','check_two_gates.py',show=True)
+        python(batches+'/gap','count_transcripts.py',show=True)
         python(batches+'/gap','check_unequal.py',show=True)
         python('notes/sharp','check_sharp.py',show=True)
         python(batches+'/exact','check_exact.py',show=True)

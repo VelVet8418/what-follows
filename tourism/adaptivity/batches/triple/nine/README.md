@@ -49,4 +49,4 @@ Run `python -B tools/check.py --track proofs --proofs-only` at the repository ro
 
 Lean 已核验九列的四项最优成本，以及两组各取最旺三列时，从九列起每个规模的最大两批额外成本都恰为两问。可行表与达标表总数、最短证据的最坏成本、首批成本分布及固定清单的唯一性由 Python 复算。最小列数仍待确定。欢迎在[原讨论](https://github.com/VelVet8418/what-follows/discussions/7)提交更小的例子、排除证明或独立复算。
 
-This AI-assisted finite calculation supplements the [ten-column working paper](../../../../../notes/sharp/). The [capacity grids](../../extensions/CHECKS.md#searching-for-a-two-question-loss) have finite limits. A smaller example may exist. Independent human replication is open.
+This AI-assisted finite calculation supplements the [ten-column working paper](../../../../../notes/sharp/). Removing one of H and I keeps $D=5$ and $F=7$ but gives $B_2=6$. The [written generalization](../../gap/TWO_GATES.md) varies the number of unit columns at every common rank from three on. The [capacity grids](../../extensions/CHECKS.md#searching-for-a-two-question-loss) have finite limits. A smaller example may exist. Independent human replication is open.
