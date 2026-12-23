@@ -11,13 +11,14 @@
 | 你想验证什么？ · Question | 下载 · Data | 如何复算 · Method |
 |---|---|---|
 | 同样的提问预算能少等几轮？ · Rounds | [25 costs](docs/rounds.csv) · [993 grid cases](tourism/adaptivity/batches/extensions/data/round-witnesses.csv) · [144 constructed](tourism/adaptivity/batches/extensions/data/round-ladder.csv) | [Search and replay](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) |
+| 九列容量可以有多大？ · Unbounded family | [2,618 representatives](tourism/adaptivity/batches/extensions/data/ladder-classes.csv) · [Exact counts](tourism/adaptivity/batches/extensions/data/ladder-counts.csv) | [Reduction and solver](tourism/adaptivity/batches/extensions/LADDER.md) |
 | 限制在两批会多问几次？ · Two batches | [87 witnesses](tourism/adaptivity/batches/extensions/data/two-extra.csv) · [Grid counts](tourism/adaptivity/batches/extensions/data/ranges.csv) | [How eight columns suffice](tourism/adaptivity/batches/extensions/EIGHT.md) · [Open case](tourism/adaptivity/batches/extensions/SEVEN_PROGRESS.md) |
 | 哪一列最值得问？ · Next question | [3,695 states](tourism/adaptivity/batches/extensions/data/decisions.csv) · [72 new cases](tourism/adaptivity/batches/extensions/data/decision-holdout.csv) | [Exact solver](tourism/adaptivity/batches/extensions/decision_bank.py) |
 | 给决策图有多大帮助？ · Model runs | [648 paired scores](tourism/adaptivity/batches/extensions/data/decision-scores.csv) · [288 graph scores](tourism/adaptivity/batches/extensions/data/graph-scores.csv) · [320 relabelled](tourism/adaptivity/batches/extensions/data/shift-scores.csv) | [Protocol and scorer](tourism/adaptivity/batches/extensions/DECISIONS.md) |
 
 [Download a release](https://github.com/VelVet8418/what-follows/releases) · [Data dictionary](tourism/adaptivity/batches/extensions/data/) · [Run offline](VERIFY.md) · [Seven-column discussion](https://github.com/VelVet8418/what-follows/discussions/7) · [Ten-column challenge](https://github.com/VelVet8418/what-follows/discussions/11)
 
-All four rows concern **synthetic** ledgers. Search ranges overlap. A negative search covers only its stated range. For work with published data, start with [tourism](tourism/README.md), [financial reporting](disclosure/) or the [reading room](evidence/).
+All five rows concern **synthetic** ledgers. Search ranges overlap. A negative search covers only its stated range. For work with published data, start with [tourism](tourism/README.md), [financial reporting](disclosure/) or the [reading room](evidence/).
 
 ## 少寄一封信，要多问几次？ · The cost of one fewer round
 
@@ -41,7 +42,9 @@ All four rows concern **synthetic** ledgers. Search ranges overlap. A negative s
 
 **[993 synthetic settings](tourism/adaptivity/batches/extensions/data/round-witnesses.csv) need at least four rounds at optimal cost.** Direct replay across 41,073,100 setting–row pairs finds 850 requiring four rounds, 93 requiring five, 38 requiring six and 12 requiring seven. These are the distinct hits from [two overlapping searches](tourism/adaptivity/batches/extensions/data/round-grids.csv). The [methods and code](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) distinguish the search for all cases through capacity 6 from the wider search restricted to $A=D=m-2$, where $A$ is the fewest rounds needed at cost $D$.
 
-**九列可以按公式构造。** 我们把最大容量从 8 逐步增加到 15，按[同一组公式](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md#constructing-nine-column-cases)生成 144 组设置。逐行复算后，**144 组都必须七问七轮**，其中 136 组只能先问第七列。12 组也在上面的 993 组里，合计 **1,125 组不同设置**。公式在更大容量上是否仍成立，尚待证明。
+**把一列的容量放大到一百万，七问还需要七轮吗？** [这组九列构造](tourism/adaptivity/batches/extensions/LADDER.md)对任意整数 $b\ge8$ 成立。例如容量为 $(b,b,b-1,b-2,b-3,b-3,4,3,2)$，第一行总数为 $2b-1$，两行门槛分别为 $2b-2$ 和 $3b-3$。即使 $b=1{,}000{,}000$，想只问七次就必须先查第七列，最坏情况下每次都要等到回信才能继续。只给六轮就要问八次。
+
+[Lean 验证的区间归约](tourism/adaptivity/batches/extensions/formal/LadderLimit.lean)把无界参数缩到 **2,618 个代表**。游戏与区间的对应依赖书面推导。程序复算全部代表，2,587 个只能先问第七列，31 个也可先问第八列。按容斥公式精确计数，**11,999,719,469,435** 个“设置与分配”组合中有 **276,266,711** 个达标。另用逐行枚举复查了其中 [144 组](tourism/adaptivity/batches/extensions/data/round-ladder.csv)，结果完全一致。代表与上面的 993 组有 12 组重合，合计 **3,599 组不同设置**。
 
 ### 两批提问的极限 · How much can two batches cost?
 
@@ -100,9 +103,11 @@ python -B tourism/adaptivity/batches/extensions/check_decisions.py --full
 python -B tourism/adaptivity/batches/extensions/check_round_data.py --extreme --jobs 2
 python -B tourism/adaptivity/batches/extensions/check_graph_scores.py
 python -B tourism/adaptivity/batches/extensions/check_shift_scores.py
+python -B tourism/adaptivity/batches/extensions/ladder_intervals.py --full
+python -B tourism/adaptivity/batches/extensions/ladder_counts.py
 ~~~
 
-The first command checks **264,567** rows, **5,616** adversary nodes and **46,984** possible batches. The second independently solves all five instances. The third recomputes all 87 hits. The fourth rebuilds the next-question census and checks the score calculations. The fifth verifies coverage and replays all 61 cases with $A=D=m-2$. The last two check 288 graph variants and 320 presentations with relabelled options. See [VERIFY.md](VERIFY.md) for Lean and the longer checks. AI assisted this work. The formal statements, finite runs and real-world interpretations have different scopes. Independent human review is open.
+The first command checks **264,567** rows, **5,616** adversary nodes and **46,984** possible batches. The second independently solves all five instances. The third recomputes all 87 hits. The fourth rebuilds the next-question census and checks the score calculations. The fifth verifies coverage and replays all 61 cases with $A=D=m-2$. The next two check 288 graph variants and 320 presentations with relabelled options. The final two recompute the game and the exact counts for 2,618 representatives of an unbounded family. See [VERIFY.md](VERIFY.md) for Lean and the longer checks. AI assisted this work. The formal statements, finite runs and real-world interpretations have different scopes. Independent human review is open.
 
 **可接手的两道题**　[七列能否让两批多问两次？](https://github.com/VelVet8418/what-follows/discussions/7#discussioncomment-20659062) [十列能否让八问必须分八轮？](https://github.com/VelVet8418/what-follows/discussions/11)在[社区讨论区](https://github.com/VelVet8418/what-follows/discussions)留下合成例子、复算记录、早期文献或反例即可。A useful first contribution is a single reproducible case. Please include column totals, row totals, cutoffs and the check you ran.
 

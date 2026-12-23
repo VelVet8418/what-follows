@@ -51,9 +51,9 @@ Append three capacities as follows. Here $j$ is an integer. Empty ranges contrib
 | $(j,3,2)$ | $4\le j\le b-4$ | $2b-2$ | $U+1,U+2,U+3$ | 108 |
 | $(j,4,3)$ | $5\le j\le b-4$ | $2b-1$ | $U+1$ | 28 |
 
-**All 144 have $A=D=7$.** The only possible first question is G, except in the first row, where G and H tie. These settings use 72 distinct capacity vectors. The [direct Python replay](check_ladder.py) found 976,532 passing rows in 799,118,982 feasible setting–row pairs. It agreed with a separate single-threshold C search on all 144 cases. The formula was suggested by the earlier data. It is a **finite test** through 15. The ranges above do not exhaust all nine-column settings above 9.
+**All 144 have $A=D=7$.** The only possible first question is G, except in the first row, where G and H tie. These settings use 72 distinct capacity vectors. The [direct Python replay](check_ladder.py) found 976,532 passing rows in 799,118,982 feasible setting–row pairs. It agreed with a separate single-threshold C search on all 144 cases. The formula was suggested by the earlier data. This direct test stops at 15. A [separate interval argument and finite computation](LADDER.md) extend all three rows of the table to arbitrary $b\ge8$. The construction does not classify all settings above 9.
 
-The 12 examples through $b=9$ also occur in the grid. The other 132 add 793,537,137 feasible setting–row pairs, 945,068 of them passing. Combining the grid and this family gives $993+144-12=1{,}125$ distinct settings and 834,610,237 feasible setting–row pairs.
+The 12 examples through $b=9$ also occur in the grid. The other 132 add 793,537,137 feasible setting–row pairs, 945,068 of them passing. Combining the grid and these 144 direct replays gives $993+144-12=1{,}125$ distinct settings and 834,610,237 feasible setting–row pairs.
 
 ~~~sh
 python -B check_ladder.py
