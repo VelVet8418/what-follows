@@ -6,12 +6,25 @@
 
 ## 从数据开始 · Start with the data
 
-给出各月合计和两组客人的全年总数，还要查几个月才能判断两组是否都达标？我们把这个问题做成了可逐条复算的合成基准。下表每行都能独立使用。
+给出各月合计和两组客人的全年总数，还要查几个月才能判断两组是否都达标？我们把这个问题做成了可逐条复算的合成基准。
+
+* **一个已证的例子。** 八个月的账，最多只能分两批问时要查 **7** 个月。允许三批就只需查 **5** 个月。[看策略和 Lean 证明](tourism/adaptivity/batches/extensions/STRICT_EIGHT.md)
+* **一个开放问题。** 十个月的账，能否恰好需要八问，而且每问都得等一次回复？最大容量不超过 9 的 **596,124,510** 组设置全部排除。[提交构造或复算结果](https://github.com/VelVet8418/what-follows/discussions/11)
+* **一项模型实测。** 同一题换两套字母、各测两次。80 道题里，完整图有 **47** 道四次全对，剪枝排序图有 **62** 道。后者少用 **43.3%** 的 token。[看逐题结果和局限](tourism/adaptivity/batches/extensions/REPEAT.md)
+
+**Try a result offline.** [Download the benchmark ZIP](https://github.com/VelVet8418/what-follows/releases/latest), unzip it and open its top folder. With Python 3.10 or later, the first command verifies the files. The second reconstructs the 38,452 feasible ledgers for the example above and checks the published tables.
+
+~~~sh
+python -B verify_files.py
+python -B tourism/adaptivity/batches/extensions/strict_rows.py
+~~~
+
+[Checking a source checkout instead?](VERIFY.md) · [Find a dataset](tourism/adaptivity/batches/extensions/data/) · [Submit a replication](CONTRIBUTING.md)
 
 | 你想验证什么？ · Question | 下载 · Data | 如何复算 · Method |
 |---|---|---|
 | 第三批能省几问？ · A third batch | [38,452 certificates](tourism/adaptivity/batches/extensions/data/strict-certificates.csv) · [57 unresolved replies](tourism/adaptivity/batches/extensions/data/strict-rounds.csv) · [147 passing transcripts](tourism/adaptivity/batches/extensions/data/strict-pass.csv) | [Strategy, proof and data](tourism/adaptivity/batches/extensions/STRICT_EIGHT.md) |
-| 同样的提问预算能少等几轮？ · Rounds | [25 costs](docs/rounds.csv) · [993 grid cases](tourism/adaptivity/batches/extensions/data/round-witnesses.csv) · [144 constructed](tourism/adaptivity/batches/extensions/data/round-ladder.csv) | [Search and replay](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) |
+| 同样的提问预算能少等几轮？ · Rounds | [25 costs](docs/rounds.csv) · [993 grid cases](tourism/adaptivity/batches/extensions/data/round-witnesses.csv) · [75,757 vectors](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md#recheck-one-vector) · [144 constructed](tourism/adaptivity/batches/extensions/data/round-ladder.csv) | [Search and replay](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) |
 | 九列容量可以有多大？ · Unbounded family | [2,618 representatives](tourism/adaptivity/batches/extensions/data/ladder-classes.csv) · [Exact counts](tourism/adaptivity/batches/extensions/data/ladder-counts.csv) | [Reduction and solver](tourism/adaptivity/batches/extensions/LADDER.md) |
 | 限制在两批会多问几次？ · Two batches | [99 witnesses](tourism/adaptivity/batches/extensions/data/two-extra.csv) · [230,622 vectors](tourism/adaptivity/batches/extensions/data/capacity/) · [Grid counts](tourism/adaptivity/batches/extensions/data/ranges.csv) | [How eight columns suffice](tourism/adaptivity/batches/extensions/EIGHT.md) · [Open case](tourism/adaptivity/batches/extensions/SEVEN_PROGRESS.md) |
 | 哪一列最值得问？ · Next question | [3,695 states](tourism/adaptivity/batches/extensions/data/decisions.csv) · [72 new cases](tourism/adaptivity/batches/extensions/data/decision-holdout.csv) | [Exact solver](tourism/adaptivity/batches/extensions/decision_bank.py) |
