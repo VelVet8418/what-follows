@@ -1,12 +1,12 @@
 # Seven columns with positive slack · 七列还剩哪些情况？
 
-**七列如果会让两批提问多花两问，两个门槛合计留下的余量 $B$ 至少是最小容量 $q$ 的两倍，而且严格大于次小容量 $p$。** 这里的余量指某一行的总数减去这一行的达标门槛。这个结论没有容量上限。下面列出推导、有限枚举程序和剩余问题。
+**七列如果会让两批提问多花两问，两行合计余量至少要达到最小和次小容量之和。** 一行的余量等于这一行的总数减去它的达标门槛。这个结论没有容量上限。最小容量并列时，若合计余量恰好等于这两个最小容量之和，较小的余量只剩 1 或 2 两种可能，还要严格小于最小容量。
 
 ## Statement and scope
 
 Fix seven positive integer capacities $c_1\ge\cdots\ge c_7$, with $p=c_6$ and $q=c_7$. A feasible first row $x$ consists of integers between zero and the respective capacities, with sum $R$. The complementary row $y=c-x$ has sum $R'$. The answer is yes if each row's top three entries sum to at least its own inclusive cutoff, $U$ or $V$. The two triples can differ. A query reveals one column. $D$ is the minimum worst-case cost with sequential questions, and $B_2$ is the corresponding minimum with at most two batches.
 
-Write $L=R-U$, $K=R'-V$ and $B=L+K$. Exchange rows if needed so $1\le L\le K$. **For arbitrary capacities, $D\le4$ implies $B_2\le5$ whenever $B<2q$ or $B\le p$.** If $B<p+q$ and $L<q$, the same conclusion holds. In particular, a gap of two at **exactly $B=2q$** requires $p=q$. For $p>q$ either the smaller slack is below $q$ or both slacks equal $q$.
+Write $L=R-U$, $K=R'-V$ and $B=L+K$. Exchange rows if needed so $1\le L\le K$. **For arbitrary capacities, $D\le4$ implies $B_2\le5$ whenever $B<p+q$.** If $p=q$ and $B=2q$, the same implication holds when $L=q$ or $L\ge3$. At this boundary only $1\le L\le2$ with $L<q$ remains to be investigated.
 
 The [Lean reduction](../formal/SevenGeneral.lean) isolates the remaining positive, double-strict, $(D,B_2)=(4,6)$ case even if the original capacities are unordered or include zeros. **The additional exclusions on this page use mathematical arguments and finite Python checks.** They have no Lean certificate. Independent review is open. The unrestricted seven-column question remains open.
 
@@ -29,16 +29,14 @@ The programs work with families of feasible partitions. A necessary test follows
 | $L=K=q$, $p>q$ | [Equal slacks at a unique minimum](EQUAL_MIN.md), including the small cases. |
 | $B<p+q$, $L<q$, $p>q$ and $U\le3L+3$ | [Small first threshold](LOWTOTAL.md) allows at most one hard second witness. |
 | $B<p+q$, $L<q$, $p>q$ and $U\ge3L+4$ | [A reply depending on the first observed member](DYNAMIC.md) permits the case with a single high report. |
+| $B<p+q$, $2\le q\le L\le K$, $p\ge q+2$ | [Projection onto six positions](UPPER.md) handles both large thresholds. Its last section reduces a smaller threshold to [the low-threshold proof](LOWTOTAL.md). |
+| $L=K=p=q$ | [Equal slacks at a repeated minimum](BALANCED.md) removes shared witnesses or checks the small cases directly. |
+| $B=2q$, $p=q$, $4\le L<q$ | [Unequal slacks at the overlap boundary](ASYMMETRIC.md) uses the same probes with different reports. |
+| $B=2q$, $p=q$, $L=3<q$ | [The three-unit case](THREE.md) modifies the probe and treats a four-unit minimum separately. |
 
-**Which disjoint cases remain?** If $B<p+q$ but $p=q$, then $B<2q$ is covered already. Otherwise the two threshold cases above exclude $L<q$. For $p<B<p+q$ put $E=B-p$. If $L\ge q+E$, [canonical witnesses](CANONICAL.md) suffice, since $0<E<q<p$ forces $p\ge3$. Consequently the only remaining candidates in this range satisfy
+**How the cases fit together.** Suppose $B<p+q$. For $q=1$ this gives $B\le p$. If $p=q$ we have $B<2q$. For $p>q$ the small-slack arguments cover $L<q$. If $L\ge q$ and $p=q+1$, both slacks must equal $q$. The remaining case $p\ge q+2$ is exactly the range of [UPPER](UPPER.md) with its final extension.
 
-$$
-2q<B<p+q,\qquad q\le L\le K,\qquad K>p-q.
-$$
-
-Here the last inequality is equivalent to $L<q+E$. The original [first-row report](SPREAD.md) and its [endpoint supplement](SPREAD_ENDPOINT.md) supply the uncharged arguments in the larger-threshold proof.
-
-The displayed inequalities are necessary within the disjoint range. No example attaining a two-question gap is known here. In particular $B\ge p+q$ permits overlapping witness triples and needs additional arguments.
+At $B=p+q$ two witnessing triples can share a position. For $p=q$ the last three rows remove all candidates with $L=q$ or $L\ge3$. The rest of the boundary and the range $B>p+q$ are outside this combined result.
 
 ## Run all checks
 
@@ -62,7 +60,17 @@ python -B verify.py --jobs 3
 | [lowtotal.py](lowtotal.py) | 352 ideals, 7 surviving all-easy families and 12 with a single hard triple |
 | [dynamic.py](dynamic.py) | 9,568 patterns, 3,470 residual, 364 order-compatible, 32 tie checks |
 | [equal_small.py](equal_small.py) | 2,528, 28,400 and 9,388 compressed rows for $(q,p)=(1,2),(2,3),(2,4)$ |
+| [upper.py](upper.py) | 1,376 families, 933 preliminary survivors, 23,630 orientations, 10 root cases and 20 roots |
+| [balanced.py](balanced.py) | 1,979 order-compatible families, 406 potential choices, 185 surviving the second relaxation, 192 rooted choices |
+| [balanced_mix.py](balanced_mix.py) | 7,863 asked-marker tests, 1,751 hidden-marker tests and six larger-capacity tests |
+| [balanced_tiny.py](balanced_tiny.py) | 252 tails at $q=1$ and 462 at $q=2$ |
+| [balanced_three.py](balanced_three.py) | 85 supplemental tails at $q=3$ |
+| [fast_small.py](fast_small.py) | 252, 210 and 120 tails for $q=3,4,5$ |
+| [asymmetric.py](asymmetric.py) | 2,321 family and suffix choices, 107 potential cases and 234 rooted choices |
+| [asymmetric_mix.py](asymmetric_mix.py) | 36 asked-marker, 66 hidden-marker and six increased-capacity tests |
+| [three_mix.py](three_mix.py) | 54 double-X, nine double-Y, six hidden-marker and seven increased-capacity tests |
+| [three_clip.py](three_clip.py) | 28 tails, including 279,395 rows for the 21 tails without a large position |
 
-Each row reports a different stage of a finite argument. They overlap and cannot be added. The two helpers are [check_small_slack.py](check_small_slack.py) and [visible.py](visible.py). The proofs rely on the reductions to these finite families. Replaying the code checks the enumerations, while each reduction needs mathematical review.
+Each row reports a different stage of a finite argument. They overlap and cannot be added. The four helpers are [check_small_slack.py](check_small_slack.py), [visible.py](visible.py), [fast_clip.py](fast_clip.py) and [opspec.py](opspec.py). The proofs rely on the reductions to these finite families. Replaying the code checks the enumerations, while each reduction needs mathematical review.
 
 [Return to the Lean reduction](../SEVEN_PROGRESS.md) · [Bounded numerical searches](../data) · [Discuss a proof step or propose a counterexample](https://github.com/VelVet8418/what-follows/discussions/7)

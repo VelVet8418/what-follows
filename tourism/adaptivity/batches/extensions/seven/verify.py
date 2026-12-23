@@ -14,6 +14,21 @@ import sys
 HERE = Path(__file__).resolve().parent
 # Match named stages even if the print order changes.
 CHECKS = {
+    "upper": {
+        "families": 1376,
+        "preliminary": 933,
+        "orientations": 23630,
+        "root cases": 10,
+        "roots": 20,
+    },
+    "asymmetric": {"ordered": 2321, "potential": 107, "root": 234},
+    "asymmetric_mix": [36, 66, 6],
+    "three_mix": [54, 9, 6, 7],
+    "three_clip": [
+        {"easy": 1, "tails": 1},
+        {"easy": 6, "tails": 6},
+        {"rows": 279395, "split": 145, "plan": 86, "tails": 21},
+    ],
     "dynamic": {
         "nonempty families": 1376,
         "six-position probe": 479,
@@ -25,6 +40,8 @@ CHECKS = {
         "tie checks": 32,
     },
     "lowtotal": {"ideals": 352, "easy": 7, "one hard": 12},
+    "balanced": {"ordered": 1979, "potential": 406, "loose": 185, "root": 192},
+    "balanced_mix": {"asked": 7863, "hidden": 1751, "asked larger": 4, "hidden larger": 2},
     "majority": {
         "patterns": 207296,
         "order-compatible patterns": 15352,
@@ -88,13 +105,42 @@ CHECKS = {
     ],
 }
 
+# For each small minimum q, check every number of large positions n, in
+# decreasing order. Record both the number of tails and the coded row count.
+SMALL = {
+    "fast_small": {
+        3: [(1, 3800), (5, 13692), (15, 21414), (35, 23692), (70, 24378), (126, 544338)],
+        4: [(1, 6920), (6, 20130), (21, 29966), (56, 45484), (126, 1777544)],
+        5: [(1, 4290), (7, 10434), (28, 25750), (84, 3224196)],
+    },
+    "balanced_tiny": {
+        1: [(1, 280), (5, 1364), (15, 3684), (35, 11210), (70, 19570), (126, 29610)],
+        2: [(1, 700), (6, 3564), (21, 8454), (56, 78226), (126, 169018), (252, 317230)],
+    },
+    "balanced_three": {3: [(1, 440), (7, 40126), (28, 151196), (49, 255426)]},
+}
+
 
 def check(name):
     lines = subprocess.check_output(
         [sys.executable, "-B", HERE / (name + ".py")], text=True
     ).splitlines()
     assert lines.pop() == "exceptions 0", name
+    if name in ("asymmetric_mix", "three_mix"):
+        assert len(lines) == 1
+        assert literal_eval(lines[0][lines[0].index("[") :]) == CHECKS[name]
+        return name, lines
+    if name == "three_clip":
+        assert [int(line.split()[0]) for line in lines] == [2, 1, 0]
     counts = [literal_eval(line[line.index("{") :]) for line in lines]
+    if name in SMALL:
+        wanted = [(q, n, *counts)
+                  for q, table in SMALL[name].items()
+                  for n, counts in zip(reversed(range(len(table))), table)]
+        actual = [(*map(int, line.split()[:2]), item["tails"], item["rows"])
+                  for line, item in zip(lines, counts, strict=True)]
+        assert actual == wanted, (name, actual)
+        return name, lines
     expected = CHECKS[name]
     if name == "equal_small":
         assert [tuple(map(int, row.split()[:3])) for row in lines] == [
@@ -121,9 +167,9 @@ def main():
     if args.jobs < 1:
         parser.error("Use a positive worker count.")
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        for name, lines in pool.map(check, CHECKS):
+        for name, lines in pool.map(check, [*SMALL, *CHECKS]):
             print(name, *lines, sep="\n", flush=True)
-    print("PASS", len(CHECKS), "programs")
+    print("PASS", len(SMALL) + len(CHECKS), "programs")
 
 
 if __name__ == "__main__":

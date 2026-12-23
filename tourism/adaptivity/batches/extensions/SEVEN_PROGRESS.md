@@ -29,12 +29,14 @@ The [seven-column example](ROUNDS.md) with $D=5$ and $B_2=6$ shows that the wors
 Let $q$ be the smallest capacity and $p$ the second smallest, counting repetitions. Put $L=R-U$, $K=S-V$ and $B=L+K$. Any example still capable of a two-question gap must satisfy
 
 $$
-B\ge 2q,\qquad B>p.
+B\ge p+q.
 $$
 
-The [proof map and programs](seven/) give mathematical arguments with finite enumerations for $B<2q$ and $B\le p$. No upper limit on the other five capacities is imposed. After ordering $L\le K$, they also exclude $L<q$ whenever $B<p+q$. The [lower-threshold](seven/LOWTOTAL.md) and [higher-threshold](seven/DYNAMIC.md) arguments cover every integer value of $U$ for $p>q$. Together with the equal-slack argument this means $B=2q$ would require a repeated minimum $p=q$. The statements in this section extend beyond the Lean reduction. They rely on the paper arguments and the completeness of the accompanying Python cases.
+This [paper and program reduction](seven/) puts the only remaining cases in the range where two witnessing triples can overlap. If $B<p+q$, two omitted columns would already cost too much. [One small slack](seven/DYNAMIC.md), [large slacks](seven/UPPER.md) and the [full case map](seven/) give a plan using at most five queries in two batches whenever four sequential queries suffice.
 
-From the repository root, use Python 3.12 for the ten checks.
+When $p=q$ and $B=2q$, order the slacks so $L\le K$. [Equal slacks](seven/BALANCED.md), [unequal slacks of at least four](seven/ASYMMETRIC.md) and [the three-unit case](seven/THREE.md) leave only $1\le L\le2$ with $L<q$ on this boundary. No upper limit on the other five capacities is imposed. These arguments extend beyond the Lean reduction and depend on the completeness of the finite cases.
+
+From the repository root, use Python 3.12 for the 20 checks.
 
 ~~~sh
 python -B tourism/adaptivity/batches/extensions/seven/verify.py --jobs 3
