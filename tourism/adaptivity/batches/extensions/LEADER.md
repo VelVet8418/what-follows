@@ -6,6 +6,8 @@
 
 The [extended results](EIGHT_LIMITS.md) give three simultaneous minima and classify all hits through second capacity 8. The tables below preserve the earlier discovery runs.
 
+For bounded capacities, see [the optional terminal formulas](TERMINAL.md) for an independent check at the point where the question budget is exhausted. The other two modes retain the original recurrence.
+
 ## Common test
 
 All cases are synthetic. Use the [full-column model](../../README.md) and the sum $T_3$ of the three largest entries in each of the two complementary rows. Both thresholds $U,V$ are inclusive. Write $R,S$ for the row totals. Assume positive integer capacities $c_1\ge\cdots\ge c_m$ and positive row totals. A zero total fixes the whole input. Swapping rows allows $R\le S$ at the outset.

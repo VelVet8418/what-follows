@@ -29,8 +29,15 @@ def bounded_map(pool, function, items, jobs):
         yield future.result()
 
 
-def compile_grid(folder, compiler, cap, native, *, total=0, plain=False, tail=0, rounds=False):
+def compile_grid(folder, compiler, cap, native, *, total=0, plain=False, tail=0, rounds=False,
+                 terminal=False, terminal_test=False):
     source = Path(__file__).resolve().with_suffix(".c")
+    if (terminal or terminal_test) and (tail or total or rounds):
+        raise ValueError("Terminal formulas apply to the bounded-capacity search only")
+    if terminal_test:
+        if terminal:
+            raise ValueError("Choose a search or a test build")
+        source = source.with_name("terminal_test.c")
     if rounds:
         if tail or total:
             raise ValueError("Round search requires bounded capacities")
@@ -46,6 +53,8 @@ def compile_grid(folder, compiler, cap, native, *, total=0, plain=False, tail=0,
         flags.append(f"-DTOTAL={total}")
     if plain:
         flags.append("-DPLAIN_KEYS")
+    if terminal:
+        flags.append("-DWF_TERMINAL")
     if native:
         flags.append("-march=native")
     if windows:
@@ -224,6 +233,8 @@ def main():
     ap.add_argument("--layer", action="store_true", help="require the maximum capacity to equal cap")
     ap.add_argument("--compare", action="store_true", help="cross-check the controls with Python")
     ap.add_argument("--controls-only", action="store_true")
+    ap.add_argument("--terminal", action="store_true",
+                    help="use formulas for two or three hidden entries at zero budget")
     ap.add_argument("--details", type=Path, help="create a new JSON lines file of per-vector results")
     args = ap.parse_args()
     if args.jobs < 1:
@@ -232,7 +243,7 @@ def main():
         ap.error("--details requires a grid")
     width = max(args.cap, 9 if args.compare else 6)
     with TemporaryDirectory(prefix="wf-grid-") as tmp:
-        path = compile_grid(Path(tmp), args.cc, width, args.native)
+        path = compile_grid(Path(tmp), args.cc, width, args.native, terminal=args.terminal)
         with ProcessPoolExecutor(max_workers=args.jobs, initializer=start,
                                  initargs=(path, width, args.power)) as pool:
             check_controls(pool, args.compare, width)

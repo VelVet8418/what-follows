@@ -71,14 +71,15 @@ def replay(records, cap, args):
     size = len(records)
     with TemporaryDirectory() as tmp:
         width = max(6, cap)
-        lib = compile_grid(Path(tmp), args.cc, width, args.native)
+        lib = compile_grid(Path(tmp), args.cc, width, args.native, terminal=args.terminal)
         with ProcessPoolExecutor(
             max_workers=args.jobs, initializer=start, initargs=(lib, width, args.power)
         ) as pool:
             for result in bounded_map(pool, run, sorted(records), args.jobs):
                 match(result, records)
     assert not records
-    print("recomputed", size, "vectors with the reference recurrence", flush=True)
+    method = "terminal formulas" if args.terminal else "the reference recurrence"
+    print("recomputed", size, "vectors with", method, flush=True)
 
 
 def main():
@@ -92,11 +93,14 @@ def main():
     group.add_argument("--details", type=Path, help="Compare one complete JSONL layer.")
     parser.add_argument("--cc")
     parser.add_argument("--native", action="store_true")
+    parser.add_argument("--terminal", action="store_true", help="use terminal formulas")
     parser.add_argument("--power", type=int, default=19, choices=range(1, 23))
     parser.add_argument("--jobs", type=int, default=1)
     args = parser.parse_args()
     if args.jobs < 1 or (args.sample is not None and args.sample < 1):
         parser.error("Use positive worker and sample counts.")
+    if args.terminal and not (args.sample or args.vector):
+        parser.error("--terminal requires --sample or --vector.")
     if args.details and not args.layer:
         parser.error("Select the corresponding --layer M UPPER.")
     if args.vector and (args.layer or sorted(args.vector, reverse=True) != args.vector):

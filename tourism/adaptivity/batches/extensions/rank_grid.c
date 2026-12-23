@@ -72,6 +72,9 @@ typedef struct {
     I first, second;
 #endif
     Bits rect[HEIGHT+1][WIDTH+1];
+#ifdef WF_TERMINAL
+    Bits tri[6 * CAP + 1];
+#endif
 } Scan;
 
 _Static_assert(sizeof(U) == 8 && sizeof(I) == 4, "expected 64 and 32 bits");
@@ -208,6 +211,10 @@ static inline Bits example(Scan *s, U c, I r, I x, I y) {
 #endif
 }
 
+#ifdef WF_TERMINAL
+#include "terminal.h"
+#endif
+
 /* Return the mask on which the requested strategy fails. The budget is
    n-h. A fixed list queries the first n-h positions in the given order.
    At zero budget take the union of mixed bits within each child and
@@ -216,6 +223,10 @@ static Bits loss(Scan *s, U c, I n, I total, I r, I x, I y, I h, int fixed) {
     Bits out = {{0}};
     if (n < 2 || !r || r == total) return out;
     int leaf = n == h;
+#ifdef WF_TERMINAL
+    if (leaf && n == 2) return two(s, c, total, r, x, y);
+    if (leaf && n == 3) return triple(s, c, total, r, x, y);
+#endif
     int single = leaf || fixed;
     I mode = leaf ? 0 : (fixed ? 7+h : h);
 #if TOTAL || TAIL
@@ -236,9 +247,14 @@ static Bits loss(Scan *s, U c, I n, I total, I r, I x, I y, I h, int fixed) {
     Bits rep = {{0}};
     if (leaf) rep = example(s, c, r, x, y);
     for (I j = 0; j < (single ? 1 : n); ++j) {
-        I w = (c >> (j*CELL)) & MASK;
+        I pos = j;
+#ifdef WF_TERMINAL
+        /* A terminal enumeration may start at either end. */
+        if (leaf) pos = n-1;
+#endif
+        I w = (c >> (pos*CELL)) & MASK;
         if (j && w == ((c >> ((j-1)*CELL)) & MASK)) continue;
-        U rest = drop(c, j);
+        U rest = drop(c, pos);
         I t = total-w;
         Bits group = {{0}};
         for (I v = mx(r,t)-t; v <= mn(w,r); ++v) {
@@ -342,6 +358,14 @@ API U storage(I slots) { return sizeof(Scan) + (U)slots * sizeof(Slot); }
 API void init(Scan *s, I slots) {
     s->table = (Slot *)(s+1);
     s->size = slots;
+#ifdef WF_TERMINAL
+    for (I i = 0; i <= 6*CAP; ++i)
+        for (I a = 0; a < HEIGHT; ++a)
+            for (I b = 0; b < WIDTH && a+b+2 <= i; ++b) {
+                I k = a*WIDTH+b;
+                s->tri[i].a[k/64] |= 1ULL << (k%64);
+            }
+#endif
     for (I i = 0; i <= HEIGHT; ++i)
         for (I j = 0; j <= WIDTH; ++j)
             for (I u = 0; u < i; ++u)
