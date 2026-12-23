@@ -177,6 +177,7 @@ def questions(full):
     if not full:
         python(folder+'/batches/exact','check_family.py','--smoke',show=True)
     python(ext,'check_round_data.py',show=True)
+    python(ext,'check_ladder.py',show=True)
     for script in ('check_four.py','check_rounds.py','check_balance.py','check_release.py'):
         python(ext,script,*(['--full'] if full else []),show=True)
     if full:

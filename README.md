@@ -10,7 +10,7 @@
 
 | 你想验证什么？ · Question | 下载 · Data | 如何复算 · Method |
 |---|---|---|
-| 同样的提问预算能少等几轮？ · Rounds | [25 costs](docs/rounds.csv) · [993 witnesses](tourism/adaptivity/batches/extensions/data/round-witnesses.csv) | [Search and replay](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) |
+| 同样的提问预算能少等几轮？ · Rounds | [25 costs](docs/rounds.csv) · [993 grid cases](tourism/adaptivity/batches/extensions/data/round-witnesses.csv) · [144 constructed](tourism/adaptivity/batches/extensions/data/round-ladder.csv) | [Search and replay](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) |
 | 限制在两批会多问几次？ · Two batches | [87 witnesses](tourism/adaptivity/batches/extensions/data/two-extra.csv) · [Grid counts](tourism/adaptivity/batches/extensions/data/ranges.csv) | [How eight columns suffice](tourism/adaptivity/batches/extensions/EIGHT.md) · [Open case](tourism/adaptivity/batches/extensions/SEVEN_PROGRESS.md) |
 | 哪一列最值得问？ · Next question | [3,695 states](tourism/adaptivity/batches/extensions/data/decisions.csv) · [72 new cases](tourism/adaptivity/batches/extensions/data/decision-holdout.csv) | [Exact solver](tourism/adaptivity/batches/extensions/decision_bank.py) |
 | 给决策图有多大帮助？ · Model runs | [648 paired scores](tourism/adaptivity/batches/extensions/data/decision-scores.csv) · [288 graph scores](tourism/adaptivity/batches/extensions/data/graph-scores.csv) | [Protocol and scorer](tourism/adaptivity/batches/extensions/DECISIONS.md) |
@@ -37,9 +37,11 @@ All four rows concern **synthetic** ledgers. Search ranges overlap. A negative s
 
 [Proof and assumptions](tourism/adaptivity/batches/extensions/ROUNDS.md) · [Lean theorem](tourism/adaptivity/batches/extensions/formal/RoundSharp.lean) · [Independent search](tourism/adaptivity/batches/extensions/check_rounds.py) · [Check the browser certificates](tests/rounds.js)
 
-**最大列容量要多大，才会每问都等一次回信？** 在上表后四行，完整有限搜索给出的最小值依次是 **5、6、6、8**。九列时，容量上限为 7 的 29,330,686 组设置中没有一组必须七问七轮。上限放到 8，出现了 4 组。再放到 9，累计 **[12 组](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) / 289,166,592 组**，其中 10 组只能先查第七列。十列时，检查了上限为 7 的全部 **53,674,472** 组设置，没有八问八轮的例子。如果这种账本存在，至少有一列的容量要达到 8。
+**最大列容量要多大，才会每问都等一次回信？** 在上表后四行，完整有限搜索给出的最小值依次是 **5、6、6、8**。九列时，容量上限为 7 的 29,330,686 组设置中没有一组必须七问七轮。上限放到 8，出现了 4 组。再放到 9，累计 **[12 组](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) / 289,166,592 组**，其中 10 组只能先查第七列。十列时，检查了上限为 8 的全部 **189,789,204** 组设置，没有八问八轮的例子。如果这种账本存在，至少有一列的容量要达到 9。
 
 **[993 synthetic settings](tourism/adaptivity/batches/extensions/data/round-witnesses.csv) need at least four rounds at optimal cost.** Direct replay across 41,073,100 setting–row pairs finds 850 requiring four rounds, 93 requiring five, 38 requiring six and 12 requiring seven. These are the distinct hits from [two overlapping searches](tourism/adaptivity/batches/extensions/data/round-grids.csv). The [methods and code](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) distinguish the search for all cases through capacity 6 from the wider search restricted to $A=D=m-2$, where $A$ is the fewest rounds needed at cost $D$.
+
+**九列可以按公式构造。** 我们把最大容量从 8 逐步增加到 15，按[同一组公式](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md#constructing-nine-column-cases)生成 144 组设置。逐行复算后，**144 组都必须七问七轮**，其中 136 组只能先问第七列。12 组也在上面的 993 组里，合计 **1,125 组不同设置**。公式在更大容量上是否仍成立，尚待证明。
 
 ### 两批提问的极限 · How much can two batches cost?
 

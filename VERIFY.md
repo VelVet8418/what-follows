@@ -20,7 +20,7 @@ The default `tools/check.py` run checks both sets of search layers and replays a
 
 The [round guide](tourism/adaptivity/batches/extensions/ROUNDS.md) separates the formal costs from the first-query enumeration. The [data dictionary](tourism/adaptivity/batches/extensions/data/) explains overlapping search grids. Replaying positive instances does not rerun the negative grids.
 
-Use `check_round_data.py --full --jobs 4` in [the extensions directory](tourism/adaptivity/batches/extensions/) to replay every published round witness. The [search protocol](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) explains how to rebuild a layer with a C11 compiler. The [model protocol](tourism/adaptivity/batches/extensions/DECISIONS.md) separates the offline calculations from inference.
+Use `check_round_data.py --full --jobs 4` in [the extensions directory](tourism/adaptivity/batches/extensions/) to replay all 993 grid cases. Use `check_ladder.py --full --jobs 4` in that directory for all 144 constructed cases, including the 12 shared with the grid. The [search protocol](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) explains how to rebuild a layer with a C11 compiler. The [model protocol](tourism/adaptivity/batches/extensions/DECISIONS.md) separates the offline calculations from inference.
 
 The [seven-column paper arguments](tourism/adaptivity/batches/extensions/seven/) have a separate finite check. From the root run `python -B tourism/adaptivity/batches/extensions/seven/verify.py --jobs 3` with Python 3.12. It checks 20 enumerations, including the cases with repeated minimum capacity. The largest small-capacity check can take tens of minutes. Mathematical review of the reductions remains necessary.
 
