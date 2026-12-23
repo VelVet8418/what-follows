@@ -54,6 +54,8 @@ For **144** of these states we also asked for the exact worst-case number of que
 
 [Methods and limitations](tourism/adaptivity/batches/extensions/DECISIONS.md) · [Per-item scores](tourism/adaptivity/batches/extensions/data/decision-scores.csv) · [72 separate test cases](tourism/adaptivity/batches/extensions/data/decision-holdout.csv) · [Offline verifier](tourism/adaptivity/batches/extensions/check_decisions.py)
 
+**72 道新题的决策图可以缩小多少？** 如果某个内部选项只会给对手更多选择，就可以删去它。合并相同节点后，内部节点从 **1,958** 降到 **1,092**，内部选项从 **5,431** 降到 **2,411**。每道题的每一个首问成本都经[逐项复算](tourism/adaptivity/batches/extensions/decision_graphs.py)保持不变。
+
 ### Reproduce or challenge a result
 
 Run from the repository root with Python 3.10+ and Node.js. These checks use only synthetic data and standard libraries.

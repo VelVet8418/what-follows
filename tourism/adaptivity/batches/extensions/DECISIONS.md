@@ -45,6 +45,19 @@ The [72 further states](data/decision-holdout.csv) use **33** different capacity
 
 The inputs were selected from eight-column settings found by the round search, prioritizing unique optima and then hashed order. Each fixed ledger contributes at most one state per depth. Graph prompts are limited to 11,000 characters. This deliberately difficult panel is a separate stress test. Its primary score is joint correctness over all 72 cases, with the same three conditions and grading rules. The [generator](decision_panel.py) pins both prompt manifests, including the 216 follow-up inputs.
 
+## A graph-only comparison fixed before scoring
+
+We can shrink these graphs without changing the cost of **any** first question. At an internal node, an option with successor set $Y$ can be deleted if another option has successor set $X\subsetneq Y$. The adversary's maximum over $X$ is no larger. Apply this rule from leaves upward, merge identical option lists, remove duplicates and discard unreachable nodes. Keep every named root option. The [generator](decision_graphs.py) verifies every root cost against the enumeration.
+
+| Representation across 72 cases | Internal nodes | Internal options | Characters, shuffled | Characters, ordered |
+|---|---:|---:|---:|---:|
+| Full | 1,958 | 5,431 | 66,102 | 61,349 |
+| Pruned | 1,092 | 2,411 | 39,429 | 37,327 |
+
+We reuse the 72 states for this follow-up. A fresh letter map per state is shared across all four conditions. **Ordered** numbers the nodes in depth-first postorder, so every referenced child occurs earlier. It uses no oracle values. The other numbering is shuffled deterministically. In both, the order of options and successors is held fixed for a given representation. Numbering can change text length. There are 288 calls planned, with 281 distinct prompt texts. All 72 cases remain in each denominator.
+
+The primary comparison is strict joint accuracy on pruned ordered versus full shuffled graphs. We also report all four arms, paired gains and losses, truncations and service-reported total tokens. The same request parameters and grading rule apply. This comparison isolates graph presentation after exact preprocessing. It does not test whether a model can build the graph. The input manifest is `72044c9653501ab31e19214b5e9454d0607b82f80f3bfcf52d3858e66f2e2234`.
+
 ## Run offline
 
 Use Python 3.10+ from this directory. No packages, network or account are needed.
@@ -52,6 +65,7 @@ Use Python 3.10+ from this directory. No packages, network or account are needed
 ~~~sh
 python -B check_decisions.py --full
 python -B decision_panel.py --prompts questions.jsonl
+python -B decision_graphs.py --prompts graphs.jsonl
 ~~~
 
-The first command regenerates the full census, checks the two sets of costs and prompt hashes, and recomputes the published comparisons. The second writes a new file containing the exact synthetic user messages for independent runs. Keep the answer CSV separate when testing a solver. [Share a replication](https://github.com/VelVet8418/what-follows/discussions).
+The first command regenerates the full census, checks the two sets of costs and prompt hashes, and recomputes the published comparisons. The other commands write new files containing the exact synthetic user messages for independent runs. Keep the answer CSV separate when testing a solver. [Share a replication](https://github.com/VelVet8418/what-follows/discussions).
