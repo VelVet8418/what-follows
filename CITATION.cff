@@ -4,8 +4,8 @@ title: "What Follows? Open management science experiments"
 type: software
 authors:
   - name: "What Follows? contributors"
-version: "0.1.0"
-date-released: "2026-12-21"
+version: "0.2.0"
+date-released: "2026-12-23"
 repository-code: "https://github.com/VelVet8418/what-follows"
 url: "https://velvet8418.github.io/what-follows/"
 abstract: "Reproducible examples, proofs and research questions on aggregate tourism measures, fair picking orders and corporate reporting."

@@ -4,11 +4,26 @@
 
 [登上夜车](https://velvet8418.github.io/what-follows/) · [English edition](https://velvet8418.github.io/what-follows/?lang=en) · [Research tasks](https://github.com/VelVet8418/what-follows/issues) · [Welcome · 社区第一帖](https://github.com/VelVet8418/what-follows/discussions/6) · [Discussions](https://github.com/VelVet8418/what-follows/discussions) · [Join in 中文 / EN](CONTRIBUTING.md)
 
+## 从数据开始 · Start with the data
+
+给出各月合计和两组客人的全年总数，还要查几个月才能判断两组是否都达标？我们把这个问题做成了可逐条复算的合成基准。下表每行都能独立使用。
+
+| 你想验证什么？ · Question | 下载 · Data | 如何复算 · Method |
+|---|---|---|
+| 同样的提问预算能少等几轮？ · Rounds | [25 costs](docs/rounds.csv) · [985 witnesses](tourism/adaptivity/batches/extensions/data/round-witnesses.csv) | [Search and replay](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) |
+| 限制在两批会多问几次？ · Two batches | [87 witnesses](tourism/adaptivity/batches/extensions/data/two-extra.csv) · [Grid counts](tourism/adaptivity/batches/extensions/data/ranges.csv) | [How eight columns suffice](tourism/adaptivity/batches/extensions/EIGHT.md) · [Open case](tourism/adaptivity/batches/extensions/SEVEN_PROGRESS.md) |
+| 哪一列最值得问？ · Next question | [3,695 states](tourism/adaptivity/batches/extensions/data/decisions.csv) · [72 new cases](tourism/adaptivity/batches/extensions/data/decision-holdout.csv) | [Exact solver](tourism/adaptivity/batches/extensions/decision_bank.py) |
+| 给决策图有多大帮助？ · Model runs | [648 paired scores](tourism/adaptivity/batches/extensions/data/decision-scores.csv) · [288 graph scores](tourism/adaptivity/batches/extensions/data/graph-scores.csv) | [Protocol and scorer](tourism/adaptivity/batches/extensions/DECISIONS.md) |
+
+[Download a release](https://github.com/VelVet8418/what-follows/releases) · [Data dictionary](tourism/adaptivity/batches/extensions/data/) · [Run offline](VERIFY.md) · [Seven-column discussion](https://github.com/VelVet8418/what-follows/discussions/7) · [Ten-column challenge](https://github.com/VelVet8418/what-follows/discussions/11)
+
+All four rows concern **synthetic** ledgers. Search ranges overlap. A negative search covers only its stated range. For work with published data, start with [tourism](tourism/README.md), [financial reporting](disclosure/) or the [reading room](evidence/).
+
 ## 少寄一封信，要多问几次？ · The cost of one fewer round
 
 **九个月，七问，六封信。** 旅店公开每月总夜数和两组客人的全年总数。你要判断两组各自最忙的三个月能否同时达标。每查一个月算一问，一封信可以查多个月。下面这本合成账有 206,032 种分法。逐次七问总能答对，但把七问装进六封信就做不到。多准备一问，一封信也够。
 
-[亲手选月份](https://velvet8418.github.io/what-follows/rounds.html) · [Play in English](https://velvet8418.github.io/what-follows/rounds.html?lang=en) · [看两张回信相同的账](https://velvet8418.github.io/what-follows/rounds.html?n=9&mail=ABCDEFG#play) · [Download 25 costs](docs/rounds.csv) · [Download 87 two-batch witnesses](tourism/adaptivity/batches/extensions/data/two-extra.csv)
+[亲手选月份](https://velvet8418.github.io/what-follows/rounds.html) · [Play in English](https://velvet8418.github.io/what-follows/rounds.html?lang=en) · [看两张回信相同的账](https://velvet8418.github.io/what-follows/rounds.html?n=9&mail=ABCDEFG#play) · [Why seven rounds?](tourism/adaptivity/batches/extensions/ROUNDS.md)
 
 **Forcing all $d$ rounds at optimal cost $d$ takes exactly $d+2$ columns at minimum, for $d=3,\ldots,7$.** In each synthetic problem below, the cheapest guaranteed decision takes $d$ questions. Achieving this cost requires all $d$ rounds. Within a round you have to choose the whole list before seeing any replies. The table reports worst-case optima, with passing counts obtained by enumeration.
 
