@@ -1,6 +1,6 @@
 # Which question comes next? · 下一问该查哪列？
 
-**原题 95/144，给一步计数 98/144，给完整决策图 141/144。** 这项合成实验同时要求选对下一列、报对最坏剩余问数。完整图已经替答题者完成了可行账本枚举和分支整理。原题有 33 次回复达到长度上限，图形条件下只有 1 次。结果衡量三种工作方式，不能归因于模型单独推理能力的变化。
+**在未参与首轮的 72 道合成题上，原题和一步计数都答对 13 题，预计算决策图答对 69 题。** 每题都要同时选对下一列、报对最坏剩余问数。三种条件分别有 55、57、1 次回复达到长度上限。原题和图条件同时给出有效答案的 15 题里，分别答对 13、15 题。改用图以后多答对的 56 题中，有 54 题原先没有有效答案。图的生成器已经完成了枚举和分支整理，结果比较的是三种工作方式。
 
 [3,695 exact states](data/decisions.csv) · [Scores](data/decision-scores.csv) · [72 held-out states](data/decision-holdout.csv) · [Input generator](decision_panel.py) · [Audit](check_decisions.py)
 
@@ -44,6 +44,27 @@ For each of the 12 combinations of $z$ and number of known columns, take the fir
 The [72 further states](data/decision-holdout.csv) use **33** different capacity vectors, all of maximum at most six. Depths 2 through 5 occur 16, 24, 24 and 8 times. Each has at most two optimizing columns. All 72 graph signatures differ from one another and from the original 41. The signature recursively sorts successors and options, preserving root multiplicity and ignoring column letters and node numbers. The two panels can still share subproblems.
 
 The inputs were selected from eight-column settings found by the round search, prioritizing unique optima and then hashed order. Each fixed ledger contributes at most one state per depth. Graph prompts are limited to 11,000 characters. This deliberately difficult panel is a separate stress test. Its primary score is joint correctness over all 72 cases, with the same three conditions and grading rules. The [generator](decision_panel.py) pins both prompt manifests, including the 216 follow-up inputs.
+
+### Results on the 72 new cases
+
+| Input | Valid | Column | Depth | Both | Both at depth ≥3 | Length stops | Total tokens | Median seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Bare ledger | 15 | 13 | 13 | **13/72** | 1/56 | 55 | 1,080,449 | 196.08 |
+| One-step counts | 14 | 13 | 14 | **13/72** | 1/56 | 57 | 1,096,001 | 196.22 |
+| Decision graph | 71 | 70 | 70 | **69/72** | 53/56 | 1 | 314,976 | 23.55 |
+
+| Exact questions left | Cases | Bare | Counts | Graph |
+|---:|---:|---:|---:|---:|
+| 2 | 16 | 12 | 12 | 16 |
+| 3 | 24 | 1 | 1 | 24 |
+| 4 | 24 | 0 | 0 | 22 |
+| 5 | 8 | 0 | 0 | 7 |
+
+The [input commitment](https://github.com/VelVet8418/what-follows/commit/fa89691) preceded this run. The 216 scored replies used the same request settings and returned identifier as the initial 432. Two failed requests were retried. Each case and condition contributes one completed response, including length stops. Relaxed joint counts are 14, 13 and 69.
+
+* Compared with bare inputs, counts gained four cases and lost four. The graph gained 56 and lost none against either alternative. For graph versus bare, 54 of the gains came from cases without a valid bare response. Both gave valid outputs on only 15 cases, with 13 and 15 correct. That subset selects on the outcome of the run.
+* The graph used **70.8% fewer** service-reported tokens than the bare ledger across the panel. Enumeration and graph construction are additional work. An exact program can solve the resulting graph directly, so these numbers establish no advantage over a deterministic solver.
+* The held-out cases have distinct graph signatures, yet they share capacities and subproblems. The sample was selected for difficulty. The dramatic change in truncation matters when interpreting the score. The two panels have different sampling rules and are reported separately.
 
 ## A graph-only comparison fixed before scoring
 

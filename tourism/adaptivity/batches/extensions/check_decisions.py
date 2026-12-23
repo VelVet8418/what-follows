@@ -21,9 +21,9 @@ def paired(start, end):
     return wins, losses, p
 
 
-def check(item, case):
+def check(item, case, arms=ARMS):
     assert item['model'] == 'glm-5.3-flash'
-    assert item['finish'] in ('stop', 'length') and item['arm'] in ARMS
+    assert item['finish'] in ('stop', 'length') and item['arm'] in arms
     assert item['valid'] in ('0', '1') and item['relaxed_both'] in ('0', '1')
     ms, tokens = float(item['elapsed_ms']), int(item['total_tokens'])
     assert isfinite(ms) and ms > 0 and tokens > 0
@@ -31,7 +31,9 @@ def check(item, case):
     if ok:
         assert item['finish'] == 'stop'
         regret, delta = int(item['regret']), int(item['depth_delta'])
-        assert regret in (0, 1) and 1 <= int(case['depth'])+delta <= 8-len(case['known'])
+        d = int(case['depth'])
+        costs = {int(v) for k, v in case.items() if k.startswith('cost_') and v}
+        assert d+regret in costs and regret in (0, 1) and 1 <= d+delta <= 8-len(case['known'])
     else:
         assert item['regret'] == item['depth_delta'] == ''
     col = ok and regret == 0
@@ -43,11 +45,11 @@ def check(item, case):
                 length=item['finish'] == 'length', tokens=tokens, ms=ms)
 
 
-def report(name, cases, shapes, data):
+def report(name, cases, shapes, data, arms=ARMS):
     ids = sorted(cases)
     print(name, len(ids), 'states', len(set(shapes.values())), 'graph signatures')
     totals = {}
-    for arm in ARMS:
+    for arm in arms:
         results = [data[key, arm] for key in ids]
         grouped = defaultdict(list)
         for key, result in zip(ids, results):
@@ -56,11 +58,20 @@ def report(name, cases, shapes, data):
         stats['median_ms'] = round(median(t['ms'] for t in results), 2)
         stats['equal_signature'] = round(mean(mean(a) for a in grouped.values()), 6)
         stats['both_depth_3_plus'] = sum(data[k, arm]['both'] for k in ids if int(cases[k]['depth']) >= 3)
-        totals[arm] = stats['both']
+        stats['both_by_depth'] = {
+            d: sum(data[k, arm]['both'] for k in ids if int(cases[k]['depth']) == d)
+            for d in sorted({int(cases[k]['depth']) for k in ids})
+        }
+        totals[arm] = tuple(stats[k] for k in
+                            ('valid', 'column', 'depth', 'both', 'relaxed', 'length',
+                             'tokens', 'both_depth_3_plus'))
         print(arm, stats)
-    for x, y in combinations(ARMS, 2):
+    for x, y in combinations(arms, 2):
         gain, loss, p = paired(*([data[k, arm]['both'] for k in ids] for arm in (x, y)))
-        assert gain-loss == totals[y]-totals[x]
+        assert gain-loss == totals[y][3]-totals[x][3]
+        common = [k for k in ids if data[k, x]['valid'] and data[k, y]['valid']]
+        print('valid in both arms', len(common), 'correct',
+              [sum(data[k, arm]['both'] for k in common) for arm in (x, y)])
         print(x, 'to', y, 'gained', gain, 'lost', loss, 'paired p', format(p, '.8g'))
     return totals
 
@@ -74,7 +85,7 @@ def main():
     if args.full:
         check_census()
     records = load('decision-scores.csv')
-    assert {r['panel'] for r in records} <= set(HASHES)
+    assert len(records) == 648 and {r['panel'] for r in records} == set(HASHES)
     seen = set()
     for name, source, generate, size, n_shapes in (
         ('initial', [a for a in load() if a['panel'] == '1'], panel, 144, 41),
@@ -96,13 +107,16 @@ def main():
                 key, arm = row['id'], row['arm']
                 assert (key, arm) not in data
                 data[key, arm] = check(row, cases[key])
-        if not data and name == 'holdout':
-            print('holdout inputs verified, no scores in this release')
-            continue
         assert data.keys() == requests.keys()
         totals = report(name, cases, shapes, data)
         if name == 'initial':
-            assert totals == dict(bare=95, counts=98, network=141)
+            assert totals == dict(bare=(104, 98, 96, 95, 100, 33, 1228443, 15),
+                                  counts=(101, 98, 100, 98, 111, 24, 1207020, 24),
+                                  network=(142, 142, 141, 141, 141, 1, 388575, 46))
+        else:
+            assert totals == dict(bare=(15, 13, 13, 13, 14, 55, 1080449, 1),
+                                  counts=(14, 13, 14, 13, 13, 57, 1096001, 1),
+                                  network=(71, 70, 70, 69, 69, 1, 314976, 53))
     print('PASS', len(records), 'score records')
 
 

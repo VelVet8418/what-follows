@@ -50,7 +50,14 @@
 
 在 [3,695 个合成决策状态](tourism/adaptivity/batches/extensions/data/decisions.csv)中，选最大容量列有 2,747 次最优。改为尽量缩小仍有两种答案的最大分组，命中 3,337 次。两种办法都只预测下一列。
 
-For **144** of these states we also asked for the exact worst-case number of questions left. The returned model identifier was `glm-5.3-flash`. With identical output limits it got **both** parts right on **95/144** bare problems, **98/144** with one-step counts and **141/144** with a precomputed decision graph. Graph construction handles enumeration in advance. The three conditions had 33, 24 and 1 length stops respectively.
+**还要报对最坏剩余问数时，预计算的决策图能帮多少忙？** 我们固定题目和输出上限，让智谱服务在三种输入下作答。表中每格先列两项都对的题数，再列因长度上限而截断的次数。第二轮的 72 种图互不相同，也都没在第一轮出现过。
+
+| 合成题组 · Jointly correct / cases · length stops | 原题 · Bare | 一步计数 · Counts | 决策图 · Graph |
+|---|---:|---:|---:|
+| 首轮 · Initial | 95/144 · 33 | 98/144 · 24 | 141/144 · 1 |
+| 新题 · Held out | 13/72 · 55 | 13/72 · 57 | **69/72 · 1** |
+
+The service returned `glm-5.3-flash`. On the 56 held-out cases requiring at least three more questions, joint scores were **1, 1 and 53**. Graph construction does the enumeration in advance. Of the 56 gains over bare input on the whole panel, 54 came on cases without a valid bare answer. These are workflow results on selected synthetic tasks.
 
 [Methods and limitations](tourism/adaptivity/batches/extensions/DECISIONS.md) · [Per-item scores](tourism/adaptivity/batches/extensions/data/decision-scores.csv) · [72 separate test cases](tourism/adaptivity/batches/extensions/data/decision-holdout.csv) · [Offline verifier](tourism/adaptivity/batches/extensions/check_decisions.py)
 
