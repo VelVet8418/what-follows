@@ -121,6 +121,9 @@ def prepare():
     assert len(maps) == 72 and len(requests) == 288 and len(set(requests.values())) == 281
     assert stats["full"]["nodes"] == stats["ordered"]["nodes"] == 1958
     assert stats["pruned"]["nodes"] == stats["pruned_ordered"]["nodes"] == 1092
+    assert stats["full"]["choices"] == stats["ordered"]["choices"] == 5431
+    assert stats["pruned"]["choices"] == stats["pruned_ordered"]["choices"] == 2411
+    assert [stats[arm]["chars"] for arm in ARMS] == [66102, 61349, 39429, 37327]
     for arm, summary in stats.items():
         print(arm, dict(summary))
     print("prompts", len(requests), "unique texts", len(set(requests.values())))

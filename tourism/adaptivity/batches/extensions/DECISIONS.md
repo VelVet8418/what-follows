@@ -75,9 +75,26 @@ We can shrink these graphs without changing the cost of **any** first question. 
 | Full | 1,958 | 5,431 | 66,102 | 61,349 |
 | Pruned | 1,092 | 2,411 | 39,429 | 37,327 |
 
-We reuse the 72 states for this follow-up. A fresh letter map per state is shared across all four conditions. **Ordered** numbers the nodes in depth-first postorder, so every referenced child occurs earlier. It uses no oracle values. The other numbering is shuffled deterministically. In both, the order of options and successors is held fixed for a given representation. Numbering can change text length. There are 288 calls planned, with 281 distinct prompt texts. All 72 cases remain in each denominator.
+We reuse the 72 states for this follow-up. A fresh letter map per state is shared across all four conditions. **Ordered** numbers the nodes in depth-first postorder, so every referenced child occurs earlier. It uses no oracle values. The other numbering is shuffled deterministically. In both, the order of options and successors is held fixed for a given representation. Numbering can change text length. The 288 scored calls cover 281 distinct prompt texts. All 72 cases remain in each denominator.
 
 The primary comparison is strict joint accuracy on pruned ordered versus full shuffled graphs. We also report all four arms, paired gains and losses, truncations and service-reported total tokens. The same request parameters and grading rule apply. This comparison isolates graph presentation after exact preprocessing. It does not test whether a model can build the graph. The input manifest is `72044c9653501ab31e19214b5e9454d0607b82f80f3bfcf52d3858e66f2e2234`.
+
+### Graph results · 288 scored responses
+
+**压缩保留了全部首问成本，模型的严格得分却没有提高。** 同一批 72 道题，完整乱序图答对 69 题，剪枝并排序后答对 65 题。后者有 51 题用的 token 更少。允许单个合法 JSON 对象前后有说明文字，两种条件都答对 69 题。
+
+| Input | Valid | Column | Depth | Both | Both at depth ≥3 | Length stops | Total tokens | Median seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Full, shuffled | 72 | 71 | 70 | **69/72** | 53/56 | 0 | 312,565 | 23.05 |
+| Full, ordered | 71 | 69 | 68 | **66/72** | 52/56 | 0 | 284,834 | 21.94 |
+| Pruned, shuffled | 70 | 69 | 68 | **67/72** | 53/56 | 1 | 260,428 | 22.50 |
+| Pruned, ordered | 66 | 65 | 65 | **65/72** | 51/56 | 2 | 224,687 | 17.46 |
+
+The [four inputs and primary contrast](https://github.com/VelVet8418/what-follows/commit/35f28cb603a01e00af6c0a4e3eee575c180fe49b) were fixed before this comparison. The service returned `glm-5.3-flash` on every scored response. After service errors, the run resumed from completed cases. There were 13 failed request records. The table counts one returned response for each item and condition, including invalid responses. [All 288 derived observations](data/graph-scores.csv) are available.
+
+* Against full shuffled, the pruned ordered arm gained three cases and lost seven, a difference of −4/72 or **−5.6 percentage points**. The exact paired sign calculation gives $p=0.34375$ under the assumptions above. This sample establishes neither a strict accuracy benefit nor equivalence.
+* The same comparison saved 87,878 service-reported tokens (**28.1%**) in aggregate, with lower usage on 51 of 72 cases. Input and output tokens are included. Graph preparation, failures and retries are outside these totals.
+* A single JSON object surrounded by text gives joint scores of 69, 66, 67 and 69. Among the 66 cases with valid answers on both primary arms, strict scores were 63 and 65. These secondary checks help identify formatting effects. They select on responses or change the grading rule.
 
 ## Run offline
 
@@ -85,8 +102,21 @@ Use Python 3.10+ from this directory. No packages, network or account are needed
 
 ~~~sh
 python -B check_decisions.py --full
+python -B check_graph_scores.py
 python -B decision_panel.py --prompts questions.jsonl
 python -B decision_graphs.py --prompts graphs.jsonl
 ~~~
 
-The first command regenerates the full census, checks the two sets of costs and prompt hashes, and recomputes the published comparisons. The other commands write new files containing the exact synthetic user messages for independent runs. Keep the answer CSV separate when testing a solver. [Share a replication](https://github.com/VelVet8418/what-follows/discussions).
+The first two commands rebuild the exact labels and prompt hashes and check the score arithmetic. The last two write synthetic messages for independent runs. Keep answer CSVs away from the solver. Only send the `prompt` string to the solver. Save its displayed letters unchanged.
+
+### Score your own run
+
+Use one JSONL file per panel and arm, one object per case. Copy `id` and `arm` from the generated file, place the original response string in `text` and record `finish` as `stop`, `length` or `error`. A failed request gets `"text":""`. You may include `prompt_sha`, the SHA-256 digest of the UTF-8 prompt. The scorer rejects missing, repeated or unknown items. It treats a length stop, service failure or malformed response as incorrect.
+
+~~~sh
+python -B score_decisions.py --self-test
+python -B score_decisions.py holdout bare responses.jsonl
+python -B score_decisions.py graphs pruned_ordered other-responses.jsonl
+~~~
+
+`questions.jsonl` covers both the `initial` and `holdout` panels. Use the identifiers in [the 72-row file](data/decision-holdout.csv) to select the latter. Choose `bare`, `counts` or `network`. For `graphs.jsonl` use `graphs` with `full`, `ordered`, `pruned` or `pruned_ordered`. [score_decisions.py](score_decisions.py) reverses the label map, accepts any optimal column and reports joint and separate scores by arm and joint scores by depth. It reads local files and makes no service requests. [Share a replication](https://github.com/VelVet8418/what-follows/discussions) with the panel, method, output budget, failures and denominators.

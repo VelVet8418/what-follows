@@ -63,6 +63,8 @@ The service returned `glm-5.3-flash`. On the 56 held-out cases requiring at leas
 
 **72 道新题的决策图可以缩小多少？** 如果某个内部选项只会给对手更多选择，就可以删去它。合并相同节点后，内部节点从 **1,958** 降到 **1,092**，内部选项从 **5,431** 降到 **2,411**。每道题的每一个首问成本都经[逐项复算](tourism/adaptivity/batches/extensions/decision_graphs.py)保持不变。
 
+**图变小后，模型答得更准吗？** 在[另做的 288 次测试](tourism/adaptivity/batches/extensions/data/graph-scores.csv)里，完整乱序图与剪枝排序图的严格得分分别为 **69/72、65/72**。后者总用量从 312,565 降至 224,687 token，少了 **28.1%**。若允许唯一的 JSON 答案前后带说明，两者都是 69/72。[用自己的结果参测](tourism/adaptivity/batches/extensions/DECISIONS.md#score-your-own-run)。
+
 ### Reproduce or challenge a result
 
 Run from the repository root with Python 3.10+ and Node.js. These checks use only synthetic data and standard libraries.
@@ -73,9 +75,10 @@ python -B tourism/adaptivity/batches/extensions/check_rounds.py --full
 python -B tourism/adaptivity/batches/extensions/check_release.py --full
 python -B tourism/adaptivity/batches/extensions/check_decisions.py --full
 python -B tourism/adaptivity/batches/extensions/check_round_data.py --extreme --jobs 2
+python -B tourism/adaptivity/batches/extensions/check_graph_scores.py
 ~~~
 
-The first command checks **264,567** rows, **5,616** adversary nodes and **46,984** possible batches. The second independently solves all five instances. The third recomputes all 87 hits. The fourth rebuilds the next-question census and checks the score calculations. The fifth verifies coverage and replays all 53 cases with $A=D=m-2$. See [VERIFY.md](VERIFY.md) for Lean and the longer checks. AI assisted this work. The formal statements, finite runs and real-world interpretations have different scopes. Independent human review is open.
+The first command checks **264,567** rows, **5,616** adversary nodes and **46,984** possible batches. The second independently solves all five instances. The third recomputes all 87 hits. The fourth rebuilds the next-question census and checks the score calculations. The fifth verifies coverage and replays all 53 cases with $A=D=m-2$. The last checks the graph variants and all 288 scores. See [VERIFY.md](VERIFY.md) for Lean and the longer checks. AI assisted this work. The formal statements, finite runs and real-world interpretations have different scopes. Independent human review is open.
 
 **可接手的两道题**　[七列能否让两批多问两次？](https://github.com/VelVet8418/what-follows/discussions/7#discussioncomment-20659062) [十列能否让八问必须分八轮？](https://github.com/VelVet8418/what-follows/discussions/11)在[社区讨论区](https://github.com/VelVet8418/what-follows/discussions)留下合成例子、复算记录、早期文献或反例即可。A useful first contribution is a single reproducible case. Please include column totals, row totals, cutoffs and the check you ran.
 
