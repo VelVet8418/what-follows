@@ -40,6 +40,14 @@
 * **Eight columns suffice for a loss of two.** An [eight-column ledger](tourism/adaptivity/batches/extensions/EIGHT.md) takes five questions sequentially and seven in two batches. Across [84 distinct parameter settings](tourism/adaptivity/batches/extensions/data/) direct replay gives 78 cases with costs $(4,6)$ and six with $(5,7)$. The replay covers 996,180 setting–row pairs. The [three search grids](tourism/adaptivity/batches/extensions/data/ranges.csv) overlap. Their counts must be read separately.
 * **A larger column need not make questioning harder.** In an [unbounded family](tourism/adaptivity/batches/extensions/FOUR.md) increasing one capacity and one cutoff together gives sequential costs **4 → 5 → 4**, with two-batch cost fixed at 6. [A separate theorem](tourism/adaptivity/batches/extensions/BALANCE.md) shows when the most balanced questions fail to decide the predicate.
 
+### 下一问选哪列？ · Can a model pick the next question?
+
+在 [3,695 个合成决策状态](tourism/adaptivity/batches/extensions/data/decisions.csv)中，选最大容量列有 2,747 次最优。改为尽量缩小仍有两种答案的最大分组，命中 3,337 次。两种办法都只预测下一列。
+
+For **144** of these states we also asked for the exact worst-case number of questions left. The returned model identifier was `glm-5.3-flash`. With identical output limits it got **both** parts right on **95/144** bare problems, **98/144** with one-step counts and **141/144** with a precomputed decision graph. Graph construction handles enumeration in advance. The three conditions had 33, 24 and 1 length stops respectively.
+
+[Methods and limitations](tourism/adaptivity/batches/extensions/DECISIONS.md) · [Per-item scores](tourism/adaptivity/batches/extensions/data/decision-scores.csv) · [72 separate test cases](tourism/adaptivity/batches/extensions/data/decision-holdout.csv) · [Offline verifier](tourism/adaptivity/batches/extensions/check_decisions.py)
+
 ### Reproduce or challenge a result
 
 Run from the repository root with Python 3.10+ and Node.js. These checks use only synthetic data and standard libraries.
@@ -48,9 +56,10 @@ Run from the repository root with Python 3.10+ and Node.js. These checks use onl
 node tests/rounds.js
 python -B tourism/adaptivity/batches/extensions/check_rounds.py --full
 python -B tourism/adaptivity/batches/extensions/check_release.py --full
+python -B tourism/adaptivity/batches/extensions/check_decisions.py --full
 ~~~
 
-The first command checks **264,567** rows, **5,616** adversary nodes and **46,984** possible batches. The second independently solves all five instances. The third recomputes all 84 hits. See [VERIFY.md](VERIFY.md) for Lean and the longer checks. AI assisted this work. The formal statements, finite runs and real-world interpretations have different scopes. Independent human review is open.
+The first command checks **264,567** rows, **5,616** adversary nodes and **46,984** possible batches. The second independently solves all five instances. The third recomputes all 84 hits. The fourth rebuilds the next-question census and checks the score calculations. See [VERIFY.md](VERIFY.md) for Lean and the longer checks. AI assisted this work. The formal statements, finite runs and real-world interpretations have different scopes. Independent human review is open.
 
 **可接手的两道题**　[七列能否让两批多问两次？](https://github.com/VelVet8418/what-follows/discussions/7#discussioncomment-20659062) [十列能否让八问必须分八轮？](https://github.com/VelVet8418/what-follows/discussions/11)在[社区讨论区](https://github.com/VelVet8418/what-follows/discussions)留下合成例子、复算记录、早期文献或反例即可。A useful first contribution is a single reproducible case. Please include column totals, row totals, cutoffs and the check you ran.
 

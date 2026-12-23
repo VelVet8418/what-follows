@@ -1,0 +1,57 @@
+# Which question comes next? · 下一问该查哪列？
+
+**原题 95/144，给一步计数 98/144，给完整决策图 141/144。** 这项合成实验同时要求选对下一列、报对最坏剩余问数。完整图已经替答题者完成了可行账本枚举和分支整理。原题有 33 次回复达到长度上限，图形条件下只有 1 次。结果衡量三种工作方式，不能归因于模型单独推理能力的变化。
+
+[3,695 exact states](data/decisions.csv) · [Scores](data/decision-scores.csv) · [72 held-out states](data/decision-holdout.csv) · [Input generator](decision_panel.py) · [Audit](check_decisions.py)
+
+## One case by hand
+
+With capacities $(16,8,6,4,2,2,1,1)$ and $R=17$, take the largest three entries in each row and require sums of at least 17 and 18. Suppose $x_A=12,x_E=2,x_F=x_G=0$. Of the 16 compatible tables, exactly one passes. Asking D reveals whether its first entry is 3. If it is, the total fixes every other hidden entry at zero. Every other D reply fails. Asking B, C or H first can leave a mixed reply and cost two questions. Look up `000434b4416bb402` in the data.
+
+## Exact census
+
+Use the three [eight-column ledgers](FOUR.md) with $c=(15+z,8,6,4,2,2,1,1)$, $z=0,1,2$, $R=U=17$ and $V=17+z$. All nonnegative integer splits with those public margins are possible. The goal is to minimize the worst number of additional full-column queries, including the next query. A correct answer may name **any** optimal column.
+
+[decision_bank.py](decision_bank.py) enumerates partial replies on one to four columns. Within an equal-capacity block take the first available positions and put their replies in descending order. Keep a state only if both decisions are possible, every unread column can vary, and different first questions have different optimal costs. For each candidate, partition **all** compatible rows by the reply. The cost is one plus the maximum child value. Pure groups have value zero, other groups take the minimum over informative questions.
+
+| States | Unique optimum | Largest unread | Smallest worst group | Smallest worst mixed group |
+|---|---:|---:|---:|---:|
+| All 3,695 | 2,466 | 2,747 | 2,747 | 3,337 |
+| Initial 144 | 81 | 102 | 102 | 126 |
+| Held-out 72 | 37 | 21 | 21 | 21 |
+
+These heuristics predict only the column. Ties use the earliest original letter. `balanced` minimizes the largest reply group. `ambiguous` counts only groups containing both decisions, with maximum zero if there are none. Even allowing favorable tie-breaking, **182** census states have no optimal column among the most balanced choices. For `ambiguous` that number is **153**. All three earliest-letter heuristics miss together on **283** states.
+
+Each row lists capacities, first total, inclusive thresholds, the known letters and their first-row replies in corresponding order. `feasible` and `passing` count completions, `depth` gives the exact value, `optimal` names every minimizer and `cost_A` through `cost_H` give the cost of each first choice. Blank costs are known columns. `all_balanced` and `all_ambiguous` include every tied choice.
+
+## Matched experiment · December 23, 2026
+
+For each of the 12 combinations of $z$ and number of known columns, take the first 12 states in ascending order of the SHA-256 based identifier in [the generator](decision_bank.py). The initial panel has 59, 37, 40 and 8 cases of depths 1 through 4. It was also used in earlier exploratory runs. In this comparison the displayed column letters, graph node numbers, option order and request order were permuted deterministically. Each case uses the same letter map in all three conditions.
+
+| Input | Valid | Column | Depth | Both | Both at depth ≥3 | Length stops | Total tokens | Median seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Bare ledger | 104 | 98 | 96 | **95/144** | 15/48 | 33 | 1,228,443 | 77.75 |
+| One-step counts | 101 | 98 | 100 | **98/144** | 24/48 | 24 | 1,207,020 | 81.75 |
+| Decision graph | 142 | 142 | 141 | **141/144** | 46/48 | 1 | 388,575 | 20.75 |
+
+* `bare` provides the margins, rules and known entries in Chinese. `counts` adds the passing and failing counts for each unresolved next reply. `network` gives an anonymous acyclic decision graph and the minimax recurrence. Solved replies, duplicate successors and uninformative questions have been removed. Every possible root question remains named. Internal duplicate options are merged. A short deterministic solver recovers **all** root costs from the graph alone.
+* The API request used `glm-4.7`. The service returned the model identifier `glm-5.3-flash` on all 432 scored responses. One user message, temperature 0.1, thinking disabled in the request, no streaming and the same requested output cap of 16,384 tokens were used for each arm. Token counts are service-reported totals. Times exclude preparation of the decision graph. A resumed run kept completed cases and filled missing responses. Totals cover the scored responses only.
+* Strict grading requires a normal stop and a single JSON object with exactly two unique keys. `column` must name an unread position and `depth` must be an integer from one to the number of unread positions. Truncation and invalid output count as errors. Allowing surrounding text around a single well-formed object changes joint scores to 100, 111 and 141. The [score sheet](data/decision-scores.csv) retains per-item flags, excess cost, depth error, tokens and elapsed milliseconds. Blank errors denote invalid outputs. Raw responses are omitted. Offline verification checks arithmetic and the exact oracle. It cannot reparse the original responses or guarantee a rerun returns identical answers.
+* On joint correctness, counts gained 24 cases and lost 21 against bare. The graph gained 49 and lost 3. Exact two-sided paired sign calculations give $p=0.766$ and $1.04\times10^{-11}$ respectively under independent, exchangeable discordant signs. These are descriptive diagnostics. The cases share three ledgers and **41** distinct anonymous graph signatures, the largest represented 27 times. Giving each signature equal weight gives **43.0%, 58.5%, 97.0%**. These are selected synthetic tasks. No population inference or general model ranking follows.
+
+## A separate panel fixed before its model run
+
+The [72 further states](data/decision-holdout.csv) use **33** different capacity vectors, all of maximum at most six. Depths 2 through 5 occur 16, 24, 24 and 8 times. Each has at most two optimizing columns. All 72 graph signatures differ from one another and from the original 41. The signature recursively sorts successors and options, preserving root multiplicity and ignoring column letters and node numbers. The two panels can still share subproblems.
+
+The inputs were selected from eight-column settings found by the round search, prioritizing unique optima and then hashed order. Each fixed ledger contributes at most one state per depth. Graph prompts are limited to 11,000 characters. This deliberately difficult panel is a separate stress test. Its primary score is joint correctness over all 72 cases, with the same three conditions and grading rules. The [generator](decision_panel.py) pins both prompt manifests, including the 216 follow-up inputs.
+
+## Run offline
+
+Use Python 3.10+ from this directory. No packages, network or account are needed.
+
+~~~sh
+python -B check_decisions.py --full
+python -B decision_panel.py --prompts questions.jsonl
+~~~
+
+The first command regenerates the full census, checks the two sets of costs and prompt hashes, and recomputes the published comparisons. The second writes a new file containing the exact synthetic user messages for independent runs. Keep the answer CSV separate when testing a solver. [Share a replication](https://github.com/VelVet8418/what-follows/discussions).
