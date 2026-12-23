@@ -4,7 +4,7 @@ from functools import cache
 from majority import FIRST, S, mask, safe, ideals, probes
 
 
-def expand(f, l, h, root=None):
+def expand(f, l, h):
     out = []
     for x in f:
         out.append(
@@ -65,7 +65,7 @@ def tieok(g, lc):
     )
 
 
-def plans(f, l, h, ties, near, cross):
+def records(f, l, h, ties, near, cross, additional=None):
     states = []
 
     def add(x, w, p, k=6, tag=None):
@@ -77,7 +77,7 @@ def plans(f, l, h, ties, near, cross):
         p |= mask(i for i, ab in enumerate(PAIRS) if set(ab) <= zeros)
         states.append((bit, p, k, tag))
 
-    for x, _, _, p in expand(f, l, h):
+    for x, _, _, p in expand(f, l, h if additional is None else frozenset()):
         y = S - x
         for i in (y | {6}) if x not in h else {6}:
             add(x, {i}, p)
@@ -126,6 +126,13 @@ def plans(f, l, h, ties, near, cross):
                     safe(a | {6}, m, False, frozenset())
                     | mask(i for i, ab in enumerate(PAIRS) if set(ab) == {6, m}),
                 )
+    if additional is not None:
+        additional(add)
+    return states
+
+
+def plans(f, l, h, ties, near, cross, additional=None):
+    states = records(f, l, h, ties, near, cross, additional)
     for first, pairs in FIRST:
         rows = {}
         for word, p, k, tag in states:
@@ -237,15 +244,14 @@ def marker(l, i, cross, ties):
     )
 
 
-cc = Counter()
 order = ideals()
 
 
-def source():
+def source(larger):
     for f in {u - v for u in order for v in order if v < u} | {frozenset()}:
         for h in {f & t for t in order}:
             l = f - h
-            if not probes(f, f, h):
+            if not probes(f, f, frozenset() if larger else h):
                 continue
             for j in range(5, -1, -1):
                 ties = frozenset(range(j, 6))
@@ -254,58 +260,67 @@ def source():
                 yield f, l, h, ties
 
 
-for f, l, h, ties in source():
-    cc["input"] += 1
-    for H in order:
-        if H & f != h or H - f not in order or H | f not in order or not valid(H, ties):
-            continue
-        for near in {l & i for i in order}:
-            if not valid(near, ties):
+def retained(cc, larger=False):
+    """Allow a hidden marker with two X positions only for the unit minimum."""
+    for f, l, h, ties in source(larger):
+        allowed = frozenset() if larger else h
+        cc["input"] += 1
+        for H in order:
+            if H & f != h or H - f not in order or H | f not in order or not valid(H, ties):
                 continue
-            lc = linked(near) | linked(h)
-            if min(ties) - 1 in lc or not all(tieok(g, lc) for g in (H, near, f, h)):
-                continue
-            cross = [
-                (x, k)
-                for x in H
-                if ties - x
-                for k in x
-                if (x - {k}) | {max(ties - x)} not in H | near
-            ]
-            if any(len(ties - x) == 1 and any(i < k for i in S - x) for x, k in cross):
-                continue
-            if any(
-                x != z
-                and k == j
-                and len(ties - x) == len(ties - z) == 1
-                and ties - x == ties - z
-                and x in h
-                and z in h
-                for x, k in cross
-                for z, j in cross
-            ):
-                continue
-            if any(len(ties - x) >= 2 and len(ties) > len(ties - x) for x, k in cross):
-                continue
-            forced = []
-            for x, k in cross:
-                y = S - x
-                w = y & ties
-                if len(w) < 3:
-                    forced.append(x | (w if len(w) == 1 else y - w))
-            rr = set.intersection(set(roots(f, f, h)), *forced)
-            if not any(marker(l, i, cross, ties) for i in rr):
-                continue
-            if not joint(f, h, ties, near, cross):
-                continue
-            cc["valid"] += 1
-            if not plans(f, l, h, ties, near, cross):
-                cc["special"] += 1
-                group = frozenset((1, 2, 3))
-                assert not cross and near == l == {frozenset((i, 4, 5)) for i in group}
-                base = frozenset({frozenset((0, 4, 5))})
-                assert (ties == {4, 5} and h == base) or (
-                    ties == {5} and h == base | {(group - {i}) | {5} for i in group}
-                ), (ties, f, l, h)
-print(dict(cc))
-print("exceptions 0")
+            for near in {l & i for i in order}:
+                if not valid(near, ties):
+                    continue
+                lc = linked(near) | linked(h)
+                if min(ties) - 1 in lc or not all(tieok(g, lc) for g in (H, near, f, h)):
+                    continue
+                cross = [
+                    (x, k)
+                    for x in H
+                    if ties - x
+                    for k in x
+                    if (x - {k}) | {max(ties - x)} not in H | near
+                ]
+                if any(len(ties - x) == 1 and any(i < k for i in S - x) for x, k in cross):
+                    continue
+                if any(
+                    x != z
+                    and k == j
+                    and len(ties - x) == len(ties - z) == 1
+                    and ties - x == ties - z
+                    and x in h
+                    and z in h
+                    for x, k in cross
+                    for z, j in cross
+                ):
+                    continue
+                if any(len(ties - x) >= 2 and len(ties) > len(ties - x) for x, k in cross):
+                    continue
+                forced = []
+                for x, k in cross:
+                    y = S - x
+                    w = y & ties
+                    if len(w) < 3:
+                        forced.append(x | (w if len(w) == 1 else y - w))
+                rr = set.intersection(set(roots(f, f, allowed)), *forced)
+                if not any(marker(l, i, cross, ties) for i in rr):
+                    continue
+                if not joint(f, allowed, ties, near, cross):
+                    continue
+                cc["valid"] += 1
+                yield f, l, h, ties, near, cross, H
+
+
+if __name__ == "__main__":
+    cc = Counter()
+    for f, l, h, ties, near, cross, _ in retained(cc):
+        if not plans(f, l, h, ties, near, cross):
+            cc["special"] += 1
+            group = frozenset((1, 2, 3))
+            assert not cross and near == l == {frozenset((i, 4, 5)) for i in group}
+            base = frozenset({frozenset((0, 4, 5))})
+            assert (ties == {4, 5} and h == base) or (
+                ties == {5} and h == base | {(group - {i}) | {5} for i in group}
+            ), (ties, f, l, h)
+    print(dict(cc))
+    print("exceptions 0")

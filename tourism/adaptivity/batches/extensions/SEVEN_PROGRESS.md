@@ -29,14 +29,14 @@ The [seven-column example](ROUNDS.md) with $D=5$ and $B_2=6$ shows that the wors
 Let $q$ be the smallest capacity and $p$ the second smallest, counting repetitions. Put $L=R-U$, $K=S-V$ and $B=L+K$. Any example still capable of a two-question gap must satisfy
 
 $$
-B\ge p+q \quad\text{and}\quad B>2q.
+B\ge p+q+1.
 $$
 
 The [proof map](seven/) combines mathematical arguments with finite program checks. Below $p+q$ the witnessing triples must be disjoint. At equality they can intersect in only one position. When $p=q$, [one-unit](seven/ONE.md), [two-unit](seven/TWO.md) and [small-parameter](seven/FINITE.md) arguments finish the cases left by the [earlier reductions](seven/BALANCED.md). The five small pairs alone use 5,335 sorted tails, with arbitrary large capacities represented by bounded data.
 
-Order the slacks so $L\le K$. At equality the [boundary arguments](seven/#cases-on-the-first-overlap-boundary), including [the unit minimum](seven/LAST_UNIT.md) and [the two-unit slack](seven/SHORT_TWO.md), leave only $p>q>L=1$. Values $B>p+q$ remain open. These further reductions depend on mathematical case coverage and are not Lean-certified.
+For $p>q$, order the slacks so $L\le K$. The [equality cases](seven/#cases-on-the-first-overlap-boundary) include [the unit minimum](seven/LAST_UNIT.md), [two units](seven/SHORT_TWO.md) and [one unit below both minima](seven/SHORT_ONE.md). The last argument uses a separate compression for $(p,q)=(3,2)$ and a final test on ten abstract patterns for $p\ge4$. The bound on $B$ depends on these reductions and has no Lean certificate. The general problem for $B>p+q$ remains open.
 
-From the repository root use Python 3.12 for the 36 programs.
+From the repository root use Python 3.12 for the 38 programs.
 
 ~~~sh
 python -B tourism/adaptivity/batches/extensions/seven/verify.py --jobs 3

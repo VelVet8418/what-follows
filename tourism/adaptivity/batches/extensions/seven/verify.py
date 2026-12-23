@@ -14,6 +14,8 @@ import sys
 HERE = Path(__file__).resolve().parent
 # Match named stages even if the print order changes.
 CHECKS = {
+    "short_one": {"input": 3916, "valid": 337, "special": 10, "states": 81},
+    "small_one": {"tails": 462, "rows": 70920, "easy": 389, "plan": 16606, "split": 14174},
     "last_unit": {"input": 10067, "valid": 346, "special": 2},
     "short_two": {"asked": 171, "hidden": 57, "replacement": 3, "uniform": 3,
                   "suffix patterns": 11, "interior": 3},
@@ -182,6 +184,9 @@ def check(name):
 
 
 REGRESSION = {
+    "short_one_sample": [
+        {"rows": 196454, "large marker": 41506, "above": 1464, "moves": 1241634}
+    ],
     "row_transfers": [
         {"rows": 81165, "moves": 439896, "shared": 984},
         {"rows": 197593, "moves": 1465985, "shared": 1021},
@@ -205,7 +210,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--regression", action="store_true",
-                        help="Run only the three supplementary sample checks.")
+                        help="Run only the supplementary sample checks.")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("Use a positive worker count.")

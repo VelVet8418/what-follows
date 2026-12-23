@@ -23,7 +23,7 @@ The [round guide](tourism/adaptivity/batches/extensions/ROUNDS.md) separates the
 
 Use `check_round_data.py --full --jobs 4` in [the extensions directory](tourism/adaptivity/batches/extensions/) to replay all 993 grid cases. Use `check_ladder.py --full --jobs 4` in that directory for all 144 constructed cases, including the 12 shared with the grid. The [search protocol](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) explains how to rebuild a layer with a C11 compiler. The [model protocol](tourism/adaptivity/batches/extensions/DECISIONS.md) separates the offline calculations from inference.
 
-The [seven-column paper arguments](tourism/adaptivity/batches/extensions/seven/) have a separate finite check. From the root run `python -B tourism/adaptivity/batches/extensions/seven/verify.py --jobs 3` with Python 3.12. It runs 36 checks. Add `--regression` to run only the three additional numerical samples. The largest small-capacity check can take tens of minutes. Mathematical review of the reductions remains necessary.
+The [seven-column paper arguments](tourism/adaptivity/batches/extensions/seven/) have a separate finite check. From the root run `python -B tourism/adaptivity/batches/extensions/seven/verify.py --jobs 3` with Python 3.12. It runs 38 checks. Add `--regression` to run only the four additional numerical samples. The largest small-capacity check can take tens of minutes. Mathematical review of the reductions remains necessary.
 
 ## Local checks
 

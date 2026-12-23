@@ -1,12 +1,12 @@
 # Seven columns with positive slack · 七列还剩哪些情况？
 
-**七列若有两问差距，两行的合计余量必须至少达到最小和次小容量之和。** 取等时只剩一个分支，最小容量至少为 2，次小容量更大，而且有一行只比门槛多 1。这里的排除结论依赖数学推导和有限程序检查。七列的一般问题仍然开放。
+**七列若有两问差距，两行的合计余量必须严格大于最小和次小容量之和。** 例如最小的两列是 3 和 5，两行合计至少要比各自门槛多 9。这里的排除结论依赖数学推导和有限程序检查。超过这个界的情况仍然开放。
 
 ## Statement and scope
 
 Fix seven positive integer capacities $c_1\ge\cdots\ge c_7$, with $p=c_6$ and $q=c_7$. A feasible first row $x$ consists of integers between zero and the respective capacities, with sum $R$. The complementary row $y=c-x$ has sum $R'$. The answer is yes if each row's top three entries sum to at least its own inclusive cutoff, $U$ or $V$. The two triples can differ. A query reveals one column. $D$ is the minimum worst-case cost with sequential questions, and $B_2$ is the corresponding minimum with at most two batches.
 
-Write $L=R-U$, $K=R'-V$ and $B=L+K$. Exchange rows if needed so $1\le L\le K$. **For arbitrary positive capacities, $D\le4$ implies $B_2\le5$ when $B<p+q$.** It also implies $B_2\le5$ at $B=p+q$ if either $p=q$, $L\ge2$ or $q=1$. Thus a two-query loss would need $B>p+q$, or $B=p+q$ with $p>q>L=1$.
+Write $L=R-U$, $K=R'-V$ and $B=L+K$. Exchange rows if needed so $1\le L\le K$. **For arbitrary positive capacities with $1\le L\le K$, if $B\le p+q$ then $D\le4$ implies $B_2\le5$.** Combining this with the general reduction, a two-query loss requires $B\ge p+q+1$.
 
 The [Lean reduction](../formal/SevenGeneral.lean) isolates the remaining positive, double-strict, $(D,B_2)=(4,6)$ case even if the original capacities are unordered or include zeros. **The additional exclusions on this page use mathematical arguments and finite Python checks.** They have no Lean certificate. Independent review is open. The unrestricted seven-column question remains open.
 
@@ -48,6 +48,7 @@ In this table $B=p+q$. The previous table includes the repeated minimum for $L\g
 | $q=L=1$, $p=K\ge3$ | [One unit in both roles](ONE_SLACK.md) resolves the two exceptional patterns with a direct plan. |
 | $p>q>L\ge4$ | [Large separation](SHORT.md) provides the family check. [A modified reply](CHARGE.md) extends it to every $q>L$. |
 | $q=L=1$, $p=K=2$ | [The last unit case](LAST_UNIT.md) gives an extra charge and tests the crossings with both tied members. |
+| $p>q>L=1$ | [One unit below both minima](SHORT_ONE.md) combines the unit-minimum records with a probe on additional disjoint witnesses. |
 | $p>q>L=2$ | [Two units below both minima](SHORT_TWO.md) adds a separate analysis of the interior intersections. |
 | $p>q>L=3$ | [Three-unit mixed leaves](THREE_SHORT.md) changes the last stage of the preceding argument. |
 
@@ -98,6 +99,8 @@ python -B verify.py --jobs 3
 | [unit_short.py](unit_short.py) | three possible roots and three ordinary families |
 | [one_slack.py](one_slack.py) | 10,067 inputs, 365 survivors and two special cases |
 | [last_unit.py](last_unit.py) | 10,067 inputs, 346 survivors and two special cases |
+| [short_one.py](short_one.py) | 3,916 inputs, 337 retained, ten final patterns and 81 states |
+| [small_one.py](small_one.py) | 462 sorted tails, 70,920 retained coded rows |
 | [short_two.py](short_two.py) | 171 asked-marker and 57 hidden-marker checks, 11 suffix patterns including three interior cases |
 | [short.py](short.py) | 2,332 projections, 3,318 expanded families and 10 root cases |
 | [three.py](three.py) | 171 asked-marker, 57 hidden-marker and 17 increased-capacity checks |
@@ -106,8 +109,9 @@ Each row reports a different stage of a finite argument. They overlap and cannot
 
 ### Supplementary sample checks
 
-Run `python -B verify.py --regression --jobs 3` for three additional checks on numerical examples. These do not establish the unbounded implications.
+Run `python -B verify.py --regression --jobs 3` for four additional checks on numerical examples. These do not establish the unbounded implications.
 
+* [short_one_sample.py](short_one_sample.py) compares coded safe pairs with 1,241,634 directed transfers on 196,454 passing rows, including 41,506 with a first entry of at least two in the smallest column.
 * [row_transfers.py](row_transfers.py) checks 1,905,881 directed unit moves over 278,758 generated passing rows, including 2,005 deliberately shared cases. Cases may repeat.
 * [numeric.py](numeric.py) exercises 537,918 parameter choices in the mixed cases of [SHORT](SHORT.md).
 * [charged.py](charged.py) exercises 149,110 charged baselines. The [discussion of the 167 cases](CHARGE.md) explains when the repeated-X check needs larger actual capacities.
