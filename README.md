@@ -63,7 +63,7 @@ Both rows can have nights outside their three busiest months. Under this strict 
 
 [Proof and assumptions](tourism/adaptivity/batches/extensions/ROUNDS.md) · [Lean theorem](tourism/adaptivity/batches/extensions/formal/RoundSharp.lean) · [Independent search](tourism/adaptivity/batches/extensions/check_rounds.py) · [Check the browser certificates](tests/rounds.js)
 
-**最大列容量要多大，才会每问都等一次回信？** 在上表后四行，完整有限搜索给出的最小值依次是 **5、6、6、8**。九列时，容量上限为 7 的 29,330,686 组设置中没有一组必须七问七轮。上限放到 8，出现了 4 组。再放到 9，累计 **[12 组](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) / 289,166,592 组**，其中 10 组只能先查第七列。十列时，检查了上限为 8 的全部 **189,789,204** 组设置，没有八问八轮的例子。如果这种账本存在，至少有一列的容量要达到 9。
+**最大列容量要多大，才会每问都等一次回信？** 在上表后四行，完整有限搜索给出的最小值依次是 **5、6、6、8**。九列时，容量上限为 7 的 29,330,686 组设置中没有一组必须七问七轮。上限放到 8，出现了 4 组。再放到 9，累计 **[12 组](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) / 289,166,592 组**，其中 10 组只能先查第七列。十列时，检查了上限为 9 的全部 **596,124,510** 组设置，没有八问八轮的例子。如果这种账本存在，至少有一列的容量要达到 **10**。可以逐行查看[十列的 43,758 组容量](tourism/adaptivity/batches/extensions/data/round-10-9.csv)和[六至九列的 31,999 组容量](tourism/adaptivity/batches/extensions/data/round-vectors.csv)，包括零命中的记录。
 
 **[993 synthetic settings](tourism/adaptivity/batches/extensions/data/round-witnesses.csv) need at least four rounds at optimal cost.** Direct replay across 41,073,100 setting–row pairs finds 850 requiring four rounds, 93 requiring five, 38 requiring six and 12 requiring seven. These are the distinct hits from [two overlapping searches](tourism/adaptivity/batches/extensions/data/round-grids.csv). The [methods and code](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) distinguish the search for all cases through capacity 6 from the wider search restricted to $A=D=m-2$, where $A$ is the fewest rounds needed at cost $D$.
 

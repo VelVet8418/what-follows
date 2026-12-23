@@ -181,6 +181,7 @@ def questions(full):
         python(folder+'/batches/exact','check_family.py','--smoke',show=True)
     python(ext,'check_capacity.py',show=True)
     python(ext,'check_round_data.py',show=True)
+    python(ext,'check_round_vectors.py',show=True)
     python(ext,'check_ladder.py',show=True)
     python(ext,'ladder_intervals.py',*(['--full'] if full else []),show=True)
     python(ext,'ladder_counts.py',show=True)

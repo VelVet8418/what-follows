@@ -17,7 +17,7 @@ DATA = Path(__file__).resolve().parent / 'data'
 METRICS = 'prefix fixed two three four five six'.split()
 # Committed end points. A missing final layer must fail the coverage check.
 RANGES = {'rounds': {6: 6, 7: 6, 8: 6, 9: 6},
-          'diagonal': {6: 6, 7: 6, 8: 8, 9: 9, 10: 8}}
+          'diagonal': {6: 6, 7: 6, 8: 8, 9: 9, 10: 9}}
 
 
 def read(name, fields):
