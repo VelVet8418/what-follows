@@ -68,9 +68,11 @@ def read_masks(engine, c, *, r0=None, d0=None):
     return got
 
 
-def diagonal_check(c, all_costs, r0=None):
+def diagonal_check(c, all_costs, targets, r0=None):
     want = sorted([(*key,a) for key,a in all_costs.items() if key[-1] == a == len(c)-2])
     assert sorted(diagonal.test(c, r0=r0)['hits']) == want, (c,want)
+    for engine in targets:
+        assert sorted(diagonal.test(c, r0=r0, engine=engine)['hits']) == want, (c,want)
 
 
 def main():
@@ -102,6 +104,7 @@ def check(lib, count):
     small = RoundScan(lib,8,10)
     large = RoundScan(lib,8,20)
     diagonal.setup(lib,8,19)
+    targets = [diagonal.targeted_engine(lib,8,power) for power in (10,19)]
     for n in range(6,10):
         candidates = [c for c in combinations_with_replacement(range(5,0,-1),n)
                       if prod(a+1 for a in c)<=12000]
@@ -111,7 +114,7 @@ def check(lib, count):
             got = read_masks(large,c)
             assert got == want, (c, sorted(set(got.items())^set(want.items()))[:10])
             assert read_masks(small,c) == got
-            diagonal_check(c,got)
+            diagonal_check(c,got,targets)
             stats['nontrivial'] += len(got)
             stats['vectors'] += 1
         print(n,'columns',dict(stats),flush=True)
@@ -119,11 +122,13 @@ def check(lib, count):
         d = len(c)-2
         got = read_masks(large,c,r0=r,d0=d)
         assert got[r,u,v,d] == d
-        diagonal_check(c,got,r0=r)
+        diagonal_check(c,got,targets,r0=r)
         print('control',c,r,u,v,d,flush=True)
     # The diagonal interface also supports ten or more columns.
     for n in (10,11,12):
         assert not diagonal.test((2,)*n)['hits']
+        for engine in targets:
+            assert not diagonal.test((2,)*n, engine=engine)['hits']
 
 
 if __name__ == '__main__':

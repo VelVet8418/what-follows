@@ -8,7 +8,7 @@
 
 **九个月，七问，六封信。** 旅店公开每月总夜数和两组客人的全年总数。你要判断两组各自最忙的三个月能否同时达标。每查一个月算一问，一封信可以查多个月。下面这本合成账有 206,032 种分法。逐次七问总能答对，但把七问装进六封信就做不到。多准备一问，一封信也够。
 
-[亲手选月份](https://velvet8418.github.io/what-follows/rounds.html) · [Play in English](https://velvet8418.github.io/what-follows/rounds.html?lang=en) · [看两张回信相同的账](https://velvet8418.github.io/what-follows/rounds.html?n=9&mail=ABCDEFG#play) · [Download 25 costs](docs/rounds.csv) · [Download 84 witnesses](tourism/adaptivity/batches/extensions/data/two-extra.csv)
+[亲手选月份](https://velvet8418.github.io/what-follows/rounds.html) · [Play in English](https://velvet8418.github.io/what-follows/rounds.html?lang=en) · [看两张回信相同的账](https://velvet8418.github.io/what-follows/rounds.html?n=9&mail=ABCDEFG#play) · [Download 25 costs](docs/rounds.csv) · [Download 87 two-batch witnesses](tourism/adaptivity/batches/extensions/data/two-extra.csv)
 
 **Forcing all $d$ rounds at optimal cost $d$ takes exactly $d+2$ columns at minimum, for $d=3,\ldots,7$.** In each synthetic problem below, the cheapest guaranteed decision takes $d$ questions. Achieving this cost requires all $d$ rounds. Within a round you have to choose the whole list before seeing any replies. The table reports worst-case optima, with passing counts obtained by enumeration.
 
@@ -22,7 +22,7 @@
 
 [Proof and assumptions](tourism/adaptivity/batches/extensions/ROUNDS.md) · [Lean theorem](tourism/adaptivity/batches/extensions/formal/RoundSharp.lean) · [Independent search](tourism/adaptivity/batches/extensions/check_rounds.py) · [Check the browser certificates](tests/rounds.js)
 
-**最大列容量要多大，才会每问都等一次回信？** 在上表后四行，完整有限搜索给出的最小值依次是 **5、6、6、8**。九列时，容量上限为 7 的 29,330,686 组设置中没有一组必须七问七轮。上限放到 8，出现了 [4 组](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md)。十列、上限为 6 的 13,091,188 组中没有八问八轮的例子。更大的容量仍有待检查。
+**最大列容量要多大，才会每问都等一次回信？** 在上表后四行，完整有限搜索给出的最小值依次是 **5、6、6、8**。九列时，容量上限为 7 的 29,330,686 组设置中没有一组必须七问七轮。上限放到 8，出现了 [4 组](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md)。十列时，检查了上限为 7 的全部 **53,674,472** 组设置，没有八问八轮的例子。如果这种账本存在，至少有一列的容量要达到 8。
 
 **[985 synthetic settings](tourism/adaptivity/batches/extensions/data/round-witnesses.csv) need at least four rounds at optimal cost.** Direct replay across 36,588,095 setting–row pairs finds 850 requiring four rounds, 93 requiring five, 38 requiring six and four requiring seven. These are the distinct hits from [two overlapping searches](tourism/adaptivity/batches/extensions/data/round-grids.csv). The [methods and code](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) distinguish the search for all cases through capacity 6 from the wider search restricted to $A=D=m-2$, where $A$ is the fewest rounds needed at cost $D$.
 
@@ -43,7 +43,7 @@
 
 **Finite search.** At seven columns we tested all **77,520** sorted positive capacity vectors with maximum at most **14**. Of **2,321,276,422** raw parameter settings, 5,679,522 survived the initial filters and **0** required two extra queries. The [search ranges and counts](tourism/adaptivity/batches/extensions/data/) include a separate scan by row total. The unrestricted seven-column question remains open.
 
-* **Eight columns suffice for a loss of two.** An [eight-column ledger](tourism/adaptivity/batches/extensions/EIGHT.md) takes five questions sequentially and seven in two batches. Across [84 distinct parameter settings](tourism/adaptivity/batches/extensions/data/) direct replay gives 78 cases with costs $(4,6)$ and six with $(5,7)$. The replay covers 996,180 setting–row pairs. The [three search grids](tourism/adaptivity/batches/extensions/data/ranges.csv) overlap. Their counts must be read separately.
+* **Eight columns suffice for a loss of two.** An [eight-column ledger](tourism/adaptivity/batches/extensions/EIGHT.md) takes five questions sequentially and seven in two batches. Across [87 distinct parameter settings](tourism/adaptivity/batches/extensions/data/) direct replay gives 78 cases with costs $(4,6)$ and nine with $(5,7)$. The replay covers 1,058,845 setting–row pairs, of which 3,446 pass. The [three search grids](tourism/adaptivity/batches/extensions/data/ranges.csv) overlap. Their counts must be read separately.
 * **A larger column need not make questioning harder.** In an [unbounded family](tourism/adaptivity/batches/extensions/FOUR.md) increasing one capacity and one cutoff together gives sequential costs **4 → 5 → 4**, with two-batch cost fixed at 6. [A separate theorem](tourism/adaptivity/batches/extensions/BALANCE.md) shows when the most balanced questions fail to decide the predicate.
 
 ### 下一问选哪列？ · Can a model pick the next question?
@@ -68,7 +68,7 @@ python -B tourism/adaptivity/batches/extensions/check_decisions.py --full
 python -B tourism/adaptivity/batches/extensions/check_round_data.py --extreme --jobs 2
 ~~~
 
-The first command checks **264,567** rows, **5,616** adversary nodes and **46,984** possible batches. The second independently solves all five instances. The third recomputes all 84 hits. The fourth rebuilds the next-question census and checks the score calculations. The fifth verifies coverage and replays all 53 cases with $A=D=m-2$. See [VERIFY.md](VERIFY.md) for Lean and the longer checks. AI assisted this work. The formal statements, finite runs and real-world interpretations have different scopes. Independent human review is open.
+The first command checks **264,567** rows, **5,616** adversary nodes and **46,984** possible batches. The second independently solves all five instances. The third recomputes all 87 hits. The fourth rebuilds the next-question census and checks the score calculations. The fifth verifies coverage and replays all 53 cases with $A=D=m-2$. See [VERIFY.md](VERIFY.md) for Lean and the longer checks. AI assisted this work. The formal statements, finite runs and real-world interpretations have different scopes. Independent human review is open.
 
 **可接手的两道题**　[七列能否让两批多问两次？](https://github.com/VelVet8418/what-follows/discussions/7#discussioncomment-20659062) [十列能否让八问必须分八轮？](https://github.com/VelVet8418/what-follows/discussions/11)在[社区讨论区](https://github.com/VelVet8418/what-follows/discussions)留下合成例子、复算记录、早期文献或反例即可。A useful first contribution is a single reproducible case. Please include column totals, row totals, cutoffs and the check you ran.
 

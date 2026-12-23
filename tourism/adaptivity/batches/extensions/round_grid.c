@@ -89,3 +89,5 @@ API void diagonal(Scan *s, U c, I n, I total, I r, Bits *out) {
     }
     *out = live;
 }
+
+#include "focus_grid.h"
