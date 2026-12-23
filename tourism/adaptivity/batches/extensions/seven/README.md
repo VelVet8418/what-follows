@@ -1,19 +1,12 @@
 # Seven columns with positive slack · 七列还剩哪些情况？
 
-**七列若有两问差距，两行的合计余量必须严格大于最小容量的两倍。** 进一步，若合计余量恰好等于最小与次小容量之和，二者必须不同，并且至少一行只比门槛多 1 或 2。这里的结论依赖下列数学推导和有限程序检查。七列的一般问题仍然开放。
+**七列若有两问差距，两行的合计余量必须至少达到最小和次小容量之和。** 取等时只剩一个分支，最小容量至少为 2，次小容量更大，而且有一行只比门槛多 1。这里的排除结论依赖数学推导和有限程序检查。七列的一般问题仍然开放。
 
 ## Statement and scope
 
 Fix seven positive integer capacities $c_1\ge\cdots\ge c_7$, with $p=c_6$ and $q=c_7$. A feasible first row $x$ consists of integers between zero and the respective capacities, with sum $R$. The complementary row $y=c-x$ has sum $R'$. The answer is yes if each row's top three entries sum to at least its own inclusive cutoff, $U$ or $V$. The two triples can differ. A query reveals one column. $D$ is the minimum worst-case cost with sequential questions, and $B_2$ is the corresponding minimum with at most two batches.
 
-Write $L=R-U$, $K=R'-V$ and $B=L+K$. Exchange rows if needed so $1\le L\le K$. **For arbitrary capacities, $D\le4$ implies $B_2\le5$ when $B<p+q$, and also in all the following cases of $B=p+q$.**
-
-* The two minima coincide, $p=q$.
-* They differ and $L\ge3$.
-* They differ and $L=2\ge q$.
-* They differ and $L=q=1$ with $p\ge3$.
-
-Thus any candidate for a two-query loss must have $B\ge p+q$ and $B>2q$. On the equality boundary only $p>q>L$ with $L=1,2$, or $(p,q,L,K)=(2,1,1,2)$, is outside this reduction.
+Write $L=R-U$, $K=R'-V$ and $B=L+K$. Exchange rows if needed so $1\le L\le K$. **For arbitrary positive capacities, $D\le4$ implies $B_2\le5$ when $B<p+q$.** It also implies $B_2\le5$ at $B=p+q$ if either $p=q$, $L\ge2$ or $q=1$. Thus a two-query loss would need $B>p+q$, or $B=p+q$ with $p>q>L=1$.
 
 The [Lean reduction](../formal/SevenGeneral.lean) isolates the remaining positive, double-strict, $(D,B_2)=(4,6)$ case even if the original capacities are unordered or include zeros. **The additional exclusions on this page use mathematical arguments and finite Python checks.** They have no Lean certificate. Independent review is open. The unrestricted seven-column question remains open.
 
@@ -54,6 +47,8 @@ In this table $B=p+q$. The previous table includes the repeated minimum for $L\g
 | $p>q=1$, $L\ge2$ | [Both slacks at least three](UNIT_BOUND.md), [smaller slack two](UNIT_SHORT.md), [both slacks two](UNIT_PAIR.md). |
 | $q=L=1$, $p=K\ge3$ | [One unit in both roles](ONE_SLACK.md) resolves the two exceptional patterns with a direct plan. |
 | $p>q>L\ge4$ | [Large separation](SHORT.md) provides the family check. [A modified reply](CHARGE.md) extends it to every $q>L$. |
+| $q=L=1$, $p=K=2$ | [The last unit case](LAST_UNIT.md) gives an extra charge and tests the crossings with both tied members. |
+| $p>q>L=2$ | [Two units below both minima](SHORT_TWO.md) adds a separate analysis of the interior intersections. |
 | $p>q>L=3$ | [Three-unit mixed leaves](THREE_SHORT.md) changes the last stage of the preceding argument. |
 
 **How the cases fit together.** Suppose $B<p+q$. For $q=1$ this gives $B\le p$. If $p=q$ we have $B<2q$. For $p>q$ the small-slack arguments cover $L<q$. If $L\ge q$ and $p=q+1$, both slacks must equal $q$. The remaining case $p\ge q+2$ is exactly the range of [UPPER](UPPER.md) with its final extension.
@@ -102,6 +97,8 @@ python -B verify.py --jobs 3
 | [unit_bound.py](unit_bound.py) | 7,684 oriented families, 8,110 canonical plans, 16 center and 10 top cases |
 | [unit_short.py](unit_short.py) | three possible roots and three ordinary families |
 | [one_slack.py](one_slack.py) | 10,067 inputs, 365 survivors and two special cases |
+| [last_unit.py](last_unit.py) | 10,067 inputs, 346 survivors and two special cases |
+| [short_two.py](short_two.py) | 171 asked-marker and 57 hidden-marker checks, 11 suffix patterns including three interior cases |
 | [short.py](short.py) | 2,332 projections, 3,318 expanded families and 10 root cases |
 | [three.py](three.py) | 171 asked-marker, 57 hidden-marker and 17 increased-capacity checks |
 

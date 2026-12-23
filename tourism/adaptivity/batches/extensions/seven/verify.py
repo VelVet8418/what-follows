@@ -14,6 +14,9 @@ import sys
 HERE = Path(__file__).resolve().parent
 # Match named stages even if the print order changes.
 CHECKS = {
+    "last_unit": {"input": 10067, "valid": 346, "special": 2},
+    "short_two": {"asked": 171, "hidden": 57, "replacement": 3, "uniform": 3,
+                  "suffix patterns": 11, "interior": 3},
     "one_slack": {"input": 10067, "valid": 365, "special": 2},
     "three": {"asked": 171, "hidden": 57, "marker fourth": 4, "increases": 17,
               "Y fourth": 4, "replacement": 3},
