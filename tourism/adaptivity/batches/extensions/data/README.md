@@ -24,6 +24,14 @@ For [one ledger with slack on both sides](../STRICT_EIGHT.md), a third batch red
 * [strict-rounds.csv](strict-rounds.csv) lists the 57 replies after the first two batches that leave both answers possible. It gives every pair that suffices in the final batch and the counts of passing and feasible completions.
 * [strict-pass.csv](strict-pass.csv) lists all 147 **passing** transcripts for the specified strategy. The two pair fields give the order of the replies. The last column gives multiplicity, summing to 305. A feasible transcript missing from the table fails. Run `python -B strict_rows.py` in the parent directory to check all three files.
 
+## Three unbounded classes
+
+[Moving a night between two months](../STRICT_FAMILY.md) gives three different cost profiles. These files use column order A to H, which can put D before C in capacity.
+
+* [strict-forms.csv](strict-forms.csv) encodes every passing first row. Each cell `a b c d` denotes $a+bp+ct+dz$ with $z=\max(0,e-2)$. Use just the rows whose `branch` equals $\min(2,e)$. There are 305, 279 and 241 rows on the three branches.
+* [strict-classes.csv](strict-classes.csv) lists the 13 representatives at $p=0$. The five cost fields give worst-case optima for the indicated numbers of batches. `roots` lists every optimal first column in sequential play.
+* [strict-replays.csv](strict-replays.csv) uses the same fields and adds $p$. It covers 108 triples including the 13 representatives. There are 90 settings up to column permutation. `python -B strict_family.py --full --jobs 3` in the parent directory recomputes every row. The first example above and cases in the search grids can also appear here.
+
 ## Files
 
 * [Per-vector results](capacity/) make it possible to reproduce a single capacity vector. There are 198,798 rows across 13 files for the bounded-capacity axis. At seven columns the [layer at maximum 15](capacity/c7-15.csv) adds 38,760 vectors, 1,926,548,654 raw and 4,748,123 retained settings. None requires two extra questions.

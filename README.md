@@ -33,6 +33,18 @@ All six rows concern **synthetic** ledgers. Search ranges overlap. A negative se
 
 Both rows can have nights outside their three busiest months. Under this strict condition, a two-question penalty first becomes possible at **12** for the largest capacity and **9** for the second largest. This ledger attains both. The [lower bounds](tourism/adaptivity/batches/extensions/EIGHT_LIMITS.md) depend on finite searches. The [costs](tourism/adaptivity/batches/extensions/formal/StrictEight.lean), [strategy](tourism/adaptivity/batches/extensions/formal/StrictEightRounds.lean) and [certificate bound](tourism/adaptivity/batches/extensions/formal/StrictEightCert.lean) have Lean proofs.
 
+### 只改两个月，第三批还能省两问吗？
+
+固定两组总数 **19、33** 和门槛 **18、28**。从第三个月移一晚到第四个月，再移一晚。三批的最优成本从 **5** 升到 **6**，又回到 **5**。
+
+| 八个月的合计 · Monthly totals | 达标 / 可行 · Pass / feasible | 一批 | 两批 | 三批 | 四批及以上 |
+|---|---:|---:|---:|---:|---:|
+| 14 11 **11 7** 4 2 2 1 | 305 / 55,012 | 7 | 7 | **5** | 5 |
+| 14 11 **10 8** 4 2 2 1 | 279 / 56,767 | 7 | 7 | **6** | 5 |
+| 14 11 **9 9** 4 2 2 1 | 241 / 57,352 | 7 | 6 | **5** | 5 |
+
+[这三种结果各自延伸到容量没有上限的一族账本](tourism/adaptivity/batches/extensions/STRICT_FAMILY.md)。只看达标行，保留每列取值相等、相差一和触及上下界的关系，就能确定任意批数的最优成本。[这条通用定理](tourism/adaptivity/batches/extensions/formal/PositiveTable.lean)和[三族账本的证据成本](tourism/adaptivity/batches/extensions/formal/StrictFamilyCert.lean)已用 Lean 证明。程序检查 [825 条达标行公式](tourism/adaptivity/batches/extensions/data/strict-forms.csv)和 [13 个代表](tourism/adaptivity/batches/extensions/data/strict-classes.csv)，并逐行复算 [108 组参数](tourism/adaptivity/batches/extensions/data/strict-replays.csv)。按列置换去重后有 90 组设置，**11,597,400** 个“设置与分配”组合中 **23,526** 个达标。
+
 ## 少寄一封信，要多问几次？ · The cost of one fewer round
 
 **九个月，七问，六封信。** 旅店公开每月总夜数和两组客人的全年总数。你要判断两组各自最忙的三个月能否同时达标。每查一个月算一问，一封信可以查多个月。下面这本合成账有 206,032 种分法。逐次七问总能答对，但把七问装进六封信就做不到。多准备一问，一封信也够。

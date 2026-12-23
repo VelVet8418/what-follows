@@ -208,3 +208,5 @@ batches/extensions/formal/StrictEightPlan.lean
 batches/extensions/formal/StrictEight.lean
 batches/extensions/formal/StrictEightCert.lean
 batches/extensions/formal/StrictEightRounds.lean
+batches/extensions/formal/PositiveTable.lean
+batches/extensions/formal/StrictFamilyCert.lean

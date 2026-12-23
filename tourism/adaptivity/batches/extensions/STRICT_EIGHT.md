@@ -13,6 +13,8 @@
 
 [38,452 rows with minimum certificates](data/strict-certificates.csv) · [57 unresolved replies after the first three columns](data/strict-rounds.csv) · [147 passing transcripts](data/strict-pass.csv) · [Python checks](strict_rows.py)
 
+This example is the first member of [a three-parameter family](STRICT_FAMILY.md). Moving one unit between two columns can change the three-batch cost from 5 to 6 and back to 5 while keeping the two row totals and both cutoffs fixed.
+
 ## A strategy you can run by hand
 
 Call the columns A through H in order. All entries are nonnegative integers. Every first row $x$ with $x_i\le c_i$ and sum 17 is possible. The second row is $c-x$. Write the letter of a column for its first-row answer. An answer determines both entries in that column. Cost is the number of columns read, and the requests in a batch are chosen before seeing any answer to that batch.

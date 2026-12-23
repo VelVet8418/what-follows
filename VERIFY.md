@@ -14,6 +14,7 @@ python -B tourism/adaptivity/batches/extensions/ladder_counts.py
 python -B tourism/adaptivity/batches/extensions/check_release.py --full
 python -B tourism/adaptivity/batches/extensions/strict_rows.py
 python -B tourism/adaptivity/batches/extensions/strict_material.py
+python -B tourism/adaptivity/batches/extensions/strict_family.py --full --jobs 3
 python -B tourism/adaptivity/batches/extensions/check_round_data.py --extreme --jobs 2
 python -B tourism/adaptivity/batches/extensions/check_decisions.py --full
 python -B tourism/adaptivity/batches/extensions/check_graph_scores.py
@@ -94,6 +95,8 @@ Run `node tests/thirteen.js` to check the [thirteen-column challenge](https://ve
 For the [family with two columns of capacity three](tourism/adaptivity/batches/gap/TWO_GATES.md), [GatesExact](tourism/adaptivity/batches/gap/gates/GatesExact.lean) checks all four optimal costs. For every common rank $r\ge3$, loss $e$ with $1\le e\le r-1$ is attainable at every size $m\ge3r-2+e$. The full loss $r-1$ is attained from $4r-3$ on. [Proof map and thirteen-column examples](tourism/adaptivity/batches/gap/gates/). This is a construction. The uniform upper bound at larger ranks still depends on a written argument. In the full proofs track, [changing transfers](tourism/adaptivity/batches/gap/check_two_gates.py) test 17 cases and [reply counts](tourism/adaptivity/batches/gap/count_transcripts.py) compute all four costs separately for 14 of them. The row counts are computational.
 
 The default run also checks every minimum certificate, all unresolved first replies after three questions and all passing transcripts of the [three-batch strategy](tourism/adaptivity/batches/extensions/STRICT_EIGHT.md). A second program reconstructs the sequential tree and the lower-bound witnesses. The four StrictEight modules verify the exact costs and the three-batch rule. The two minimum capacities in that note depend on finite exclusions.
+
+For the [three-parameter family](tourism/adaptivity/batches/extensions/STRICT_FAMILY.md), the default run checks the affine forms and all 13 representatives. `--full` checks all 108 direct tests. Lean proves the transfer from matching positive tables and the four-column certificate result for arbitrary parameters. The complete list of forms, the partition into classes and the game solutions use Python.
 
 Run `python -B tourism/adaptivity/batches/extensions/check_nine.py` for the synthetic nine-column witness. This is also part of the default proofs track. The check includes the five-query paths on all 11,234 feasible rows and a common defeating reply for each of the 466 first sets of at most six columns.
 
