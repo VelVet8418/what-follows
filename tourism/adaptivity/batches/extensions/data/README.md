@@ -33,6 +33,8 @@ Every row is a generated mathematical problem. All counts concern possible integ
 
 * [repeat-scores.csv](repeat-scores.csv) repeats all 320 inputs from `shift-scores.csv` using the same schema and `panel=repeat`. Join the two files on `id,arm`. They represent 80 underlying tasks. [REPEAT.md](../REPEAT.md) defines the four-call score, agreement and sensitivity checks.
 
+* [decision-factor.csv](decision-factor.csv) gives 128 new states, each with different complete and unread capacity vectors. The [four representations and two maps](../FACTOR.md) produce 1,024 distinct prompts. The optimal depth always equals the number of unread columns minus two.
+
 At eight columns the [three computational minima](../EIGHT_LIMITS.md) are 9 for the largest capacity, 7 for the second and 13 for the smaller row total. The same witness reaches all three. With the second capacity at most 8, the 84 leader records reduce to six isolated cases and 72 representatives of one unbounded family after identifying row swaps.
 
 For the seven-column total grid the 15 layers contain 96,484,248 capacity vectors counted by layer, including 120 with insufficient total mass. The initial filters retain 535,275,628 settings. Fixed lists settle 529,063,097 of those within one question of the sequential optimum and two batches settle the other 6,212,531. The [verifier](../check_release.py) recomputes the raw denominator and hit count in each layer. Rechecking all negative classifications additionally requires rerunning the grid programs.

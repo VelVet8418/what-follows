@@ -20,6 +20,7 @@ PANELS = {
     "holdout": (ARMS, 72),
     "graphs": (GRAPH_ARMS, 72),
     "shift": (SHIFT_ARMS, 80),
+    "factor": (tuple(f"{k}_{m}" for k in ("full","ordered","pruned","compact") for m in "ab"),128),
 }
 
 
@@ -53,6 +54,12 @@ def grade(row, labels, finish, text):
 
 
 def reference(name, arm=None):
+    if name == "factor":
+        from decision_factor import ARMS as FACTOR_ARMS, cases as factor_cases
+        assert FACTOR_ARMS == PANELS["factor"][0]
+        for row, maps, texts, _, _, _ in factor_cases():
+            yield row, maps[arm[-1]], {arm: texts[arm]}
+        return
     if name == "shift":
         if arm not in SHIFT_ARMS:
             raise ValueError(f"Select one of {SHIFT_ARMS}")

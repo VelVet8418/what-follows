@@ -102,6 +102,8 @@ The service returned `glm-5.3-flash`. On the 56 held-out cases requiring at leas
 
 其中 26 题只有剪枝排序图四次全对，11 题只有完整乱序图四次全对。按题比较，配对检验 $p=0.020$。部分题目来自同一本账，事后把相同容量的题合为 33 组再比较，得到 $p=0.091$。准确率差距对分组方式敏感。用量的方向很一致，**80 题逐题合计都更省，总计少 982,843 token（43.3%）**。这里的用量不含预计算决策图的成本。全部实验共公开 **1,576 条评分**，多种条件复用了相同题目。
 
+**怎样区分剪枝和排序的作用？** [新题与评分方案](tourism/adaptivity/batches/extensions/FACTOR.md)先于模型调用公开。每组容量只选一道题，深度 4 和 5 各 64 道，四种表示各用两套字母，共 1,024 个输入。这里用选项数减二就能猜中深度，难点在于选对唯一的最优首问。[下载 128 道题和每列精确成本](tourism/adaptivity/batches/extensions/data/decision-factor.csv)。
+
 ### Reproduce or challenge a result
 
 Run from the repository root with Python 3.10+ and Node.js. These checks use only synthetic data and standard libraries.

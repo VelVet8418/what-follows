@@ -380,3 +380,21 @@ API void test(Scan *s, U c, I n, I total, I r, I d, Bits *result) {
     if (nonempty(live)) live = batches(s, c, n, total, r, h-1, live);
     result[2] = live;
 }
+
+#if !TOTAL && !TAIL
+/* For a partially read eight-column ledger, return the failure mask of
+   each possible first question at total budget n-2.  All n capacities
+   are still hidden. The queried values so far are summarized in x,y.
+   The caller supplies n output masks. */
+API void first_masks(Scan *s, U c, I n, I total, I r, I x, I y, Bits *result) {
+    for (I i = 0; i < n; ++i) {
+        I w = (c >> (i*CELL)) & MASK, left = total-w;
+        U rest = drop(c, i);
+        Bits bad = {{0}};
+        for (I a = mx(r,left)-left; a <= mn(r,w); ++a) {
+            join(&bad, loss(s, rest, n-1, left, r-a, top(x,a), top(y,w-a), 2, 0));
+        }
+        result[i] = bad;
+    }
+}
+#endif

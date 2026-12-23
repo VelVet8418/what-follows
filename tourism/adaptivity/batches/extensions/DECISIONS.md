@@ -115,6 +115,8 @@ The first two commands rebuild the exact labels and prompt hashes and check the 
 
 [The first run](data/shift-scores.csv) and [the repeat](data/repeat-scores.csv) contribute 320 scores each. [Four-call analysis](REPEAT.md) reports case-level agreement, token use and sensitivity to grouping. In total there are 1,576 derived scores across these experiments. Several experiments reuse cases.
 
+[One capacity vector per case](FACTOR.md) separates pruning from ordering on 128 additional states. The graph size reveals the depth in this selected panel. Each graph has one best first choice.
+
 ### Score your own run
 
 Use one JSONL file per panel and arm, one object per case. Copy `id` and `arm` from the generated file, place the original response string in `text` and record `finish` as `stop`, `length` or `error`. A failed request gets `"text":""`. You may include `prompt_sha`, the SHA-256 digest of the UTF-8 prompt. The scorer rejects missing, repeated or unknown items. It treats a length stop, service failure or malformed response as incorrect.
