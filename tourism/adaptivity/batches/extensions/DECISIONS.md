@@ -113,6 +113,8 @@ python -B decision_graphs.py --prompts graphs.jsonl
 
 The first two commands rebuild the exact labels and prompt hashes and check the score arithmetic. The last two write synthetic messages for independent runs. Keep answer CSVs away from the solver. Only send the `prompt` string to the solver. Save its displayed letters unchanged.
 
+[80 further cases](SHIFT.md) test whether answers survive a second letter map. That panel has four conditions, with 320 [derived scores](data/shift-scores.csv).
+
 ### Score your own run
 
 Use one JSONL file per panel and arm, one object per case. Copy `id` and `arm` from the generated file, place the original response string in `text` and record `finish` as `stop`, `length` or `error`. A failed request gets `"text":""`. You may include `prompt_sha`, the SHA-256 digest of the UTF-8 prompt. The scorer rejects missing, repeated or unknown items. It treats a length stop, service failure or malformed response as incorrect.
@@ -121,6 +123,7 @@ Use one JSONL file per panel and arm, one object per case. Copy `id` and `arm` f
 python -B score_decisions.py --self-test
 python -B score_decisions.py holdout bare responses.jsonl
 python -B score_decisions.py graphs pruned_ordered other-responses.jsonl
+python -B score_decisions.py shift compact_b compact-responses.jsonl
 ~~~
 
 `questions.jsonl` covers both the `initial` and `holdout` panels. Use the identifiers in [the 72-row file](data/decision-holdout.csv) to select the latter. Choose `bare`, `counts` or `network`. For `graphs.jsonl` use `graphs` with `full`, `ordered`, `pruned` or `pruned_ordered`. [score_decisions.py](score_decisions.py) reverses the label map, accepts any optimal column and reports joint and separate scores by arm and joint scores by depth. It reads local files and makes no service requests. [Share a replication](https://github.com/VelVet8418/what-follows/discussions) with the panel, method, output budget, failures and denominators.

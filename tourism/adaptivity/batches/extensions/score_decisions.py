@@ -13,6 +13,14 @@ from pathlib import Path
 from decision_bank import load
 from decision_graphs import ARMS as GRAPH_ARMS, cases
 from decision_panel import ARMS, graph_prompt, holdout, panel
+from decision_shift import ARMS as SHIFT_ARMS, cases as shift_cases
+
+PANELS = {
+    "initial": (ARMS, 144),
+    "holdout": (ARMS, 72),
+    "graphs": (GRAPH_ARMS, 72),
+    "shift": (SHIFT_ARMS, 80),
+}
 
 
 def unique(pairs):
@@ -44,7 +52,13 @@ def grade(row, labels, finish, text):
     return int(row["cost_" + inverse[col]]) - value, depth - value
 
 
-def reference(name):
+def reference(name, arm=None):
+    if name == "shift":
+        if arm not in SHIFT_ARMS:
+            raise ValueError(f"Select one of {SHIFT_ARMS}")
+        for row, maps, versions in shift_cases():
+            yield row, maps[arm[-1]], {arm: graph_prompt(versions[arm][0])}
+        return
     if name == "graphs":
         for row, labels, versions in cases():
             yield row, labels, {a: graph_prompt(g) for a, g in versions.items()}
@@ -78,14 +92,14 @@ def read(path, arm):
 
 
 def evaluate(name, arm, records):
-    arms = GRAPH_ARMS if name == "graphs" else ARMS
+    arms, size = PANELS[name]
     if arm not in arms:
         raise ValueError(f"Select one of {arms}")
     seen = set()
     counts = Counter()
     by_depth = Counter()
     correct = Counter()
-    for row, labels, prompts in reference(name):
+    for row, labels, prompts in reference(name, arm):
         key = row["id"]
         if key not in records:
             raise ValueError(f"No response for {key}. Record service failures as finish=error.")
@@ -109,7 +123,7 @@ def evaluate(name, arm, records):
         correct[depth] += score == (0, 0)
     if records.keys() != seen:
         raise ValueError(f"{len(records.keys() - seen)} unexpected ids")
-    assert len(seen) == (144 if name == "initial" else 72)
+    assert len(seen) == size
     return dict(panel=name, arm=arm, **counts,
                 by_depth={d: dict(both=correct[d], cases=by_depth[d]) for d in sorted(by_depth)})
 
@@ -141,7 +155,7 @@ def main():
         raise SystemExit("Run without -O.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("panel", nargs="?", choices=["initial", "holdout", "graphs"])
+    parser.add_argument("panel", nargs="?", choices=list(PANELS))
     parser.add_argument("arm", nargs="?")
     parser.add_argument("file", type=Path, nargs="?")
     args = parser.parse_args()
