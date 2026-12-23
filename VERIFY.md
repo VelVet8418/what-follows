@@ -19,6 +19,8 @@ The [round guide](tourism/adaptivity/batches/extensions/ROUNDS.md) separates the
 
 Use `check_round_data.py --full --jobs 4` in [the extensions directory](tourism/adaptivity/batches/extensions/) to replay every published round witness. The [search protocol](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) explains how to rebuild a layer with a C11 compiler. The [model protocol](tourism/adaptivity/batches/extensions/DECISIONS.md) separates the offline calculations from inference.
 
+The [seven-column paper arguments](tourism/adaptivity/batches/extensions/seven/) have a separate finite check. From the root run `python -B tourism/adaptivity/batches/extensions/seven/verify.py --jobs 3` with Python 3.12. It checks all eight enumerations. Mathematical review of the reductions remains necessary.
+
 ## Local checks
 
 At the repository root with Python 3.10+:

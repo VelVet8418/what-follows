@@ -39,6 +39,8 @@
 
 **七列只剩一种成本组合。** [Lean 证明](tourism/adaptivity/batches/extensions/formal/SevenGeneral.lean)允许任意列序和非负整数容量。如果七列真要多问两次，每列容量都必须为正，两行门槛都必须严格低于各自总数。逐次恰需四问，两批恰需六问。
 
+**进一步缩小范围。** 设最小、次小容量为 $q,p$，两个门槛分别比各自行总数少 $L,K$。反例还必须满足 **$L+K\ge 2q$ 且 $L+K>p$**。例如最小容量是 5、次小是 12 时，合计余量至少要有 13。这里用的是[数学推导和 8 个有限枚举程序](tourism/adaptivity/batches/extensions/seven/)，对另外五列的大小没有上限。这一步尚未用 Lean 形式化。
+
 **Finite search.** At seven columns we tested all **77,520** sorted positive capacity vectors with maximum at most **14**. Of **2,321,276,422** raw parameter settings, 5,679,522 survived the initial filters and **0** required two extra queries. The [search ranges and counts](tourism/adaptivity/batches/extensions/data/) include a separate scan by row total. The unrestricted seven-column question remains open.
 
 * **Eight columns suffice for a loss of two.** An [eight-column ledger](tourism/adaptivity/batches/extensions/EIGHT.md) takes five questions sequentially and seven in two batches. Across [84 distinct parameter settings](tourism/adaptivity/batches/extensions/data/) direct replay gives 78 cases with costs $(4,6)$ and six with $(5,7)$. The replay covers 996,180 setting–row pairs. The [three search grids](tourism/adaptivity/batches/extensions/data/ranges.csv) overlap. Their counts must be read separately.

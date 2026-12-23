@@ -24,6 +24,22 @@ Take any seven public capacities $c_i\ge 0$ and complementary nonnegative intege
 
 The [seven-column example](ROUNDS.md) with $D=5$ and $B_2=6$ shows that the worst penalty is at least one. [Eight columns](EIGHT.md) suffice for two. The seven-column maximum is still either one or two.
 
+## A further exclusion by finite arguments
+
+Let $q$ be the smallest capacity and $p$ the second smallest, counting repetitions. Put $L=R-U$, $K=S-V$ and $B=L+K$. Any example still capable of a two-question gap must satisfy
+
+$$
+B\ge 2q,\qquad B>p.
+$$
+
+The [proof map and programs](seven/) give mathematical arguments with finite enumerations for $B<2q$ and $B\le p$. No upper limit on the other five capacities is imposed. They also exclude $L=K=q$ when $p>q$ and give further sufficient conditions for $p<B<p+q$. The statements in this section extend beyond the Lean reduction. They rely on the paper arguments and the completeness of the accompanying Python cases.
+
+From the repository root, use Python 3.12 for the eight checks.
+
+~~~sh
+python -B tourism/adaptivity/batches/extensions/seven/verify.py --jobs 3
+~~~
+
 ## Computation and replication
 
 The [search table](data/README.md) gives the exact limits of three overlapping finite searches. A zero count applies only to the stated range. The reduction above uses none of the large search totals. Run the following at the repository root with Lean 4.37.1 and Python 3.10+.
