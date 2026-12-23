@@ -19,7 +19,7 @@ from check_sharp import split, measure
 # Pin each final layer so that a truncated data file cannot pass.
 LIMITS = {
     'capacity': {6: 15, 7: 14, 8: 11},
-    'total': {6: 15, 7: 15, 8: 11},
+    'total': {6: 15, 7: 15, 8: 12},
     'leader': {6: 13, 7: 9, 8: 8},
 }
 
@@ -95,6 +95,47 @@ def ranges():
     return layers
 
 
+def eight_frontier(layers, seen):
+    """Verify three computational minima and the complete leader pattern."""
+    def window(kind, top):
+        data = [t for grid, n, t in layers if grid == kind and n == 8 and t['upper'] <= top]
+        assert max(t['upper'] for t in data) == top
+        return tuple(sum(t[key] for t in data) for key in ('raw', 'hits'))
+
+    assert window('capacity', 8) == (47018672, 0)
+    assert window('capacity', 9) == (131085312, 1)
+    assert window('total', 12) == (9713119710, 0)
+    assert window('leader', 6) == (48193205, 0)
+    assert window('leader', 7) == (183091724, 1)
+    assert window('leader', 8) == (597229610, 84)
+
+    isolated = {
+        ((9, 7, 7, 6, 3, 2, 2, 1), 13, 24),
+        ((10, 8, 6, 5, 3, 2, 2, 1), 14, 23),
+        ((10, 8, 8, 6, 3, 2, 2, 1), 14, 26),
+        ((11, 8, 6, 6, 4, 2, 2, 1), 15, 25),
+        ((11, 8, 8, 7, 3, 2, 2, 1), 15, 27),
+        ((11, 8, 8, 7, 4, 2, 2, 1), 15, 28),
+    }
+    family = {((r+s-24, 8, 6, 4, 2, 2, 1, 1), r, s)
+              for r in range(17, 29) for s in (22, 24, 25, 26, 27, 28)}
+    assert len(family) == 72 and family.isdisjoint(isolated)
+    expected = {}
+    for c, r, s in isolated | family:
+        bound = sum(c[1:]) + c[3]
+        assert sum(c) == r+s and max(r, s) <= bound and sum(c[3:]) > 5
+        if (c, r, s) in isolated:
+            assert max(r, s) < bound
+        d = 4 if (c, r, s) in family else 5
+        if r <= s:
+            expected[c, r, r, s-5] = d
+        if s <= r:
+            expected[c, s, s-5, r] = d
+    assert len(expected) == 84 and min(min(r, sum(c)-r) for c, r, _, _ in expected) == 13
+    assert expected == {k: d for k, d in seen.items() if len(k[0]) == 8 and k[0][1] <= 8}
+    print('Eight columns, second capacity through 8: 6 isolated and 72 family representatives')
+
+
 def main():
     if not __debug__:
         raise SystemExit('Use Python without -O.')
@@ -103,14 +144,14 @@ def main():
     args = parser.parse_args()
     layers = ranges()
     cases = list(read('two-extra.csv'))
-    seen = set()
+    seen = {}
     summary = Counter()
     for index, row in enumerate(cases):
         c = tuple(map(int, row.pop('capacities').split()))
         a = {k: int(v) for k, v in row.items()}
         key = (c, a['R'], a['U'], a['V'])
         assert key not in seen and c == tuple(sorted(c, reverse=True)) and min(c)>0
-        seen.add(key)
+        seen[key] = a['D']
         assert a['D']+2 == a['B2'] == a['F'] == a['P'] and a['Cmax'] == 3
         assert 0 < a['passing'] < a['feasible']
         summary[a['D']] += 1
@@ -144,7 +185,8 @@ def main():
         covered = {case for case in seen if in_range(*case)}
         assert len(covered) == t['hits'], (grid, n, t['upper'])
         matched.update(covered)
-    assert matched == seen
+    assert matched == seen.keys()
+    eight_frontier(layers, seen)
     print('PASS', dict(summary))
 
 

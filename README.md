@@ -54,6 +54,10 @@ All four rows concern **synthetic** ledgers. Search ranges overlap. A negative s
 | 7 | **1 or 2 · 开放** | [Only $(D,B_2)=(4,6)$ can give 2](tourism/adaptivity/batches/extensions/SEVEN_PROGRESS.md) |
 | 8+ | 2 | [八列实例与一般证明](tourism/adaptivity/batches/extensions/EIGHT.md) |
 
+**八列时，同一本账同时达到三个最小值。** 两批比逐次多问两次，最大列至少要有 **9**，第二大列至少要有 **7**，较小的行总数至少要有 **13**。取容量 $(9,7,7,6,3,2,2,1)$，两行总数为 13、24，门槛为 13、19，逐次要问 5 次，两批要问 7 次。这个例子已用 [Lean 证明](tourism/adaptivity/batches/extensions/formal/EightExact.lean)。三个下界依赖[完整有限搜索](tourism/adaptivity/batches/extensions/EIGHT_LIMITS.md)，其中较小行总数不超过 12 的 **9,713,119,710** 组标准化参数都没有出现两问差距。
+
+**Can we describe every example with second capacity at most 8?** Up to swapping the rows and permuting the columns, the [84 leader records](tourism/adaptivity/batches/extensions/EIGHT_LIMITS.md#classification-when-the-second-capacity-is-at-most-eight) give six isolated examples and one unbounded family. In each example one row total equals its cutoff and the other exceeds its cutoff by five. The classification depends on the search. The [family costs](tourism/adaptivity/batches/extensions/FOUR.md) have a separate Lean proof.
+
 **七列只剩一种成本组合。** [Lean 证明](tourism/adaptivity/batches/extensions/formal/SevenGeneral.lean)允许任意列序和非负整数容量。如果七列真要多问两次，每列容量都必须为正，两行门槛都必须严格低于各自总数。逐次恰需四问，两批恰需六问。
 
 **七列反例还需要多大的余量？** 假设最小和次小容量都是 5。两行各自的总数减去达标门槛，再把这两个余量相加，合计至少要有 **11**，才有可能出现两问差距。一般地，若最小、次小容量为 $q,p$，合计余量必须至少达到 $p+q$，同时严格大于 $2q$。恰好达到 $p+q$ 时，只剩下 $p>q\ge2$ 且一行余量为 1 的情形。这个结论来自[数学推导和 36 个检查程序](tourism/adaptivity/batches/extensions/seven/)，对其余五列没有容量上限，尚未用 Lean 形式化。

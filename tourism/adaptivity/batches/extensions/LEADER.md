@@ -4,6 +4,8 @@
 
 **结论分两层。** 例子本身的四项最优成本已经用 Lean 证明。下面的大范围排查依赖程序计算。两个压缩步骤有 Lean 证明，表格里的枚举次数、没有找到例子的范围以及缓存优化都没有逐项形式化。有限搜索留下的六列问题已由[一般定理](SIX.md)解决。七列仍开放。扩展运行的[分层统计与全部命中](data/)另列，以下保留最初找到八列例子的过程。
 
+The [extended results](EIGHT_LIMITS.md) give three simultaneous minima and classify all hits through second capacity 8. The tables below preserve the earlier discovery runs.
+
 ## Common test
 
 All cases are synthetic. Use the [full-column model](../../README.md) and the sum $T_3$ of the three largest entries in each of the two complementary rows. Both thresholds $U,V$ are inclusive. Write $R,S$ for the row totals. Assume positive integer capacities $c_1\ge\cdots\ge c_m$ and positive row totals. A zero total fixes the whole input. Swapping rows allows $R\le S$ at the outset.

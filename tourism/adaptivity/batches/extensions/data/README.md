@@ -9,7 +9,7 @@ Every row is a generated mathematical problem. All counts concern possible integ
 | Largest capacity | 8 | 11 | 788,435,790 | 9 |
 | Smaller row total | 6 | 15 | 2,624,105,668 | 0 |
 | Smaller row total | 7 | 15 | 16,644,684,884 | 0 |
-| Smaller row total | 8 | 11 | 4,093,634,020 | 0 |
+| Smaller row total | 8 | 12 | 9,713,119,710 | 0 |
 | Large-leading-column representatives | 6 | 13 | 1,105,895,601 | 0 |
 | Large-leading-column representatives | 7 | 9 | 382,920,000 | 0 |
 | Large-leading-column representatives | 8 | 8 | 597,229,610 | 84 |
@@ -26,6 +26,8 @@ Every row is a generated mathematical problem. All counts concern possible integ
 * [round-grids.csv](round-grids.csv) lists the overlapping general and diagonal round searches. [round-witnesses.csv](round-witnesses.csv) gives one record per distinct setting with at least four rounds needed at optimal cost in the general grid, plus the additional diagonal hits. `rounds` is the fewest rounds attaining `D`. `roots` lists every optimal sequential first question, in displayed order from A. See [ROUND_GRIDS.md](../ROUND_GRIDS.md) for exact coverage, counts and commands.
 * [round-ladder.csv](round-ladder.csv) uses the same fields as the round witnesses. It contains 144 nine-column settings from [three formulas](../ROUND_GRIDS.md#constructing-nine-column-cases) through maximum capacity 15. Twelve also occur in the grid. The union has 1,125 distinct settings.
 * [decisions.csv](decisions.csv) gives 3,695 exact next-question problems. [decision-holdout.csv](decision-holdout.csv) gives 72 additional cases with different graph signatures. [decision-scores.csv](decision-scores.csv) contains 648 derived scores across two panels and three input conditions. [graph-scores.csv](graph-scores.csv) gives 288 further scores on four representations of the 72 held-out graphs. Both files report one row per item and condition, including invalid replies. The same 72 cases occur in both files. See [DECISIONS.md](../DECISIONS.md) for definitions and limitations.
+
+At eight columns the [three computational minima](../EIGHT_LIMITS.md) are 9 for the largest capacity, 7 for the second and 13 for the smaller row total. The same witness reaches all three. With the second capacity at most 8, the 84 leader records reduce to six isolated cases and 72 representatives of one unbounded family after identifying row swaps.
 
 For the seven-column total grid the 15 layers contain 96,484,248 capacity vectors counted by layer, including 120 with insufficient total mass. The initial filters retain 535,275,628 settings. Fixed lists settle 529,063,097 of those within one question of the sequential optimum and two batches settle the other 6,212,531. The [verifier](../check_release.py) recomputes the raw denominator and hit count in each layer. Rechecking all negative classifications additionally requires rerunning the grid programs.
 
