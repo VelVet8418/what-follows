@@ -4,6 +4,8 @@
 
 The conclusions are computational. The [positive example](formal/EightExact.lean) and the [two reductions](LEADER.md) have Lean proofs. The exclusions depend on complete finite searches. [The data](data/) give layer counts and all positive cases. Rechecking a negative layer requires running its search.
 
+**What if neither row has to concentrate its entire total in three columns?** With both cutoffs strictly below the corresponding totals, the first two minima rise from 9 and 7 to **12 and 9**. A [single example](STRICT_EIGHT.md) attains both. Its worst-case cost drops from seven to five at the third batch, and its largest minimum certificate has size four. The lower bounds use the capacity search through 11 and the second-capacity classification below.
+
 ## Three bounds
 
 Take eight positive integer capacities in descending order, with ties allowed. Two nonnegative integer rows add up to these capacities and have public totals. A pass means that the largest three entries in **each** row sum to at least that row's inclusive cutoff. A query reveals both entries in a column. Let $D$ be the worst-case optimum with sequential queries and $B_2$ the optimum when the lists must be sent in at most two batches.

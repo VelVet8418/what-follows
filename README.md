@@ -10,6 +10,7 @@
 
 | 你想验证什么？ · Question | 下载 · Data | 如何复算 · Method |
 |---|---|---|
+| 第三批能省几问？ · A third batch | [38,452 certificates](tourism/adaptivity/batches/extensions/data/strict-certificates.csv) · [57 unresolved replies](tourism/adaptivity/batches/extensions/data/strict-rounds.csv) · [147 passing transcripts](tourism/adaptivity/batches/extensions/data/strict-pass.csv) | [Strategy, proof and data](tourism/adaptivity/batches/extensions/STRICT_EIGHT.md) |
 | 同样的提问预算能少等几轮？ · Rounds | [25 costs](docs/rounds.csv) · [993 grid cases](tourism/adaptivity/batches/extensions/data/round-witnesses.csv) · [144 constructed](tourism/adaptivity/batches/extensions/data/round-ladder.csv) | [Search and replay](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) |
 | 九列容量可以有多大？ · Unbounded family | [2,618 representatives](tourism/adaptivity/batches/extensions/data/ladder-classes.csv) · [Exact counts](tourism/adaptivity/batches/extensions/data/ladder-counts.csv) | [Reduction and solver](tourism/adaptivity/batches/extensions/LADDER.md) |
 | 限制在两批会多问几次？ · Two batches | [87 witnesses](tourism/adaptivity/batches/extensions/data/two-extra.csv) · [198,798 vectors](tourism/adaptivity/batches/extensions/data/capacity/) · [Grid counts](tourism/adaptivity/batches/extensions/data/ranges.csv) | [How eight columns suffice](tourism/adaptivity/batches/extensions/EIGHT.md) · [Open case](tourism/adaptivity/batches/extensions/SEVEN_PROGRESS.md) |
@@ -18,7 +19,19 @@
 
 [下载数据包 · Download the benchmark kit](https://github.com/VelVet8418/what-follows/releases/latest) · [Data dictionary](tourism/adaptivity/batches/extensions/data/) · [Run offline](VERIFY.md) · [Seven-column discussion](https://github.com/VelVet8418/what-follows/discussions/7) · [Ten-column challenge](https://github.com/VelVet8418/what-follows/discussions/11)
 
-All five rows concern **synthetic** ledgers. Search ranges overlap. A negative search covers only its stated range. For work with published data, start with [tourism](tourism/README.md), [financial reporting](disclosure/) or the [reading room](evidence/).
+All six rows concern **synthetic** ledgers. Search ranges overlap. A negative search covers only its stated range. For work with published data, start with [tourism](tourism/README.md), [financial reporting](disclosure/) or the [reading room](evidence/).
+
+## 多等一次回信，能少查两个月 · A third batch saves two questions
+
+八个月的合计为 **12、9、9、7、4、2、2、1**。两组客人各住了 17 和 29 晚。第一组最忙的三个月加起来要有 16 晚，第二组要有 24 晚。查一个月就知道两组当月各住了几晚。每批要一次选好月份，收到回复后再选下一批。
+
+| 最坏要查几个月？ · Worst-case cost | 一批 · 1 | 两批 · 2 | 三批及以上 · 3+ |
+|---|---:|---:|---:|
+| [Lean 验证的最优值](tourism/adaptivity/batches/extensions/formal/StrictEightRounds.lean) | 7 | 7 | **5** |
+
+**先查第四个月。** 第一组在这个月住了 0 到 4 晚，就接着查第一和第五月。住了 5 到 7 晚，就查第二和第三月。最后只需再查两个月。[完整规则](tourism/adaptivity/batches/extensions/STRICT_EIGHT.md)只有两行。逐行检查 **38,452** 种分配，**305** 种达标。若已经看到完整账本，想让别人核实结论，最难的一本需要出示 **4** 个月的记录。
+
+Both rows can have nights outside their three busiest months. Under this strict condition, a two-question penalty first becomes possible at **12** for the largest capacity and **9** for the second largest. This ledger attains both. The [lower bounds](tourism/adaptivity/batches/extensions/EIGHT_LIMITS.md) depend on finite searches. The [costs](tourism/adaptivity/batches/extensions/formal/StrictEight.lean), [strategy](tourism/adaptivity/batches/extensions/formal/StrictEightRounds.lean) and [certificate bound](tourism/adaptivity/batches/extensions/formal/StrictEightCert.lean) have Lean proofs.
 
 ## 少寄一封信，要多问几次？ · The cost of one fewer round
 

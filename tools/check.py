@@ -174,6 +174,8 @@ def questions(full):
     python(ext+'/review','five.py')
     python(ext,'check_nine.py',show=True)
     python(ext,'check_eight.py',show=True)
+    python(ext,'strict_rows.py',show=True)
+    python(ext,'strict_material.py',show=True)
     if not full:
         python(folder+'/batches/exact','check_family.py','--smoke',show=True)
     python(ext,'check_capacity.py',show=True)

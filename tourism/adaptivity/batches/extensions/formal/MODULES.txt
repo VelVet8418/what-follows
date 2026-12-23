@@ -204,3 +204,7 @@ batches/extensions/formal/ColumnSort.lean
 batches/extensions/formal/SevenSort.lean
 batches/extensions/formal/SevenGeneral.lean
 batches/extensions/formal/LadderLimit.lean
+batches/extensions/formal/StrictEightPlan.lean
+batches/extensions/formal/StrictEight.lean
+batches/extensions/formal/StrictEightCert.lean
+batches/extensions/formal/StrictEightRounds.lean

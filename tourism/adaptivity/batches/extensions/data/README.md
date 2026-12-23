@@ -16,6 +16,14 @@ Every row is a generated mathematical problem. All counts concern possible integ
 
 **[七列仍开放](../SEVEN_PROGRESS.md)。** 限制最大容量、较小行总数和第二大容量是三种不同的排查方式。前两种有交叉，第三种还用了数学压缩。表中原始设置数包括被必要条件提前筛掉的情形。同一布尔决策可以对应多个设置。零命中只能说明列出的有限范围内没找到反例。
 
+## A three-batch strategy
+
+For [one ledger with slack on both sides](../STRICT_EIGHT.md), a third batch reduces the worst case from seven questions to five. These files describe different views of the same 38,452 feasible rows.
+
+* [strict-certificates.csv](strict-certificates.csv) gives every first row `x`, its label, the minimum number of columns that force that label, one such set and the number of minimum sets. Each letter denotes a column from A to H.
+* [strict-rounds.csv](strict-rounds.csv) lists the 57 replies after the first two batches that leave both answers possible. It gives every pair that suffices in the final batch and the counts of passing and feasible completions.
+* [strict-pass.csv](strict-pass.csv) lists all 147 **passing** transcripts for the specified strategy. The two pair fields give the order of the replies. The last column gives multiplicity, summing to 305. A feasible transcript missing from the table fails. Run `python -B strict_rows.py` in the parent directory to check all three files.
+
 ## Files
 
 * [Per-vector results](capacity/) make it possible to reproduce a single capacity vector. There are 198,798 rows across 13 files for the bounded-capacity axis. At seven columns the [layer at maximum 15](capacity/c7-15.csv) adds 38,760 vectors, 1,926,548,654 raw and 4,748,123 retained settings. None requires two extra questions.
