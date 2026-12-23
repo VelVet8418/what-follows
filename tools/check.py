@@ -176,9 +176,12 @@ def questions(full):
     python(ext,'check_eight.py',show=True)
     if not full:
         python(folder+'/batches/exact','check_family.py','--smoke',show=True)
-    for script in ('check_four.py','check_rounds.py','check_balance.py'):
+    python(ext,'check_round_data.py',show=True)
+    for script in ('check_four.py','check_rounds.py','check_balance.py','check_release.py'):
         python(ext,script,*(['--full'] if full else []),show=True)
     if full:
+        python(ext,'check_decisions.py','--full',show=True)
+        python(ext,'decision_graphs.py',show=True)
         python(ext,'round_export.py',show=True)
         python(ext,'check_jump.py','5',show=True)
         python(ext,'verify_exact.py','8',show=True)
