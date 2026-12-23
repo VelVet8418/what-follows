@@ -14,6 +14,17 @@ import sys
 HERE = Path(__file__).resolve().parent
 # Match named stages even if the print order changes.
 CHECKS = {
+    "dynamic": {
+        "nonempty families": 1376,
+        "six-position probe": 479,
+        "expanded families": 104,
+        "patterns": 9568,
+        "residual patterns": 3470,
+        "order-compatible patterns": 364,
+        "loose choices": 3522,
+        "tie checks": 32,
+    },
+    "lowtotal": {"ideals": 352, "easy": 7, "one hard": 12},
     "majority": {
         "patterns": 207296,
         "order-compatible patterns": 15352,

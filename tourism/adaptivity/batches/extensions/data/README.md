@@ -8,10 +8,10 @@ Every row is a generated mathematical problem. All counts concern possible integ
 | Largest capacity | 7 | 14 | 2,321,276,422 | 0 |
 | Largest capacity | 8 | 11 | 788,435,790 | 9 |
 | Smaller row total | 6 | 15 | 2,624,105,668 | 0 |
-| Smaller row total | 7 | 14 | 8,773,388,516 | 0 |
+| Smaller row total | 7 | 15 | 16,644,684,884 | 0 |
 | Smaller row total | 8 | 11 | 4,093,634,020 | 0 |
 | Large-leading-column representatives | 6 | 13 | 1,105,895,601 | 0 |
-| Large-leading-column representatives | 7 | 8 | 141,456,738 | 0 |
+| Large-leading-column representatives | 7 | 9 | 382,920,000 | 0 |
 | Large-leading-column representatives | 8 | 8 | 597,229,610 | 84 |
 
 **[七列仍开放](../SEVEN_PROGRESS.md)。** 限制最大容量、较小行总数和第二大容量是三种不同的排查方式。前两种有交叉，第三种还用了数学压缩。表中原始设置数包括被必要条件提前筛掉的情形。同一布尔决策可以对应多个设置。零命中只能说明列出的有限范围内没找到反例。
@@ -25,6 +25,8 @@ Every row is a generated mathematical problem. All counts concern possible integ
 
 * [round-grids.csv](round-grids.csv) lists the overlapping general and diagonal round searches. [round-witnesses.csv](round-witnesses.csv) gives one record per distinct setting with at least four rounds needed at optimal cost in the general grid, plus the additional diagonal hits. `rounds` is the fewest rounds attaining `D`. `roots` lists every optimal sequential first question, in displayed order from A. See [ROUND_GRIDS.md](../ROUND_GRIDS.md) for exact coverage, counts and commands.
 * [decisions.csv](decisions.csv) gives 3,695 exact next-question problems. [decision-holdout.csv](decision-holdout.csv) gives 72 additional cases with different graph signatures. [decision-scores.csv](decision-scores.csv) contains derived item scores. See [DECISIONS.md](../DECISIONS.md) for definitions and limitations.
+
+For the seven-column total grid the 15 layers contain 96,484,248 capacity vectors counted by layer, including 120 with insufficient total mass. The initial filters retain 535,275,628 settings. Fixed lists settle 529,063,097 of those within one question of the sequential optimum and two batches settle the other 6,212,531. The [verifier](../check_release.py) recomputes the raw denominator and hit count in each layer. Rechecking all negative classifications additionally requires rerunning the grid programs.
 
 ## Replication
 

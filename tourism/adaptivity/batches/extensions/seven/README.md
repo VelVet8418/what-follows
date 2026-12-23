@@ -6,7 +6,7 @@
 
 Fix seven positive integer capacities $c_1\ge\cdots\ge c_7$, with $p=c_6$ and $q=c_7$. A feasible first row $x$ consists of integers between zero and the respective capacities, with sum $R$. The complementary row $y=c-x$ has sum $R'$. The answer is yes if each row's top three entries sum to at least its own inclusive cutoff, $U$ or $V$. The two triples can differ. A query reveals one column. $D$ is the minimum worst-case cost with sequential questions, and $B_2$ is the corresponding minimum with at most two batches.
 
-Write $L=R-U$, $K=R'-V$ and $B=L+K$. Exchange rows if needed so $1\le L\le K$. **For arbitrary capacities, $D\le4$ implies $B_2\le5$ whenever $B<2q$ or $B\le p$.** This also holds when $L=K=q$ and $p>q$. See below for additional sufficient conditions.
+Write $L=R-U$, $K=R'-V$ and $B=L+K$. Exchange rows if needed so $1\le L\le K$. **For arbitrary capacities, $D\le4$ implies $B_2\le5$ whenever $B<2q$ or $B\le p$.** If $B<p+q$ and $L<q$, the same conclusion holds. In particular, a gap of two at **exactly $B=2q$** requires $p=q$. For $p>q$ either the smaller slack is below $q$ or both slacks equal $q$.
 
 The [Lean reduction](../formal/SevenGeneral.lean) isolates the remaining positive, double-strict, $(D,B_2)=(4,6)$ case even if the original capacities are unordered or include zeros. **The additional exclusions on this page use mathematical arguments and finite Python checks.** They have no Lean certificate. Independent review is open. The unrestricted seven-column question remains open.
 
@@ -27,14 +27,18 @@ The programs work with families of feasible partitions. A necessary test follows
 | $B=p\ge2q$ and $L\ge q$ | [The same argument](CANONICAL.md) applies with $E=0$ for $p\ge3$. For $p=2$, use the $(q,p)=(1,2)$ calculation in [equal_small.py](equal_small.py). |
 | $B=p\ge2q$ and $L<q$ | Here $q\ge2$ and $p+q\ge2L+3$. Apply [SPREAD](SPREAD.md) with $E=0$. |
 | $L=K=q$, $p>q$ | [Equal slacks at a unique minimum](EQUAL_MIN.md), including the small cases. |
+| $B<p+q$, $L<q$, $p>q$ and $U\le3L+3$ | [Small first threshold](LOWTOTAL.md) allows at most one hard second witness. |
+| $B<p+q$, $L<q$, $p>q$ and $U\ge3L+4$ | [A reply depending on the first observed member](DYNAMIC.md) permits the case with a single high report. |
 
-For $p<B<p+q$, put $E=B-p$ and $t=q-E$. The same implication holds in each of these additional ranges.
+**Which disjoint cases remain?** If $B<p+q$ but $p=q$, then $B<2q$ is covered already. Otherwise the two threshold cases above exclude $L<q$. For $p<B<p+q$ put $E=B-p$. If $L\ge q+E$, [canonical witnesses](CANONICAL.md) suffice, since $0<E<q<p$ forces $p\ge3$. Consequently the only remaining candidates in this range satisfy
 
-* If $p\ge3$ and $L\ge q+E$, every passing row has witnesses omitting the smallest position. [Canonical witnesses](CANONICAL.md) also gives a test for this property on individual instances.
-* If $L<q$, $t\ge2$ and $p+t\ge2L+3$, use [the first-row report](SPREAD.md).
-* For $t=1$, $p>q\ge2$, $L<q$ and $p\ge2L+2$, the [endpoint supplement](SPREAD_ENDPOINT.md) gives the needed replies for the same program.
+$$
+2q<B<p+q,\qquad q\le L\le K,\qquad K>p-q.
+$$
 
-These conditions are sufficient. A tuple outside them is a candidate for further work. It need not attain a two-question gap. In particular $B\ge p+q$ permits overlapping witness triples and needs additional arguments.
+Here the last inequality is equivalent to $L<q+E$. The original [first-row report](SPREAD.md) and its [endpoint supplement](SPREAD_ENDPOINT.md) supply the uncharged arguments in the larger-threshold proof.
+
+The displayed inequalities are necessary within the disjoint range. No example attaining a two-question gap is known here. In particular $B\ge p+q$ permits overlapping witness triples and needs additional arguments.
 
 ## Run all checks
 
@@ -55,6 +59,8 @@ python -B verify.py --jobs 3
 | [canonical.py](canonical.py) | 1,852 surviving orientations, 118 using the extra order comparison |
 | [spread.py](spread.py) | 9,568 patterns, 364 order-compatible, 3,522 choices, 32 tie checks |
 | [equal_min.py](equal_min.py) | 207,296 patterns, 1,764 candidates after the relaxed probe, 382 surviving choices |
+| [lowtotal.py](lowtotal.py) | 352 ideals, 7 surviving all-easy families and 12 with a single hard triple |
+| [dynamic.py](dynamic.py) | 9,568 patterns, 3,470 residual, 364 order-compatible, 32 tie checks |
 | [equal_small.py](equal_small.py) | 2,528, 28,400 and 9,388 compressed rows for $(q,p)=(1,2),(2,3),(2,4)$ |
 
 Each row reports a different stage of a finite argument. They overlap and cannot be added. The two helpers are [check_small_slack.py](check_small_slack.py) and [visible.py](visible.py). The proofs rely on the reductions to these finite families. Replaying the code checks the enumerations, while each reduction needs mathematical review.
