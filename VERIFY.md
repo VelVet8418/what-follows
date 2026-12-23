@@ -4,16 +4,20 @@ A passing run means that the chosen computations completed and the stored result
 
 ## Synthetic round and two-batch benchmarks
 
-Run from the repository root. The first three commands need no network. The browser replay uses Node.js. The two Python checks use only the standard library. The final command needs the Lean version in [lean-toolchain](lean-toolchain).
+Run from the repository root. The browser replay uses Node.js. The Python data checks use only the standard library and need no network. The final command needs the Lean version in [lean-toolchain](lean-toolchain).
 
 ~~~sh
 node tests/rounds.js
 python -B tourism/adaptivity/batches/extensions/check_rounds.py --full
 python -B tourism/adaptivity/batches/extensions/check_release.py --full
+python -B tourism/adaptivity/batches/extensions/check_round_data.py --extreme --jobs 2
+python -B tourism/adaptivity/batches/extensions/check_decisions.py --full
 python -B tools/check.py --track proofs --proofs-only --lean lean
 ~~~
 
 The [round guide](tourism/adaptivity/batches/extensions/ROUNDS.md) separates the formal costs from the first-query enumeration. The [data dictionary](tourism/adaptivity/batches/extensions/data/) explains overlapping search grids. Replaying positive instances does not rerun the negative grids.
+
+Use `check_round_data.py --full --jobs 4` in [the extensions directory](tourism/adaptivity/batches/extensions/) to replay every published round witness. The [search protocol](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) explains how to rebuild a layer with a C11 compiler. The [model protocol](tourism/adaptivity/batches/extensions/DECISIONS.md) separates the offline calculations from inference.
 
 ## Local checks
 

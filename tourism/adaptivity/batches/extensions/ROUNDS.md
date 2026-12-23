@@ -53,4 +53,6 @@ python -B tools/check.py --track proofs --proofs-only --lean lean
 * [The Python search](check_rounds.py) independently partitions passing rows by their replies. Bounded composition counts distinguish pure from mixed groups. It reads neither the browser data nor a preselected strategy.
 * The arithmetic and decision model are mathematical assumptions. No demand estimates, novelty claim or independent human validation follow from the formal results.
 
+**How large must the capacities be?** [Two finite searches](ROUND_GRIDS.md) find minimum largest capacities 5, 6, 6 and 8 for six through nine columns with $A=D=m-2$. The [individual results](data/round-witnesses.csv) include all four seven-round examples through capacity 8 on nine columns.
+
 **Open challenge.** Can ten positive columns with two top-three tests require all eight rounds at cost eight? An instance, a proof excluding a class, a shorter proof for one of the five witnesses or an independent implementation would all help. [Join the discussion](https://github.com/VelVet8418/what-follows/discussions/11).

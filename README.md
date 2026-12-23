@@ -22,6 +22,10 @@
 
 [Proof and assumptions](tourism/adaptivity/batches/extensions/ROUNDS.md) · [Lean theorem](tourism/adaptivity/batches/extensions/formal/RoundSharp.lean) · [Independent search](tourism/adaptivity/batches/extensions/check_rounds.py) · [Check the browser certificates](tests/rounds.js)
 
+**最大列容量要多大，才会每问都等一次回信？** 在上表后四行，完整有限搜索给出的最小值依次是 **5、6、6、8**。九列时，容量上限为 7 的 29,330,686 组设置中没有一组必须七问七轮。上限放到 8，出现了 [4 组](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md)。十列、上限为 6 的 13,091,188 组中没有八问八轮的例子。更大的容量仍有待检查。
+
+**[985 synthetic settings](tourism/adaptivity/batches/extensions/data/round-witnesses.csv) need at least four rounds at optimal cost.** Direct replay across 36,588,095 setting–row pairs finds 850 requiring four rounds, 93 requiring five, 38 requiring six and four requiring seven. These are the distinct hits from [two overlapping searches](tourism/adaptivity/batches/extensions/data/round-grids.csv). The [methods and code](tourism/adaptivity/batches/extensions/ROUND_GRIDS.md) distinguish the search for all cases through capacity 6 from the wider search restricted to $A=D=m-2$, where $A$ is the fewest rounds needed at cost $D$.
+
 ### 两批提问的极限 · How much can two batches cost?
 
 每封信的查账清单要一次写完。第二封可以根据第一封的全部回信再写。若逐次提问的最坏成本为 $D$，两封信的最坏成本为 $B_2$，限制为两封信最多多问几次？
@@ -57,9 +61,10 @@ node tests/rounds.js
 python -B tourism/adaptivity/batches/extensions/check_rounds.py --full
 python -B tourism/adaptivity/batches/extensions/check_release.py --full
 python -B tourism/adaptivity/batches/extensions/check_decisions.py --full
+python -B tourism/adaptivity/batches/extensions/check_round_data.py --extreme --jobs 2
 ~~~
 
-The first command checks **264,567** rows, **5,616** adversary nodes and **46,984** possible batches. The second independently solves all five instances. The third recomputes all 84 hits. The fourth rebuilds the next-question census and checks the score calculations. See [VERIFY.md](VERIFY.md) for Lean and the longer checks. AI assisted this work. The formal statements, finite runs and real-world interpretations have different scopes. Independent human review is open.
+The first command checks **264,567** rows, **5,616** adversary nodes and **46,984** possible batches. The second independently solves all five instances. The third recomputes all 84 hits. The fourth rebuilds the next-question census and checks the score calculations. The fifth verifies coverage and replays all 53 cases with $A=D=m-2$. See [VERIFY.md](VERIFY.md) for Lean and the longer checks. AI assisted this work. The formal statements, finite runs and real-world interpretations have different scopes. Independent human review is open.
 
 **可接手的两道题**　[七列能否让两批多问两次？](https://github.com/VelVet8418/what-follows/discussions/7#discussioncomment-20659062) [十列能否让八问必须分八轮？](https://github.com/VelVet8418/what-follows/discussions/11)在[社区讨论区](https://github.com/VelVet8418/what-follows/discussions)留下合成例子、复算记录、早期文献或反例即可。A useful first contribution is a single reproducible case. Please include column totals, row totals, cutoffs and the check you ran.
 
