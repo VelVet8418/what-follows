@@ -11,8 +11,8 @@ from functools import cache
 from itertools import product
 
 
-def positives(c, r, u, v):
-    """Visit every row summing to u with at most r positive cells.
+def positives(c, r, u, v, *, first_rank=None):
+    """Visit rows summing to u with at most first_rank positives (default r).
 
     This is just the first peak condition. Check the second peak directly.
     """
@@ -32,13 +32,14 @@ def positives(c, r, u, v):
             yield from visit(i + 1, mass - z, slots - 1)
         a[i] = 0
 
-    yield from visit(0, u, r)
+    yield from visit(0, u, r if first_rank is None else first_rank)
 
 
-def costs(c, r, u, v):
+def costs(c, r, u, v, *, first_rank=None):
     """Compute the three minimax costs and the prefix cost for sorted c."""
     assert tuple(sorted(c, reverse=True)) == c
-    yes = tuple(positives(c, r, u, v))
+    assert 1 <= r <= len(c) and (first_rank is None or 1 <= first_rank <= len(c))
+    yes = tuple(positives(c, r, u, v, first_rank=first_rank))
     assert yes and len(set(yes)) == len(yes)
     sizes = tuple(Counter(c).values())
     offsets = tuple(sum(sizes[:j]) for j in range(len(sizes)))

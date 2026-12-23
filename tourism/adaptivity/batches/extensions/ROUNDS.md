@@ -53,4 +53,4 @@ python -B tools/check.py --track proofs --proofs-only --lean lean
 * [The Python search](check_rounds.py) independently partitions passing rows by their replies. Bounded composition counts distinguish pure from mixed groups. It reads neither the browser data nor a preselected strategy.
 * The arithmetic and decision model are mathematical assumptions. No demand estimates, novelty claim or independent human validation follow from the formal results.
 
-**Open challenge.** Can ten positive columns with two top-three tests require all eight rounds at cost eight? An instance, a proof excluding a class, a shorter proof for one of the five witnesses or an independent implementation would all help. [Join the discussion](https://github.com/VelVet8418/what-follows/discussions).
+**Open challenge.** Can ten positive columns with two top-three tests require all eight rounds at cost eight? An instance, a proof excluding a class, a shorter proof for one of the five witnesses or an independent implementation would all help. [Join the discussion](https://github.com/VelVet8418/what-follows/discussions/11).

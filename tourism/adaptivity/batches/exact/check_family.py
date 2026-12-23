@@ -3,6 +3,7 @@
 All cases are synthetic. Run with Python 3.10+ and the standard library.
 SPDX-License-Identifier: MIT
 """
+import argparse
 from collections import Counter
 from pathlib import Path
 import sys
@@ -42,6 +43,11 @@ def check(a, e, q, t):
 def main():
     if not __debug__:
         raise RuntimeError("Checks require assertions")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--smoke', action='store_true', help='one unequal-rank regression')
+    if parser.parse_args().smoke:
+        assert check(2, 2, 2, 2) == 2
+        return
     losses = Counter()
     for k in range(2, 9):
         for a in range(1, k // 2 + 1):
