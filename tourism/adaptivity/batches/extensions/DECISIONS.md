@@ -96,6 +96,10 @@ The [four inputs and primary contrast](https://github.com/VelVet8418/what-follow
 * The same comparison saved 87,878 service-reported tokens (**28.1%**) in aggregate, with lower usage on 51 of 72 cases. Input and output tokens are included. Graph preparation, failures and retries are outside these totals.
 * A single JSON object surrounded by text gives joint scores of 69, 66, 67 and 69. Among the 66 cases with valid answers on both primary arms, strict scores were 63 and 65. These secondary checks help identify formatting effects. They select on responses or change the grading rule.
 
+## A separate robustness test
+
+[80 new cases](SHIFT.md) each have one optimal question at depth four or five. The test keeps every option in place while changing the letters. Its primary score requires a correct column and depth on both letter maps. [Exact labels](data/decision-shift.csv) and [all 320 inputs](decision_shift.py) are reproducible offline.
+
 ## Run offline
 
 Use Python 3.10+ from this directory. No packages, network or account are needed.
