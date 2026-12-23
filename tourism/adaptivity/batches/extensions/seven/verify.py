@@ -14,6 +14,26 @@ import sys
 HERE = Path(__file__).resolve().parent
 # Match named stages even if the print order changes.
 CHECKS = {
+    "one_slack": {"input": 10067, "valid": 365, "special": 2},
+    "three": {"asked": 171, "hidden": 57, "marker fourth": 4, "increases": 17,
+              "Y fourth": 4, "replacement": 3},
+    "unit_bound": {"probes": 7684, "canonical": 8110, "center": 16, "top": 10},
+    "unit_short": {"possible roots": [3, 4, 5], "ordinary families": 3},
+    "unit_pair": {"possible roots": [3, 4, 5], "small leaf configurations": 44},
+    "short": {"plans": 2332, "expand": 212, "all": 3318, "need": 824,
+              "roots": 10, "endpoints": 7},
+    "finite": [
+        {"tails": 2871, "rows": 978736, "easy": 2656, "plan": 34169, "split": 17840},
+        {"tails": 2464, "rows": 1593083, "easy": 2276, "plan": 50233, "split": 33431},
+    ],
+    "crossvalid": {"sampled tails": 15},
+    "one": {"ordered": 4560, "preliminary": 5218, "potential": 128, "labels": 291, "rooted": 14},
+    "two": {"ordered": 4560, "preliminary": 5218, "potential": 901,
+            "labels": 8823, "rooted": 4, "final": 3},
+    "edge": {"families": 1376, "preliminary": 933, "orientations": 23630, "plans": 1738},
+    "large": {"families": 1376, "preliminary": 933, "orientations": 23630, "plans": 1738},
+    "small": {"charge and margin cases": 93},
+    "boundary_low": {"possible roots": [3, 4, 5], "small leaf configurations": 44},
     "upper": {
         "families": 1376,
         "preliminary": 933,
@@ -158,18 +178,39 @@ def check(name):
     return name, lines
 
 
+REGRESSION = {
+    "row_transfers": [
+        {"rows": 81165, "moves": 439896, "shared": 984},
+        {"rows": 197593, "moves": 1465985, "shared": 1021},
+    ],
+    "numeric": [{"pass": 537918, "XX": 537918, "YY": 537918, "mixed": 1075836}],
+    "charged": [{"pass": 149110, "XX": 148943, "YY": 149110, "mixed": 298220}],
+}
+
+
+def regression(name):
+    lines = subprocess.check_output(
+        [sys.executable, "-B", HERE / (name + ".py")], text=True
+    ).splitlines()
+    assert [literal_eval(line[line.index("{"):]) for line in lines] == REGRESSION[name]
+    return name, lines
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run without -O.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--regression", action="store_true",
+                        help="Run only the three supplementary sample checks.")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("Use a positive worker count.")
+    names = list(REGRESSION) if args.regression else [*SMALL, *CHECKS]
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        for name, lines in pool.map(check, [*SMALL, *CHECKS]):
+        for name, lines in pool.map(regression if args.regression else check, names):
             print(name, *lines, sep="\n", flush=True)
-    print("PASS", len(SMALL) + len(CHECKS), "programs")
+    print("PASS", len(names), "programs")
 
 
 if __name__ == "__main__":

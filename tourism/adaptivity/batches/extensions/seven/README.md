@@ -1,12 +1,19 @@
 # Seven columns with positive slack · 七列还剩哪些情况？
 
-**七列如果会让两批提问多花两问，两行合计余量至少要达到最小和次小容量之和。** 一行的余量等于这一行的总数减去它的达标门槛。这个结论没有容量上限。最小容量并列时，若合计余量恰好等于这两个最小容量之和，较小的余量只剩 1 或 2 两种可能，还要严格小于最小容量。
+**七列若有两问差距，两行的合计余量必须严格大于最小容量的两倍。** 进一步，若合计余量恰好等于最小与次小容量之和，二者必须不同，并且至少一行只比门槛多 1 或 2。这里的结论依赖下列数学推导和有限程序检查。七列的一般问题仍然开放。
 
 ## Statement and scope
 
 Fix seven positive integer capacities $c_1\ge\cdots\ge c_7$, with $p=c_6$ and $q=c_7$. A feasible first row $x$ consists of integers between zero and the respective capacities, with sum $R$. The complementary row $y=c-x$ has sum $R'$. The answer is yes if each row's top three entries sum to at least its own inclusive cutoff, $U$ or $V$. The two triples can differ. A query reveals one column. $D$ is the minimum worst-case cost with sequential questions, and $B_2$ is the corresponding minimum with at most two batches.
 
-Write $L=R-U$, $K=R'-V$ and $B=L+K$. Exchange rows if needed so $1\le L\le K$. **For arbitrary capacities, $D\le4$ implies $B_2\le5$ whenever $B<p+q$.** If $p=q$ and $B=2q$, the same implication holds when $L=q$ or $L\ge3$. At this boundary only $1\le L\le2$ with $L<q$ remains to be investigated.
+Write $L=R-U$, $K=R'-V$ and $B=L+K$. Exchange rows if needed so $1\le L\le K$. **For arbitrary capacities, $D\le4$ implies $B_2\le5$ when $B<p+q$, and also in all the following cases of $B=p+q$.**
+
+* The two minima coincide, $p=q$.
+* They differ and $L\ge3$.
+* They differ and $L=2\ge q$.
+* They differ and $L=q=1$ with $p\ge3$.
+
+Thus any candidate for a two-query loss must have $B\ge p+q$ and $B>2q$. On the equality boundary only $p>q>L$ with $L=1,2$, or $(p,q,L,K)=(2,1,1,2)$, is outside this reduction.
 
 The [Lean reduction](../formal/SevenGeneral.lean) isolates the remaining positive, double-strict, $(D,B_2)=(4,6)$ case even if the original capacities are unordered or include zeros. **The additional exclusions on this page use mathematical arguments and finite Python checks.** They have no Lean certificate. Independent review is open. The unrestricted seven-column question remains open.
 
@@ -34,9 +41,24 @@ The programs work with families of feasible partitions. A necessary test follows
 | $B=2q$, $p=q$, $4\le L<q$ | [Unequal slacks at the overlap boundary](ASYMMETRIC.md) uses the same probes with different reports. |
 | $B=2q$, $p=q$, $L=3<q$ | [The three-unit case](THREE.md) modifies the probe and treats a four-unit minimum separately. |
 
+## Cases on the first overlap boundary
+
+In this table $B=p+q$. The previous table includes the repeated minimum for $L\ge3$ or $L=q$.
+
+| Condition | Argument |
+|---|---|
+| $p=q$, $L=1$ or $2$, $L<q$ | Use [one unit](ONE.md) for $q\ge4$ or [two units](TWO.md) for $q\ge6$. The [five smaller pairs](FINITE.md) are covered by coding the large capacities, with no bound on their actual sizes. |
+| $p>q$, $q\ge3$, $q\le L\le K<2q$ | [Strict intersections](STRICT_INTERSECTION.md) and the [ordinary projection](EDGE.md). [Small margins](SMALL.md) treats the six residual triples of parameters. |
+| $p>q$, $q\ge3$, $q\le L$ and $K\ge2q$ | [A possible endpoint intersection](LARGE.md) imposes a specific set of queries. |
+| $p>q=2$, $L\ge2$ | [The two-unit minimum](BOUNDARY_LOW.md) treats $p=3$ and $p\ge4$. |
+| $p>q=1$, $L\ge2$ | [Both slacks at least three](UNIT_BOUND.md), [smaller slack two](UNIT_SHORT.md), [both slacks two](UNIT_PAIR.md). |
+| $q=L=1$, $p=K\ge3$ | [One unit in both roles](ONE_SLACK.md) resolves the two exceptional patterns with a direct plan. |
+| $p>q>L\ge4$ | [Large separation](SHORT.md) provides the family check. [A modified reply](CHARGE.md) extends it to every $q>L$. |
+| $p>q>L=3$ | [Three-unit mixed leaves](THREE_SHORT.md) changes the last stage of the preceding argument. |
+
 **How the cases fit together.** Suppose $B<p+q$. For $q=1$ this gives $B\le p$. If $p=q$ we have $B<2q$. For $p>q$ the small-slack arguments cover $L<q$. If $L\ge q$ and $p=q+1$, both slacks must equal $q$. The remaining case $p\ge q+2$ is exactly the range of [UPPER](UPPER.md) with its final extension.
 
-At $B=p+q$ two witnessing triples can share a position. For $p=q$ the last three rows remove all candidates with $L=q$ or $L\ge3$. The rest of the boundary and the range $B>p+q$ are outside this combined result.
+When $B=p+q$, two intersecting witnessing triples must omit exactly two positions with capacities $p,q$. The two outside sums then exhaust their budgets on those positions. This forces one shared position and two exclusive positions in each triple. Those restrictions are the starting point for the second table. Cases with $B>p+q$ lie beyond the combined result.
 
 ## Run all checks
 
@@ -70,7 +92,27 @@ python -B verify.py --jobs 3
 | [asymmetric_mix.py](asymmetric_mix.py) | 36 asked-marker, 66 hidden-marker and six increased-capacity tests |
 | [three_mix.py](three_mix.py) | 54 double-X, nine double-Y, six hidden-marker and seven increased-capacity tests |
 | [three_clip.py](three_clip.py) | 28 tails, including 279,395 rows for the 21 tails without a large position |
+| [one.py](one.py) | 4,560 ordered patterns and 14 rooted cases |
+| [two.py](two.py) | 4,560 ordered patterns and three final plan checks |
+| [finite.py](finite.py) | 5,335 tails and 2,571,819 retained coded rows across five pairs |
+| [crossvalid.py](crossvalid.py) | 15 tails checked against the alternate construction |
+| [edge.py](edge.py) and [large.py](large.py) | 23,630 orientations and 1,738 plans in each check |
+| [small.py](small.py) | 93 charge and margin cases |
+| [boundary_low.py](boundary_low.py) and [unit_pair.py](unit_pair.py) | three possible roots and 44 mixed leaf configurations in each check |
+| [unit_bound.py](unit_bound.py) | 7,684 oriented families, 8,110 canonical plans, 16 center and 10 top cases |
+| [unit_short.py](unit_short.py) | three possible roots and three ordinary families |
+| [one_slack.py](one_slack.py) | 10,067 inputs, 365 survivors and two special cases |
+| [short.py](short.py) | 2,332 projections, 3,318 expanded families and 10 root cases |
+| [three.py](three.py) | 171 asked-marker, 57 hidden-marker and 17 increased-capacity checks |
 
 Each row reports a different stage of a finite argument. They overlap and cannot be added. The four helpers are [check_small_slack.py](check_small_slack.py), [visible.py](visible.py), [fast_clip.py](fast_clip.py) and [opspec.py](opspec.py). The proofs rely on the reductions to these finite families. Replaying the code checks the enumerations, while each reduction needs mathematical review.
+
+### Supplementary sample checks
+
+Run `python -B verify.py --regression --jobs 3` for three additional checks on numerical examples. These do not establish the unbounded implications.
+
+* [row_transfers.py](row_transfers.py) checks 1,905,881 directed unit moves over 278,758 generated passing rows, including 2,005 deliberately shared cases. Cases may repeat.
+* [numeric.py](numeric.py) exercises 537,918 parameter choices in the mixed cases of [SHORT](SHORT.md).
+* [charged.py](charged.py) exercises 149,110 charged baselines. The [discussion of the 167 cases](CHARGE.md) explains when the repeated-X check needs larger actual capacities.
 
 [Return to the Lean reduction](../SEVEN_PROGRESS.md) · [Bounded numerical searches](../data) · [Discuss a proof step or propose a counterexample](https://github.com/VelVet8418/what-follows/discussions/7)

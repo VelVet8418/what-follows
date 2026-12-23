@@ -56,7 +56,7 @@ All four rows concern **synthetic** ledgers. Search ranges overlap. A negative s
 
 **七列只剩一种成本组合。** [Lean 证明](tourism/adaptivity/batches/extensions/formal/SevenGeneral.lean)允许任意列序和非负整数容量。如果七列真要多问两次，每列容量都必须为正，两行门槛都必须严格低于各自总数。逐次恰需四问，两批恰需六问。
 
-**合计余量至少要等于最小两列的容量之和。** 设最小、次小容量为 $q,p$，两行总数分别比自己的门槛多 $L,K$。若 $L+K<p+q$，四问能逐次解决的问题，分两批至多五问也能解决。例如最小两列为 5 和 12，两行合计多出 16 时就能排除两问差距。这里用的是[数学推导和 20 个有限枚举程序](tourism/adaptivity/batches/extensions/seven/)，对其余五列的大小没有上限。这一步尚未用 Lean 形式化。
+**七列反例还需要多大的余量？** 假设最小和次小容量都是 5。两行各自的总数减去达标门槛，再把这两个余量相加，合计至少要有 **11**，才有可能出现两问差距。一般地，若最小、次小容量为 $q,p$，合计余量必须至少达到 $p+q$，同时严格大于 $2q$。恰好达到 $p+q$ 时，较小的余量只剩 1 或 2 两种可能。这个结论来自[数学推导和 34 个检查程序](tourism/adaptivity/batches/extensions/seven/)，对其余五列没有容量上限，尚未用 Lean 形式化。
 
 **Finite search.** At seven columns we tested all **77,520** sorted positive capacity vectors with maximum at most **14**. Of **2,321,276,422** raw parameter settings, 5,679,522 survived the initial filters and **0** required two extra queries. A separate [row-total search](tourism/adaptivity/batches/extensions/data/) through **15** found **0** in **16,644,684,884** settings. These scans overlap. The unrestricted seven-column question remains open.
 

@@ -29,14 +29,14 @@ The [seven-column example](ROUNDS.md) with $D=5$ and $B_2=6$ shows that the wors
 Let $q$ be the smallest capacity and $p$ the second smallest, counting repetitions. Put $L=R-U$, $K=S-V$ and $B=L+K$. Any example still capable of a two-question gap must satisfy
 
 $$
-B\ge p+q.
+B\ge p+q \quad\text{and}\quad B>2q.
 $$
 
-This [paper and program reduction](seven/) puts the only remaining cases in the range where two witnessing triples can overlap. If $B<p+q$, two omitted columns would already cost too much. [One small slack](seven/DYNAMIC.md), [large slacks](seven/UPPER.md) and the [full case map](seven/) give a plan using at most five queries in two batches whenever four sequential queries suffice.
+The [proof map](seven/) combines mathematical arguments with finite program checks. Below $p+q$ the witnessing triples must be disjoint. At equality they can intersect in only one position. When $p=q$, [one-unit](seven/ONE.md), [two-unit](seven/TWO.md) and [small-parameter](seven/FINITE.md) arguments finish the cases left by the [earlier reductions](seven/BALANCED.md). The five small pairs alone use 5,335 sorted tails, with arbitrary large capacities represented by bounded data.
 
-When $p=q$ and $B=2q$, order the slacks so $L\le K$. [Equal slacks](seven/BALANCED.md), [unequal slacks of at least four](seven/ASYMMETRIC.md) and [the three-unit case](seven/THREE.md) leave only $1\le L\le2$ with $L<q$ on this boundary. No upper limit on the other five capacities is imposed. These arguments extend beyond the Lean reduction and depend on the completeness of the finite cases.
+Now order the slacks so $L\le K$. At equality with $p>q$ the [new boundary arguments](seven/#cases-on-the-first-overlap-boundary) leave only $p>q>L$ with $L=1,2$, or $(p,q,L,K)=(2,1,1,2)$. Values $B>p+q$ remain open. These further reductions depend on mathematical case coverage and are not Lean-certified.
 
-From the repository root, use Python 3.12 for the 20 checks.
+From the repository root use Python 3.12 for the 34 programs.
 
 ~~~sh
 python -B tourism/adaptivity/batches/extensions/seven/verify.py --jobs 3
