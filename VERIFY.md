@@ -16,10 +16,11 @@ python -B tourism/adaptivity/batches/extensions/check_round_data.py --extreme --
 python -B tourism/adaptivity/batches/extensions/check_decisions.py --full
 python -B tourism/adaptivity/batches/extensions/check_graph_scores.py
 python -B tourism/adaptivity/batches/extensions/check_shift_scores.py
+python -B tourism/adaptivity/batches/extensions/check_repeat.py
 python -B tools/check.py --track proofs --proofs-only --lean lean
 ~~~
 
-The default `tools/check.py` run checks both sets of search layers and replays a sample. It also recomputes the row counts in [the nine-column family](tourism/adaptivity/batches/extensions/LADDER.md). Use `ladder_intervals.py --full` for the game on all 2,618 representatives. The full repository run includes this check. Lean verifies the interval transfer for expressions meeting the stated conditions. The `--full` run adds all two-batch hits, all next-question labels, the 648 original scores, 288 graph variants and 320 observations with two letter maps. Replaying all round witnesses and the seven-column reductions takes longer. Use the separate commands below for those.
+The default `tools/check.py` run checks both sets of search layers and replays a sample. It also recomputes the row counts in [the nine-column family](tourism/adaptivity/batches/extensions/LADDER.md). Use `ladder_intervals.py --full` for the game on all 2,618 representatives. The full repository run includes this check. Lean verifies the interval transfer for expressions meeting the stated conditions. The `--full` run adds all two-batch hits, all next-question labels, the 648 original scores, 288 graph variants and two runs of 320 observations with two letter maps. The [repeat comparison](tourism/adaptivity/batches/extensions/REPEAT.md) covers 80 cases. Replaying all round witnesses and the seven-column reductions takes longer. Use the separate commands below for those.
 
 The [round guide](tourism/adaptivity/batches/extensions/ROUNDS.md) separates the formal costs from the first-query enumeration. The [data dictionary](tourism/adaptivity/batches/extensions/data/) explains overlapping search grids. Replaying positive instances does not rerun the negative grids.
 

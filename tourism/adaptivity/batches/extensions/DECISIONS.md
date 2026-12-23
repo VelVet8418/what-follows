@@ -113,7 +113,7 @@ python -B decision_graphs.py --prompts graphs.jsonl
 
 The first two commands rebuild the exact labels and prompt hashes and check the score arithmetic. The last two write synthetic messages for independent runs. Keep answer CSVs away from the solver. Only send the `prompt` string to the solver. Save its displayed letters unchanged.
 
-[80 further cases](SHIFT.md) test whether answers survive a second letter map. That panel has four conditions, with 320 [derived scores](data/shift-scores.csv).
+[The first run](data/shift-scores.csv) and [the repeat](data/repeat-scores.csv) contribute 320 scores each. [Four-call analysis](REPEAT.md) reports case-level agreement, token use and sensitivity to grouping. In total there are 1,576 derived scores across these experiments. Several experiments reuse cases.
 
 ### Score your own run
 

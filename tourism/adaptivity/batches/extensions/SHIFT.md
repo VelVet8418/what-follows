@@ -63,4 +63,4 @@ The first command solves the 80 states and checks the inputs. The second repeats
 
 Run `python -B check_shift_scores.py` to regenerate all four inputs for each case, reconstruct the strict scores of valid answers, and recompute all denominators and paired comparisons. To grade another run, see [the response format](DECISIONS.md#score-your-own-run) and run `python -B score_decisions.py shift full_a responses.jsonl`, substituting the desired arm. The public records contain no raw responses. A reader can verify the decoded answers and arithmetic. The validity flags, service metadata and relaxed grades are observations.
 
-[Protocol for an exact repeat](REPEAT.md)
+[Repeat results and fixed protocol](REPEAT.md) · [320 more scores on these same inputs](data/repeat-scores.csv)

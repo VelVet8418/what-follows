@@ -186,6 +186,7 @@ def questions(full):
         python(ext,'check_decisions.py','--full',show=True)
         python(ext,'check_graph_scores.py',show=True)
         python(ext,'check_shift_scores.py',show=True)
+        python(ext,'check_repeat.py',show=True)
         python(ext,'round_export.py',show=True)
         python(ext,'check_jump.py','5',show=True)
         python(ext,'verify_exact.py','8',show=True)

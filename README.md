@@ -14,9 +14,9 @@
 | 九列容量可以有多大？ · Unbounded family | [2,618 representatives](tourism/adaptivity/batches/extensions/data/ladder-classes.csv) · [Exact counts](tourism/adaptivity/batches/extensions/data/ladder-counts.csv) | [Reduction and solver](tourism/adaptivity/batches/extensions/LADDER.md) |
 | 限制在两批会多问几次？ · Two batches | [87 witnesses](tourism/adaptivity/batches/extensions/data/two-extra.csv) · [Grid counts](tourism/adaptivity/batches/extensions/data/ranges.csv) | [How eight columns suffice](tourism/adaptivity/batches/extensions/EIGHT.md) · [Open case](tourism/adaptivity/batches/extensions/SEVEN_PROGRESS.md) |
 | 哪一列最值得问？ · Next question | [3,695 states](tourism/adaptivity/batches/extensions/data/decisions.csv) · [72 new cases](tourism/adaptivity/batches/extensions/data/decision-holdout.csv) | [Exact solver](tourism/adaptivity/batches/extensions/decision_bank.py) |
-| 给决策图有多大帮助？ · Model runs | [648 paired scores](tourism/adaptivity/batches/extensions/data/decision-scores.csv) · [288 graph scores](tourism/adaptivity/batches/extensions/data/graph-scores.csv) · [320 relabelled](tourism/adaptivity/batches/extensions/data/shift-scores.csv) | [Protocol and scorer](tourism/adaptivity/batches/extensions/DECISIONS.md) |
+| 给决策图有多大帮助？ · Model runs | [648 paired scores](tourism/adaptivity/batches/extensions/data/decision-scores.csv) · [288 graph scores](tourism/adaptivity/batches/extensions/data/graph-scores.csv) · [320 relabelled](tourism/adaptivity/batches/extensions/data/shift-scores.csv) · [320 repeats](tourism/adaptivity/batches/extensions/data/repeat-scores.csv) | [Protocol and scorer](tourism/adaptivity/batches/extensions/DECISIONS.md) |
 
-[Download a release](https://github.com/VelVet8418/what-follows/releases) · [Data dictionary](tourism/adaptivity/batches/extensions/data/) · [Run offline](VERIFY.md) · [Seven-column discussion](https://github.com/VelVet8418/what-follows/discussions/7) · [Ten-column challenge](https://github.com/VelVet8418/what-follows/discussions/11)
+[下载数据包 · Download the benchmark kit](https://github.com/VelVet8418/what-follows/releases/latest) · [Data dictionary](tourism/adaptivity/batches/extensions/data/) · [Run offline](VERIFY.md) · [Seven-column discussion](https://github.com/VelVet8418/what-follows/discussions/7) · [Ten-column challenge](https://github.com/VelVet8418/what-follows/discussions/11)
 
 All five rows concern **synthetic** ledgers. Search ranges overlap. A negative search covers only its stated range. For work with published data, start with [tourism](tourism/README.md), [financial reporting](disclosure/) or the [reading room](evidence/).
 
@@ -91,6 +91,15 @@ The service returned `glm-5.3-flash`. On the 56 held-out cases requiring at leas
 
 **只换字母，还能两次都答对吗？** 在[另选的 80 道深层决策题](tourism/adaptivity/batches/extensions/SHIFT.md)上，每道题用两套字母，选项位置固定。只有两次都报对最优首问和最坏成本才算通过。完整乱序图通过 **60/80**，剪枝排序图通过 **68/80**。后一种表示多答对 18 道、少答对 10 道，配对检验 $p=0.185$，尚不足以断言准确率稳定提高。两次作答合计，压缩图在 78 道题上更省，总用量从 **1,141,686** 降到 **636,273** token，少了 **44.3%**。
 
+**原样重测一次，结果稳吗？** 我们先[公开重测规则](https://github.com/VelVet8418/what-follows/blob/710bbe4c8aac4456213531e41297caaac0cd5f14/tourism/adaptivity/batches/extensions/REPEAT.md)，再把相同的 320 个输入各问一遍。按两套字母、两次测试都正确计分。
+
+| [80 道题，两次测试](tourism/adaptivity/batches/extensions/REPEAT.md) | 四次全对 · All four | 深度 5 · Depth five | 截断 · Length stops | 总 token |
+|---|---:|---:|---:|---:|
+| 完整乱序图 · Full | 47/80 | 2/15 | 9/320 | 2,268,088 |
+| 剪枝排序图 · Compact | **62/80** | 11/15 | 1/320 | **1,285,245** |
+
+其中 26 题只有剪枝排序图四次全对，11 题只有完整乱序图四次全对。按题比较，配对检验 $p=0.020$。部分题目来自同一本账，事后把相同容量的题合为 33 组再比较，得到 $p=0.091$。准确率差距对分组方式敏感。用量的方向很一致，**80 题逐题合计都更省，总计少 982,843 token（43.3%）**。这里的用量不含预计算决策图的成本。全部实验共公开 **1,576 条评分**，多种条件复用了相同题目。
+
 ### Reproduce or challenge a result
 
 Run from the repository root with Python 3.10+ and Node.js. These checks use only synthetic data and standard libraries.
@@ -103,11 +112,12 @@ python -B tourism/adaptivity/batches/extensions/check_decisions.py --full
 python -B tourism/adaptivity/batches/extensions/check_round_data.py --extreme --jobs 2
 python -B tourism/adaptivity/batches/extensions/check_graph_scores.py
 python -B tourism/adaptivity/batches/extensions/check_shift_scores.py
+python -B tourism/adaptivity/batches/extensions/check_repeat.py
 python -B tourism/adaptivity/batches/extensions/ladder_intervals.py --full
 python -B tourism/adaptivity/batches/extensions/ladder_counts.py
 ~~~
 
-The first command checks **264,567** rows, **5,616** adversary nodes and **46,984** possible batches. The second independently solves all five instances. The third recomputes all 87 hits. The fourth rebuilds the next-question census and checks the score calculations. The fifth verifies coverage and replays all 61 cases with $A=D=m-2$. The next two check 288 graph variants and 320 presentations with relabelled options. The final two recompute the game and the exact counts for 2,618 representatives of an unbounded family. See [VERIFY.md](VERIFY.md) for Lean and the longer checks. AI assisted this work. The formal statements, finite runs and real-world interpretations have different scopes. Independent human review is open.
+The first command checks **264,567** rows, **5,616** adversary nodes and **46,984** possible batches. The second independently solves all five instances. The third recomputes all 87 hits. The fourth rebuilds the next-question census and checks the score calculations. The fifth verifies coverage and replays all 61 cases with $A=D=m-2$. The next three check 288 graph scores and both runs of 320 presentations with relabelled options. The final two recompute the game and the exact counts for 2,618 representatives of an unbounded family. See [VERIFY.md](VERIFY.md) for Lean and the longer checks. AI assisted this work. The formal statements, finite runs and real-world interpretations have different scopes. Independent human review is open.
 
 **可接手的两道题**　[七列能否让两批多问两次？](https://github.com/VelVet8418/what-follows/discussions/7#discussioncomment-20659062) [十列能否让八问必须分八轮？](https://github.com/VelVet8418/what-follows/discussions/11)在[社区讨论区](https://github.com/VelVet8418/what-follows/discussions)留下合成例子、复算记录、早期文献或反例即可。A useful first contribution is a single reproducible case. Please include column totals, row totals, cutoffs and the check you ran.
 
