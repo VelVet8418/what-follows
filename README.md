@@ -10,7 +10,7 @@
 
 [亲手选月份](https://velvet8418.github.io/what-follows/rounds.html) · [Play in English](https://velvet8418.github.io/what-follows/rounds.html?lang=en) · [看两张回信相同的账](https://velvet8418.github.io/what-follows/rounds.html?n=9&mail=ABCDEFG#play) · [Download 25 costs](docs/rounds.csv) · [Download 84 witnesses](tourism/adaptivity/batches/extensions/data/two-extra.csv)
 
-**The minimum number of columns is exactly $d+2$ for each $d=3,\ldots,7$.** In each synthetic problem below, the cheapest guaranteed decision takes $d$ questions. Achieving this cost requires all $d$ rounds. Within a round you have to choose the whole list before seeing any replies. The table reports worst-case optima, with passing counts obtained by enumeration.
+**Forcing all $d$ rounds at optimal cost $d$ takes exactly $d+2$ columns at minimum, for $d=3,\ldots,7$.** In each synthetic problem below, the cheapest guaranteed decision takes $d$ questions. Achieving this cost requires all $d$ rounds. Within a round you have to choose the whole list before seeing any replies. The table reports worst-case optima, with passing counts obtained by enumeration.
 
 | Months | Pass / feasible | Best first month(s) | One fewer round | All $d$ rounds |
 |---:|---:|---|---:|---:|
@@ -24,7 +24,19 @@
 
 ### 两批提问的极限 · How much can two batches cost?
 
-* **六列已解决，七列仍开放。** 两组各取前三时，六列无论容量多大，两批最多比逐次多问一次。[六列证明](tourism/adaptivity/batches/extensions/SIX.md)和[按列数分类的定理](tourism/adaptivity/batches/extensions/formal/ThreeBySize.lean)给出最坏差距。至多四列为 0，五至六列为 1，八列起为 2。七列只剩 1 或 2。
+每封信的查账清单要一次写完。第二封可以根据第一封的全部回信再写。若逐次提问的最坏成本为 $D$，两封信的最坏成本为 $B_2$，限制为两封信最多多问几次？
+
+| 列数 · Columns | 最大差距 · Worst $B_2-D$ | 证据 · Evidence |
+|---|---:|---|
+| 1–4 | 0 | [Dimension theorem](tourism/adaptivity/batches/extensions/formal/ThreeBySize.lean) |
+| 5–6 | 1 | [六列上界与取等例子](tourism/adaptivity/batches/extensions/SIX.md) |
+| 7 | **1 or 2 · 开放** | [Only $(D,B_2)=(4,6)$ can give 2](tourism/adaptivity/batches/extensions/SEVEN_PROGRESS.md) |
+| 8+ | 2 | [八列实例与一般证明](tourism/adaptivity/batches/extensions/EIGHT.md) |
+
+**七列只剩一种成本组合。** [Lean 证明](tourism/adaptivity/batches/extensions/formal/SevenGeneral.lean)允许任意列序和非负整数容量。如果七列真要多问两次，每列容量都必须为正，两行门槛都必须严格低于各自总数。逐次恰需四问，两批恰需六问。
+
+**Finite search.** At seven columns we tested all **77,520** sorted positive capacity vectors with maximum at most **14**. Of **2,321,276,422** raw parameter settings, 5,679,522 survived the initial filters and **0** required two extra queries. The [search ranges and counts](tourism/adaptivity/batches/extensions/data/) include a separate scan by row total. The unrestricted seven-column question remains open.
+
 * **Eight columns suffice for a loss of two.** An [eight-column ledger](tourism/adaptivity/batches/extensions/EIGHT.md) takes five questions sequentially and seven in two batches. Across [84 distinct parameter settings](tourism/adaptivity/batches/extensions/data/) direct replay gives 78 cases with costs $(4,6)$ and six with $(5,7)$. The replay covers 996,180 setting–row pairs. The [three search grids](tourism/adaptivity/batches/extensions/data/ranges.csv) overlap. Their counts must be read separately.
 * **A larger column need not make questioning harder.** In an [unbounded family](tourism/adaptivity/batches/extensions/FOUR.md) increasing one capacity and one cutoff together gives sequential costs **4 → 5 → 4**, with two-batch cost fixed at 6. [A separate theorem](tourism/adaptivity/batches/extensions/BALANCE.md) shows when the most balanced questions fail to decide the predicate.
 

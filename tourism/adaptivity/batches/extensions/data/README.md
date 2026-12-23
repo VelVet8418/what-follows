@@ -5,7 +5,7 @@ Every row is a generated mathematical problem. All counts concern possible integ
 | Search axis | Columns | Inclusive upper bound | Raw settings or representatives | Two extra queries |
 |---|---:|---:|---:|---:|
 | Largest capacity | 6 | 15 | 1,134,580,302 | 0 |
-| Largest capacity | 7 | 13 | 1,219,348,256 | 0 |
+| Largest capacity | 7 | 14 | 2,321,276,422 | 0 |
 | Largest capacity | 8 | 10 | 333,832,614 | 3 |
 | Smaller row total | 6 | 15 | 2,624,105,668 | 0 |
 | Smaller row total | 7 | 14 | 8,773,388,516 | 0 |
@@ -14,7 +14,7 @@ Every row is a generated mathematical problem. All counts concern possible integ
 | Large-leading-column representatives | 7 | 8 | 141,456,738 | 0 |
 | Large-leading-column representatives | 8 | 8 | 597,229,610 | 84 |
 
-**七列仍开放。** 限制最大容量、较小行总数和第二大容量是三种不同的排查方式。前两种有交叉，第三种还用了数学压缩。表中原始设置数包括被必要条件提前筛掉的情形。同一布尔决策可以对应多个设置。零命中只能说明列出的有限范围内没找到反例。
+**[七列仍开放](../SEVEN_PROGRESS.md)。** 限制最大容量、较小行总数和第二大容量是三种不同的排查方式。前两种有交叉，第三种还用了数学压缩。表中原始设置数包括被必要条件提前筛掉的情形。同一布尔决策可以对应多个设置。零命中只能说明列出的有限范围内没找到反例。
 
 ## Files
 

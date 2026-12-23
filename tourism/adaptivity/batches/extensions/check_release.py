@@ -74,15 +74,24 @@ def main():
             summary['positive'] += a['passing']
             summary['replayed'] += 1
     for (grid,n), t in totals.items():
-        def in_range(c, r):
+        def in_range(c, r, u, v):
             if len(c) != n:
                 return False
+            s = sum(c)-r
+            peak = sum(c[:3])
             if grid == 'total':
-                return r <= t['upper']
+                return (1 <= r <= t['upper'] and r <= sum(c) and
+                        c[2] <= 2*r and c[0] <= c[2]+r and
+                        min(3, r) <= u <= r and peak-r <= v <= peak)
             if grid == 'capacity':
-                return c[0] <= t['upper']
-            return c[1] <= t['upper'] and c[0] >= 9 and r >= 9 and sum(c)-r <= sum(c[1:])+c[3]
-        assert sum(in_range(c, r) for c, r, u, v in seen) == t['hits'], (grid, n)
+                return (c[0] <= t['upper'] and 1 <= r <= s and
+                        1 <= min(u, v) <= max(u, v) <= peak)
+            floor = max(9, c[1])
+            slack = sum(c[3:])
+            return (c[1] <= t['upper'] and c[0] >= floor and
+                    floor <= r <= s <= sum(c[1:])+c[3] and
+                    r-slack <= u <= r and s-slack <= v <= s)
+        assert sum(in_range(*case) for case in seen) == t['hits'], (grid, n)
     print('PASS', dict(summary))
 
 

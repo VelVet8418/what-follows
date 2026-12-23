@@ -8,7 +8,7 @@ The decision is Boolean. No rounding error, missing replies or distribution over
 
 ## Rank-three results · 两组各取最旺三列
 
-[Five round profiles](batches/extensions/ROUNDS.md) give minimum dimensions for depths 3 through 7. With two lists the sharp uniform excess is zero up to four columns, one at five and [six](batches/extensions/SIX.md), and two from [eight onward](batches/extensions/EIGHT.md). Seven remains open. See the [formal classification](batches/extensions/formal/ThreeBySize.lean), [4 → 5 → 4 family](batches/extensions/FOUR.md), [reply-class theorem](batches/extensions/BALANCE.md) and [synthetic benchmarks](batches/extensions/data/).
+[Five round profiles](batches/extensions/ROUNDS.md) give minimum dimensions for depths 3 through 7. With two lists the sharp uniform excess is zero up to four columns, one at five and [six](batches/extensions/SIX.md), and two from [eight onward](batches/extensions/EIGHT.md). At seven a loss of two requires [positive capacities, both cutoffs below their totals and exactly four versus six questions](batches/extensions/SEVEN_PROGRESS.md). Existence remains open. See the [formal classification](batches/extensions/formal/ThreeBySize.lean), [4 → 5 → 4 family](batches/extensions/FOUR.md), [reply-class theorem](batches/extensions/BALANCE.md) and [synthetic benchmarks](batches/extensions/data/).
 
 ## Five different budgets
 
