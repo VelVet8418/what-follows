@@ -18,7 +18,7 @@ from check_sharp import split, measure
 
 # Pin each final layer so that a truncated data file cannot pass.
 LIMITS = {
-    'capacity': {6: 15, 7: 14, 8: 11},
+    'capacity': {6: 15, 7: 15, 8: 11},
     'total': {6: 15, 7: 15, 8: 12},
     'leader': {6: 13, 7: 9, 8: 8},
 }
