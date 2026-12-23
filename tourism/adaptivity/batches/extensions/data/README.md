@@ -6,7 +6,7 @@ Every row is a generated mathematical problem. All counts concern possible integ
 |---|---:|---:|---:|---:|
 | Largest capacity | 6 | 15 | 1,134,580,302 | 0 |
 | Largest capacity | 7 | 15 | 4,247,825,076 | 0 |
-| Largest capacity | 8 | 11 | 788,435,790 | 9 |
+| Largest capacity | 8 | 12 | 1,746,823,644 | 21 |
 | Smaller row total | 6 | 15 | 2,624,105,668 | 0 |
 | Smaller row total | 7 | 15 | 16,644,684,884 | 0 |
 | Smaller row total | 8 | 12 | 9,713,119,710 | 0 |
@@ -34,10 +34,10 @@ For [one ledger with slack on both sides](../STRICT_EIGHT.md), a third batch red
 
 ## Files
 
-* [Per-vector results](capacity/) make it possible to reproduce a single capacity vector. There are 198,798 rows across 13 files for the bounded-capacity axis. At seven columns the [layer at maximum 15](capacity/c7-15.csv) adds 38,760 vectors, 1,926,548,654 raw and 4,748,123 retained settings. None requires two extra questions.
+* [Per-vector results](capacity/) make it possible to reproduce a single capacity vector. There are 230,622 rows across 14 files for the bounded-capacity axis. At seven columns the [layer at maximum 15](capacity/c7-15.csv) adds 38,760 vectors, 1,926,548,654 raw and 4,748,123 retained settings. None requires two extra questions.
 * [ranges.csv](ranges.csv) gives disjoint layers **within** each grid and column count. `lower` and `upper` are inclusive. `capacity` uses sorted positive capacities and all thresholds through the top-three capacity sum. `total` fixes the smaller row total and uses bounded representatives. `leader` varies the second capacity with the largest capacity and both totals at least 9, after the compression in [LEADER.md](../LEADER.md). For second capacity $b$, the floor is $\max(9,b)$. This last grid alone does not include the small leading columns or small totals.
 * `vectors` counts capacity vectors and `empty` counts empty slices for the total grid. `tails` and `cases` count tails and row-total pairs in the leader grid. Unused fields are zero. `raw` counts parameter settings before necessary filters. `settings` counts retained settings and equals `fixed + follow + hits`. The first two terms have a fixed or adaptive second-list solution within one extra question. Each hit needs two extra questions.
-* [two-extra.csv](two-extra.csv) is the union after deduplicating $(c,R,U,V)$. Capacities are in descending order. $R$ is the first total and $U,V$ are inclusive top-three cutoffs. `Cmax` is the largest minimum certificate size. `D B2 F P` are the sequential, two-list, fixed-list and displayed-prefix optima. The last two fields count passing and feasible first rows. Direct replay gives **78** settings with $(D,B_2)=(4,6)$ and **9** with $(5,7)$. All 87 have `Cmax=3`. They contain 3,446 passing rows in 1,058,845 setting–row pairs. Six of the nine capacity-grid hits also occur among the 84 leader hits, giving $9+84-6=87$ distinct settings.
+* [two-extra.csv](two-extra.csv) is the union after deduplicating $(c,R,U,V)$. Capacities are in descending order. $R$ is the first total and $U,V$ are inclusive top-three cutoffs. `Cmax` is the largest minimum certificate size. `D B2 F P` are the sequential, two-list, fixed-list and displayed-prefix optima. The last two fields count passing and feasible first rows. Direct replay gives **78** settings with $(D,B_2)=(4,6)$ and **21** with $(5,7)$. Exactly 98 have `Cmax=3`. [One has `Cmax=4`](../STRICT_EIGHT.md). Together they contain 4,336 passing rows in 1,460,651 setting–row pairs. Six of the 21 capacity-grid hits also occur among the 84 leader hits, giving $21+84-6=99$ distinct settings.
 * [rounds.csv](../../../../../docs/rounds.csv) is a separate five-instance benchmark. Its 25 rows vary the round budget. [ROUNDS.md](../ROUNDS.md) explains the certificates.
 
 * [round-grids.csv](round-grids.csv) lists the overlapping general and diagonal round searches. [round-witnesses.csv](round-witnesses.csv) gives one record per distinct setting with at least four rounds needed at optimal cost in the general grid, plus the additional diagonal hits. `rounds` is the fewest rounds attaining `D`. `roots` lists every optimal sequential first question, in displayed order from A. See [ROUND_GRIDS.md](../ROUND_GRIDS.md) for exact coverage, counts and commands.

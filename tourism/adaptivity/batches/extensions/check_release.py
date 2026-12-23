@@ -18,7 +18,7 @@ from check_sharp import split, measure
 
 # Pin each final layer so that a truncated data file cannot pass.
 LIMITS = {
-    'capacity': {6: 15, 7: 15, 8: 11},
+    'capacity': {6: 15, 7: 15, 8: 12},
     'total': {6: 15, 7: 15, 8: 12},
     'leader': {6: 13, 7: 9, 8: 8},
 }
@@ -104,6 +104,10 @@ def eight_frontier(layers, seen):
 
     assert window('capacity', 8) == (47018672, 0)
     assert window('capacity', 9) == (131085312, 1)
+    assert window('capacity', 11) == (788435790, 9)
+    assert window('capacity', 12) == (1746823644, 21)
+    strict = {k for k in seen if k[2] < k[1] and k[3] < sum(k[0])-k[1]}
+    assert strict == {((12,9,9,7,4,2,2,1),17,16,24)}
     assert window('total', 12) == (9713119710, 0)
     assert window('leader', 6) == (48193205, 0)
     assert window('leader', 7) == (183091724, 1)
@@ -152,7 +156,9 @@ def main():
         key = (c, a['R'], a['U'], a['V'])
         assert key not in seen and c == tuple(sorted(c, reverse=True)) and min(c)>0
         seen[key] = a['D']
-        assert a['D']+2 == a['B2'] == a['F'] == a['P'] and a['Cmax'] == 3
+        assert a['D']+2 == a['B2'] == a['F'] == a['P']
+        strict = a['U'] < a['R'] and a['V'] < sum(c)-a['R']
+        assert a['Cmax'] == (4 if strict else 3)
         assert 0 < a['passing'] < a['feasible']
         summary[a['D']] += 1
         if args.full or index == 0:

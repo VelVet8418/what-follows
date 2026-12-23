@@ -22,6 +22,17 @@ At smaller total 12 alone, there are 43,226,820 normalized capacity vectors, sev
 
 **The joint witness** is $(9,7,7,6,3,2,2,1)$ with row totals 13 and 24 and cutoffs 13 and 19. Its costs are $D=5$ and $B_2=7$. There are 46 passing first rows among 14,536 feasible rows. The [proof](EIGHT.md) works independently of the search. The layer with largest capacity exactly 9 has one hit among 84,066,640 settings.
 
+## The layer at twelve
+
+With largest capacity exactly 12, the search considered **958,387,854** settings. There were **12** hits. Eleven have a cutoff equal to a row total. The [remaining hit](STRICT_EIGHT.md) has both cutoffs strictly below the corresponding totals. It shares the same capacities and first cutoff with one of the eleven.
+
+| Capacities | $R$ | $U$ | $V$ | Pass / feasible | Largest minimum certificate | $D$ | $B_2$ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 12 9 9 7 4 2 2 1 | 16 | 16 | 25 | 49 / 33,160 | 3 | 5 | 7 |
+| 12 9 9 7 4 2 2 1 | 17 | 16 | 24 | 305 / 38,452 | 4 | 5 | 7 |
+
+The two-batch gap alone does not determine certificate cost. [All capacity records](data/README.md) and [all witnesses](data/two-extra.csv) can be checked separately.
+
 ## Classification when the second capacity is at most eight
 
 Up to exchanging the two rows and permuting columns, all hits in this range have a distinguished row with total $r$ and cutoff $r$. The other row has total $s$ and cutoff $s-5$. Here $r$ need not be the smaller total. The complete description consists of the following six isolated settings and one family.
@@ -59,4 +70,4 @@ There are $N-14$ choices at $s=22$. For $s\ge24$, the nonnegative increments $r-
 
 ## Reproduce
 
-From this directory, run `python -B check_release.py --full` to verify the denominators, the rectangle and all 87 published cases across the three overlapping searches. For the negative results, follow [the grid instructions](LEADER.md#cache-checks-and-reproduction) with eight columns. Run `rank_grid.py 8 9`, `total_grid.py 8 R` separately for each integer from 1 through 12, and `leader_grid.py 8 8`. Match the totals with [ranges.csv](data/ranges.csv). Use `--layer` for individual capacity layers after the initial block. Independent replication of the large searches is welcome.
+From this directory, run `python -B check_release.py --full` to verify the denominators, the rectangle and all 99 published cases across the three overlapping searches. For the negative results, follow [the grid instructions](LEADER.md#cache-checks-and-reproduction) with eight columns. Run `rank_grid.py 8 12`, `total_grid.py 8 R` separately for each integer from 1 through 12, and `leader_grid.py 8 8`. Match the totals with [ranges.csv](data/ranges.csv). Use `--layer` for individual capacity layers after the initial block. Independent replication of the large searches is welcome.
