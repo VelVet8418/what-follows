@@ -69,6 +69,12 @@ def main():
     for name in ('index.html','community.html'):
         check('inn.html' in pages[WEB/name].links, 'Missing inn entrance in ' + name)
     mail=pages[WEB/'six.html']
+    for name in ('index','community','six'):
+        check('rounds.html' in pages[WEB/(name+'.html')].links,'Missing round game link in '+name)
+    rounds=pages[WEB/'rounds.html']
+    check({'play','proof','challenge','matrix','months','slips'}<=rounds.ids and
+          {'rounds.css','rounds-core.js','rounds.js','rounds-data.js','rounds.csv'}<=set(rounds.links),
+          'Missing round game or source')
     check({'thirteen','parcels','receipt','ten-plan'}<=mail.ids and
           {'#thirteen','thirteen.js','nightmail.js',GITHUB+'blob/main/tests/thirteen.js'}<=set(mail.links),
           'Missing thirteen-column game, proof plan or test')

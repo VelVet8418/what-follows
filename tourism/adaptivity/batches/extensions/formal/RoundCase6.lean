@@ -1,0 +1,138 @@
+import RoundLower
+import RoundUpper6
+
+/-!
+# All 4 rounds are needed on 6 columns
+
+Synthetic certificate. The first number on each line after the node
+constructor (and Boolean for a leaf) encodes fixed replies. Leaf pairs
+encode one passing and one failing input. Other entries refer to earlier
+nodes; see RoundEvidence for the digit convention. Each line is checked
+separately by Lean. No search output is assumed correct.
+-/
+namespace Transfers.Rounds.Case6
+set_option maxRecDepth 4096
+set_option maxHeartbeats 1000000
+
+private def h1 := game.leaf false 69793 33590400 1084544 (by decide +kernel)
+private def h2 := game.leaf false 1052833 33590400 68736 (by decide +kernel)
+private def h3 := game.leaf false 33558689 2100352 1084544 (by decide +kernel)
+private def h4 := game.strong 4257 [h1, h2, h3] (by decide +kernel)
+private def h5 := game.leaf false 133281 33653888 1148032 (by decide +kernel)
+private def h6 := game.leaf false 1179809 33653888 100480 (by decide +kernel)
+private def h7 := game.leaf false 33685665 2195584 1148032 (by decide +kernel)
+private def h8 := game.strong 131233 [h5, h6, h7] (by decide +kernel)
+private def h9 := game.leaf false 3148961 35653760 2132096 (by decide +kernel)
+private def h10 := game.leaf false 3244193 35717248 2163840 (by decide +kernel)
+private def h11 := game.leaf false 36700321 2195584 2163840 (by decide +kernel)
+private def h12 := game.strong 3145889 [h9, h10, h11] (by decide +kernel)
+private def h13 := game.leaf false 67111073 33653888 35685504 (by decide +kernel)
+private def h14 := game.leaf false 67174561 33590400 35685504 (by decide +kernel)
+private def h15 := game.leaf false 68157601 33653888 33622144 (by decide +kernel)
+private def h16 := game.strong 67109025 [h13, h14, h15] (by decide +kernel)
+private def h17 := game.strong 161 [h4, h8, h12, h16] (by decide +kernel)
+private def h18 := game.leaf false 135233 2198560 34704416 (by decide +kernel)
+private def h19 := game.leaf false 1183745 33655872 101472 (by decide +kernel)
+private def h20 := game.leaf false 33689601 2198560 1150016 (by decide +kernel)
+private def h21 := game.strong 135169 [h18, h19, h20] (by decide +kernel)
+private def h22 := game.leaf false 68161537 33655872 33623136 (by decide +kernel)
+private def h23 := game.strong 1052673 [h2, h19, h22] (by decide +kernel)
+private def h24 := game.leaf false 67113057 33655872 35687488 (by decide +kernel)
+private def h25 := game.leaf false 67244033 35752960 34704416 (by decide +kernel)
+private def h26 := game.strong 67112961 [h24, h25, h22] (by decide +kernel)
+private def h27 := game.strong 4097 [h4, h21, h23, h26] (by decide +kernel)
+private def h28 := game.leaf false 68288513 33655872 33654880 (by decide +kernel)
+private def h29 := game.strong 1179649 [h6, h19, h28] (by decide +kernel)
+private def h30 := game.leaf false 67240033 33655872 35750976 (by decide +kernel)
+private def h31 := game.strong 67239937 [h30, h25, h28] (by decide +kernel)
+private def h32 := game.strong 131073 [h8, h21, h29, h31] (by decide +kernel)
+private def h33 := game.strong 1048737 [h2, h6, h15] (by decide +kernel)
+private def h34 := game.strong 68157441 [h15, h22, h28] (by decide +kernel)
+private def h35 := game.strong 1048577 [h33, h23, h29, h34] (by decide +kernel)
+private def h36 := game.strong 67108865 [h16, h26, h31, h34] (by decide +kernel)
+private def h37 := game.strong 1 [h17, h27, h32, h35, h36] (by decide +kernel)
+private def h38 := game.leaf false 132134 33652741 1146885 (by decide +kernel)
+private def h39 := game.leaf false 3146790 35684357 2162693 (by decide +kernel)
+private def h40 := game.leaf false 67109926 35684357 34668549 (by decide +kernel)
+private def h41 := game.strong 1062 [h38, h39, h40] (by decide +kernel)
+private def h42 := game.leaf false 36902 33557509 1051653 (by decide +kernel)
+private def h43 := game.leaf false 3178534 35652613 2099205 (by decide +kernel)
+private def h44 := game.leaf false 67141670 35652613 34605061 (by decide +kernel)
+private def h45 := game.strong 32806 [h42, h43, h44] (by decide +kernel)
+private def h46 := game.leaf false 1052710 33557509 35845 (by decide +kernel)
+private def h47 := game.leaf false 1179686 33652741 99333 (by decide +kernel)
+private def h48 := game.leaf false 68157478 33652741 33620997 (by decide +kernel)
+private def h49 := game.strong 1048614 [h46, h47, h48] (by decide +kernel)
+private def h50 := game.strong 67108902 [h40, h44, h48] (by decide +kernel)
+private def h51 := game.strong 38 [h41, h45, h49, h50] (by decide +kernel)
+private def h52 := game.leaf false 3277856 35749891 2195460 (by decide +kernel)
+private def h53 := game.leaf false 67240992 35749891 34701316 (by decide +kernel)
+private def h54 := game.strong 132128 [h38, h52, h53] (by decide +kernel)
+private def h55 := game.leaf false 70255648 35749891 35717124 (by decide +kernel)
+private def h56 := game.strong 3146784 [h39, h52, h55] (by decide +kernel)
+private def h57 := game.strong 67109920 [h40, h53, h55] (by decide +kernel)
+private def h58 := game.strong 1056 [h41, h54, h56, h57] (by decide +kernel)
+private def h59 := game.leaf false 3182624 35654659 2100228 (by decide +kernel)
+private def h60 := game.leaf false 67145760 35654659 34606084 (by decide +kernel)
+private def h61 := game.strong 36896 [h42, h59, h60] (by decide +kernel)
+private def h62 := game.leaf false 70287392 35654659 35653636 (by decide +kernel)
+private def h63 := game.strong 3178528 [h43, h59, h62] (by decide +kernel)
+private def h64 := game.strong 67141664 [h44, h60, h62] (by decide +kernel)
+private def h65 := game.strong 32800 [h45, h61, h63, h64] (by decide +kernel)
+private def h66 := game.leaf false 3149860 35654659 2132995 (by decide +kernel)
+private def h67 := game.leaf false 3276836 35749891 2196483 (by decide +kernel)
+private def h68 := game.leaf false 70254628 35749891 35718147 (by decide +kernel)
+private def h69 := game.strong 3145764 [h66, h67, h68] (by decide +kernel)
+private def h70 := game.strong 70254624 [h68, h55, h62] (by decide +kernel)
+private def h71 := game.strong 3145760 [h69, h56, h63, h70] (by decide +kernel)
+private def h72 := game.strong 67108896 [h50, h57, h64, h70] (by decide +kernel)
+private def h73 := game.strong 32 [h51, h58, h65, h71, h72] (by decide +kernel)
+private def h74 := game.leaf true 4134 33557509 1051653 (by decide +kernel)
+private def h75 := game.leaf false 36704288 2198529 2165762 (by decide +kernel)
+private def h76 := game.strong 3149856 [h66, h59, h75] (by decide +kernel)
+private def h77 := game.leaf false 67112995 33655810 35687426 (by decide +kernel)
+private def h78 := game.leaf false 68161568 33655810 33623043 (by decide +kernel)
+private def h79 := game.strong 67112992 [h77, h60, h78] (by decide +kernel)
+private def h80 := game.weak 4128 [h74, h61, h76, h79] [] (by decide +kernel)
+private def h81 := game.leaf false 135202 2198529 34704385 (by decide +kernel)
+private def h82 := game.leaf false 1183776 33655810 101379 (by decide +kernel)
+private def h83 := game.leaf false 33689632 2198529 1149954 (by decide +kernel)
+private def h84 := game.strong 135200 [h81, h82, h83] (by decide +kernel)
+private def h85 := game.leaf false 68292608 33655872 33655841 (by decide +kernel)
+private def h86 := game.strong 1183744 [h19, h82, h85] (by decide +kernel)
+private def h87 := game.leaf false 67244064 35752960 34704385 (by decide +kernel)
+private def h88 := game.strong 67244032 [h25, h87, h85] (by decide +kernel)
+private def h89 := game.strong 135168 [h21, h84, h86, h88] (by decide +kernel)
+private def h90 := game.strong 1052704 [h46, h82, h78] (by decide +kernel)
+private def h91 := game.strong 68161536 [h22, h78, h85] (by decide +kernel)
+private def h92 := game.strong 1052672 [h23, h90, h86, h91] (by decide +kernel)
+private def h93 := game.strong 67112960 [h26, h79, h88, h91] (by decide +kernel)
+private def h94 := game.weak 4096 [h27, h80, h89, h92, h93] [] (by decide +kernel)
+private def h95 := game.leaf true 131110 33652741 1146885 (by decide +kernel)
+private def h96 := game.leaf false 36831264 2198529 2197506 (by decide +kernel)
+private def h97 := game.strong 3276832 [h67, h52, h96] (by decide +kernel)
+private def h98 := game.leaf false 67239971 33655810 35750914 (by decide +kernel)
+private def h99 := game.leaf false 68288544 33655810 33654787 (by decide +kernel)
+private def h100 := game.strong 67239968 [h98, h53, h99] (by decide +kernel)
+private def h101 := game.weak 131104 [h95, h84, h97, h100] [] (by decide +kernel)
+private def h102 := game.strong 1179680 [h47, h82, h99] (by decide +kernel)
+private def h103 := game.strong 68288512 [h28, h99, h85] (by decide +kernel)
+private def h104 := game.strong 1179648 [h29, h102, h86, h103] (by decide +kernel)
+private def h105 := game.strong 67239936 [h31, h100, h88, h103] (by decide +kernel)
+private def h106 := game.weak 131072 [h32, h101, h89, h104, h105] [] (by decide +kernel)
+private def h107 := game.strong 68157472 [h48, h78, h99] (by decide +kernel)
+private def h108 := game.strong 1048608 [h49, h90, h102, h107] (by decide +kernel)
+private def h109 := game.strong 68157440 [h34, h107, h91, h103] (by decide +kernel)
+private def h110 := game.strong 1048576 [h35, h108, h92, h104, h109] (by decide +kernel)
+private def h111 := game.strong 67108864 [h36, h72, h93, h105, h109] (by decide +kernel)
+private def h112 := game.weak 0 [h37, h73, h94, h106, h110, h111] [h89] (by decide +kernel)
+
+theorem lower : Need (Feasible game.c game.R) game.f 4 :=
+  Game.from_node h112
+
+theorem staircase : Stair game.c game.R game.f 4 :=
+  sharp rfl lower upper
+
+#print axioms lower
+#print axioms staircase
+end Transfers.Rounds.Case6

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="One letter less · What Follows?">少寄一封信 · 推得出吗？ What Follows?</title>
+<meta name="theme-color" content="#081931">
+<meta name="description" content="少寄一封信的代价。五本合成账的最优问法和反例。Explore five synthetic ledgers with exact round costs and playable proof certificates.">
+<link rel="icon" href="mark.svg"><script src="init.js"></script>
+<link rel="stylesheet" href="common.css"><link rel="stylesheet" href="rounds.css">
+<script defer src="common.js"></script><script defer src="rounds-data.js"></script>
+<script defer src="rounds-core.js"></script><script defer src="rounds.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
+<header id="masthead"></header>
+<main id="main">
+<section class="dispatch wrap">
+  <div>
+    <p class="serial" data-en="THE NIGHT MAIL　/　ROUND TRIPS">夜间邮局　/　往返信件</p>
+    <h1><span class="zh">少寄一封，<br><em>多贴一枚。</em></span><span class="en">One letter less.<br><em>One stamp more.</em></span></h1>
+    <p id="hook" class="lede" aria-live="polite" data-en="Nine months. With seven letters you can guarantee an answer in seven questions. With six letters you need eight.">九个月的账。能寄七封信，七问就能保证答对。只寄六封，就得准备八问。</p>
+    <div class="actionrow"><a class="goldbtn" href="#play" data-en="Choose the months ↓">亲手选月份 ↓</a><a href="#proof" data-en="How do we know?">为什么一定如此？</a></div>
+  </div>
+  <figure class="tariff">
+    <figcaption><span data-en="Minimum stamps for a guaranteed answer">保证答对，最少备几枚邮票？</span>
+      <svg viewBox="0 0 82 53" width="75" height="49" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="51" cy="26" r="24"/><circle cx="51" cy="26" r="20"/>
+        <path d="M38 18H64V35H38ZM38 18L51 28L64 18M38 35L47 25M64 35L55 25M2 18C12 11 21 25 31 18M2 26C12 19 21 33 31 26M2 34C12 27 21 41 31 34"/>
+      </svg>
+    </figcaption>
+    <div class="axis"><span data-en="Ledger">账本</span><span data-en="Letters allowed →">最多能寄几封信 →</span></div>
+    <div class="strip ticks" aria-hidden="true"><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+    <div id="matrix" role="group" aria-label="选择一本合成账" data-en-label="Choose a synthetic ledger"></div>
+    <div class="caption"><b data-en="Cheapest">最低成本</b><span data-en="Select a row to play. More letters cannot lower the last value.">选一行换账本。再多寄信，成本也不再降。</span></div>
+  </figure>
+</section>
+<noscript><p class="wrap">互动需要 JavaScript。<a href="rounds.csv">下载全部 25 个成本值 · All 25 costs (CSV)</a> · <a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/adaptivity/batches/extensions/ROUNDS.md">Read the proof</a></p></noscript>
+<section id="play">
+  <div class="wrap">
+    <div class="intro">
+      <div><p class="serial" data-en="01　/　A SYNTHETIC LEDGER">01　/　虚构旅店的账本</p><h2 id="bookname"></h2></div>
+      <p id="rule" class="lede"></p>
+    </div>
+    <div class="paper">
+      <div class="fold">
+        <div class="modes" role="group" aria-label="选择玩法" data-en-label="Choose how to play">
+          <button id="short"></button><button id="long"></button>
+        </div>
+        <span id="funds"></span>
+      </div>
+      <div id="sample" hidden>
+        <form id="open"><label for="serial" data-en="Ledger no.">账本编号</label> <input id="serial" required type="number" min="1" step="1" inputmode="numeric"> <span id="limit"></span>
+          <button class="link" data-en="Load row">换到这本</button></form>
+        <button class="link" id="yes" data-en="Long path · pass">最长路径 · 达标</button>
+        <button class="link" id="no" data-en="Long path · fail">最长路径 · 未达标</button>
+      </div>
+      <p id="tip"></p>
+      <div id="months" role="group" aria-label="月份与夜数" data-en-label="Months and nights"></div>
+      <div class="legend"><span data-en="Top · total nights">上方为当月合计</span><span data-en="Below · home / abroad">下方为本国 / 境外</span></div>
+      <div class="tools">
+        <button id="post"></button>
+        <button class="link" id="back" data-en="Undo">退一封</button>
+        <button class="link" id="reset" data-en="Restart">重来</button>
+      </div>
+      <div id="live" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div id="trace"></div>
+      <div id="result" hidden>
+        <h3 id="verdict"></h3><p id="reason"></p>
+        <div id="slips"></div>
+        <p id="reading"></p>
+      </div>
+      <div class="receipt">
+        <a id="share" href="#play" data-en="Link to this position ↗">这一步的链接 ↗</a>
+        <button id="save" data-en="Download the record · JSON ↓">下载记录 · JSON ↓</button>
+      </div>
+    </div>
+    <p class="fine note" data-en="Each question reveals the split in one month and costs one stamp. Put any number of questions in a letter, then wait for the reply. Counts are nonnegative integers. Every split consistent with the totals is possible.">每问一个月花一枚邮票，店主会告诉你这个月两组各住了几夜。一封信能问多个月，收到答复后才写下一封。所有满足合计的非负整数分配都允许。</p>
+  </div>
+</section>
+<section class="wrap study" id="proof">
+  <div class="intro">
+    <div><p class="serial" data-en="02　/　THE EVIDENCE">02　/　查验凭据</p><h2 data-en="Why the extra stamp?">为什么多一枚？</h2></div>
+    <p class="lede" data-en="The last month follows from the totals. That gives a simple fallback. To do better you have to let a reply change what you ask next.">只留一个月不问，就能用合计倒推它。想再省一问，下一封信该问谁，就要看上一封的回信了。</p>
+  </div>
+  <div class="evidence">
+    <div>
+      <h3 data-en="What can you start with?">第一问能选谁？</h3>
+      <p class="fine" data-en="All optimal first months, found by exhaustive search. Select a ledger above to highlight its row.">穷举所得的所有最优首问。上方所选账本在这里高亮。</p>
+      <table id="summary">
+        <thead><tr><th data-en="Months">月数</th><th data-en="Ledgers">可行</th><th data-en="Pass">达标</th><th data-en="Start">首问</th><th data-en="Cost">逐问</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="fine" data-en="264,567 feasible ledgers in five separate problems. 1,565 pass both tests. These are synthetic counts, not survey estimates.">五道题共 264,567 种可行分配，其中 1,565 种同时达标。全部来自合成账本，不能用来估计现实客流。</p>
+      <a class="gold" href="rounds.csv" download data-en="Download all 25 costs · CSV ↓">下载 25 项成本 · CSV ↓</a>
+    </div>
+    <div>
+      <details open><summary data-en="What proves a lower bound?">怎样证明没有更省的问法？</summary>
+        <p data-en="Try the shorter schedule. Every letter gets a reply consistent with two possible ledgers, one passing and one failing. You can run out of letters or stamps. Either way the same answers force the same decision on both.">试试少寄一封。每轮回信都保留至少两种可能，一种达标，一种不达标。无论先用完信还是先用完邮票，两本账给过的回答都相同，你无法保证答对。</p>
+        <p data-en="The proof covers every list, including repeats and empty letters. The game omits these unhelpful moves. A batch of two or more can be answered by blocking its first pair even if later questions are asked one by one.">证明允许重复问、寄空信，游戏省去了这些无益操作。一次问两列以上时，店主挡住其中一对后，即使允许后面的提问逐个进行，余下邮票也不够。</p>
+      </details>
+      <details><summary data-en="What proves a strategy works?">怎样证明逐问策略可靠？</summary>
+        <p data-en="Load any numbered ledger. The order is lexicographic by the home row, starting at 1. Follow a decision tree extracted from Lean. The program checked the verdict on every feasible row. Some finish early. The numbered rows never affect the shorter-schedule game.">可行账按本国行的字典序从 1 编号。选定一本，跟着从 Lean 提取的决策树问。程序已逐本核对最终判断，有些能提前结束。编号不影响少寄一封的玩法。</p>
+      </details>
+      <details><summary data-en="How general is the result?">适用范围有多大？</summary>
+        <p data-en="For each depth d from 3 through 7, the fewest months that can require all d rounds to achieve cost d is d + 2. These five ledgers attain that minimum. This is an existence and minimality theorem, not a claim about all ledgers of each size.">逐问最坏需要 d 问，且想控制在 d 问就必须备齐 d 轮。对 d 从 3 到 7，出现这种现象最少需要 d + 2 个月。这里五本账分别达到最小值。相同月数的其他账未必如此。</p>
+        <p data-en="Lean verifies the round costs and the minimum dimensions. The first-month lists and counts are separate computations. All strategies are deterministic and must always be right. Independent human review is welcome.">Lean 核验了轮数成本和最小列数。最优首问和表数另由程序计算。所有策略均为确定性策略，要求每次都答对。欢迎独立人工复核。</p>
+      </details>
+      <details><summary data-en="Reproduce this page">在本地复算</summary>
+        <p data-en="From the repository root, with Node.js and Python 3.10 or later. No external packages needed.">在仓库根目录运行，需 Node.js 和 Python 3.10 或以上，无第三方依赖。</p>
+        <pre id="commands">node tests/rounds.js
+python tourism/adaptivity/batches/extensions/round_export.py
+python tourism/adaptivity/batches/extensions/check_rounds.py --full</pre>
+        <button class="copy" data-for="#commands" data-en="Copy commands">复制命令</button>
+      </details>
+    </div>
+  </div>
+</section>
+<section class="invite wrap" id="challenge">
+  <p class="serial" data-en="03　/　AN OPEN QUESTION">03　/　公开征题</p>
+  <h2 data-en="Can ten months force eight rounds?">十个月，能逼出八轮吗？</h2>
+  <p class="lede" data-en="Find ten positive monthly totals and two top-three cutoffs. Show that eight questions suffice but seven letters cannot do it in eight questions. A proof of impossibility, a smaller partial result or an independent replay also helps.">给出十个正的月合计、两组总夜数和两道前三名门槛。证明逐次八问足够，但把八问装进七封信就无法保证答对。排除一类候选、独立复算，或证明这样的例子不存在，也都是贡献。</p>
+  <div class="actionrow">
+    <a class="goldbtn" id="discuss" href="https://github.com/VelVet8418/what-follows/discussions" data-en="Join the discussion ↗">到讨论区接题 ↗</a>
+    <a href="https://github.com/VelVet8418/what-follows/blob/main/tourism/adaptivity/batches/extensions/ROUNDS.md" data-en="Read the proof guide ↗">读证明指南 ↗</a>
+    <a href="six.html" data-en="Earlier puzzle · Six stamps →">上一题 · 六枚邮票 →</a>
+  </div>
+</section>
+</main>
+<footer id="credits"></footer>
+</body></html>

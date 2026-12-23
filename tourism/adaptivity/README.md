@@ -6,6 +6,10 @@ An input has two rows of nonnegative integer counts. Every column total and the 
 
 The decision is Boolean. No rounding error, missing replies or distribution over hidden tables enters the question. Costs are deterministic and worst-case. The same model can be used for arbitrary integer thresholds, or for the least integer giving a strictly larger share than last year. Check the inequality convention in each file. A cap $u$ passed by a strict inequality corresponds to the weak threshold $U=u+1$.
 
+## Rank-three results · 两组各取最旺三列
+
+[Five round profiles](batches/extensions/ROUNDS.md) give minimum dimensions for depths 3 through 7. With two lists the sharp uniform excess is zero up to four columns, one at five and [six](batches/extensions/SIX.md), and two from [eight onward](batches/extensions/EIGHT.md). Seven remains open. See the [formal classification](batches/extensions/formal/ThreeBySize.lean), [4 → 5 → 4 family](batches/extensions/FOUR.md), [reply-class theorem](batches/extensions/BALANCE.md) and [synthetic benchmarks](batches/extensions/data/).
+
 ## Five different budgets
 
 1. $C(x)$ is the minimum number of actual answers needed to certify this table's decision. Choose the supporting months with hindsight.
@@ -48,7 +52,7 @@ Let $m$ be the number of columns, each with positive capacity, and $2\le h,k<m$ 
 
 The [general two-list proof](batches/higher/README.md) gives the upper bound $B_2\le D+p-1$. Combining this written upper bound with the [two-gate construction](batches/gap/TWO_GATES.md) gives worst-case loss $r-1$ for $h=k=r\ge3$ at every size from $4r-3$ on. [Lean checks the construction](batches/gap/gates/), including every positive loss $e\le r-1$ at each size $m\ge 3r-2+e$. Holding $q$ fixed and adding unit columns keeps $D$ and $F$ fixed. Holding $m$ fixed gives examples with the same two-list cost and different sequential costs. The [earlier formalized family](batches/triple/lower/FORMAL.md) starts at $4r-2$. The proof splits at $P=h+k$. The [short-prefix review](batches/short_review/REVIEW.md) and [long-prefix review](batches/higher_review/REVIEW.md) record which snapshots were checked by separate AI readers. A [different proof](batches/exact/EXACT_TOTAL.md) obtains $\lfloor k/2\rfloor$ for $h=2$ when the first threshold equals its full row total. This additional restriction matters. For $P<h+k$, the [Lean proof](batches/higher/formal/SHORT_FORMAL.md) now gives $F\le D+p-1$ and even $F=D$ when $P=D+p$. The general long-prefix argument and the exact-total upper bound currently rely on written proofs and finite checks. Consult the individual Lean guides for formal scope.
 
-Can fewer than nine columns give a two-question loss for $h=k=3$? The [bounded searches](batches/extensions/CHECKS.md#searching-for-a-two-question-loss) find one nine-column setting at capacity limit six. It uses two columns of capacity three, so it lies outside the [deletion grids](batches/extensions/CHECKS.md#can-we-simply-delete-a-month). The minimum dimension remains open here. See [the discussion](https://github.com/VelVet8418/what-follows/discussions/7).
+Eight columns suffice. Can seven attain the same loss? See [the search records](batches/extensions/data/) and [discussion](https://github.com/VelVet8418/what-follows/discussions/7).
 
 The [rank-three proof draft](batches/extensions/RANK_THREE.md), its [review snapshot](batches/extensions/review/RANK_THREE.md) and the earlier working paper preserve the questions open at those revisions. Consult the map above for subsequent results. Finite enumeration, a written proof and a Lean proof are separate forms of evidence. The lean files check mathematical implications under their definitions. They do not establish novelty, data provenance or an effect of changing reporting procedures.
 

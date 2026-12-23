@@ -2,6 +2,19 @@
 
 A passing run means that the chosen computations completed and the stored results matched their tests. Source reliability, novelty and the practical value of the assumptions still require judgment.
 
+## Synthetic round and two-batch benchmarks
+
+Run from the repository root. The first three commands need no network. The browser replay uses Node.js. The two Python checks use only the standard library. The final command needs the Lean version in [lean-toolchain](lean-toolchain).
+
+~~~sh
+node tests/rounds.js
+python -B tourism/adaptivity/batches/extensions/check_rounds.py --full
+python -B tourism/adaptivity/batches/extensions/check_release.py --full
+python -B tools/check.py --track proofs --proofs-only --lean lean
+~~~
+
+The [round guide](tourism/adaptivity/batches/extensions/ROUNDS.md) separates the formal costs from the first-query enumeration. The [data dictionary](tourism/adaptivity/batches/extensions/data/) explains overlapping search grids. Replaying positive instances does not rerun the negative grids.
+
 ## Local checks
 
 At the repository root with Python 3.10+:

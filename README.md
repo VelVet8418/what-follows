@@ -4,6 +4,44 @@
 
 [登上夜车](https://velvet8418.github.io/what-follows/) · [English edition](https://velvet8418.github.io/what-follows/?lang=en) · [Research tasks](https://github.com/VelVet8418/what-follows/issues) · [Welcome · 社区第一帖](https://github.com/VelVet8418/what-follows/discussions/6) · [Discussions](https://github.com/VelVet8418/what-follows/discussions) · [Join in 中文 / EN](CONTRIBUTING.md)
 
+## 少寄一封信，要多问几次？ · The cost of one fewer round
+
+**九个月，七问，六封信。** 旅店公开每月总夜数和两组客人的全年总数。你要判断两组各自最忙的三个月能否同时达标。每查一个月算一问，一封信可以查多个月。下面这本合成账有 206,032 种分法。逐次七问总能答对，但把七问装进六封信就做不到。多准备一问，一封信也够。
+
+[亲手选月份](https://velvet8418.github.io/what-follows/rounds.html) · [Play in English](https://velvet8418.github.io/what-follows/rounds.html?lang=en) · [看两张回信相同的账](https://velvet8418.github.io/what-follows/rounds.html?n=9&mail=ABCDEFG#play) · [Download 25 costs](docs/rounds.csv) · [Download 84 witnesses](tourism/adaptivity/batches/extensions/data/two-extra.csv)
+
+**The minimum number of columns is exactly $d+2$ for each $d=3,\ldots,7$.** In each synthetic problem below, the cheapest guaranteed decision takes $d$ questions. Achieving this cost requires all $d$ rounds. Within a round you have to choose the whole list before seeing any replies. The table reports worst-case optima, with passing counts obtained by enumeration.
+
+| Months | Pass / feasible | Best first month(s) | One fewer round | All $d$ rounds |
+|---:|---:|---|---:|---:|
+| 5 | 26 / 48 | B, C | 4 | **3** |
+| 6 | 25 / 382 | C, D | 5 | **4** |
+| 7 | 202 / 3,845 | C, D | 6 | **5** |
+| 8 | 450 / 54,260 | A, B, C | 7 | **6** |
+| 9 | 862 / 206,032 | G | 8 | **7** |
+
+[Proof and assumptions](tourism/adaptivity/batches/extensions/ROUNDS.md) · [Lean theorem](tourism/adaptivity/batches/extensions/formal/RoundSharp.lean) · [Independent search](tourism/adaptivity/batches/extensions/check_rounds.py) · [Check the browser certificates](tests/rounds.js)
+
+### 两批提问的极限 · How much can two batches cost?
+
+* **六列已解决，七列仍开放。** 两组各取前三时，六列无论容量多大，两批最多比逐次多问一次。[六列证明](tourism/adaptivity/batches/extensions/SIX.md)和[按列数分类的定理](tourism/adaptivity/batches/extensions/formal/ThreeBySize.lean)给出最坏差距。至多四列为 0，五至六列为 1，八列起为 2。七列只剩 1 或 2。
+* **Eight columns suffice for a loss of two.** An [eight-column ledger](tourism/adaptivity/batches/extensions/EIGHT.md) takes five questions sequentially and seven in two batches. Across [84 distinct parameter settings](tourism/adaptivity/batches/extensions/data/) direct replay gives 78 cases with costs $(4,6)$ and six with $(5,7)$. The replay covers 996,180 setting–row pairs. The [three search grids](tourism/adaptivity/batches/extensions/data/ranges.csv) overlap. Their counts must be read separately.
+* **A larger column need not make questioning harder.** In an [unbounded family](tourism/adaptivity/batches/extensions/FOUR.md) increasing one capacity and one cutoff together gives sequential costs **4 → 5 → 4**, with two-batch cost fixed at 6. [A separate theorem](tourism/adaptivity/batches/extensions/BALANCE.md) shows when the most balanced questions fail to decide the predicate.
+
+### Reproduce or challenge a result
+
+Run from the repository root with Python 3.10+ and Node.js. These checks use only synthetic data and standard libraries.
+
+~~~sh
+node tests/rounds.js
+python -B tourism/adaptivity/batches/extensions/check_rounds.py --full
+python -B tourism/adaptivity/batches/extensions/check_release.py --full
+~~~
+
+The first command checks **264,567** rows, **5,616** adversary nodes and **46,984** possible batches. The second independently solves all five instances. The third recomputes all 84 hits. See [VERIFY.md](VERIFY.md) for Lean and the longer checks. AI assisted this work. The formal statements, finite runs and real-world interpretations have different scopes. Independent human review is open.
+
+**可接手的两道题**　七列能否让两批多问两次？十列能否让八问必须分八轮？在[社区讨论区](https://github.com/VelVet8418/what-follows/discussions)留下合成例子、复算记录、早期文献或反例即可。A useful first contribution is a single reproducible case. Please include column totals, row totals, cutoffs and the check you ran.
+
 [![A fictional night train above the river, an original illustration for What Follows](docs/assets/illustrations/share.jpg)](https://velvet8418.github.io/what-follows/)
 
 ## 一张表，两个夏天
@@ -20,7 +58,7 @@
 
 [夜间邮局 · 六枚邮票够吗？](https://velvet8418.github.io/what-follows/six.html)　两组各取最旺三月。一本十列的虚构账，逐次问五次总能判准。分成两封信，六枚邮票却怎么也不够。选一封信，程序会给你两张回信一样、结论相反的账。试对换一夜，看看哪一个门槛变了。
 
-[九列也能难住两封信](tourism/adaptivity/batches/triple/nine/)　换一本合成账，11,234 种填法里只有 17 种达标。逐次问五列总能判准，分两次写信至少要问七列。[Lean 已验证](tourism/adaptivity/batches/triple/nine/NineExact.lean)。能再少一列吗？
+[九列也能难住两封信](tourism/adaptivity/batches/triple/nine/)　换一本合成账，11,234 种填法里只有 17 种达标。逐次问五列总能判准，分两次写信至少要问七列。[Lean 已验证](tourism/adaptivity/batches/triple/nine/NineExact.lean)。[八列也够](tourism/adaptivity/batches/extensions/EIGHT.md)。
 
 [第十枚邮票，省得下吗？](https://velvet8418.github.io/what-follows/six.html#thirteen)　三本合成账的总列数和达标门槛相同，每次只把一列的容量从 2 减到 1，第二组总数也随之减少。分两批问，三本都要十问。逐列追问，分别只要九问、八问、七问。试写第二封信，再看[四项最优成本的 Lean 证明](tourism/adaptivity/batches/gap/gates/)。
 

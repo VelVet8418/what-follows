@@ -2,7 +2,9 @@
 
 This folder contains working proofs for independent review. [RANK_THREE.md](RANK_THREE.md) gives the rank-three two-batch upper bound and a plan for $P\ge6$. [SMALL_SHARPNESS.md](SMALL_SHARPNESS.md) gives the fixed-list saving construction for general ranks. [MINIMUM_THREE.md](MINIMUM_THREE.md) proves the depth-two bound $F\le p+1$ when the smaller rank is at least three, implying the matching size lower bound for ranks $3,p$. Their arguments use arbitrary integer margins. The finite checks below test selected consequences or exclude gaps on explicitly bounded ranges.
 
-Run these programs from this directory with Python 3.10 or later. They use the standard library, one process and no network. Leave assertions enabled. No data files are required.
+The [eight-column equality example](EIGHT.md) attains a two-question loss. The [extended searches](LEADER.md) give the ranges checked with the C implementation and the [strict joint inequality](SUPPORTS.md) has its own finite verification.
+
+Run the programs below from this directory with Python 3.10 or later. They use the standard library, one process and no network. Leave assertions enabled. No data files are required.
 
 ## Three-entry peaks
 
@@ -96,7 +98,7 @@ Deleting a column of capacity three, five or six leaves no passing row. The [pro
 
 Both programs recover the ten-column control and agree on all three rows of the deletion table. This is a computational cross-check within the project.
 
-These deletion grids overlap the capacity grids. The checks exclude a loss of two only within the stated ranges. They leave [the minimum dimension question](https://github.com/VelVet8418/what-follows/discussions/7) open here. The added calculations are AI-assisted finite tests. Independent human replication is welcome.
+These deletion grids overlap the capacity grids. The checks exclude a loss of two only within the stated ranges. The [minimum dimension question](https://github.com/VelVet8418/what-follows/discussions/7) is now down to six, seven or eight. The added calculations are AI-assisted finite tests. Independent human replication is welcome.
 
 ## Smaller sharpness examples
 

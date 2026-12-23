@@ -1,0 +1,28 @@
+# Synthetic benchmark data · 合成基准
+
+Every row is a generated mathematical problem. All counts concern possible integer tables, without a population model or real guest data. These three grids overlap. **Do not add their denominators or their hits.**
+
+| Search axis | Columns | Inclusive upper bound | Raw settings or representatives | Two extra queries |
+|---|---:|---:|---:|---:|
+| Largest capacity | 6 | 15 | 1,134,580,302 | 0 |
+| Largest capacity | 7 | 13 | 1,219,348,256 | 0 |
+| Largest capacity | 8 | 10 | 333,832,614 | 3 |
+| Smaller row total | 6 | 15 | 2,624,105,668 | 0 |
+| Smaller row total | 7 | 14 | 8,773,388,516 | 0 |
+| Smaller row total | 8 | 11 | 4,093,634,020 | 0 |
+| Large-leading-column representatives | 6 | 13 | 1,105,895,601 | 0 |
+| Large-leading-column representatives | 7 | 8 | 141,456,738 | 0 |
+| Large-leading-column representatives | 8 | 8 | 597,229,610 | 84 |
+
+**七列仍开放。** 限制最大容量、较小行总数和第二大容量是三种不同的排查方式。前两种有交叉，第三种还用了数学压缩。表中原始设置数包括被必要条件提前筛掉的情形。同一布尔决策可以对应多个设置。零命中只能说明列出的有限范围内没找到反例。
+
+## Files
+
+* [ranges.csv](ranges.csv) gives disjoint layers **within** each grid and column count. `lower` and `upper` are inclusive. `capacity` uses sorted positive capacities and all thresholds through the top-three capacity sum. `total` fixes the smaller row total and uses bounded representatives. `leader` varies the second capacity with the largest capacity and both totals at least 9, after the compression in [LEADER.md](../LEADER.md). For second capacity $b$, the floor is $\max(9,b)$. This last grid alone does not include the small leading columns or small totals.
+* `vectors` counts capacity vectors and `empty` counts empty slices for the total grid. `tails` and `cases` count tails and row-total pairs in the leader grid. Unused fields are zero. `raw` counts parameter settings before necessary filters. `settings` counts retained settings and equals `fixed + follow + hits`. The first two terms have a fixed or adaptive second-list solution within one extra question. Each hit needs two extra questions.
+* [two-extra.csv](two-extra.csv) is the union after deduplicating $(c,R,U,V)$. Capacities are in descending order. $R$ is the first total and $U,V$ are inclusive top-three cutoffs. `Cmax` is the largest minimum certificate size. `D B2 F P` are the sequential, two-list, fixed-list and displayed-prefix optima. The last two fields count passing and feasible first rows. Direct replay gives **78** settings with $(D,B_2)=(4,6)$ and **6** with $(5,7)$. All 84 have `Cmax=3`. They contain 3,307 passing rows in 996,180 setting–row pairs.
+* [rounds.csv](../../../../../docs/rounds.csv) is a separate five-instance benchmark. Its 25 rows vary the round budget. [ROUNDS.md](../ROUNDS.md) explains the certificates.
+
+## Replication
+
+From the parent directory, `python -B check_release.py --full` recomputes all five costs and both counts for every published hit using direct projections of labelled rows. It checks layer sizes and accounting identities. It does not rerun the large negative searches. For a fresh scan follow [the search guide](../LEADER.md) using each `m` and `upper` in [ranges.csv](ranges.csv). Select `rank_grid.py` for capacity, `total_grid.py` for total and `leader_grid.py` for leader. On capacity and leader runs use `--layer` exactly when `lower` equals `upper`. Require a complete run, then compare the final counts. The optional C implementation, parsing and enumeration are outside the Lean proofs.

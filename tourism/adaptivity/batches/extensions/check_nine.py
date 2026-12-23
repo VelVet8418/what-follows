@@ -1,4 +1,4 @@
-"""Reproduce the synthetic nine-column example. Python 3.10+, standard library.
+"""Check the synthetic eight- and nine-column examples. Python 3.10+, standard library.
 
 Run from any directory. No network, data files or solver installation required.
 SPDX-License-Identifier: MIT
@@ -75,9 +75,54 @@ def adversary(passed, failed):
     return count
 
 
+def two_lists(x):
+    """One first question, then one list determined by that reply."""
+    a = x[0]
+    if a == 0:
+        b, c, f, g, h = x[1], x[2], x[5], x[6], x[7]
+        missing = 11 - b - c - f - g - h  # D + E
+        if missing == 6:
+            return b == 5 or c == 5
+        return missing == 0 and b + c + max(f, g, h) == 11
+    if a == 5:
+        return x[3] + x[4] == 6
+    if a == 6:
+        d, e, f, g = x[3], x[4], x[5], x[6]
+        return 5 in (d + e, d + f, d + g, e + f, e + g)
+    return False
+
+
+def check_eight():
+    """Delete one unit and keep the first total and both thresholds."""
+    c = CAP[:-1]
+    passed, failed = split(c, 11, 3, 3, 11, 12)
+    assert (len(passed), len(passed) + len(failed)) == (16, 6160)
+    costs, _, _, _ = measure(c, passed, failed)
+    assert costs == (3, 5, 6, 7, 7)
+    assert try_batches(c, 11, 11, 12, 5) is None
+    assert try_batches(c, 11, 11, 12, 6) == (0,)
+    data = partitions.tables(c, only=11)[11]
+    assert [partitions.strategy(c, data, 11, 12, b) for b in (5, 6, 7)] == [
+        "gap", "followup", "fixed"]
+    answers = {}
+    second = {0: "BCFGH", 5: "DE", 6: "DEFG"}
+    for label, rows in ((True, passed), (False, failed)):
+        for x in rows:
+            reads = Reads(x)
+            assert sequential(reads) == label and len(reads.path) <= 5
+            batched = Reads(x)
+            assert two_lists(batched) == label, x
+            assert batched.path == "A" + second.get(x[0], "")
+            reply = (x[0],) + tuple(x[NAMES.index(i)] for i in second.get(x[0], ""))
+            assert len(reply) <= 6 and answers.setdefault(reply, label) == label
+            assert not label or x[0] in second
+    print("Eight columns, 16 of 6160 pass. Cmax D B2 F P", costs)
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Checks require assertions")
+    check_eight()
     passed, failed = split(CAP, 11, 3, 3, 11, 12)
     assert (len(passed), len(passed) + len(failed)) == (17, 11234)
     supports = {"".join(k for k, v in zip(NAMES, x) if v) for x in passed}

@@ -30,7 +30,8 @@ for listing in ['general/MODULES.txt', 'batches/formal/MODULES.txt', 'batches/fo
                 'batches/triple/MODULES.txt', 'batches/triple/lower/MODULES.txt',
                 'batches/triple/nine/MODULES.txt', 'batches/gap/gates/MODULES.txt',
                 'batches/dimension/formal/MODULES.txt', 'batches/dimension/prefix/MODULES.txt',
-                'batches/ordered/MODULES.txt', 'batches/higher/formal/MODULES.txt',
+                'batches/ordered/MODULES.txt', 'batches/exact/formal/MODULES.txt',
+                'batches/extensions/formal/MODULES.txt', 'batches/higher/formal/MODULES.txt',
                 'batches/higher/formal/community/ALLOCATION_MODULES.txt',
                 'batches/higher/formal/community/MODULES.txt', 'batches/higher/inn/MODULES.txt']:
     for module in (ADAPT/listing).read_text(encoding='utf8').splitlines():
@@ -172,7 +173,17 @@ def questions(full):
     ext = folder+'/batches/extensions'
     python(ext+'/review','five.py')
     python(ext,'check_nine.py',show=True)
+    python(ext,'check_eight.py',show=True)
+    for script in ('check_four.py','check_rounds.py','check_balance.py'):
+        python(ext,script,*(['--full'] if full else []),show=True)
     if full:
+        python(ext,'round_export.py',show=True)
+        python(ext,'check_jump.py','5',show=True)
+        python(ext,'verify_exact.py','8',show=True)
+        python(ext,'check_supports.py',show=True)
+        python(ext,'replay_supports.py',show=True)
+        python(ext,'check_total_grid.py',show=True)
+        python(ext,'check_leader_grid.py',show=True)
         python('notes/queries','check_queries.py',show=True)
         python(folder,'verify_queries.py',show=True)
         python(folder,'verify_replies.py',show=True)
@@ -193,6 +204,7 @@ def questions(full):
         python('notes/sharp','check_sharp.py',show=True)
         python(batches+'/exact','check_exact.py',show=True)
         python(batches+'/exact','review_exact.py',show=True)
+        python(batches+'/exact','check_family.py',show=True)
         python(batches+'/higher_review','check_long.py',show=True)
         python(batches+'/short_review','check_short.py',show=True)
         python(batches+'/dimension','check_dimension.py',show=True)

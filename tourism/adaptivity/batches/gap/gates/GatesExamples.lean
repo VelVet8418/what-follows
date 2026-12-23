@@ -1,13 +1,22 @@
 import GatesExact
 
 /-!
-# Synthetic ledgers with the same number of columns
+# Synthetic ledgers with eight, nine and thirteen columns
 
 These instances use the general theorem without any search over rows
 or strategies. The caps passed to voteN are strict.
 -/
 
 namespace Transfers.Gates.Examples
+
+def eight : Row 8 := fun i => [6,5,5,3,3,2,2,1][i.val]'i.isLt
+
+/-- Removing a unit from the nine-column example preserves the
+sequential and fixed costs, but saves a question in two batches. -/
+theorem eight_columns :
+    Exact eight 11 (voteN eight 3 3 10 11) (List.finRange 8) 5 6 7 :=
+  equal_rank_gap (r := 3) (q := 2) (t := 1) (c := eight)
+    (by decide) (by decide) (by decide) (List.Perm.refl _) (by decide)
 
 def nine : Row 9 := fun i => [6,5,5,3,3,2,2,1,1][i.val]'i.isLt
 
@@ -33,6 +42,7 @@ theorem thirteen_columns :
    equal_rank_gap (r := 4) (q := 3) (t := 3) (c := three)
       (by decide) (by decide) (by decide) (List.Perm.refl _) (by decide)⟩
 
+#print axioms eight_columns
 #print axioms nine_columns
 #print axioms thirteen_columns
 

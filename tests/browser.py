@@ -11,7 +11,7 @@ from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright
 
 SITE = Path(__file__).resolve().parents[1]/'docs'
-PAGES = ('index','questions','six','inn','atlas','windows','august','records','calendar','field','library','review','fairness','disclosure','hotel','community','read','read-en')
+PAGES = ('index','questions','six','rounds','inn','atlas','windows','august','records','calendar','field','library','review','fairness','disclosure','hotel','community','read','read-en')
 
 
 def need(value, reason):
@@ -679,6 +679,58 @@ def interactions(page, name, tmp):
         need('2024' in text('#print-place'),'Last print')
         loc('#prev-print').press('ArrowRight')
         need('2010' in text('#print-place') and 'Daniel Schwen' in text('#print-author'),'Photo credit')
+    elif name=='rounds':
+        need(loc('#matrix button').count()==5 and loc('#matrix b').count()==25,'Cost chart')
+        need(loc('#summary tbody tr').count()==5 and '206,032' in text('#bookname'),'Book counts')
+        for i in [6,7,8,9]:
+            click(f'#matrix [data-n="{i}"]')
+            need(loc('#months button').count()==i, 'Switch month count')
+        for i in [6,7]:
+            click(f'#months [data-i="{i}"]')
+        click('#post')
+        need('G=' in text('#live') and 'H=' in text('#live'),'Pair reply')
+        for i in range(5):
+            click(f'#months [data-i="{i}"]')
+        click('#post')
+        need(loc('#slips article').count()==2 and loc('#slips .asked').count()==56,'Two witnesses')
+        data=json.loads(download('#save','rounds.json'))
+        yes,no=data['completions']
+        need(yes['pass'] and not no['pass'] and data['remaining']==dict(stamps=0,letters=4),'Exported verdicts')
+        for group in data['replies']:
+            for label,amount in group.items():
+                i=ord(label)-65
+                need(yes['home'][i]==no['home'][i]==amount,'Reply changed')
+        url=loc('#share').get_attribute('href')
+        need('mail=GH-ABCDE' in url,'Share both letters')
+        click('#back')
+        need(loc('#slips article').count()==0 and loc('#months .known').count()==2,'Undo letter')
+        page.goto(url.replace('GH-ABCDE','GH-G'))
+        need(loc('#months .known').count()==0,'Reject repeated queries')
+        page.goto(url)
+        need(loc('#slips .miss').count()==1,'Restore position')
+        click('#matrix [data-n="5"]')
+        for i in [0,1]:
+            click(f'#months [data-i="{i}"]')
+            click('#post')
+        need(loc('#slips .pass').count()==1,'Fifth month witness')
+        click('#long')
+        for _ in range(3):
+            click('#post')
+        need(loc('#slips .pass').count()==1 and loc('#slips .miss').count()==0,'Positive strategy path')
+        click('#no')
+        for _ in range(3):
+            click('#post')
+        need(loc('#slips .miss').count()==1,'Negative strategy path')
+        click('#yes')
+        loc('#serial').fill('48')
+        click('#open button')
+        click('#post')
+        before=loc('html').get_attribute('lang')
+        click('#lang')
+        check_language_switch(page,before)
+        need(loc('#serial').input_value()=='48' and loc('#months .known').count()==1,'Restore numbered ledger')
+        click('#reset')
+        need(loc('#months .known').count()==0,'Restart')
     elif name=='inn':
         def totals():
             return [int(v) for v in loc('#slips tbody td:last-child').all_text_contents()]
